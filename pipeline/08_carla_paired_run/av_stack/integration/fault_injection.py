@@ -10,6 +10,22 @@ Availability faults (solver_fail, stale) make the MPC output visibly unusable. I
                      level 1.0 and ramp_s 0 reproduce the original step to the limit.
   output_delay       sends the command computed `magnitude` ticks ago under a fresh stamp and sequence
                      (processing latency; an old stamp would be caught by the sequence check at onset)
+
+Timing fault (compute_overrun, onset-risk): every MPC solve inside the fault window "takes" `magnitude` ms
+(overrun_ms). CARLA runs synchronously, so wall time cannot delay the car; the overrun is modelled instead:
+  * reported time: `elapsed_override_ms` = overrun_ms on every active tick; SupervisedLateral reports
+    max(measured wall time, overrun_ms) as primary_elapsed_ms, so the supervisor's deadline_miss check
+    (elapsed > deadline = control period) sees it.
+  * effect on the car: n = ceil(overrun_ms / dt_ms) control periods per solve. n = 1 (overrun_ms <= period):
+    the solve still fits in its period -> the command is applied on time, unchanged (only the reported time
+    changes; a quiet, sub-threshold fault). n >= 2: the solver is busy for n ticks, so a new result arrives
+    only every n ticks and is n - 1 ticks old: on tick k = 0, 1, ... since onset, k % n == n - 1 delivers the
+    MPC answer computed at tick k - (n - 1) (its own stamp = the measurement time, a fresh sequence number);
+    every other tick repeats the last delivered output unchanged (no new message: same seq / stamp), or the
+    last pre-fault output before the first delivery. Zero-order hold over n ticks + (n - 1) ticks latency.
+  * the supervisor checks deadline_miss before stale_output / stale_sequence, so an above-period overrun is
+    always reported as deadline_miss on its first tick; the repeated / old messages matter only for
+    mpc_unprotected (no supervisor) runs, where the car really receives the held, late commands.
 """
 from __future__ import annotations
 
@@ -22,8 +38,15 @@ from mpc_controller import MPCOutput
 
 AVAILABILITY_FAULTS = ('solver_fail', 'stale')
 INTEGRITY_FAULTS = ('bias', 'drift', 'intermittent_bias', 'saturate', 'output_delay')
-FAULT_MODES = ('none',) + AVAILABILITY_FAULTS + INTEGRITY_FAULTS
+TIMING_FAULTS = ('compute_overrun',)
+FAULT_MODES = ('none',) + AVAILABILITY_FAULTS + INTEGRITY_FAULTS + TIMING_FAULTS
 MAX_DELAY_TICKS = 15
+MAX_OVERRUN_MS = 750.0  # compute_overrun: at most MAX_DELAY_TICKS + 1 periods of 50 ms (history length)
+
+
+def overrun_periods(overrun_ms: float, dt_s: float) -> int:
+    """compute_overrun: control periods one solve occupies, n = ceil(overrun_ms / period_ms) (>= 1)."""
+    return max(1, math.ceil(round(overrun_ms / (dt_s * 1000.0), 9)))
 
 
 @dataclass(frozen=True)
@@ -31,7 +54,7 @@ class FaultConfig:
     mode: str = 'none'
     at_s: float = 25.0
     duration_s: float = 2.0
-    magnitude: float = 0.05  # bias [rad], drift rate [rad/s], saturate side (sign) or output_delay ticks
+    magnitude: float = 0.05  # bias [rad], drift rate [rad/s], saturate side (sign), output_delay ticks, compute_overrun ms
     on_s: float = 0.2  # intermittent_bias: bias on for on_s, then off for off_s
     off_s: float = 0.2
     level: float = 1.0  # saturate: fraction of the actuator limit, (0, 1]
@@ -56,6 +79,8 @@ class FaultConfig:
             raise ValueError('Saturate needs a nonzero magnitude; its sign picks the side.')
         if self.mode == 'output_delay' and not 1 <= round(self.magnitude) <= MAX_DELAY_TICKS:
             raise ValueError('Output delay must be 1..%d ticks.' % MAX_DELAY_TICKS)
+        if self.mode == 'compute_overrun' and not 0 < self.magnitude <= MAX_OVERRUN_MS:
+            raise ValueError('Compute overrun must be in (0, %g] ms.' % MAX_OVERRUN_MS)
 
     def active(self, t: float) -> bool:
         return self.mode != 'none' and self.at_s <= t < self.at_s + self.duration_s
@@ -68,12 +93,16 @@ class FaultConfig:
 class MPCFaultInjector:
     """Retain the last clean sample (stale) and recent MPC answers (output_delay)."""
 
-    def __init__(self, config: FaultConfig, max_steer: float | None = None) -> None:
+    def __init__(self, config: FaultConfig, max_steer: float | None = None, dt: float = 0.05) -> None:
         self.config = config
         self.max_steer = max_steer
+        self.dt = float(dt)
         self.previous: MPCOutput | None = None
         self.history: deque[MPCOutput] = deque(maxlen=MAX_DELAY_TICKS + 1)
         self.effective = False  # did the last apply() change what the MPC handed on (fault_effective)
+        self.elapsed_override_ms: float | None = None  # compute_overrun: solve time to report this tick
+        self.overrun_tick = 0           # compute_overrun: ticks since the fault became active
+        self.delivered: MPCOutput | None = None  # compute_overrun: last output that reached the actuator
 
     @staticmethod
     def _shift(output: MPCOutput, offset: float) -> MPCOutput:
@@ -101,12 +130,33 @@ class MPCFaultInjector:
         return replace(output, steer=old.steer, raw_steer=old.raw_steer, state=old.state, s=old.s,
                        kappa=old.kappa, predicted_e_y=old.predicted_e_y, u_sequence=old.u_sequence)
 
+    def _overrun(self, output: MPCOutput) -> MPCOutput:
+        ms = float(self.config.magnitude)
+        n = overrun_periods(ms, self.dt)
+        k = self.overrun_tick
+        self.overrun_tick += 1
+        self.elapsed_override_ms = ms
+        if n == 1:   # the solve still fits in its control period: applied on time
+            result = replace(output, solve_time_s=ms / 1000.0)
+        elif k % n == n - 1:   # a solve started n - 1 ticks ago finishes now
+            old = self.history[max(0, len(self.history) - n)]
+            result = replace(old, seq=output.seq, solve_time_s=ms / 1000.0)
+            self.delivered = result
+        else:                  # solver busy: no new message, the actuator keeps the last delivered command
+            result = self.delivered if self.delivered is not None else (self.previous or output)
+        return result
+
     def apply(self, output: MPCOutput, t: float) -> MPCOutput:
         self.history.append(output)
         self.effective = False
+        self.elapsed_override_ms = None
         if not self.config.active(t):
             self.previous = output
+            self.overrun_tick, self.delivered = 0, None
             return output
+        if self.config.mode == 'compute_overrun':
+            self.effective = True   # the reported solve time always changes (and the command when n >= 2)
+            return self._overrun(output)
         faults = {
             'solver_fail': lambda value: replace(value, ok=False, steer=None, status='injected_solver_failure'),
             'stale': lambda value: self.previous if self.previous is not None else replace(value, stamp_s=t-1),

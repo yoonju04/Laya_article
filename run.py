@@ -50,7 +50,7 @@ from engine.feedback import (counterfactual_candidates, failure_table, few_shot,
 from engine.llm import (LLMError, StubClient, TokenFactoryClient, openai_client, proposer_client,
                                     proposer_settings, required_llm_keys, resolve_llm_provider, resolve_proposer,
                                     resolve_vision_backend, role_settings, vision_settings)
-from engine.monitor import (compute_run_record, evaluate as monitor_evaluate, load_av_stack_run, monitor_timeline,
+from engine.monitor import (incidental_summary, compute_run_record, evaluate as monitor_evaluate, load_av_stack_run, monitor_timeline,
                             scale_thresholds_for_friction, thresholds_from_config)
 from engine.surrogate import (MetricGPs, acquisition_score, boundary_score, boundary_score_parts, enforce_diversity,
                               select_batch_scored)
@@ -616,7 +616,9 @@ class Loop:
             profile = self.cfg["safety_profile"]
             kappa = None if ev is None else (ev.get("kappa_at") or {}).get(c["onset_event"])
             scen = {"speed_mps": c["environment"]["max_speed_kmh"] / 3.6, "road_curvature_per_m": None if kappa is None else abs(kappa),
-                    "fault": {"delay_ms": 50.0 * c["fault"]["params"]["delay_ticks"]} if "delay_ticks" in c["fault"]["params"] else {}}
+                    "fault": {"delay_ms": 50.0 * c["fault"]["params"]["delay_ticks"]} if "delay_ticks" in c["fault"]["params"] else
+                             # onset-risk: compute_overrun's solve time -> DF-03 = overrun_ms - deadline (configured_time_limit_ms)
+                             {"delay_ms": float(c["fault"]["params"]["overrun_ms"])} if "overrun_ms" in c["fault"]["params"] else {}}
             scen["tire_friction_scale"] = (c.get("environment") or {}).get("tire_friction_scale", 1.0)
             df = J.compute_df(scen, profile).as_dict()
             # integration3 #6: DF-06 friction utilization v^2|kappa| / (0.9 * scale * g) next to DF-05
@@ -1642,6 +1644,8 @@ class Loop:
                 fh.write(json.dumps(row, default=str, ensure_ascii=False) + "\n")
         metrics = evaluate(self.records, self.candidates, self.explanations, self)
         dump(self.out / "evaluation_metrics.json", metrics)
+        # onset-risk: runs hit by something other than the planned fault (pre-onset switch, incidental deadline miss)
+        self.stats["incidental_timing"] = incidental_summary(self.records)
         dump(self.out / "loop_stats.json", self.stats)
         write_report(self.out, metrics, self)
         return metrics
@@ -1935,6 +1939,20 @@ def _b_judge_line(b: dict, loop: Loop) -> str:
     return f"- 05b 판정자: Nemotron B; B 환각률 {b.get('b_hallucination_rate')}"
 
 
+def _incidental_line(inc: dict) -> str:
+    """onset-risk: report line for loop_stats incidental_timing (engine.monitor.incidental_summary)."""
+    if not inc:
+        return "- 고장과 무관한 전환/계산 초과: 집계 없음"
+    pre = inc.get("switch_before_fault_onset") or {}
+    isw = inc.get("incidental_deadline_miss_switch") or {}
+    itk = inc.get("runs_with_incidental_deadline_miss_ticks") or {}
+    ids = lambda rows: ", ".join(str(r.get("run_id") if isinstance(r, dict) else r) for r in rows) or "-"
+    return (f"- 고장과 무관한 전환/계산 초과 (onset-risk): 고장 시작 전 전환 {pre.get('count', 0)}개 ({ids(pre.get('runs') or [])}, 무효 처리), "
+            f"계획 외 deadline_miss 전환 {isw.get('count', 0)}개 ({ids(isw.get('runs') or [])}), "
+            f"계획 외 deadline 초과 틱이 있던 런 {itk.get('count', 0)}개 ({ids(itk.get('runs') or [])}), "
+            f"compute_overrun 으로 계획된 deadline_miss 전환 {inc.get('planned_deadline_miss_switch', 0)}개")
+
+
 def write_report(out: Path, m: dict, loop: Loop) -> None:
     syn = "SYNTHETIC (mock 모드: CARLA·LLM 호출 없음, 수치는 실측이 아님)" if loop.mode == "mock" else "실측 (CARLA + Token Factory)"
     lines = [f"# 파이프라인 실행 보고서 ({loop.ablation} {ABLATIONS[loop.ablation]['name']}, 영상 해설 {'on' if loop.video_on else 'off'})",
@@ -1948,6 +1966,7 @@ def write_report(out: Path, m: dict, loop: Loop) -> None:
              _b_judge_line(m.get("nemotron_b") or {}, loop),
              f"- recovery_outcome 분포: {m['outcome_counts']}", f"- trigger_source 분포: {m['trigger_counts']}",
              f"- SR 검사 (engine/sr_checks.py, 참고) sr_outcome 분포: {m.get('sr_outcome_counts')}; 화면: `screen/campaign.html`",
+             _incidental_line(loop.stats.get("incidental_timing") or {}),
              "", "## 경계 지표 (integration3)"] + _boundary_lines(m.get("boundary_metrics") or {}) + ["",
              "## 주의", f"- 판정 임계값({loop.th['e_settle_m']} m, {loop.th['psi_settle_rad']} rad, {loop.th['settle_hold_s']} s 유지, "
              f"{loop.th['window_s']} s 창, {loop.th['lat_acc_threshold_mps2']} m/s², {loop.th['lat_jerk_threshold_mps3']} m/s³, "

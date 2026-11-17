@@ -13,11 +13,12 @@ from engine.fixtures.synthetic_sim import SUPERVISOR_PROFILES
 
 J_YAML = REPO_ROOT / "pipeline" / "05b_judges" / "judges.yaml"
 AV = REPO_ROOT / "pipeline" / "08_carla_paired_run" / "av_stack"
-FAULT_MODES = ("solver_fail", "stale", "bias", "drift", "intermittent_bias", "saturate", "output_delay")
+FAULT_MODES = ("solver_fail", "stale", "bias", "drift", "intermittent_bias", "saturate", "output_delay", "compute_overrun")
 PARAMS = {"bias": {"magnitude_rad": 0.0801}, "drift": {"rate_rad_s": 0.0477},
           "intermittent_bias": {"magnitude_rad": 0.0581, "on_s": 0.4695, "off_s": 0.8853},
           "saturate": {"duration_s": 0.39, "side": "positive", "magnitude": 0.67, "ramp_s": 0.11},
-          "output_delay": {"delay_ticks": 2}, "solver_fail": {}, "stale": {}}
+          "output_delay": {"delay_ticks": 2}, "solver_fail": {}, "stale": {},
+          "compute_overrun": {"overrun_ms": 120.0, "duration_s": 1.0}}
 # a finished run record's outcome fields and typical values: none may reach a judge state
 OUTCOME_KEYS = ("switch_time", "actual_fault_onset", "final_safe_recovery", "recovery_labels", "departed_at_switch",
                 "pre_switch_max_lateral_error_m", "handover_saturation", "rate_saturation_ratio", "safety_margin",

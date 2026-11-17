@@ -411,6 +411,8 @@ def fault_cli_local(space: dict, c: dict, onset_s: float) -> list[str]:
         mag = p["delay_ticks"]
     elif "side" in p:
         mag = 1.0 if p["side"] == "positive" else -1.0
+    elif "overrun_ms" in p:   # compute_overrun: --fault-magnitude = reported solve time [ms]
+        mag = p["overrun_ms"]
     else:
         mag = p.get("magnitude_rad", p.get("rate_rad_s"))
     args = ["--mpc-fault", f["injector_mode"], "--fault-start", "%.2f" % onset_s,

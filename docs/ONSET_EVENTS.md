@@ -52,3 +52,5 @@ baseline 이 막 생긴 경우 08 직전에도 검사). `clamp` 는 onset 을 �
 * `route_geometry` (Nemotron A): 새 이벤트 행과 `onset_windows_by_kmh`. 프롬프트에 이벤트 뜻 추가.
 * mock: `engine/fixtures/synthetic_sim.py` 가 합성 앞차·`vehicle_hazard`·`junction` 필드를 쓴다 (SYNTHETIC, 동역학에는 영향 없음).
 * `route_onset_exclusions` 에는 새 이벤트 항목이 없다 (아직 측정 안 함).
+* F-08 `compute_overrun` (docs/COMPUTE_OVERRUN.md) 도 전역 8종 onset 을 쓴다. 09 monitor 는 계획 onset − dt/2 보다 먼저 전환한 런을
+  `switch_before_fault_onset:<trigger>` 로 무효 처리한다.

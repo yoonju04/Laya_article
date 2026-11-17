@@ -70,6 +70,7 @@ FAULT_KO = {
     "solver_fail": ("Solver Failure", "MPC reports that it found no solution"),
     "stale": ("Stale Command", "The previous command is resent instead of a new one"),
     "output_delay": ("Output Delay", "A steering command from several steps earlier is sent as current"),
+    "compute_overrun": ("Compute Overrun", "The MPC solve takes longer than its control period, so commands arrive late"),
     "bias": ("Steering Bias", "A constant angle is added to the steering command"),
     "drift": ("Ramp Bias / Drift", "Steering error grows over time"),
     "saturate": ("Steering Saturation", "The steering command is pinned toward the maximum angle"),
@@ -479,6 +480,10 @@ def fault_plain(r) -> tuple[str, str, str]:
         parts.append(f"for {_sec(p['duration_s'])}")
     elif mode == "output_delay" and _num(p.get("delay_ticks")) is not None:
         parts.append(f"{_num(p['delay_ticks']):.0f}-step delay")
+    elif mode == "compute_overrun" and _num(p.get("overrun_ms")) is not None:
+        parts.append(f"{_num(p['overrun_ms']):.0f} ms solve")
+        if _num(p.get("duration_s")) is not None:
+            parts.append(f"for {_sec(p['duration_s'])}")
     return name, what, " · ".join(parts) or UNKNOWN
 
 
@@ -837,7 +842,7 @@ TERM_KO = {
     "F1_no_or_late_switch": "Controller handover failed/late", "F2_switch_transient": "Unstable at handover",
     "F3_not_recovered": "Unstable after handover", "duration_s": "duration", "magnitude_rad": "bias magnitude",
     "delay_ticks": "delay steps", "on_s": "on time", "off_s": "off time", "rate_rad_s": "bias growth rate",
-    "intermittent_bias": "Intermittent Bias", "output_delay": "Output Delay",
+    "intermittent_bias": "Intermittent Bias", "output_delay": "Output Delay", "compute_overrun": "Compute Overrun", "overrun_ms": "solve time",
     "solver_fail": "Solver Failure", "saturate": "Steering Saturation", "stale": "Stale Command", "drift": "Ramp Bias / Drift", "bias": "Steering Bias",
     "curve_entry": "curve entry", "curve_apex": "curve apex", "curve_exit": "curve exit", "straight": "straight",
     "peak_lateral": "peak lateral demand", "vehicle_hazard": "vehicle hazard", "junction_entry": "junction entry", "lead_close": "close to lead vehicle",

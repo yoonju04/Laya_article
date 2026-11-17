@@ -48,9 +48,11 @@ def main() -> int:
     parser.add_argument("--timeout", type=float, default=120.0, help="Wall-clock RPC/watchdog timeout, not route duration")
     parser.add_argument("--device", choices=("cuda", "cuda:0"), default="cuda")
     parser.add_argument("--mpc-fault", choices=("none", "solver_fail", "stale", "bias", "drift",
-                                                "intermittent_bias", "saturate", "output_delay"), default="none")
+                                                "intermittent_bias", "saturate", "output_delay", "compute_overrun"),
+                        default="none")
     parser.add_argument("--fault-magnitude", type=float, default=0.05,
-                        help="bias [rad], drift rate [rad/s], saturate side (sign) or output_delay ticks")
+                        help="bias [rad], drift rate [rad/s], saturate side (sign), output_delay ticks or "
+                             "compute_overrun solve time [ms] (integration/fault_injection.py)")
     parser.add_argument("--fault-on", type=float, default=0.2, help="intermittent_bias: seconds with the bias on")
     parser.add_argument("--fault-off", type=float, default=0.2, help="intermittent_bias: seconds with the bias off")
     parser.add_argument("--saturate-level", type=float, default=1.0,

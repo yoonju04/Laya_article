@@ -99,12 +99,13 @@ state:
       supervisor:
         - {file: integration/supervised_lateral.py, function: MPCSupervisor.inspect}
       fault_injection:
-        - {file: integration/fault_injection.py, function: MPCFaultInjector.apply, grep: ["'{fault_mode}'", "config.active", "return result"]}
+        - {file: integration/fault_injection.py, function: MPCFaultInjector.apply, grep: ["'{fault_mode}'", "config.active", "self\\.{fault_helper}\\(output", "return result"]}
         - {file: integration/fault_injection.py, function: "MPCFaultInjector.{fault_helper}"}
       switch:
         - {file: integration/supervised_lateral.py, function: SupervisedLateral.step,
-           grep: ["if self.active == ", "self.mpc.compute", "injector.apply", "monitor.inspect", "if self.reason is not None", "self.active = ", "step_controller\\('lqr'", "limit = ", "np.clip", "self.last = result"]}
-    fault_helpers: {bias: _shift, drift: _shift, intermittent_bias: _intermittent, saturate: _saturate, output_delay: _delayed}
+           grep: ["if self.active == ", "self.mpc.compute", "injector.apply", "elapsed_ms = max", "monitor.inspect", "if self.reason is not None", "self.active = ", "step_controller\\('lqr'", "limit = ", "np.clip", "self.last = result"]}
+    fault_helpers: {bias: _shift, drift: _shift, intermittent_bias: _intermittent, saturate: _saturate, output_delay: _delayed,
+                    compute_overrun: _overrun}
     max_chars_per_view: 2500
 
   digest:                                       # --judge-context digest: 원시 코드 대신 engine/code_facts.py 사실 요약

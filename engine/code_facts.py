@@ -34,9 +34,9 @@ TOPICS = ("supervisor", "fault", "switch", "takeover", "latch", "wiring")
 # scenario parameter (fault catalog) -> FaultConfig field (engine/fault_args.py to_cli does the same mapping)
 PARAM_TO_FIELD = {"magnitude_rad": "magnitude", "rate_rad_s": "magnitude", "delay_ticks": "magnitude",
                   "side": "magnitude (sign)", "magnitude": "level", "ramp_s": "ramp_s", "on_s": "on_s",
-                  "off_s": "off_s", "duration_s": "duration_s"}
+                  "off_s": "off_s", "duration_s": "duration_s", "overrun_ms": "magnitude"}
 HELPERS = {"bias": "_shift", "drift": "_shift", "intermittent_bias": "_intermittent", "saturate": "_saturate",
-           "output_delay": "_delayed"}
+           "output_delay": "_delayed", "compute_overrun": "_overrun"}
 
 
 # ---------------------------------------------------------------- ast helpers
@@ -177,6 +177,31 @@ def _fault_lambda(av: Path, mode: str) -> str | None:
     return None
 
 
+# compute_overrun restated (fault_injection.py _overrun / SupervisedLateral.step); one text for short and digest
+_OVERRUN_TEXT = ("reported elapsed = max(wall time, magnitude ms); n = ceil(magnitude / {per:g} ms) ticks per solve; "
+                 "n = 1: command unchanged; n >= 2: every n-th tick sends the command computed n-1 ticks earlier "
+                 "(its stamp, current seq), other ticks resend the last sent output (same seq, stamp)")
+
+
+def _fault_branch(av: Path, mode: str) -> str | None:
+    """Modes handled by an `if self.config.mode == '<mode>':` branch of apply (compute_overrun) instead of the dict."""
+    apply_ = _method(_class(_tree(str(av / FAULT)), "MPCFaultInjector"), "apply")
+    for n in ast.walk(apply_) if apply_ else []:
+        if isinstance(n, ast.If) and any(_const(c) == mode for c in ast.walk(n.test)):
+            return f"if {_src(n.test)}: " + "; ".join(_src(b) for b in n.body)
+    return None
+
+
+def _step_lines(av: Path, word: str) -> list[str]:
+    """Statements of SupervisedLateral.step that mention `word` (e.g. the compute_overrun elapsed override)."""
+    step = _method(_class(_tree(str(av / SUP)), "SupervisedLateral"), "step")
+    out = []
+    for n in ast.walk(step) if step else []:
+        if isinstance(n, ast.Assign) and word in _src(n) and _src(n) not in out:
+            out.append(_src(n))
+    return out
+
+
 def _replaced_fields(fn: ast.AST) -> list[str]:
     out = []
     for n in ast.walk(fn):
@@ -205,10 +230,14 @@ def facts_fault(av: Path, ctx: dict, tick_s: float) -> list[str]:
         if ret is not None:
             out.append(f"Fault window: FaultConfig.active(t) = {_src(ret.value)}; outside it apply() returns the MPC output unchanged.")
     lam = _fault_lambda(av, mode)
-    out.append(f"MPCFaultInjector.apply for '{mode}': {lam}" if lam else f"MPCFaultInjector.apply has no entry for '{mode}'.")
+    branch = None if lam else _fault_branch(av, mode)
+    out.append(f"MPCFaultInjector.apply for '{mode}': {lam or branch}" if lam or branch
+               else f"MPCFaultInjector.apply has no entry for '{mode}'.")
     helper = _method(cls, HELPERS.get(mode, "")) if mode in HELPERS else None
     fields: list[str] = []
-    if helper is not None:
+    if helper is not None and helper.name == "_overrun":
+        out.append(f"  {helper.name}: {_OVERRUN_TEXT.format(per=tick_s * 1000.0)}")
+    elif helper is not None:
         out.append(f"  {helper.name}: " + " | ".join(_body_lines(helper)))
         fields = _replaced_fields(helper)
         if helper.name == "_saturate":
@@ -219,6 +248,13 @@ def facts_fault(av: Path, ctx: dict, tick_s: float) -> list[str]:
     if mode == "stale":
         out.append("  self.previous = the last output apply() returned while the fault was inactive: the whole earlier "
                    "MPCOutput object is returned again, its seq and stamp_s included.")
+        fields = []
+    if mode == "compute_overrun":
+        op = next((f for f in tree.body if isinstance(f, ast.FunctionDef) and f.name == "overrun_periods"), None)
+        if op is not None:
+            out.append("  overrun_periods: " + " | ".join(_body_lines(op)))
+        for ln in _step_lines(av, "elapsed_ms = max"):
+            out.append(f"  SupervisedLateral.step: {ln}  (overrun_ms = injector.elapsed_override_ms, None outside the window)")
         fields = []
     if fields:
         out.append("  MPCOutput fields replaced: " + ", ".join(fields) + "; all other fields (seq, stamp_s, ok, ...) "
@@ -472,7 +508,7 @@ def _shift_offset(lam: str | None) -> str:
     return m.group(1) if m else "magnitude"
 
 
-def _short_fault_line(av: Path, ctx: dict) -> str:
+def _short_fault_line(av: Path, ctx: dict, tick_s: float = 0.05) -> str:
     mode = str(ctx.get("fault_mode") or "none")
     lam = _fault_lambda(av, mode)
     tree = _tree(str(av / FAULT))
@@ -489,6 +525,10 @@ def _short_fault_line(av: Path, ctx: dict) -> str:
             fields = _replaced_fields(_method(cls, "_shift") or helper)
         elif helper.name == "_saturate":
             bits.append("steer goes to sign(magnitude) * level * max_steer, blending over ramp_s (0 = step)")
+        elif helper.name == "_overrun":
+            per = tick_s * 1000.0
+            bits.append(_OVERRUN_TEXT.format(per=per))
+            fields = []
         elif helper.name == "_delayed":
             bits.append("steer, state, s, kappa taken from the command computed magnitude ticks ago; stamp and seq stay the current values")
             fields = []  # the sentence already names replaced vs kept fields
@@ -546,7 +586,13 @@ def _short_scenario(ctx: dict, tick_s: float) -> str:
         parts.extend(extra)
     if "delay_ticks" in p:
         parts.append(f"{p['delay_ticks']} ticks")
-    where = "on MPC output" if mode in ("solver_fail", "stale") else "on MPC steer"
+    if isinstance(p.get("overrun_ms"), (int, float)):
+        ms, per = float(p["overrun_ms"]), tick_s * 1000.0
+        parts.append(f"solve time {ms:g} ms (n = ceil({ms:g} / {per:g}) = {max(1, math.ceil(round(ms / per, 9)))} ticks per solve)")
+        if "duration_s" in p:
+            parts.append(f"duration {_fmt(p['duration_s'])} s")
+    where = ("on MPC output" if mode in ("solver_fail", "stale") else
+             "on MPC timing" if mode == "compute_overrun" else "on MPC steer")
     line = "fault: " + " ".join(str(x) for x in parts) + f" {where}"
     if onset:
         line += f", onset {onset}"
@@ -612,7 +658,7 @@ def short(av: Path, ctx: dict, tick_s: float = 0.05) -> str:
         if head:
             sup_lines.append(" " + " | ".join(head))
         sup_lines += [" " + t for t in tail]
-        fault = _short_fault_line(av, ctx)
+        fault = _short_fault_line(av, ctx, tick_s)
         switch = _short_switch(av, tick_s)
         scen = _short_scenario(ctx, tick_s)
     except (OSError, SyntaxError) as e:

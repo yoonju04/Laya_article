@@ -310,6 +310,11 @@ def compute_run_record(run: RunData, baseline: RunData | None = None, *, candida
     switched = ev["switch_time"] is not None
     triggered = ev["trigger_time"] is not None
     t_sw = ev["switch_time"]
+    # onset-risk: a switch before the planned fault onset is not caused by the fault (e.g. an incidental
+    # deadline_miss when the PC is busy); the run says nothing about the fault -> invalid
+    if (invalid_reason is None and switched and ev["planned_fault_onset"] is not None
+            and t_sw < float(ev["planned_fault_onset"]) - dt / 2):
+        invalid_reason = f"switch_before_fault_onset:{ev['trigger_source']}"
     window_s = th["window_s"]
     vx_all = _series(ticks, "vx")
     s_all = J.travelled_distance([0.0 if math.isnan(v) else v for v in vx_all], dt)
@@ -536,7 +541,78 @@ def compute_run_record(run: RunData, baseline: RunData | None = None, *, candida
         baseline_metrics=baseline_metrics, gp_targets=gp_t, gp_mean=cand.get("gp_mean"), gp_std=cand.get("gp_std"),
         sim_status="invalid" if outcome == "simulation_invalid" else "ok", invalid_reason=invalid_reason)
     record["supervisor_profile"] = supervisor_profile(run)
+    record["deadline_miss"] = deadline_miss_info(run, ev, ticks, dt)
     return record
+
+
+def deadline_miss_info(run: RunData, ev: dict, ticks: list[dict], dt: float) -> dict[str, Any]:
+    """onset-risk: planned vs incidental deadline misses. deadline = control period (supervised_lateral.py
+    deadline_ms = dt * 1000). A tick is a PLANNED miss when compute_overrun reported a solve time above the deadline
+    on it (agent_controls overrun_injected_ms; older logs: fault mode compute_overrun, fault_injected and magnitude
+    above the deadline); any other MPC tick with primary_elapsed_ms above the deadline is INCIDENTAL (real wall time,
+    e.g. a busy PC). origin: planned / incidental for a deadline_miss switch, None otherwise."""
+    deadline = 1000.0 * dt
+    fault = ev["fault"]
+    has_col = any("ctrl_overrun_injected_ms" in r for r in ticks)
+    planned = incidental = 0
+    first_incidental = None
+    t_sw = ev["switch_time"]
+    for r in ticks:
+        e = r.get("ctrl_primary_elapsed_ms")
+        # only ticks where the MPC actually ran: before the switch, and the switch tick itself (after it the
+        # logged elapsed time is the last MPC value repeated)
+        on_switch_tick = t_sw is not None and abs(r["t"] - t_sw) < dt / 2
+        if r.get("active_controller") not in (None, "mpc") and not on_switch_tick:
+            continue
+        if not _finite(e) or float(e) <= deadline:
+            continue
+        if has_col:
+            inj = r.get("ctrl_overrun_injected_ms")
+            is_planned = _finite(inj) and float(inj) > deadline
+        else:
+            is_planned = (fault["mode"] == "compute_overrun" and bool(r.get("fault_injected"))
+                          and _finite(fault.get("magnitude")) and float(fault["magnitude"]) > deadline)
+        if is_planned:
+            planned += 1
+        else:
+            incidental += 1
+            first_incidental = r["t"] if first_incidental is None else first_incidental
+    origin = None
+    if ev["trigger_source"] == "deadline_miss":
+        row = next((r for r in ticks if t_sw is not None and abs(r["t"] - t_sw) < dt / 2), None)
+        if row is not None and "ctrl_overrun_injected_ms" in row:
+            inj = row.get("ctrl_overrun_injected_ms")
+            origin = "planned" if _finite(inj) and float(inj) > deadline else "incidental"
+        else:
+            origin = "planned" if (fault["mode"] == "compute_overrun" and _finite(fault.get("magnitude"))
+                                   and float(fault["magnitude"]) > deadline and fault.get("start") is not None
+                                   and t_sw is not None and float(fault["start"]) - dt / 2 <= t_sw
+                                   < float(fault["start"]) + float(fault.get("duration") or 0.0) + dt / 2) else "incidental"
+    return {"deadline_ms": deadline, "planned_ticks": planned, "incidental_ticks": incidental,
+            "first_incidental_t": first_incidental, "switch_origin": origin}
+
+
+def incidental_summary(records: list[dict]) -> dict[str, Any]:
+    """onset-risk: per-campaign count of runs hit by something other than the planned fault: a switch before the
+    planned onset (invalid_reason switch_before_fault_onset:*) and deadline misses not caused by compute_overrun."""
+    pre, inc_switch, inc_any = [], [], []
+    for r in records:
+        rid = r.get("run_id")
+        why = str(r.get("invalid_reason") or "")
+        dm = r.get("deadline_miss") or {}
+        if why.startswith("switch_before_fault_onset"):
+            pre.append({"run_id": rid, "trigger_source": why.split(":", 1)[-1], "switch_time": r.get("switch_time"),
+                        "planned_fault_onset": r.get("planned_fault_onset")})
+        if dm.get("switch_origin") == "incidental":
+            inc_switch.append(rid)
+        if dm.get("incidental_ticks"):
+            inc_any.append({"run_id": rid, "ticks": dm["incidental_ticks"], "first_t": dm.get("first_incidental_t")})
+    return {"n_runs": len(records),
+            "switch_before_fault_onset": {"count": len(pre), "runs": pre},
+            "incidental_deadline_miss_switch": {"count": len(inc_switch), "runs": inc_switch},
+            "runs_with_incidental_deadline_miss_ticks": {"count": len(inc_any), "runs": inc_any},
+            "planned_deadline_miss_switch": sum((r.get("deadline_miss") or {}).get("switch_origin") == "planned"
+                                                for r in records)}
 
 
 def monitor_timeline(run: RunData, record: dict, th: dict[str, float] | None = None) -> dict[str, Any]:

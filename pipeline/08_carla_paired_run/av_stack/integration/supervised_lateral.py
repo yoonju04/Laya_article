@@ -93,6 +93,8 @@ class SupervisionRecord(TypedDict):
     fault_injected: bool
     safe_stop: bool
     lqr_unclipped_steer_rad: float | None   # LQR command before the takeover rate clip (logging L-1)
+    primary_elapsed_measured_ms: float | None   # wall-clock solve time (primary_elapsed_ms may carry compute_overrun)
+    overrun_injected_ms: float | None           # compute_overrun solve time reported this tick (None = not active)
 
 
 class SupervisedLateral:
@@ -104,7 +106,7 @@ class SupervisedLateral:
         self.mpc = build_controller('mpc', geometry, dt, trajectory, mpc_cfg=mpc_config)
         self.lqr = build_controller('lqr', geometry, dt, trajectory, lqr_cfg=lqr_config)
         self.monitor = MPCSupervisor(geometry['max_steer_rad'], deadline_ms=dt * 1000, config=supervisor)
-        self.injector = MPCFaultInjector(fault, geometry['max_steer_rad'])
+        self.injector = MPCFaultInjector(fault, geometry['max_steer_rad'], dt=dt)
         self.dt = dt
         self.active = 'mpc'
         self.reason: str | None = None
@@ -114,10 +116,12 @@ class SupervisedLateral:
         self.rate_dps = 60.0  # LQR steering-rate limit after takeover [deg/s, road wheel]
         self.primary_status = 'not_run'
         self.elapsed_ms: float | None = None
+        self.elapsed_measured_ms: float | None = None   # wall time before a compute_overrun override
         self.last = LateralResult(0.0, 0.0, 0.0, 0.0, 0.0, True, 'initial', None, None)
         self.t = 0.0
         self.fault_effective = False
         self.lqr_unclipped: float | None = None
+        self.overrun_ms: float | None = None
 
     def set_reference(self, trajectory: Trajectory, speed_cap: float,
                       lqr_trajectory: Trajectory | None = None) -> None:
@@ -129,14 +133,16 @@ class SupervisedLateral:
         self.t = t
         result = None
         self.fault_effective = False  # only an MPC call in this tick can carry the fault
-        self.lqr_unclipped = None
+        self.lqr_unclipped = self.overrun_ms = None   # overrun_ms: compute_overrun time, only when the MPC ran
         if self.active == 'mpc':
             started = time.perf_counter()
             try:
                 output = self.mpc.compute(x, y, yaw, vx, vy, yaw_rate, t)
                 output = self.injector.apply(output, t)
                 self.fault_effective = self.injector.effective
-                self.elapsed_ms = (time.perf_counter() - started) * 1000
+                self.elapsed_measured_ms = (time.perf_counter() - started) * 1000
+                self.overrun_ms = self.injector.elapsed_override_ms   # compute_overrun: modelled solve time
+                self.elapsed_ms = max(self.elapsed_measured_ms, self.overrun_ms or 0.0)
                 self.primary_status = output.status
                 self.reason = self.monitor.inspect(output, t, self.elapsed_ms)
                 if self.reason is None:
@@ -180,4 +186,6 @@ class SupervisedLateral:
                                  switched_at_s=self.switched_at, switch_count=self.switch_count,
                                  primary_status=self.primary_status, primary_elapsed_ms=self.elapsed_ms,
                                  fault_injected=self.injector.config.active(self.t), safe_stop=self.stop_required,
-                                 lqr_unclipped_steer_rad=self.lqr_unclipped)
+                                 lqr_unclipped_steer_rad=self.lqr_unclipped,
+                                 primary_elapsed_measured_ms=self.elapsed_measured_ms,
+                                 overrun_injected_ms=self.overrun_ms)

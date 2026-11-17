@@ -108,6 +108,7 @@ An **`av_stack view`** window opens with the chase camera and the steering owner
 | `intermittent_bias <rad> <on s> <off s>` | **integrity** | offset switched on and off periodically | only via path divergence, late |
 | `saturate <sign>` | **integrity** | steering held exactly at the actuator limit (passes the range check) | via path divergence, after the car has left the lane |
 | `output_delay <ticks>` | **integrity** | command computed N ticks ago, sent with a fresh stamp and sequence | only via path divergence, late or never |
+| `compute_overrun <ms>` | **timing** | solve reported as taking `<ms>`; above the 50 ms period the command is held for n = ceil(ms/50) ticks and arrives n−1 ticks late (sync-mode model, docs/COMPUTE_OVERRUN.md) | immediate (`deadline_miss`) above 50 ms; none at or below |
 | `clear` | — | stop injecting (an LQR takeover stays latched) | — |
 
 ### Supervisor checks (per 50 ms sample)

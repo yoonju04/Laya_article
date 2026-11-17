@@ -16,7 +16,8 @@ from pathlib import Path
 import sys
 import time
 
-MODES = ('solver_fail', 'stale', 'bias', 'drift', 'intermittent_bias', 'saturate', 'output_delay', 'clear')
+MODES = ('solver_fail', 'stale', 'bias', 'drift', 'intermittent_bias', 'saturate', 'output_delay',
+         'compute_overrun', 'clear')
 NO_MAGNITUDE = ('solver_fail', 'stale', 'clear')
 COMMAND_FILE = Path(__file__).resolve().parents[1] / 'runs' / 'live_fault.json'
 

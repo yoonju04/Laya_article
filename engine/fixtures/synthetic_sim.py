@@ -53,6 +53,17 @@ def synthetic_lead(t: float, s: float, v: float, v_cap: float) -> dict:
 SUPERVISOR_PROFILES = {"tight": dict(e_y_m=0.6, e_psi_rad=0.35, hold_s=0.15, max_steer_rate_dps=90.0),
                        "legacy": dict(e_y_m=1.0, e_psi_rad=0.6, hold_s=0.25, max_steer_rate_dps=None)}
 MPC_RATE_LIMIT_DPS = 60.0  # mpc.py MPCConfig.steer_rate_lim_dps
+DEADLINE_MS = DT * 1000.0  # supervised_lateral.py MPCSupervisor(deadline_ms=dt * 1000)
+
+
+def nominal_elapsed_ms(t: float) -> float:
+    """SYNTHETIC wall-clock MPC solve time (always far below the deadline: no incidental deadline misses)."""
+    return 8.0 + 2.0 * math.sin(t)
+
+
+def overrun_periods(overrun_ms: float, dt_s: float = DT) -> int:
+    """compute_overrun: same as av_stack fault_injection.overrun_periods, n = ceil(overrun_ms / period_ms)."""
+    return max(1, math.ceil(round(overrun_ms / (dt_s * 1000.0), 9)))
 
 # synthetic route curvature profiles: list of (length_m, curvature_1pm)
 ROUTES = {
@@ -110,6 +121,10 @@ def simulate(route: str, max_speed_kmh: float, fault: dict[str, Any] | None, see
     duration = (fault or {}).get("duration", 0.0)
     mag = (fault or {}).get("magnitude", 0.0)
     end_s = route_length(route)
+    # compute_overrun (same model as av_stack fault_injection.py): n periods per solve; every n-th tick delivers
+    # the command computed n - 1 ticks earlier, the ticks between hold the last delivered command
+    over_n = overrun_periods(float(mag)) if mode == "compute_overrun" and mag else 1
+    over_k = 0; over_delivered = None; u_last_clean = None
     while t < max_time_s and s < end_s - 1.0:
         if stop_after_fault_s is not None and mode != "none" and t >= start + stop_after_fault_s:
             break
@@ -121,6 +136,8 @@ def simulate(route: str, max_speed_kmh: float, fault: dict[str, Any] | None, see
         delta_ref = math.atan(WHEELBASE * kappa)
         fault_on = mode != "none" and start <= t < start + duration
         status = "ok"
+        elapsed_ms = nominal_elapsed_ms(t)
+        overrun_ms = None
         if active == "mpc":
             a, b = _gains(v, 1.2, 0.9)
             u_lin = delta_ref - (a * e_y + b * e_psi)
@@ -154,6 +171,19 @@ def simulate(route: str, max_speed_kmh: float, fault: dict[str, Any] | None, see
                     u = u + frac * (target - u)
                 elif mode == "output_delay":
                     u = history[max(0, len(history) - 1 - int(round(mag)))]
+                elif mode == "compute_overrun":
+                    overrun_ms = float(mag)
+                    elapsed_ms = max(elapsed_ms, overrun_ms)
+                    if over_n >= 2:
+                        if over_k % over_n == over_n - 1:
+                            u = history[max(0, len(history) - over_n)]
+                            over_delivered = u
+                        else:
+                            u = over_delivered if over_delivered is not None else (u_last_clean if u_last_clean is not None else u)
+                    over_k += 1
+            else:
+                u_last_clean = u
+                over_k, over_delivered = 0, None
             if not supervised:
                 if ok:  # no supervisor: the (faulty) MPC command is applied; a failed solve holds the last command
                     lim = math.radians(60.0) * DT
@@ -162,6 +192,8 @@ def simulate(route: str, max_speed_kmh: float, fault: dict[str, Any] | None, see
                 rate_dps = sup["max_steer_rate_dps"]
                 if not ok:
                     reason = "stale_sequence" if mode == "stale" else "solver_failure"
+                elif elapsed_ms > DEADLINE_MS:
+                    reason = "deadline_miss"      # av_stack MPCSupervisor.inspect: checked before the stale / rate checks
                 elif rate_dps is not None and u_prev is not None and abs(u - u_prev) > math.radians(rate_dps) * DT + 1e-9:
                     reason = "steer_rate_exceeded"   # av_stack MPCSupervisor.inspect: a jump the MPC cannot produce
                 elif abs(reported[0]) > sup["e_y_m"] or abs(reported[1]) > sup["e_psi_rad"]:
@@ -192,7 +224,7 @@ def simulate(route: str, max_speed_kmh: float, fault: dict[str, Any] | None, see
         rows.append(dict(t=round(t, 4), s=s, v=v, e_y=e_y, e_psi=e_psi, delta=delta, kappa=kappa,
                          yaw_rate=psi_dot, ay=v * psi_dot + rng.gauss(0, 0.05), active=active,
                          reason=reason, switched_at=switched_at, switch_count=switch_count,
-                         fault_on=fault_on, status=status))
+                         fault_on=fault_on, status=status, elapsed_ms=elapsed_ms, overrun_ms=overrun_ms))
         if abs(e_y) > COLLISION_OFFSET_M and not collisions:
             collisions.append(dict(t=round(t, 4), other="static.prop.synthetic_roadside"))
         e_y += v * math.sin(e_psi) * DT + rng.gauss(0, 0.003)
@@ -277,7 +309,7 @@ def write_run_folder(out: Path, *, route: str, max_speed_kmh: float, fault: dict
                                      fault_magnitude=f["magnitude"], active_controller=r["active"],
                                      supervisor_reason=r["reason"], switched_at_s=r["switched_at"],
                                      switch_count=r["switch_count"], primary_status="ok",
-                                     primary_elapsed_ms=8.0 + 2.0 * math.sin(r["t"]),
+                                     primary_elapsed_ms=r["elapsed_ms"], overrun_injected_ms=r["overrun_ms"],
                                      vehicle_hazard=bool(hazard), walker_hazard=False, traffic_light_hazard=False,
                                      junction=abs(r["kappa"]) >= JUNCTION_KAPPA)) + "\n")
             st.write(json.dumps(dict(t=r["t"], vx=r["v"], vy=0.0, yaw_rate=r["yaw_rate"],

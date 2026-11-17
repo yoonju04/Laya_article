@@ -2,7 +2,7 @@
 
 Use `run_benchmark.py --planner pdm --controller supervised` to start on MPC with a latched LQR
 fallback. Fault injection is opt-in: `--mpc-fault solver_fail --fault-start 11.5 --fault-duration 500`.
-Modes: `solver_fail`, `stale`, `bias`, `drift`, `intermittent_bias`, `saturate`, `output_delay`, `none`
+Modes: `solver_fail`, `stale`, `bias`, `drift`, `intermittent_bias`, `saturate`, `output_delay`, `compute_overrun`, `none`
 (see README "Faults you can inject"). Plain `mpc` and `lqr` remain available.
 Injecting a fault outside supervised / `mpc_unprotected` mode is rejected before connecting to CARLA.
 

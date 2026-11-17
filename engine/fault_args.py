@@ -50,6 +50,8 @@ def to_cli(space: Dict[str, Any], scenario: Dict[str, Any], onset_s: float) -> L
         magnitude = params['delay_ticks']
     elif 'side' in params:
         magnitude = 1.0 if params['side'] == 'positive' else -1.0
+    elif 'overrun_ms' in params:   # compute_overrun: --fault-magnitude = reported solve time [ms]
+        magnitude = params['overrun_ms']
     else:
         magnitude = params.get('magnitude_rad', params.get('rate_rad_s'))
     duration = params.get('duration_s', WHOLE_RUN_S)

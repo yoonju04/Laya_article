@@ -55,7 +55,7 @@ cd C:\path\to\SIL_HACKATHON\pipeline\08_carla_paired_run\av_stack
 ```
 
 - 출발 20초 뒤 MPC 조향에 0.1 rad 편향을 5초간 주입하고, Supervisor가 감지해 LQR로 넘기는 과정을 봅니다.
-- `--mpc-fault`: `bias`, `drift`, `stale`, `solver_fail`, `intermittent_bias`, `saturate`, `output_delay`
+- `--mpc-fault`: `bias`, `drift`, `stale`, `solver_fail`, `intermittent_bias`, `saturate`, `output_delay`, `compute_overrun` (계산 시간 초과, `--fault-magnitude` = ms, [docs/COMPUTE_OVERRUN.md](docs/COMPUTE_OVERRUN.md))
 - `--out`은 매번 새 폴더여야 합니다. 카메라 창이 필요 없으면 `--no-view`를 붙입니다.
 
 **3) 창 2: GPT 파이프라인 실험**

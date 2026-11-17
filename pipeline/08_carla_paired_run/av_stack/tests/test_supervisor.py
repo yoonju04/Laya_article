@@ -214,3 +214,54 @@ def test_tight_divergence_reacts_before_the_lane_edge_legacy_does_not() -> None:
     supervisor = MPCSupervisor(0.5)
     assert all(supervisor.inspect(replace(output(), state=np.array([0.46, 0, 0.23, 0]), seq=k + 1, stamp_s=1.0 + 0.05 * k),
                                   1.0 + 0.05 * k, 2.0) is None for k in range(40))
+
+
+def test_compute_overrun_hold_and_latency_model() -> None:
+    """onset-risk: n = ceil(overrun / 50 ms) periods per solve; every n-th tick delivers the answer computed n - 1
+    ticks earlier (own stamp, fresh seq), the ticks between repeat the last delivered output."""
+    from integration.fault_injection import overrun_periods
+    assert [overrun_periods(ms, 0.05) for ms in (10, 49, 50, 51, 100, 101, 150)] == [1, 1, 1, 2, 2, 3, 3]
+    injector = MPCFaultInjector(FaultConfig('compute_overrun', 1.0, 10.0, 120.0), dt=0.05)   # n = 3
+    sent = []
+    for k in range(10):
+        t = round(0.9 + k * 0.05, 4)
+        fresh = replace(output(), steer=0.01 * k, seq=k + 1, stamp_s=t)
+        out = injector.apply(fresh, t)
+        sent.append((round(out.steer, 4), out.seq, out.stamp_s))
+        assert injector.elapsed_override_ms == (120.0 if t >= 1.0 else None)
+        assert injector.effective == (t >= 1.0)
+    # tick 0.90 normal; onset 1.00 (k=2): ticks 1.00, 1.05 hold the pre-fault output (0.01 @ 0.95),
+    # 1.10 delivers the answer of 1.00 (0.02, stamp 1.00, seq 5), 1.15/1.20 hold it, 1.25 delivers 1.15 ...
+    assert sent == [(0.0, 1, 0.9), (0.01, 2, 0.95), (0.01, 2, 0.95), (0.01, 2, 0.95), (0.02, 5, 1.0),
+                    (0.02, 5, 1.0), (0.02, 5, 1.0), (0.05, 8, 1.15), (0.05, 8, 1.15), (0.05, 8, 1.15)]
+
+
+def test_compute_overrun_below_the_period_changes_only_the_reported_time() -> None:
+    injector = MPCFaultInjector(FaultConfig('compute_overrun', 1.0, 10.0, 45.0), dt=0.05)
+    fresh = replace(output(), stamp_s=1.0)
+    out = injector.apply(fresh, 1.0)
+    assert out.steer == fresh.steer and out.seq == fresh.seq and out.stamp_s == 1.0
+    assert injector.elapsed_override_ms == 45.0 and math.isclose(out.solve_time_s, 0.045)
+    for bad in (0.0, -5.0, 800.0):
+        try:
+            FaultConfig('compute_overrun', 1.0, 1.0, bad)
+        except ValueError:
+            continue
+        raise AssertionError(bad)
+
+
+def test_compute_overrun_triggers_deadline_miss_only_above_the_period() -> None:
+    params = asdict(PlantParams())
+    params.pop('max_steer_rate_rad_s')
+    trajectory = ReferencePlanner(PlannerConfig(v_max=5.0, v_start=5.0)).plan([0.0, 30.0, 60.0], [0.0, 0.0, 0.0])
+    for ms, switched in ((45.0, False), (50.0, False), (51.0, True), (120.0, True)):
+        controller = SupervisedLateral(params, 0.05, trajectory, FaultConfig('compute_overrun', 1.0, 0.5, ms))
+        for index in range(30):
+            t = index * 0.05
+            controller.step(t, t * 5, 0.0, 0.0, 5.0, 0.0, 0.0)
+            if 1.0 <= t < 1.5 and controller.active == 'mpc':
+                rec = controller.record()
+                assert rec['overrun_injected_ms'] == ms and rec['primary_elapsed_ms'] >= ms
+        assert (controller.reason == 'deadline_miss') == switched, (ms, controller.reason)
+        if switched:
+            assert controller.switched_at == 1.0
