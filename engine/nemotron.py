@@ -125,7 +125,8 @@ the tracking error reaches the supervisor trigger (supervisor.tracking_divergenc
 "recovered_whenever_switched" -> make it harder; "mixed" -> bracket the condition that separates the outcomes.
 - route_geometry gives, per route and onset_event, the baseline time, curvature and speed and the latest onset offset that \
 still leaves the evaluation window before the route ends (V-03). Do not propose an onset the route cannot grade; \
-scenario_space.route_onset_exclusions lists (route, onset_event) pairs that are rejected before CARLA. Use the \
+scenario_space.route_onset_exclusions lists (route, onset_event) pairs that are rejected before CARLA, and \
+scenario_space.route_max_speed_kmh gives routes whose max_speed_kmh must stay strictly below the cap. Use the \
 nominal lateral acceleration v^2*|kappa| against the friction-scaled P-02 limit (route_geometry.rules) to reason about \
 speed and tyre friction.
 - Avoid the ends of the allowed ranges (within 5% of a minimum or maximum). If a value at a range end is genuinely needed, \
@@ -210,7 +211,9 @@ def a_context(*, profile: dict, prior: dict, space: dict, objective_cfg: dict, r
         "scenario_space": {"environment": space.get("environment"), "fault_timing": space.get("fault_timing"), "faults": faults,
                            # integration3 #8b: (route, onset_event) pairs stage 04 rejects before CARLA
                            "route_onset_exclusions": space.get("route_onset_exclusions") or {},
-                           "route_onset_exclusions_rule": ROUTE_ONSET_EXCLUSIONS_RULE},
+                           "route_onset_exclusions_rule": ROUTE_ONSET_EXCLUSIONS_RULE,
+                           # laya-lite: per-route speed cap (fault-free baseline fails at/above it); stage 04 rejects
+                           "route_max_speed_kmh": space.get("route_max_speed_kmh") or {}},
         "routes": routes,
         "route_geometry": route_geometry or {"note": "no baseline run yet: route geometry unknown"},
         "outcome_examples": outcome_examples or [],

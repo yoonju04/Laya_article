@@ -54,6 +54,130 @@ carla:
       town: Town10HD
       note: 'T_Junction 155 m. 30km/h 검증: 31.3 s 완주, straight만 통과, 곡선 3개는 V-03(곡선이 끝에 있음)'
       note_en: 'T_Junction 155 m. Checked at 30 km/h: completed in 31.3 s; only straight passes, the three curve events are V-03 (the curve is at the end)'
+      # 2026-11-13 laya-lite 끔: tight 30런, 실패 0 (straight / 저속 curve_entry만 채점 가능). 예산을 sil 경로로
+      enabled: false
+    # 2026-11-13 laya-lite: 다중 커브 경로 17개 (av_stack/tools/make_sil_routes.py, scenarios/sil_routes.xml).
+    # result_8..12 + 1113: 드문 실패 유형(lat_acc / 이탈 / 미안정화)이 전부 town10_long 에서만 나옴 -> 경로 다양화.
+    # 검증 = tools/check_sil_routes.py (PDM, 고장 없음, --green-lights, seed 0), outputs/route_check_all:
+    #   30 km/h 17/17 완주·충돌 0, 고장 시점 4종 모두 채점 가능. 40 km/h 실패 경로는 scenario_space route_onset_exclusions 로 속도 상한
+    - route_id: sil:1
+      routes_arg: scenarios/sil_routes.xml
+      route_id_arg: 1
+      town: Town01
+      extra_args: [--green-lights]
+      note_en: '637 m, 5 turns. Baseline 30 km/h: ok (90.6 s); 40 km/h: ok'
+      enabled: true
+    - route_id: sil:2
+      routes_arg: scenarios/sil_routes.xml
+      route_id_arg: 2
+      town: Town01
+      extra_args: [--green-lights]
+      note_en: '605 m, 3 turns. Baseline 30 km/h: ok (185.5 s); 40 km/h: ok'
+      enabled: true
+    - route_id: sil:3
+      routes_arg: scenarios/sil_routes.xml
+      route_id_arg: 3
+      town: Town01
+      extra_args: [--green-lights]
+      note_en: '610 m, 5 turns. Baseline 30 km/h: ok (81.3 s); 40 km/h: ok'
+      enabled: true
+    - route_id: sil:4
+      routes_arg: scenarios/sil_routes.xml
+      route_id_arg: 4
+      town: Town02
+      extra_args: [--green-lights]
+      note_en: '397 m, 4 turns. Baseline 30 km/h: ok (50.95 s); 40 km/h: FAIL (collision)'
+      enabled: true
+    - route_id: sil:5
+      routes_arg: scenarios/sil_routes.xml
+      route_id_arg: 5
+      town: Town02
+      extra_args: [--green-lights]
+      note_en: '367 m, 2 turns. Baseline 30 km/h: ok (45.65 s); 40 km/h: FAIL (collision)'
+      enabled: true
+    - route_id: sil:6
+      routes_arg: scenarios/sil_routes.xml
+      route_id_arg: 6
+      town: Town02
+      extra_args: [--green-lights]
+      note_en: '405 m, 6 turns. Baseline 30 km/h: ok (53.0 s); 40 km/h: FAIL (collision)'
+      enabled: true
+    - route_id: sil:7
+      routes_arg: scenarios/sil_routes.xml
+      route_id_arg: 7
+      town: Town03
+      extra_args: [--green-lights]
+      note_en: '593 m, 5 turns. Baseline 30 km/h: ok (82.4 s); 40 km/h: FAIL (collision)'
+      enabled: true
+    - route_id: sil:8
+      routes_arg: scenarios/sil_routes.xml
+      route_id_arg: 8
+      town: Town03
+      extra_args: [--green-lights]
+      note_en: '368 m, 4 turns. Baseline 30 km/h: ok (49.3 s); 40 km/h: ok'
+      enabled: true
+    - route_id: sil:9
+      routes_arg: scenarios/sil_routes.xml
+      route_id_arg: 9
+      town: Town03
+      extra_args: [--green-lights]
+      note_en: '562 m, 5 turns. Baseline 30 km/h: ok (85.4 s); 40 km/h: ok'
+      enabled: true
+    - route_id: sil:10
+      routes_arg: scenarios/sil_routes.xml
+      route_id_arg: 10
+      town: Town04
+      extra_args: [--green-lights]
+      note_en: '318 m, 4 turns. Baseline 30 km/h: ok (52.6 s); 40 km/h: ok'
+      enabled: true
+    - route_id: sil:11
+      routes_arg: scenarios/sil_routes.xml
+      route_id_arg: 11
+      town: Town04
+      extra_args: [--green-lights]
+      note_en: '470 m, 8 turns. Baseline 30 km/h: ok (66.15 s); 40 km/h: ok'
+      enabled: true
+    - route_id: sil:12
+      routes_arg: scenarios/sil_routes.xml
+      route_id_arg: 12
+      town: Town04
+      extra_args: [--green-lights]
+      note_en: '397 m, 6 turns. Baseline 30 km/h: ok (91.3 s); 40 km/h: FAIL (collision)'
+      enabled: true
+    - route_id: sil:13
+      routes_arg: scenarios/sil_routes.xml
+      route_id_arg: 13
+      town: Town05
+      extra_args: [--green-lights]
+      note_en: '357 m, 3 turns. Baseline 30 km/h: ok (54.45 s); 40 km/h: ok'
+      enabled: true
+    - route_id: sil:14
+      routes_arg: scenarios/sil_routes.xml
+      route_id_arg: 14
+      town: Town05
+      extra_args: [--green-lights]
+      note_en: '395 m, 4 turns. Baseline 30 km/h: ok (65.35 s); 40 km/h: ok'
+      enabled: true
+    - route_id: sil:15
+      routes_arg: scenarios/sil_routes.xml
+      route_id_arg: 15
+      town: Town10HD_Opt
+      extra_args: [--green-lights]
+      note_en: '310 m, 3 turns. Baseline 30 km/h: ok (52.7 s); 40 km/h: ok'
+      enabled: true
+    - route_id: sil:16
+      routes_arg: scenarios/sil_routes.xml
+      route_id_arg: 16
+      town: Town10HD_Opt
+      extra_args: [--green-lights]
+      note_en: '336 m, 6 turns. Baseline 30 km/h: ok (64.75 s); 40 km/h: ok'
+      enabled: true
+    - route_id: sil:17
+      routes_arg: scenarios/sil_routes.xml
+      route_id_arg: 17
+      town: Town10HD_Opt
+      extra_args: [--green-lights]
+      note_en: '370 m, 2 turns. Baseline 30 km/h: ok (56.0 s); 40 km/h: ok'
       enabled: true
   ego_vehicle_blueprint: null
   fixed_delta_seconds: 0.05                  # 1/frame_rate 20 Hz (sim-eval tfpp_benchmark/agent_config dt 0.05) = 제어 주기 50 ms

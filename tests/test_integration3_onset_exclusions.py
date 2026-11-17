@@ -111,3 +111,15 @@ def test_result6_v03_discards_are_caught_before_carla(space):
               if pool[s]["onset_event"] in SC.onset_exclusions(space, pool[s]["route_id"], pool[s]["environment"]["max_speed_kmh"])]
     unconditional = [s for s in skipped if pool[s]["onset_event"] in SC.onset_exclusions(space, pool[s]["route_id"], None)]
     assert len(unconditional) == 6 and len(caught) == 7
+
+
+def test_route_max_speed_cap_excludes_every_onset():
+    """laya-lite: route_max_speed_kmh {route: cap} -> at max_speed_kmh >= cap no onset is allowed and the gate says why."""
+    sp = {"fault_timing": {"onset_event": {"values": ["straight", "curve_entry", "curve_apex", "curve_exit"]}},
+          "route_onset_exclusions": {"r": [{"event": "curve_exit", "min_kmh": 20}]},
+          "route_max_speed_kmh": {"r": 40}}
+    assert SC.allowed_onset_events(sp, "r", speed_kmh=15) == ["straight", "curve_entry", "curve_apex", "curve_exit"]
+    assert SC.allowed_onset_events(sp, "r", speed_kmh=35) == ["straight", "curve_entry", "curve_apex"]
+    assert SC.allowed_onset_events(sp, "r", speed_kmh=40) == []
+    assert SC.allowed_onset_events(sp, "other", speed_kmh=50) == ["straight", "curve_entry", "curve_apex", "curve_exit"]
+    assert SC.onset_exclusions(sp, "r", None) == set()   # speed unknown: neither the cap nor min_kmh entries apply
