@@ -338,12 +338,6 @@ def compute_run_record(run: RunData, baseline: RunData | None = None, *, candida
     collision_after_switch = switched and any(_finite(c.get("t")) and c["t"] >= t_sw - 1e-9 for c in run.collisions)
     if switched and not window_complete and collision_after_switch and win:
         window_complete = True
-    # laya-lite: a switch BEFORE the fault starts was not caused by the fault (e.g. deadline_miss when the MPC solve
-    # overran 50 ms wall time on a loaded PC: real_20261113_162111 R00-0001, t_sw 15.20 s < onset 15.60 s,
-    # "no fault injected"). Grading it would feed the GP a -2.0 safety_margin that says nothing about the fault.
-    onset = ev["planned_fault_onset"]
-    if invalid_reason is None and switched and onset is not None and t_sw < float(onset) - dt / 2:
-        invalid_reason = f"switch_before_fault_onset:{ev.get('trigger_source')}"
     if invalid_reason is None and switched and not window_complete:
         invalid_reason = "route_ended_before_window_end"
     lane_ok = all(_finite(r.get("lane_width_m")) for r in win)

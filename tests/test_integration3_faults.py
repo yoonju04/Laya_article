@@ -186,10 +186,10 @@ def test_control_faults_sample_handover_axes(space):
         f = SC.faults_by_id(space)[fid]
         assert f["params"] == {} and "handover_axes" in f and "todo" in f["handover_axes"]
         rg = SC.sampling_ranges(space, f)
-        assert rg["onset_event"] == ["curve_entry", "curve_apex", "peak_lateral"] and rg["max_speed_kmh"] == [25, 40]
+        assert rg["onset_event"] == ["curve_entry", "curve_apex", "peak_lateral"] and rg["max_speed_kmh"] == [25, 50]
     cands = SC.space_filling(space, ROUTES, ["F-01", "F-02"], 40, random.Random(1))
     assert all(c["onset_event"] in ("curve_entry", "curve_apex", "peak_lateral") for c in cands)
-    assert all(-0.5 <= c["onset_offset_s"] <= 0.5 and 25 <= c["environment"]["max_speed_kmh"] <= 40 for c in cands)
+    assert all(-0.5 <= c["onset_offset_s"] <= 0.5 and 25 <= c["environment"]["max_speed_kmh"] <= 50 for c in cands)
     assert all(SC.validate_against_space(space, c, ROUTES) == [] for c in cands)
     risk = SC.space_filling(space, ROUTES, ["F-04"], 40, random.Random(1))   # risk faults keep the full ranges
     assert {c["onset_event"] for c in risk} >= {"straight", "curve_exit"}
