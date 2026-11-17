@@ -11,6 +11,8 @@ from engine.config import REPO_ROOT, load_stage_configs, load_yaml, resolve_scen
 from engine.monitor import load_av_stack_run
 
 ROUTES = ["bench2drive:28035", "town10_long", "bench2drive:24206", "bench2drive:28048", "bench2drive:28154"]
+# onset-risk: the four risk events have no route_onset_exclusions entries (not measured yet)
+RISK = ["peak_lateral", "vehicle_hazard", "junction_entry", "lead_close"]
 POOL = ["F-01", "F-02", "F-03", "F-04", "F-05", "F-06", "F-07"]
 
 
@@ -20,16 +22,17 @@ def space():
 
 
 def test_allowed_onset_events(space):
-    assert SC.allowed_onset_events(space, "town10_long") == ["straight", "curve_entry", "curve_apex", "curve_exit"]
-    assert SC.allowed_onset_events(space, "bench2drive:28035") == ["straight", "curve_entry"]      # speed unknown
-    assert SC.allowed_onset_events(space, "bench2drive:28035", speed_kmh=25) == ["straight", "curve_entry"]
-    assert SC.allowed_onset_events(space, "bench2drive:28035", speed_kmh=30) == ["straight"]
-    assert SC.allowed_onset_events(space, "bench2drive:28048", speed_kmh=15) == ["curve_entry", "curve_apex", "curve_exit"]
-    assert SC.allowed_onset_events(space, "bench2drive:28048", speed_kmh=25) == ["curve_entry"]
+    assert SC.allowed_onset_events(space, "town10_long") == ["straight", "curve_entry", "curve_apex", "curve_exit",
+                                                             "peak_lateral", "vehicle_hazard", "junction_entry", "lead_close"]
+    assert SC.allowed_onset_events(space, "bench2drive:28035") == ["straight", "curve_entry"] + RISK   # speed unknown
+    assert SC.allowed_onset_events(space, "bench2drive:28035", speed_kmh=25) == ["straight", "curve_entry"] + RISK
+    assert SC.allowed_onset_events(space, "bench2drive:28035", speed_kmh=30) == ["straight"] + RISK
+    assert SC.allowed_onset_events(space, "bench2drive:28048", speed_kmh=15) == ["curve_entry", "curve_apex", "curve_exit"] + RISK
+    assert SC.allowed_onset_events(space, "bench2drive:28048", speed_kmh=25) == ["curve_entry"] + RISK
     # control faults sample only curve_entry / curve_apex (handover_axes): 28035 at >= 30 km/h has none of them left
     f01 = SC.faults_by_id(space)["F-01"]
-    assert SC.allowed_onset_events(space, "bench2drive:28035", f01, 25) == ["curve_entry"]
-    assert SC.allowed_onset_events(space, "bench2drive:28035", f01, 35) == []
+    assert SC.allowed_onset_events(space, "bench2drive:28035", f01, 25) == ["curve_entry", "peak_lateral"]
+    assert SC.allowed_onset_events(space, "bench2drive:28035", f01, 35) == ["peak_lateral"]   # onset-risk: peak_lateral has no exclusion entry
 
 
 def test_validate_rejects_excluded_combo_and_history_may_skip_it(space):

@@ -61,7 +61,7 @@ METRIC_KO = {"max_steering_rate_dps": "최대 조향 속도", "recovery_success"
              "mpc_constraint_violation_rate": "MPC 제약 위반율", "margin_delta_m": "차선 여유 변화"}
 HYP_STATUS = {"supported": ("맞음 · 약점 확인", "bad"), "refuted": ("틀림", "ok"),
               "inconclusive": ("판단 불가", "mut"), "testing": ("진행 중", "mut"), "blocked": ("보류 · 정보 부족", "mut")}
-ONSET_KO = {"curve_entry": "곡선 진입", "curve_apex": "곡선 정점", "straight": "직선", "curve_exit": "곡선 탈출"}
+ONSET_KO = {"curve_entry": "곡선 진입", "curve_apex": "곡선 정점", "straight": "직선", "curve_exit": "곡선 탈출", "peak_lateral": "최대 횡가속", "vehicle_hazard": "앞차 위험", "junction_entry": "교차로 진입", "lead_close": "앞차 근접"}
 
 CSS = """
 :root{--bg:#eef1f4;--panel:#fff;--line:#d9dee4;--soft:#f6f8fa;--fg:#1c2530;--mut:#66727f;

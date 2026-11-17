@@ -3,7 +3,8 @@
 The monitor's loader (load_av_stack_run) reads, joined on t:
   steps.jsonl          t, vx, vy, yaw_rate, e_y_lane, e_psi            (vehicle state, controller errors)
   behavior.jsonl       t, active_controller, supervisor_reason, fault_injected
-  monitor_probe.jsonl  intended-lane offset / heading / width, a_y, bounding box (ground truth)
+  monitor_probe.jsonl  intended-lane offset / heading / width, a_y, bounding box (ground truth),
+                       lead_distance_m / lead_rel_speed_mps / lead_ttc_s / lead_actor_id (onset-risk, see LeadTracker)
   collisions.json      [{t, other}]   summary.json  {supervisor: {safe_stop}, meta}
 
 The probe follows the team's av_stack_probe.MonitorProbe: it only reads simulator state and
@@ -24,13 +25,84 @@ import numpy as np
 # real speed, and a short window cannot jump to a later pass of the same road.
 SEARCH_BEHIND, SEARCH_AHEAD = 5, 20
 
+# onset-risk lead vehicle: other vehicles whose centre projects onto the intended route between the ego and
+# LEAD_RANGE_M ahead, within LEAD_LANE_MARGIN_M of half the lane width from the route centre line and within
+# LEAD_MAX_DZ_M in height (bridges). The vehicle list is refreshed every LEAD_REFRESH_TICKS ticks (positions every tick).
+LEAD_RANGE_M, LEAD_LANE_MARGIN_M, LEAD_MAX_DZ_M, LEAD_REFRESH_TICKS = 50.0, 0.25, 4.0, 10
+LEAD_NONE = {'lead_distance_m': None, 'lead_rel_speed_mps': None, 'lead_ttc_s': None, 'lead_actor_id': None}
+
 
 def _wrap(a):
     return (a + math.pi) % (2 * math.pi) - math.pi
 
 
+class LeadTracker:
+    """Nearest vehicle ahead on the intended route (onset-risk lead_close onset event).
+
+    Uses only CARLA 0.9.15 client calls: world.get_actors().filter('vehicle.*'), actor.id / get_location() /
+    get_velocity() / bounding_box. Gap = route distance between the two centres minus both half lengths (bumper to
+    bumper, >= 0). lead_rel_speed_mps = v_lead - v_ego, both along the route direction (negative = closing);
+    lead_ttc_s = gap / closing speed when closing faster than 0.1 m/s, else None. Any exception -> all None, the run
+    continues."""
+
+    def __init__(self, world, vehicle, x, y, width):
+        self.world, self.vehicle = world, vehicle
+        self.x, self.y, self.width = x, y, width
+        self.dx, self.dy = np.diff(x), np.diff(y)
+        self.seg = np.maximum(np.hypot(self.dx, self.dy), 1e-6)
+        self.cum = np.concatenate(([0.], np.cumsum(self.seg)))
+        self.others, self.tick, self.errors = [], 0, 0
+
+    def _refresh(self):
+        ego = self.vehicle.id
+        self.others = [a for a in self.world.get_actors().filter('vehicle.*') if a.id != ego]
+
+    def measure(self, i, frac, px, py, pz, ego_half_l):
+        if self.world is None:
+            return dict(LEAD_NONE)
+        try:
+            if self.tick % LEAD_REFRESH_TICKS == 0:
+                self._refresh()
+            self.tick += 1
+            s_ego = self.cum[i] + frac * self.seg[i]
+            lo = i
+            hi = min(len(self.dx), int(np.searchsorted(self.cum, s_ego + LEAD_RANGE_M + 10.)) + 1)
+            x0, y0, dx, dy = self.x[lo:hi], self.y[lo:hi], self.dx[lo:hi], self.dy[lo:hi]
+            l2 = self.seg[lo:hi] ** 2
+            best = None
+            for a in self.others:
+                loc = a.get_location()
+                ox, oy = loc.x, -loc.y
+                if (ox - px) ** 2 + (oy - py) ** 2 > (LEAD_RANGE_M + 10.) ** 2 or abs(loc.z - pz) > LEAD_MAX_DZ_M:
+                    continue
+                u = np.clip(((ox - x0) * dx + (oy - y0) * dy) / l2, 0., 1.)
+                qx, qy = x0 + u * dx, y0 + u * dy
+                j = int(np.argmin((ox - qx) ** 2 + (oy - qy) ** 2))
+                k = lo + j
+                lateral = math.hypot(ox - qx[j], oy - qy[j])
+                half = .5 * (self.width[k] if np.isfinite(self.width[k]) else 3.5)
+                s_other = self.cum[k] + u[j] * self.seg[k]
+                if lateral > half + LEAD_LANE_MARGIN_M or s_other <= s_ego:
+                    continue
+                gap = max(0., s_other - s_ego - ego_half_l - float(a.bounding_box.extent.x))
+                if gap > LEAD_RANGE_M or (best is not None and gap >= best[0]):
+                    continue
+                best = (gap, a, k)
+            if best is None:
+                return dict(LEAD_NONE)
+            gap, a, k = best
+            ux, uy = self.dx[k] / self.seg[k], self.dy[k] / self.seg[k]
+            vl, ve = a.get_velocity(), self.vehicle.get_velocity()   # CARLA frame: flip y like the positions
+            rel = (vl.x * ux - vl.y * uy) - (ve.x * ux - ve.y * uy)
+            return {'lead_distance_m': round(gap, 3), 'lead_rel_speed_mps': round(rel, 3),
+                    'lead_ttc_s': round(gap / -rel, 3) if -rel > .1 else None, 'lead_actor_id': int(a.id)}
+        except Exception:
+            self.errors += 1
+            return dict(LEAD_NONE)
+
+
 class MonitorProbe:
-    def __init__(self, world_map, vehicle, lane_x, lane_y, out_path, lane_type=None):
+    def __init__(self, world_map, vehicle, lane_x, lane_y, out_path, lane_type=None, world=None):
         self.vehicle = vehicle
         self.map = world_map
         self.lane_type = lane_type
@@ -48,6 +120,7 @@ class MonitorProbe:
         ext = vehicle.bounding_box.extent  # half sizes [m]
         self.half_l, self.half_w = float(ext.x), float(ext.y)
         self.index = None  # first tick: whole route
+        self.lead = LeadTracker(world, vehicle, self.x, self.y, self.width)
         self.fh = open(out_path, 'w', encoding='utf-8')
 
     def _waypoint(self, x_carla, y_carla):
@@ -89,6 +162,7 @@ class MonitorProbe:
             'bbox_half_width_m': self.half_w,
             'fault_effective': fault_effective,
         }
+        row.update(self.lead.measure(i, float(a[j]), px, py, tf.location.z, self.half_l))
         self.fh.write(json.dumps(row) + '\n')
 
     def close(self):
@@ -102,7 +176,8 @@ class MonitorLogs:
         self.out = Path(out)
         route_xy = np.asarray(route_xy, float)
         self.probe = MonitorProbe(world.get_map(), vehicle, route_xy[:, 0], -route_xy[:, 1],
-                                  self.out / 'monitor_probe.jsonl', lane_type=carla.LaneType.Driving)
+                                  self.out / 'monitor_probe.jsonl', lane_type=carla.LaneType.Driving,
+                                  world=world)
         self.steps = (self.out / 'steps.jsonl').open('w', encoding='utf-8')
         self.behavior = (self.out / 'behavior.jsonl').open('w', encoding='utf-8')
         self.meta = meta

@@ -53,7 +53,7 @@ OUTCOME = {
 # recovery v2 outcome = "Driving Safety" (lane keeping after the handover) on the page
 RECOVERY_KO = {"safe_recovery": "Lane kept", "recovered_after_departure": "Back after departure", "unsettled": "Not settled",
                "unrecovered": "Not recovered", "no_switch": "No switch · held", "simulation_invalid": "Invalid"}
-ONSET_KO = {"curve_entry": "Curve entry", "curve_apex": "Curve apex", "straight": "Straight", "curve_exit": "Curve exit"}
+ONSET_KO = {"curve_entry": "Curve entry", "curve_apex": "Curve apex", "straight": "Straight", "curve_exit": "Curve exit", "peak_lateral": "Peak lateral demand", "vehicle_hazard": "Vehicle hazard", "junction_entry": "Junction entry", "lead_close": "Close to lead vehicle"}
 
 # result bucket -> (score label, short note, colour class)
 BUCKET = {
@@ -75,7 +75,7 @@ FAULT_KO = {
     "saturate": ("Steering Saturation", "The steering command is pinned toward the maximum angle"),
     "intermittent_bias": ("Intermittent Bias", "A bias switches on and off periodically"),
 }
-WHEN_KO = {"curve_entry": "Curve entry", "curve_apex": "Curve apex", "straight": "Straight", "curve_exit": "Curve exit"}
+WHEN_KO = {"curve_entry": "Curve entry", "curve_apex": "Curve apex", "straight": "Straight", "curve_exit": "Curve exit", "peak_lateral": "Peak lateral demand", "vehicle_hazard": "Vehicle hazard", "junction_entry": "Junction entry", "lead_close": "Close to lead vehicle"}
 UNKNOWN = "Unknown"
 # Screen wording of the testable prior-knowledge hypotheses in 00_prior_payload.json (others shown as written)
 PK_KO = {"PK-002": "Fixed-gain LQR degrades as the state moves away from its design point (larger error at the switch)",
@@ -840,6 +840,7 @@ TERM_KO = {
     "intermittent_bias": "Intermittent Bias", "output_delay": "Output Delay",
     "solver_fail": "Solver Failure", "saturate": "Steering Saturation", "stale": "Stale Command", "drift": "Ramp Bias / Drift", "bias": "Steering Bias",
     "curve_entry": "curve entry", "curve_apex": "curve apex", "curve_exit": "curve exit", "straight": "straight",
+    "peak_lateral": "peak lateral demand", "vehicle_hazard": "vehicle hazard", "junction_entry": "junction entry", "lead_close": "close to lead vehicle",
     "pass": "Pass", "F1": "failure", "F2": "failure", "F3": "failure",
 }
 

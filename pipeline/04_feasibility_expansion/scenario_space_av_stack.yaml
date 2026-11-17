@@ -46,8 +46,18 @@ environment:
   tire_friction_scale: {range: [0.3, 1.0], default: 1.0, cli: --tire-friction-scale, cli_format: '%.2f'}
 
 fault_timing:
-  onset_event: {values: [straight, curve_entry, curve_apex, curve_exit]}
+  # onset-risk: straight / curve_* keep their meaning (first curve, yaw_rate/vx). The four risk events are detected
+  #   from the same no-fault baseline (engine/scenarios.py detect_risk_events, thresholds in paired_runs.yaml
+  #   event_detection.risk_events): peak_lateral = max |vx*yaw_rate| (sharpest curve or lane change),
+  #   vehicle_hazard = PDM-Lite vehicle_hazard flag on >= 0.5 s, junction_entry = junction false->true,
+  #   lead_close = headway to the lead vehicle on the route < 1.5 s (needs the lead_distance_m logging).
+  #   An event a baseline does not show is None -> G-01 reject (old logs: lead_close never detected).
+  onset_event: {values: [straight, curve_entry, curve_apex, curve_exit, peak_lateral, vehicle_hazard, junction_entry, lead_close]}
   offset_s:    {range: [-1.0, 1.0], unit: s}
+  # onset-risk: the onset (event time + offset) must lie in [window start - pre_s, window end] of the detected event
+  #   (route_events.windows). policy: reject (G-05_onset_outside_window) | clamp (onset moved to the nearest edge,
+  #   planned offset unchanged) | off. Applied only to apply_to; the old curve events keep their old behaviour.
+  onset_window: {policy: reject, pre_s: 0.5, apply_to: [peak_lateral, vehicle_hazard, junction_entry, lead_close]}
 
 # integration3 #8b: 이 경로에서는 이 시작 이벤트를 쓰지 않음 (이벤트 뒤 6 s 미만 = 5 s 평가창(V-03) + 시작 오프셋 최대 +1 s.
 #   V-03으로 항상 버려짐). result_6: 15개 중 7개가 baseline V-03로 버려졌고 그중 6개가 아래 무조건 목록, 1개(28035
@@ -89,7 +99,7 @@ faults:
     # handover_axes = 이 고장을 샘플링할 때 쓰는 좁힌 범위 (engine/scenarios.py space_filling, Nemotron A 스키마).
     # 검증(G-02)은 위의 전체 범위 그대로. result_2~5: 25 km/h 통과, 35 km/h 커브 진입 실패가 유일한 경계 단서.
     handover_axes:
-      onset_event:         {values: [curve_entry, curve_apex]}
+      onset_event:         {values: [curve_entry, curve_apex, peak_lateral]}   # onset-risk: + peak_lateral (handover at max lateral demand)
       offset_s:            {range: [-0.5, 0.5], unit: s, note: "커브 진입·정점 주변을 촘촘히 (전체 -1~1 s의 절반 폭)",
                             note_en: "dense around curve entry / apex (half of the full -1..1 s width)"}
       max_speed_kmh:       {range: [25, 40], unit: km/h}
@@ -120,7 +130,7 @@ faults:
     # handover_axes = 이 고장을 샘플링할 때 쓰는 좁힌 범위 (engine/scenarios.py space_filling, Nemotron A 스키마).
     # 검증(G-02)은 위의 전체 범위 그대로. result_2~5: 25 km/h 통과, 35 km/h 커브 진입 실패가 유일한 경계 단서.
     handover_axes:
-      onset_event:         {values: [curve_entry, curve_apex]}
+      onset_event:         {values: [curve_entry, curve_apex, peak_lateral]}   # onset-risk: + peak_lateral (handover at max lateral demand)
       offset_s:            {range: [-0.5, 0.5], unit: s, note: "커브 진입·정점 주변을 촘촘히 (전체 -1~1 s의 절반 폭)",
                             note_en: "dense around curve entry / apex (half of the full -1..1 s width)"}
       max_speed_kmh:       {range: [25, 40], unit: km/h}

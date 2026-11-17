@@ -128,6 +128,12 @@ still leaves the evaluation window before the route ends (V-03). Do not propose 
 scenario_space.route_onset_exclusions lists (route, onset_event) pairs that are rejected before CARLA. Use the \
 nominal lateral acceleration v^2*|kappa| against the friction-scaled P-02 limit (route_geometry.rules) to reason about \
 speed and tyre friction.
+- onset_event meanings: straight / curve_entry / curve_apex / curve_exit refer to the FIRST curve of the route; \
+peak_lateral = the moment of largest lateral demand v*yaw_rate on the baseline (sharpest curve or a lane change); \
+vehicle_hazard = the planner starts reacting to a vehicle ahead; junction_entry = entering the first junction; \
+lead_close = time headway to the vehicle ahead below 1.5 s. A null route_geometry row means the baseline does not show \
+that event (rejected). For the last four the onset (t_s + offset) must stay inside the event's window (about -0.5 s \
+before it to its end), otherwise the candidate is rejected (G-05).
 - Avoid the ends of the allowed ranges (within 5% of a minimum or maximum). If a value at a range end is genuinely needed, \
 explain why in extreme_justification; otherwise leave extreme_justification as an empty string. Unjustified range-end \
 values are down-ranked by the orchestrator.

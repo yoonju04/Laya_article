@@ -557,7 +557,7 @@ class Loop:
                 nominal = [nominal[i] for i in idx]
             out_b, grad = [], {e: [] for e in events}
             rows_by_ev: dict[str, list] = {e: [] for e in events}
-            ends = {}
+            ends, wins = {}, {}
             for kmh, fr, d in nominal:
                 ev = self.route_events(self._geom_candidate(rid, kmh, fr))
                 if ev is None:
@@ -584,12 +584,18 @@ class Loop:
                                                   [x["t_s"], x["kappa_per_m"], x["speed_mps"], x["v2kappa_mps2"],
                                                    x["latest_onset_offset_s_for_V03"]]))
                 ends[f"{kmh:g}"] = None if t_end is None else round(float(t_end), 2)
+                # onset-risk: allowed onset interval [start - pre_s, end] of the window-checked events
+                wcfg = SC.onset_window_cfg(self.space)
+                if wcfg["policy"] != "off":
+                    wins[f"{kmh:g}"] = {e: [round(float(w[0]) - wcfg["pre_s"], 2), round(float(w[1]), 2)]
+                                        for e, w in (ev.get("windows") or {}).items() if e in wcfg["apply_to"] and w}
                 out_b.append(kmh)
             fr_used = sorted({t[1] for t in nominal})
             routes[rid] = {"town": next((r.get("town") for r in self.routes if r.get("route_id") == rid), None),
                            "baseline_tire_friction_scale": fr_used[0] if len(fr_used) == 1 else fr_used,
                            "route_end_s_by_kmh": ends, "events": rows_by_ev,
                            "events_gradable_at_kmh": grad,
+                           **({"onset_windows_by_kmh": wins} if wins else {}),
                            **({} if out_b else {"note": "no completed baseline yet: geometry unknown, V-03 decided after the baseline run"})}
         return {"columns": ["max_speed_kmh", "t_s", "kappa_per_m", "speed_mps", "v2kappa_mps2", "latest_onset_offset_s_for_V03"],
                 "rules": {
@@ -1382,9 +1388,13 @@ class Loop:
                 reject("G-04_reject", "baseline failed")
                 continue
             ev = self.route_events(c)
-            onset = SC.onset_time(c, ev or {})
+            onset = SC.onset_time(c, ev or {}, self.space)
             if onset is None:
                 reject("G-01_reject", f"route has no {c['onset_event']} (baseline event detection)")
+                continue
+            wp = SC.onset_window_problem(self.space, c, ev)   # onset-risk: onset outside the event window
+            if wp:
+                reject("G-05_onset_outside_window", wp)
                 continue
             problem = self.baseline_gate(base_dir, onset)
             if problem:
@@ -1423,7 +1433,7 @@ class Loop:
     def feature_schema(self) -> str:
         parts = ["num"] + (["df"] if self.flags["use_df"] else []) + (["b"] if self.flags["use_b"] else []) + \
                 (["mech"] if self.video_on else [])
-        return "1.1+" + "+".join(parts)
+        return "1.2+" + "+".join(parts)   # 1.2: onset-risk onset one-hot columns (8 events)
 
     # ------------------------------------------------------------------ 10 video explainer
     def stage_10(self, new: list[dict], round_index: int) -> None:
@@ -1852,7 +1862,7 @@ def boundary_accuracy(loop: Loop) -> dict | None:
         pairs_fs: list[tuple[bool, bool]] = []       # #9: the same GP sign against final_safe_recovery (any target)
         for i, c in enumerate(test):
             base, _ = loop.runner.ensure_baseline(c)
-            onset = SC.onset_time(c, loop.route_events(c) or {})
+            onset = SC.onset_time(c, loop.route_events(c) or {}, loop.space)
             if onset is None:
                 continue
             from engine.fixtures.synthetic_sim import write_run_folder

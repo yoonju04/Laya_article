@@ -32,6 +32,21 @@ MAX_STEER = 0.70           # rad, synthetic
 HALF_W, HALF_L, LANE_W = 0.93, 2.4, 3.5
 COLLISION_OFFSET_M = 3.2   # synthetic: |offset| beyond this = hit roadside object
 GRIP_MU = 0.9              # synthetic tyre: a_lat <= GRIP_MU * tire_friction_scale * g (integration3)
+# onset-risk (SYNTHETIC log fields only, the dynamics do not see them): a lead car starts LEAD_S0_M ahead at
+# LEAD_SPEED_FRAC * max speed; the ego does not follow it (no car-following model), so the gap closes and the lead is
+# dropped once the gap reaches 0. vehicle_hazard = headway < HAZARD_HEADWAY_S, junction = |kappa| >= JUNCTION_KAPPA.
+LEAD_S0_M, LEAD_SPEED_FRAC, LEAD_RANGE_M, HAZARD_HEADWAY_S, JUNCTION_KAPPA = 80.0, 0.5, 50.0, 2.0, 1 / 30
+
+
+def synthetic_lead(t: float, s: float, v: float, v_cap: float) -> dict:
+    """SYNTHETIC lead_* fields (same names as av_stack monitor_logs.py lead logging)."""
+    v_lead = LEAD_SPEED_FRAC * v_cap
+    gap = LEAD_S0_M + v_lead * t - s - 2 * HALF_L
+    if not 0.0 < gap <= LEAD_RANGE_M:
+        return dict(lead_distance_m=None, lead_rel_speed_mps=None, lead_ttc_s=None)
+    rel = v_lead - v
+    return dict(lead_distance_m=round(gap, 3), lead_rel_speed_mps=round(rel, 3),
+                lead_ttc_s=round(gap / -rel, 3) if -rel > 0.1 else None)
 
 # same numbers as av_stack integration/supervised_lateral.py SUPERVISOR_PROFILES (tests/test_integration3_supervisor.py
 # checks they match): e_y_m, e_psi_rad, hold_s, max_steer_rate_dps (None = no rate check)
@@ -253,6 +268,8 @@ def write_run_folder(out: Path, *, route: str, max_speed_kmh: float, fault: dict
             (out / "behavior.jsonl").open("w") as be, (out / "monitor_probe.jsonl").open("w") as mp:
         for r in rows:
             steer = max(-1.0, min(1.0, -r["delta"] / MAX_STEER))
+            lead = synthetic_lead(r["t"], r["s"], r["v"], max_speed_kmh / 3.6)
+            hazard = lead["lead_distance_m"] is not None and r["v"] > 0.5 and lead["lead_distance_m"] / r["v"] < HAZARD_HEADWAY_S
             ac.write(json.dumps(dict(t=r["t"], steer=steer, throttle=0.3, brake=0.0, measured_speed=r["v"],
                                      planner="PDM-Lite", source=r["active"], tracking_error=r["e_y"],
                                      heading_error=r["e_psi"], lateral_status=r["status"],
@@ -260,7 +277,9 @@ def write_run_folder(out: Path, *, route: str, max_speed_kmh: float, fault: dict
                                      fault_magnitude=f["magnitude"], active_controller=r["active"],
                                      supervisor_reason=r["reason"], switched_at_s=r["switched_at"],
                                      switch_count=r["switch_count"], primary_status="ok",
-                                     primary_elapsed_ms=8.0 + 2.0 * math.sin(r["t"]))) + "\n")
+                                     primary_elapsed_ms=8.0 + 2.0 * math.sin(r["t"]),
+                                     vehicle_hazard=bool(hazard), walker_hazard=False, traffic_light_hazard=False,
+                                     junction=abs(r["kappa"]) >= JUNCTION_KAPPA)) + "\n")
             st.write(json.dumps(dict(t=r["t"], vx=r["v"], vy=0.0, yaw_rate=r["yaw_rate"],
                                      e_y_lane=r["e_y"], e_psi=r["e_psi"])) + "\n")
             be.write(json.dumps(dict(t=r["t"], active_controller=r["active"], supervisor_reason=r["reason"],
@@ -268,7 +287,7 @@ def write_run_folder(out: Path, *, route: str, max_speed_kmh: float, fault: dict
             mp.write(json.dumps(dict(t=r["t"], lane_offset_m=r["e_y"], lane_heading_err_rad=r["e_psi"],
                                      lane_width_m=LANE_W, intended_lane=[1, -1], map_lane_now=[1, -1],
                                      ay_mps2=r["ay"], bbox_half_length_m=HALF_L, bbox_half_width_m=HALF_W,
-                                     fault_effective=None)) + "\n")
+                                     fault_effective=None, **lead)) + "\n")
     (out / "collisions.json").write_text(json.dumps(sim["collisions"]))
     (out / "summary.json").write_text(json.dumps(dict(
         supervisor=dict(safe_stop=False),

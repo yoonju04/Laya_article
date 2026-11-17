@@ -186,9 +186,9 @@ def test_control_faults_sample_handover_axes(space):
         f = SC.faults_by_id(space)[fid]
         assert f["params"] == {} and "handover_axes" in f and "todo" in f["handover_axes"]
         rg = SC.sampling_ranges(space, f)
-        assert rg["onset_event"] == ["curve_entry", "curve_apex"] and rg["max_speed_kmh"] == [25, 40]
+        assert rg["onset_event"] == ["curve_entry", "curve_apex", "peak_lateral"] and rg["max_speed_kmh"] == [25, 40]
     cands = SC.space_filling(space, ROUTES, ["F-01", "F-02"], 40, random.Random(1))
-    assert all(c["onset_event"] in ("curve_entry", "curve_apex") for c in cands)
+    assert all(c["onset_event"] in ("curve_entry", "curve_apex", "peak_lateral") for c in cands)
     assert all(-0.5 <= c["onset_offset_s"] <= 0.5 and 25 <= c["environment"]["max_speed_kmh"] <= 40 for c in cands)
     assert all(SC.validate_against_space(space, c, ROUTES) == [] for c in cands)
     risk = SC.space_filling(space, ROUTES, ["F-04"], 40, random.Random(1))   # risk faults keep the full ranges
@@ -199,7 +199,7 @@ def test_nemotron_schema_uses_handover_axes_for_control_faults(space):
     from engine import nemotron as NM
     sch = NM.candidate_schema(space, ROUTES, ["F-01", "F-06"], ["S1"], ["F-01", "S1"], 5)
     br = {b["properties"]["fault_id"]["enum"][0]: b["properties"] for b in sch["properties"]["candidates"]["items"]["anyOf"]}
-    assert br["F-01"]["onset_event"]["enum"] == ["curve_entry", "curve_apex"]
+    assert br["F-01"]["onset_event"]["enum"] == ["curve_entry", "curve_apex", "peak_lateral"]
     assert br["F-01"]["max_speed_kmh"]["minimum"] == 25 and br["F-06"]["max_speed_kmh"]["minimum"] == 10
     assert "tire_friction_scale" in br["F-06"] and "magnitude" in br["F-06"]["params"]["properties"]
 

@@ -121,7 +121,70 @@ def test_route_passing_the_same_place_twice():
         assert abs(last['lane_offset_m'] - 25.) < 1e-6, last
 
 
+class Actor:
+    def __init__(self, aid, x, y, vx=0., half_l=2.0, z=0.):
+        self.id, self.x, self.y, self.z, self.vx = aid, x, y, z, vx
+        self.bounding_box = NS(extent=NS(x=half_l, y=1.0))
+
+    def get_location(self):
+        return Location(self.x, self.y, self.z)
+
+    def get_velocity(self):
+        return NS(x=self.vx, y=0., z=0.)
+
+
+class TrafficWorld(World):
+    def __init__(self, actors):
+        super().__init__()
+        self.actors = actors
+
+    def get_actors(self):
+        return NS(filter=lambda pattern: list(self.actors))
+
+
+class MovingVehicle(Vehicle):
+    id = 1
+
+    def get_velocity(self):
+        return NS(x=10., y=0., z=0.)
+
+
+def test_lead_vehicle_fields():
+    """onset-risk: nearest vehicle ahead on the intended route -> lead_distance_m / rel speed / ttc."""
+    route = np.column_stack((np.arange(0., 200.), np.zeros(200)))   # CARLA frame, east
+    ego = MovingVehicle()
+    ego.x = 10.
+    actors = [ego,
+              Actor(2, 40., 0., vx=6.),          # same lane, 30 m ahead (centres) -> gap 30 - 2.4 - 2.0 = 25.6
+              Actor(3, 25., 3.5, vx=0.),         # next lane (3.5 m to the side) -> ignored
+              Actor(4, 5., 0., vx=0.),           # behind -> ignored
+              Actor(5, 120., 0., vx=0.),         # beyond 50 m -> ignored
+              Actor(6, 30., 0., vx=0., z=8.)]    # on a bridge above -> ignored
+    with tempfile.TemporaryDirectory() as tmp:
+        logs = MonitorLogs(FAKE_CARLA, TrafficWorld(actors), ego, route, Path(tmp), meta={})
+        logs.record(0., 10., 0., 0., 0., 0., 'mpc', None, False, False)
+        logs.close()
+        row = _rows(Path(tmp, 'monitor_probe.jsonl'))[0]
+    assert row['lead_actor_id'] == 2, row
+    assert abs(row['lead_distance_m'] - 25.6) < 1e-6, row
+    assert abs(row['lead_rel_speed_mps'] - (-4.)) < 1e-6, row
+    assert abs(row['lead_ttc_s'] - 6.4) < 1e-6, row
+
+
+def test_lead_fields_null_without_traffic_api():
+    """A world without get_actors (or any failure) logs None, never crashes the run."""
+    route = np.column_stack((np.arange(0., 200.), np.zeros(200)))
+    with tempfile.TemporaryDirectory() as tmp:
+        logs = MonitorLogs(FAKE_CARLA, World(), Vehicle(), route, Path(tmp), meta={})
+        logs.record(0., 5., 0., 0., 0., 0., 'mpc', None, False, False)
+        logs.close()
+        row = _rows(Path(tmp, 'monitor_probe.jsonl'))[0]
+    assert row['lead_distance_m'] is None and row['lead_ttc_s'] is None and row['lead_actor_id'] is None
+
+
 if __name__ == '__main__':
     test_offset_sign_and_files()
     test_route_passing_the_same_place_twice()
+    test_lead_vehicle_fields()
+    test_lead_fields_null_without_traffic_api()
     print('ok')

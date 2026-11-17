@@ -212,6 +212,7 @@ def truth_points(space: dict, routes: list[str], fault_pool: list[str], n: int, 
         f = faults_by_id(space)[fid]
         rg = sampling_ranges(space, f)
         env, events, off = rg["max_speed_kmh"], rg["onset_event"], rg["offset_s"]
+        events = [e for e in events if e in CURVE_EVENTS]   # onset-risk: keep the frozen set on the 4 original events
         friction = None
         if fax:
             flo, fhi = rg["tire_friction_scale"]
@@ -303,7 +304,7 @@ def gate(space: dict, c: dict, routes: list[str], route_events: dict | None, lat
     problems = validate_against_space(space, c, routes)
     events = None
     if route_events is not None:
-        events = [k for k in ("straight", "curve_entry", "curve_apex", "curve_exit") if route_events.get(k) is not None]
+        events = [k for k in ALL_EVENTS if route_events.get(k) is not None]
     nominal = None
     if route_events is not None and c.get("onset_event") in (route_events.get("kappa_at") or {}):
         k = route_events["kappa_at"][c["onset_event"]]
@@ -320,11 +321,17 @@ def gate(space: dict, c: dict, routes: list[str], route_events: dict | None, lat
     # BUG-028: an onset closer to the route end than the minimum evaluation window can never be graded (09 V-03);
     # e.g. 28035 has one curve at 46.5-49 s and ends at 52 s, so its curve_apex / curve_exit onsets are dead
     t_end = (route_events or {}).get("t_end")
-    onset = onset_time(c, route_events) if ok and route_events and t_end is not None and min_window_s else None
+    onset = onset_time(c, route_events, space) if ok and route_events and t_end is not None and min_window_s else None
     if onset is not None and t_end - onset < min_window_s:
         ok = False
         tags.append("V-03_reject")
         problems.append(f"onset {onset:.1f} s leaves {t_end - onset:.1f} s before the route ends ({min_window_s:.0f} s needed)")
+    # onset-risk: the onset must stay inside the detected event window (fault_timing.onset_window, policy reject)
+    wp = onset_window_problem(space, c, route_events) if ok else None
+    if wp:
+        ok = False
+        tags.append("G-05_onset_outside_window")
+        problems.append(wp)
     return ok, tags, problems
 
 
@@ -381,9 +388,19 @@ def numeric_features(c: dict, space: dict, routes: list[str], fault_pool: list[s
     return x, names
 
 
-def onset_time(c: dict, route_events: dict) -> float | None:
+def onset_time(c: dict, route_events: dict, space: dict | None = None) -> float | None:
+    """Absolute onset = max(0.5, event time + onset_offset_s). onset-risk: with `space` and fault_timing.onset_window
+    policy clamp, an onset outside the event window (onset_window_bounds) is moved to its nearest edge; the planned
+    onset_offset_s in the candidate is not changed (the run's onset_s records the clamped time)."""
     t = route_events.get(c["onset_event"])
-    return None if t is None else max(0.5, float(t) + float(c["onset_offset_s"]))
+    if t is None:
+        return None
+    on = max(0.5, float(t) + float(c["onset_offset_s"]))
+    if space is not None and onset_window_cfg(space)["policy"] == "clamp":
+        b = onset_window_bounds(c, route_events, space)
+        if b is not None:
+            on = max(0.5, min(max(on, b[0]), b[1]))
+    return on
 
 
 def fault_cli_local(space: dict, c: dict, onset_s: float) -> list[str]:
@@ -424,7 +441,7 @@ def fault_dict_for_sim(space: dict, c: dict, onset_s: float) -> dict:
 def detect_route_events(ticks: list[dict], dt: float = 0.05, *, kappa_on: float = 1 / 60, kappa_off: float = 1 / 300,
                         min_curve_s: float = 1.0, min_straight_s: float = 3.0, t_min: float = 5.0,
                         event_index: int = 0, min_speed_mps: float = 2.0, straight_speed_frac: float = 0.6,
-                        curve_speed_frac: float = 0.5) -> dict:
+                        curve_speed_frac: float = 0.5, risk_events: dict | None = None) -> dict:
     """onset_event -> absolute time from a NO-FAULT baseline run (PROVISIONAL thresholds).
 
     Driven-path curvature kappa = yaw_rate / max(vx, 1) (steps.jsonl), 0.5 s moving average.
@@ -436,6 +453,10 @@ def detect_route_events(ticks: list[dict], dt: float = 0.05, *, kappa_on: float 
     curve_entry/apex/exit = start / |kappa| max / end of the event_index-th segment with |kappa| > kappa_on
     for >= min_curve_s; straight = middle of the first segment with |kappa| < kappa_off for >= min_straight_s.
     A stop ends a segment.
+
+    onset-risk: the four events above are unchanged. `windows` adds [start, end] of the segment each event sits in
+    (curve events: the curve, straight: the straight segment), and detect_risk_events adds peak_lateral,
+    vehicle_hazard, junction_entry and lead_close (risk_events = their thresholds, see RISK_EVENT_DEFAULTS).
     """
     t = [r["t"] for r in ticks]
     vx = [float(r.get("vx") or 0.0) for r in ticks]
@@ -477,13 +498,225 @@ def detect_route_events(ticks: list[dict], dt: float = 0.05, *, kappa_on: float 
                           "method": "yaw_rate/vx, moving ticks only, PROVISIONAL thresholds", "kappa_on": kappa_on,
                           "v_ref_mps": v_ref, "min_straight_speed_mps": v_s, "min_curve_speed_mps": v_c,
                           "t_launch": t_launch, "t_end": t[-1] if t else None}
+    ev["windows"] = {}
     if len(curves) > event_index:
         a, b = curves[event_index]
         apex = max(range(a, b + 1), key=lambda m: abs(k[m]))
         for name, idx in (("curve_entry", a), ("curve_apex", apex), ("curve_exit", b)):
             ev[name] = t[idx]; ev["kappa_at"][name] = k[idx]; ev["speed_at"][name] = vx[idx]
+            ev["windows"][name] = [t[a], t[b]]
     if straights:
         a, b = straights[0]
         m = (a + b) // 2
         ev["straight"] = t[m]; ev["kappa_at"]["straight"] = k[m]; ev["speed_at"]["straight"] = vx[m]
+        ev["windows"]["straight"] = [t[a], t[b]]
+    detect_risk_events(ev, ticks, t, vx, k, dt, t0, min_speed_mps, **(risk_events or {}))
     return ev
+
+
+# ---------------------------------------------------------------------------------------------- onset-risk events
+CURVE_EVENTS = ("straight", "curve_entry", "curve_apex", "curve_exit")
+RISK_EVENTS = ("peak_lateral", "vehicle_hazard", "junction_entry", "lead_close")
+ALL_EVENTS = CURVE_EVENTS + RISK_EVENTS
+
+# PROVISIONAL thresholds (paired_runs.yaml event_detection.risk_events overrides any of them)
+RISK_EVENT_DEFAULTS = {
+    "tail_s": 6.0,               # an event later than t_end - tail_s is ignored (5 s V-03 window + max +1 s offset)
+    "smooth_s": 0.5,             # centred moving average for the lateral demand
+    "min_peak_lat_mps2": 0.5,    # peak_lateral: no event when the smoothed demand never reaches this (straight route)
+    "peak_window_frac": 0.5,     # peak_lateral window: contiguous ticks around the peak with demand >= frac * peak
+    "hazard_min_on_s": 0.5,      # vehicle_hazard: flag on for at least this long (1-tick blips are skipped)
+    "hazard_gap_s": 0.1,         # ... gaps up to this long inside an on-segment are bridged
+    "hazard_pick": "first",      # first | longest qualifying on-segment
+    "junction_min_on_s": 0.25,   # junction_entry: inside the junction for at least this long
+    "lead_headway_s": 1.5,       # lead_close: time headway lead_distance_m / vx below this = close
+    "lead_ttc_s": None,          # ... optionally also close when lead_ttc_s below this (None = headway only)
+    "lead_min_on_s": 0.3,        # ... close for at least this long
+}
+
+
+def _centred_ma(values: list[float], window_s: float, dt: float) -> list[float]:
+    h = max(0, int(round(window_s / dt)) // 2)
+    n, out = len(values), []
+    pre = [0.0]
+    for v in values:
+        pre.append(pre[-1] + v)
+    for i in range(n):
+        a, b = max(0, i - h), min(n, i + h + 1)
+        out.append((pre[b] - pre[a]) / (b - a))
+    return out
+
+
+def _on_segments(flags: list[bool], min_len: int, max_gap: int = 0) -> list[tuple[int, int]]:
+    """(first, last) index of runs of True at least min_len ticks long; False gaps <= max_gap ticks are bridged."""
+    segs: list[list[int]] = []
+    for i, f in enumerate(flags):
+        if not f:
+            continue
+        if segs and i - segs[-1][1] - 1 <= max_gap:
+            segs[-1][1] = i
+        else:
+            segs.append([i, i])
+    return [(a, b) for a, b in segs if b - a + 1 >= min_len]
+
+
+def _flag(v: Any) -> bool | None:
+    if v is None:
+        return None
+    if isinstance(v, str):
+        return v.strip().lower() in ("1", "true", "yes")
+    return bool(v)
+
+
+def _num(v: Any) -> float | None:
+    if isinstance(v, bool) or not isinstance(v, (int, float)) or not math.isfinite(v):
+        return None
+    return float(v)
+
+
+def detect_risk_events(ev: dict, ticks: list[dict], t: list[float], vx: list[float], k: list[float], dt: float,
+                       t0: float, min_speed_mps: float, **cfg) -> dict:
+    """onset-risk: add peak_lateral / vehicle_hazard / junction_entry / lead_close to `ev` (in place) from the same
+    NO-FAULT baseline ticks. Each is None when not detected (old logs without the field: None -> G-01 like any
+    undetected event). Eligible ticks: t >= t0 (t_min and launch skipped, as for the curve events), vx >= min_speed_mps
+    and t <= t_end - tail_s. Per event: time, kappa_at / speed_at (so the nominal v^2|kappa| check works) and
+    windows[name] = [start, end].
+
+      peak_lateral   argmax of the lateral demand |vx * yaw_rate| (= v^2 |kappa|, steps.jsonl; available in every
+                     log), centred smooth_s moving average, over eligible ticks; needs >= min_peak_lat_mps2. Covers the
+                     sharpest curve AND lane changes / avoidance (both show as yaw rate). Window = contiguous ticks
+                     around the peak with demand >= peak_window_frac * peak.
+      vehicle_hazard start of the first (hazard_pick: longest) on-segment of PDM-Lite's vehicle_hazard flag
+                     (agent_controls.jsonl, ctrl_vehicle_hazard) lasting >= hazard_min_on_s, gaps <= hazard_gap_s
+                     bridged, starting on an eligible tick. Window = the on-segment.
+      junction_entry first false -> true transition of the junction flag (ctrl_junction) on an eligible tick, inside
+                     for >= junction_min_on_s; a run that starts in a junction has no transition there. Window = until
+                     the junction is left.
+      lead_close     needs the onset-risk lead logging (monitor_probe.jsonl lead_distance_m). Close = time headway
+                     lead_distance_m / vx < lead_headway_s (or lead_ttc_s < lead_ttc_s if set) for >= lead_min_on_s;
+                     event = the minimum-headway tick of the first close segment. Window = the close segment.
+    """
+    c = dict(RISK_EVENT_DEFAULTS)
+    c.update({key: v for key, v in cfg.items() if key in RISK_EVENT_DEFAULTS})
+    n = len(t)
+    t_end = t[-1] if t else None
+    ev.setdefault("windows", {})
+    ev.setdefault("kappa_at", {})
+    ev.setdefault("speed_at", {})
+    for name in RISK_EVENTS:
+        ev[name] = None
+    ev["risk_events"] = {"thresholds": c, "detail": {}}
+    if not n:
+        return ev
+    t_last = t_end - float(c["tail_s"])
+    elig = [t0 <= ti <= t_last and v >= min_speed_mps for ti, v in zip(t, vx)]
+
+    yaw = [float(r.get("yaw_rate") or 0.0) for r in ticks]
+    kc = _centred_ma([w / max(v, 1.0) for v, w in zip(vx, yaw)], float(c["smooth_s"]), dt)   # no trailing lag
+
+    def put(name: str, idx: int, a: int, b: int, **detail):   # kappa_at: centred curvature at the event
+        ev[name] = t[idx]
+        ev["kappa_at"][name] = kc[idx]
+        ev["speed_at"][name] = vx[idx]
+        ev["windows"][name] = [t[a], t[b]]
+        ev["risk_events"]["detail"][name] = {key: (round(v, 4) if isinstance(v, float) else v) for key, v in detail.items()}
+
+    # peak_lateral
+    demand = _centred_ma([abs(v * w) for v, w in zip(vx, yaw)], float(c["smooth_s"]), dt)
+    cand = [i for i in range(n) if elig[i]]
+    if cand:
+        i_pk = max(cand, key=lambda i: (demand[i], -i))
+        pk = demand[i_pk]
+        lo_p = hi_p = i_pk                 # a flat top (constant-radius curve): take the middle of the plateau
+        while lo_p - 1 >= 0 and elig[lo_p - 1] and demand[lo_p - 1] >= pk - 1e-6:
+            lo_p -= 1
+        while hi_p + 1 < n and elig[hi_p + 1] and demand[hi_p + 1] >= pk - 1e-6:
+            hi_p += 1
+        i_pk = (lo_p + hi_p) // 2
+        if pk >= float(c["min_peak_lat_mps2"]):
+            lo_v = float(c["peak_window_frac"]) * pk
+            a = i_pk
+            while a - 1 >= 0 and demand[a - 1] >= lo_v:
+                a -= 1
+            b = i_pk
+            while b + 1 < n and demand[b + 1] >= lo_v:
+                b += 1
+            st = [_num(r.get("ctrl_steer")) for r in ticks]
+            rate = None
+            if st[i_pk] is not None and i_pk > 0 and st[i_pk - 1] is not None:
+                rate = abs(st[i_pk] - st[i_pk - 1]) / dt
+            put("peak_lateral", i_pk, a, b, lat_demand_mps2=pk, steer_rate_per_s=rate)
+
+    # vehicle_hazard
+    hz = [_flag(r.get("ctrl_vehicle_hazard")) for r in ticks]
+    if any(h is not None for h in hz):
+        segs = _on_segments([bool(h) for h in hz], max(1, int(round(float(c["hazard_min_on_s"]) / dt))),
+                            int(round(float(c["hazard_gap_s"]) / dt)))
+        segs = [(a, b) for a, b in segs if elig[a]]
+        if segs:
+            a, b = (max(segs, key=lambda s_: (s_[1] - s_[0], -s_[0])) if c["hazard_pick"] == "longest" else segs[0])
+            put("vehicle_hazard", a, a, b, on_s=t[b] - t[a] + dt, n_segments=len(segs))
+
+    # junction_entry
+    jn = [_flag(r.get("ctrl_junction")) for r in ticks]
+    if any(j is not None for j in jn):
+        need = max(1, int(round(float(c["junction_min_on_s"]) / dt)))
+        for i in range(1, n):
+            if jn[i] and jn[i - 1] is False and elig[i]:
+                b = i
+                while b + 1 < n and jn[b + 1]:
+                    b += 1
+                if b - i + 1 >= need:
+                    put("junction_entry", i, i, b, inside_s=t[b] - t[i] + dt)
+                    break
+
+    # lead_close
+    gap = [_num(r.get("lead_distance_m")) for r in ticks]
+    if any(g is not None for g in gap):
+        ttc = [_num(r.get("lead_ttc_s")) for r in ticks]
+        hw = [None if g is None or v < min_speed_mps else g / v for g, v in zip(gap, vx)]
+        lim_ttc = c["lead_ttc_s"]
+        close = [elig[i] and ((hw[i] is not None and hw[i] < float(c["lead_headway_s"]))
+                              or (lim_ttc is not None and ttc[i] is not None and ttc[i] < float(lim_ttc)))
+                 for i in range(n)]
+        segs = _on_segments(close, max(1, int(round(float(c["lead_min_on_s"]) / dt))))
+        if segs:
+            a, b = segs[0]
+            i_min = min(range(a, b + 1), key=lambda i: (hw[i] if hw[i] is not None else float("inf"), i))
+            put("lead_close", i_min, a, b, lead_distance_m=gap[i_min], time_headway_s=hw[i_min],
+                lead_ttc_s=ttc[i_min], lead_rel_speed_mps=_num(ticks[i_min].get("lead_rel_speed_mps")))
+    return ev
+
+
+def onset_window_cfg(space: dict | None) -> dict:
+    """fault_timing.onset_window of the scenario space: {policy: reject | clamp | off, pre_s, apply_to}."""
+    w = ((space or {}).get("fault_timing") or {}).get("onset_window") or {}
+    return {"policy": str(w.get("policy", "off")), "pre_s": float(w.get("pre_s", 0.5)),
+            "apply_to": list(w.get("apply_to") or [])}
+
+
+def onset_window_bounds(c: dict, route_events: dict | None, space: dict | None) -> tuple[float, float] | None:
+    """[window start - pre_s, window end] the onset must fall in, or None when the check does not apply (policy off,
+    event not in apply_to, or the baseline has no window for it: old cached events)."""
+    w = onset_window_cfg(space)
+    if w["policy"] == "off" or c.get("onset_event") not in w["apply_to"]:
+        return None
+    win = ((route_events or {}).get("windows") or {}).get(c.get("onset_event"))
+    if not win:
+        return None
+    return float(win[0]) - w["pre_s"], float(win[1])
+
+
+def onset_window_problem(space: dict | None, c: dict, route_events: dict | None) -> str | None:
+    """policy reject: a problem string when the planned onset (event time + offset) leaves the event window."""
+    if onset_window_cfg(space)["policy"] != "reject" or not route_events:
+        return None
+    b = onset_window_bounds(c, route_events, space)
+    t = route_events.get(c.get("onset_event"))
+    if b is None or t is None:
+        return None
+    on = max(0.5, float(t) + float(c["onset_offset_s"]))
+    if b[0] - 1e-9 <= on <= b[1] + 1e-9:
+        return None
+    return (f"onset {on:.2f} s outside the {c['onset_event']} window [{b[0]:.2f}, {b[1]:.2f}] s "
+            f"(event {float(t):.2f} s, offset {float(c['onset_offset_s']):+.2f} s)")

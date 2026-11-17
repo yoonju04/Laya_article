@@ -217,6 +217,8 @@ LQR이 제어권을 넘겨받는 순간의 상태를 매 실행마다 기록해,
 
 예시는 [`configs/scenario.example.yaml`](configs/scenario.example.yaml)에 있습니다.
 
+**고장 시작 시점**: 기존 `straight` / `curve_entry` / `curve_apex` / `curve_exit`(첫 커브 기준)에 더해, 고장 없는 baseline 로그에서 찾는 `peak_lateral`(횡가속 최대: 가장 급한 커브·차선 변경), `vehicle_hazard`(앞차 위험 반응), `junction_entry`(교차로 진입), `lead_close`(앞차 차간 시간 < 1.5 s, 새 앞차 거리 기록 사용)를 쓸 수 있습니다. 정의와 임계값: [docs/ONSET_EVENTS.md](docs/ONSET_EVENTS.md).
+
 ## 6. 측정 지표
 
 LLM이 "안전하다"고 추측하지 않도록, 실행 로그로 수치를 계산합니다. 수식과 정의는 [docs/RESEARCH.md](docs/RESEARCH.md)에 있습니다.
