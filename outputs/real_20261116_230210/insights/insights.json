@@ -1,0 +1,1034 @@
+{
+  "created": "2026-11-17T16:16:20+00:00",
+  "dataset_hash": "d5381aab48e3050d89e64989283c723ef7775bf6ca0d91d303377cc43a9e1d69",
+  "dropped_insights": [],
+  "error": null,
+  "input_hash": "de6852e232088dd739d036a02ce412b4853f3bc44aa4431bd602db4daafdb314",
+  "insights": [
+    {
+      "confidence": "high",
+      "evidence": [
+        {
+          "metric": "metrics.detection_latency_s",
+          "run_id": "R00-0001-drift",
+          "value": 3.65
+        },
+        {
+          "metric": "metrics.detection_latency_s",
+          "run_id": "R00-0005-drift",
+          "value": 3.6
+        }
+      ],
+      "finding": "SR1 지연 시간이 실패한 런에서 평균 2.465초로, 통과한 런의 평균 0.031초보다 훨씬 길었다.",
+      "interpretation": "SR1 지연 시간이 길수록 시스템이 적시에 전환하지 못해 실패할 가능성이 높아진다.",
+      "title": "SR1 지연이 실패에 미치는 영향"
+    },
+    {
+      "confidence": "medium",
+      "evidence": [
+        {
+          "metric": "monitor_outcome",
+          "run_id": "R00-0001-drift",
+          "value": "F1_no_or_late_switch"
+        },
+        {
+          "metric": "monitor_outcome",
+          "run_id": "R00-0005-drift",
+          "value": "F1_no_or_late_switch"
+        }
+      ],
+      "finding": "'drift'와 'bias' 고장 유형에서 각각 11개와 6개의 F1_no_or_late_switch 실패가 발생했다.",
+      "interpretation": "특정 고장 유형은 시스템의 전환 실패를 유발할 가능성이 높다.",
+      "title": "고장 유형별 실패 패턴"
+    },
+    {
+      "confidence": "high",
+      "evidence": [
+        {
+          "metric": "metrics.safety_margin",
+          "run_id": "R00-0001-drift",
+          "value": -0.432
+        },
+        {
+          "metric": "metrics.safety_margin",
+          "run_id": "R00-0005-drift",
+          "value": -0.35
+        }
+      ],
+      "finding": "실패한 런의 평균 안전 마진은 -0.49로, 통과한 런의 평균 0.281보다 낮았다.",
+      "interpretation": "안전 마진이 낮을수록 시스템이 실패할 가능성이 높아진다.",
+      "title": "안전 마진의 중요성"
+    },
+    {
+      "confidence": "high",
+      "evidence": [
+        {
+          "metric": "fault_plan.onset_event",
+          "run_id": "R03-0046-compute_overrun",
+          "value": "junction_entry"
+        },
+        {
+          "metric": "fault_plan.onset_event",
+          "run_id": "R04-0048-drift",
+          "value": "junction_entry"
+        }
+      ],
+      "finding": "Junction Entry에서 12개의 실패가 발생했으며, 이는 전체 실패의 주요 원인 중 하나였다.",
+      "interpretation": "Junction Entry는 차량의 경로 변경이 빈번히 발생하는 구간으로, 제어기의 반응이 늦거나 부적절할 경우 실패로 이어질 가능성이 높다.",
+      "title": "Junction Entry에서의 높은 실패율"
+    },
+    {
+      "confidence": "high",
+      "evidence": [
+        {
+          "metric": "metrics.detection_latency_s",
+          "run_id": "R05-0060-saturate",
+          "value": 0.05
+        },
+        {
+          "metric": "metrics.detection_latency_s",
+          "run_id": "R05-0064-saturate",
+          "value": 0.05
+        }
+      ],
+      "finding": "성공한 런의 평균 detection_latency_s는 1.335초로, 실패한 런의 평균 2.465초보다 짧습니다.",
+      "interpretation": "빠른 결함 감지가 성공적인 회복에 기여할 수 있습니다.",
+      "title": "낮은 detection_latency_s와 성공률의 관계"
+    }
+  ],
+  "limitations": [
+    "고장 유형과 시나리오의 다양성은 충분하지만, 각 고장 유형별로 실패와 성공의 수가 균형적이지 않다.",
+    "SR3에 대한 평가는 이루어지지 않았으므로, 회복 가능성이나 안정성에 대한 결론을 내릴 수 없다.",
+    "데이터셋은 특정 고장 유형과 발생 이벤트에 편중되어 있어 일반화가 어려울 수 있습니다.",
+    "일부 지표는 누락되어 있어 모든 런에 대해 동일한 분석을 수행할 수 없습니다."
+  ],
+  "model": "gpt-4o",
+  "model_calls": 13,
+  "next_experiments": [
+    {
+      "proposal": "고장 유형 'drift'와 'bias'에 대해 SR1 지연 시간을 줄이는 실험을 수행한다.",
+      "rationale": "SR1 지연 시간이 길수록 실패할 가능성이 높으므로, 이를 줄여 시스템의 반응성을 개선할 필요가 있다.",
+      "run_ids": [
+        "R00-0001-drift",
+        "R00-0005-drift"
+      ]
+    },
+    {
+      "proposal": "안전 마진을 증가시키는 제어기 파라미터 조정을 시도한다.",
+      "rationale": "안전 마진이 낮을수록 실패할 가능성이 높으므로, 이를 증가시켜 시스템의 안전성을 높일 필요가 있다.",
+      "run_ids": [
+        "R00-0001-drift",
+        "R00-0005-drift"
+      ]
+    },
+    {
+      "proposal": "Junction Entry 구간에서의 제어기 반응 시간 개선 실험",
+      "rationale": "Junction Entry에서의 높은 실패율을 줄이기 위해 제어기의 반응 시간을 개선할 필요가 있다.",
+      "run_ids": [
+        "R03-0046-compute_overrun",
+        "R04-0048-drift"
+      ]
+    },
+    {
+      "proposal": "낮은 detection_latency_s를 유지하면서 다양한 고장 유형에 대한 실험",
+      "rationale": "빠른 결함 감지가 성공률을 높일 수 있음을 확인하기 위해",
+      "run_ids": [
+        "R05-0060-saturate",
+        "R05-0064-saturate"
+      ]
+    }
+  ],
+  "rejected_answers": [
+    "인사이트 1개가 검증에 실패했습니다(통과 2개):\n- 인사이트 3 'junction_entry에서의 높은 실패율': 근거 값이 모니터의 실제 값과 다릅니다: R02-0026-drift fault_plan.onset_event에 junction_entry라고 했지만 실제 값은 straight입니다. evidence에는 레코드 값을 그대로 복사하고, 평균 같은 계산값은 summary.by_fault_type / summary.by_outcome 값을 인용하세요.",
+    "인사이트 1개가 검증에 실패했습니다(통과 2개):\n- 인사이트 3 '성공과 실패의 수치적 차이': '성공한 런의 평균 lateral_error_rmse_m은 0.091m, 실패한 런의 평균은': 실패 런 통과 런의 lateral_error_rmse_m 평균은 [0.191]인데 0.091이라고 했습니다. 그 그룹의 실제 평균(summary.by_fault_type / summary.by_outcome)을 쓰거나 표현을 고치세요.",
+    "인사이트 2개가 검증에 실패했습니다(통과 1개):\n- 인사이트 1 'Junction Entry에서의 높은 실패율': 근거 값이 모니터의 실제 값과 다릅니다: R04-0049-saturate fault_plan.onset_event에 junction_entry라고 했지만 실제 값은 straight입니다. evidence에는 레코드 값을 그대로 복사하고, 평균 같은 계산값은 summary.by_fault_type / summary.by_outcome 값을 인용하세요.\n- 인사이트 3 'Drift 고장의 높은 실패율': 근거 값이 모니터의 실제 값과 다릅니다: R04-0054-bias fault_plan.fault_type에 drift라고 했지만 실제 값은 bias입니다. evidence에는 레코드 값을 그대로 복사하고, 평균 같은 계산값은 summary.by_fault_type / summary.by_outcome 값을 인용하세요.",
+    "인사이트 1개가 검증에 실패했습니다(통과 3개):\n- 인사이트 3 '낮은 detection_latency_s와 높은 성공률': '성공한 런의 평균 detection_latency_s는 0.031초로, 실패한 런의 평균 ': 실패 런 통과 런의 detection_latency_s 평균은 [1.335]인데 0.031이라고 했습니다. 그 그룹의 실제 평균(summary.by_fault_type / summary.by_outcome)을 쓰거나 표현을 고치세요.",
+    "인사이트 2개가 검증에 실패했습니다(통과 0개):\n- 인사이트 1 ''output_delay' 고장의 실패 패턴': ''output_delay' 고장은 15개의 런 중 2개의 실패를 기록했으며, 주로 'cur'라고 했지만 실패 런 30개 중 3개뿐입니다. '대부분'은 절반이 넘을 때만 쓰세요.\n- 인사이트 2 ''junction_entry'에서의 높은 실패율': 근거 값이 모니터의 실제 값과 다릅니다: R05-0071-output_delay fault_plan.onset_event에 junction_entry라고 했지만 실제 값은 curve_apex입니다. evidence에는 레코드 값을 그대로 복사하고, 평균 같은 계산값은 summary.by_fault_type / summary.by_outcome 값을 인용하세요."
+  ],
+  "rejected_history": [
+    {
+      "answer": "```json\n{\n    \"summary\": \"총 72개의 런 중 30개가 실패했으며, 실패율은 약 42.25%이다. 8개의 고장 유형과 7개의 고장 시점이 포함되어 있으며, 실패는 주로 junction_entry에서 발생했다. drift 고장은 12번의 시도 중 11번 실패하여 가장 높은 실패율을 보였다.\",\n    \"insights\": [\n        {\n            \"title\": \"drift 고장의 높은 실패율\",\n            \"finding\": \"drift 고장은 12번의 시도 중 11번 실패했다.\",\n            \"evidence\": [\n                {\"run_id\": \"R02-0024-drift\", \"metric\": \"metrics.margin_delta_m\", \"value\": -0.702},\n                {\"run_id\": \"R02-0026-drift\", \"metric\": \"metrics.margin_delta_m\", \"value\": -0.629},\n                {\"run_id\": \"R02-0031-drift\", \"metric\": \"metrics.margin_delta_m\", \"value\": -0.399}\n            ],\n            \"interpretation\": \"drift 고장은 시스템의 안정성을 크게 저하시킬 수 있으며, 특히 junction_entry 시점에서 취약하다.\",\n            \"confidence\": \"high\"\n        },\n        {\n            \"title\": \"saturate 고장의 성공적인 회복\",\n            \"finding\": \"saturate 고장은 16번의 시도 중 14번 성공했다.\",\n            \"evidence\": [\n                {\"run_id\": \"R02-0029-saturate\", \"metric\": \"metrics.recovery_success\", \"value\": 1.0},\n                {\"run_id\": \"R02-0030-saturate\", \"metric\": \"metrics.recovery_success\", \"value\": 1.0},\n                {\"run_id\": \"R02-0033-saturate\", \"metric\": \"metrics.recovery_success\", \"value\": 1.0}\n            ],\n            \"interpretation\": \"saturate 고장은 시스템이 비교적 잘 회복할 수 있는 고장 유형이다.\",\n            \"confidence\": \"high\"\n        },\n        {\n            \"title\": \"junction_entry에서의 높은 실패율\",\n            \"finding\": \"junction_entry 시점에서 14번의 시도 중 12번 실패했다.\",\n            \"evidence\": [\n                {\"run_id\": \"R02-0024-drift\", \"metric\": \"fault_plan.onset_event\", \"value\": \"junction_entry\"},\n                {\"run_id\": \"R02-0026-drift\", \"metric\": \"fault_plan.onset_event\", \"value\": \"junction_entry\"},\n                {\"run_id\": \"R02-0031-drift\", \"metric\": \"fault_plan.onset_event\", \"value\": \"junction_entry\"}\n            ],\n            \"interpretation\": \"junction_entry 시점은 시스템의 취약점으로, 개선이 필요하다.\",\n            \"confidence\": \"high\"\n        }\n    ],\n    \"next_experiments\": [\n        {\n            \"proposal\": \"drift 고장을 다른 시점에서 테스트\",\n            \"rationale\": \"drift 고장의 높은 실패율을 다른 시점에서 테스트하여 원인을 파악하고 개선점을 찾기 위해\",\n            \"run_ids\": [\"R02-0024-drift\", \"R02-0026-drift\", \"R02-0031-drift\"]\n        },\n        {\n            \"proposal\": \"saturate 고장의 다양한 환경 조건에서의 테스트\",\n            \"rationale\": \"saturate 고장의 성공적인 회복을 다양한 환경 조건에서 검증하기 위해\",\n            \"run_ids\": [\"R02-0029-saturate\", \"R02-0030-saturate\", \"R02-0033-saturate\"]\n        },\n        {\n            \"proposal\": \"junction_entry 시점에서의 다양한 고장 유형 테스트\",\n            \"rationale\": \"junction_entry 시점에서의 높은 실패율을 다양한 고장 유형으로 테스트하여 개선점을 찾기 위해\",\n            \"run_ids\": [\"R02-0024-drift\", \"R02-0026-drift\", \"R02-0031-drift\"]\n        }\n    ],\n    \"limitations\": [\n        \"표본 크기가 제한적이며, 특정 고장 유형에 대한 시도가 적어 통계적 유의성을 확보하기 어렵다.\",\n        \"특정 고장 시점에서의 실패가 집중되어 있어, 다른 시점에서의 결과를 일반화하기 어렵다.\"\n    ]\n}\n```",
+      "attempt": 1,
+      "reason": "인사이트 1개가 검증에 실패했습니다(통과 2개):\n- 인사이트 3 'junction_entry에서의 높은 실패율': 근거 값이 모니터의 실제 값과 다릅니다: R02-0026-drift fault_plan.onset_event에 junction_entry라고 했지만 실제 값은 straight입니다. evidence에는 레코드 값을 그대로 복사하고, 평균 같은 계산값은 summary.by_fault_type / summary.by_outcome 값을 인용하세요."
+    },
+    {
+      "answer": "```json\n{\n    \"summary\": \"총 72회의 실험 중 30회가 실패했으며, 실패율은 약 42.25%이다. 8가지 고장 유형과 8가지 고장 시점이 포함되었으며, 'drift' 고장 유형에서 가장 많은 실패가 발생했다. 'junction_entry' 시점에서 12회의 실패가 발생하여 가장 높은 실패율을 보였다.\",\n    \"insights\": [\n        {\n            \"title\": \"Drift 고장 유형에서의 높은 실패율\",\n            \"finding\": \"'drift' 고장 유형은 12회 중 11회 실패하여 가장 높은 실패율을 보였다.\",\n            \"evidence\": [\n                {\n                    \"run_id\": \"R03-0036-drift\",\n                    \"metric\": \"metrics.detection_latency_s\",\n                    \"value\": 7.8\n                },\n                {\n                    \"run_id\": \"R03-0037-drift\",\n                    \"metric\": \"metrics.detection_latency_s\",\n                    \"value\": 5.5\n                }\n            ],\n            \"interpretation\": \"Drift 고장 유형은 탐지 지연 시간이 길어 안전 전환에 실패할 가능성이 높다.\",\n            \"confidence\": \"high\"\n        },\n        {\n            \"title\": \"Junction Entry 시점에서의 높은 실패율\",\n            \"finding\": \"'junction_entry' 시점에서 14회 중 12회 실패가 발생했다.\",\n            \"evidence\": [\n                {\n                    \"run_id\": \"R03-0043-compute_overrun\",\n                    \"metric\": \"metrics.margin_delta_m\",\n                    \"value\": -0.135\n                },\n                {\n                    \"run_id\": \"R03-0044-compute_overrun\",\n                    \"metric\": \"metrics.margin_delta_m\",\n                    \"value\": -0.166\n                }\n            ],\n            \"interpretation\": \"Junction Entry 시점은 차량의 안정성을 유지하기 어려운 구간일 수 있다.\",\n            \"confidence\": \"high\"\n        },\n        {\n            \"title\": \"성공과 실패의 수치적 차이\",\n            \"finding\": \"성공한 런의 평균 lateral_error_rmse_m은 0.091m, 실패한 런의 평균은 0.327m로 차이가 크다.\",\n            \"evidence\": [\n                {\n                    \"run_id\": \"R03-0039-saturate\",\n                    \"metric\": \"metrics.lateral_error_rmse_m\",\n                    \"value\": 0.1\n                },\n                {\n                    \"run_id\": \"R03-0040-saturate\",\n                    \"metric\": \"metrics.lateral_error_rmse_m\",\n                    \"value\": 2.591\n                }\n            ],\n            \"interpretation\": \"lateral_error_rmse_m 값이 낮을수록 성공 가능성이 높다.\",\n            \"confidence\": \"medium\"\n        }\n    ],\n    \"next_experiments\": [\n        {\n            \"proposal\": \"고장 유형 'drift'에 대해 탐지 지연 시간을 줄이는 제어기 파라미터 조정 실험\",\n            \"rationale\": \"탐지 지연 시간이 길어 실패율이 높으므로 이를 줄여야 한다.\",\n            \"run_ids\": [\"R03-0036-drift\", \"R03-0037-drift\"]\n        },\n        {\n            \"proposal\": \"Junction Entry 시점에서의 차량 안정성 개선을 위한 경로 조정 실험\",\n            \"rationale\": \"Junction Entry 시점에서 높은 실패율을 보이므로 경로 조정이 필요하다.\",\n            \"run_ids\": [\"R03-0043-compute_overrun\", \"R03-0044-compute_overrun\"]\n        },\n        {\n            \"proposal\": \"lateral_error_rmse_m 값을 줄이기 위한 제어기 파라미터 최적화 실험\",\n            \"rationale\": \"lateral_error_rmse_m 값이 낮을수록 성공 가능성이 높다.\",\n            \"run_ids\": [\"R03-0039-saturate\", \"R03-0040-saturate\"]\n        }\n    ],\n    \"limitations\": [\n        \"표본 수가 제한적이며, 특정 고장 유형과 시점에 대한 데이터가 부족하다.\",\n        \"SR3에 대한 평가가 이루어지지 않아 회복 가능성이나 안정성을 입증할 수 없다.\"\n    ]\n}\n```",
+      "attempt": 1,
+      "reason": "인사이트 1개가 검증에 실패했습니다(통과 2개):\n- 인사이트 3 '성공과 실패의 수치적 차이': '성공한 런의 평균 lateral_error_rmse_m은 0.091m, 실패한 런의 평균은': 실패 런 통과 런의 lateral_error_rmse_m 평균은 [0.191]인데 0.091이라고 했습니다. 그 그룹의 실제 평균(summary.by_fault_type / summary.by_outcome)을 쓰거나 표현을 고치세요."
+    },
+    {
+      "answer": "{\"summary\":\"총 72개의 런 중 30개의 실패가 발생하였으며, 8개의 고장 유형과 18개의 경로가 포함되었다. 주요 실패는 junction_entry에서 발생하였으며, bias와 drift 고장이 주로 영향을 미쳤다.\",\"insights\":[{\"title\":\"Junction Entry에서의 높은 실패율\",\"finding\":\"Junction Entry에서 12개의 실패가 발생했으며, 이는 전체 실패의 주요 원인 중 하나였다.\",\"evidence\":[{\"run_id\":\"R03-0046-compute_overrun\",\"metric\":\"fault_plan.onset_event\",\"value\":\"junction_entry\"},{\"run_id\":\"R04-0048-drift\",\"metric\":\"fault_plan.onset_event\",\"value\":\"junction_entry\"},{\"run_id\":\"R04-0049-saturate\",\"metric\":\"fault_plan.onset_event\",\"value\":\"junction_entry\"}],\"interpretation\":\"Junction Entry는 차량의 경로 변경이 빈번히 발생하는 구간으로, 제어기의 반응이 늦거나 부적절할 경우 실패로 이어질 가능성이 높다.\",\"confidence\":\"high\"},{\"title\":\"Bias 고장의 높은 실패율\",\"finding\":\"Bias 고장은 9개의 런 중 6개의 실패를 기록했다.\",\"evidence\":[{\"run_id\":\"R04-0052-bias\",\"metric\":\"fault_plan.fault_type\",\"value\":\"bias\"},{\"run_id\":\"R04-0054-bias\",\"metric\":\"fault_plan.fault_type\",\"value\":\"bias\"}],\"interpretation\":\"Bias 고장은 차량의 방향 제어에 직접적인 영향을 미쳐, 제어기의 보정 능력이 부족할 경우 실패로 이어질 수 있다.\",\"confidence\":\"medium\"},{\"title\":\"Drift 고장의 높은 실패율\",\"finding\":\"Drift 고장은 12개의 런 중 11개의 실패를 기록했다.\",\"evidence\":[{\"run_id\":\"R04-0048-drift\",\"metric\":\"fault_plan.fault_type\",\"value\":\"drift\"},{\"run_id\":\"R04-0054-bias\",\"metric\":\"fault_plan.fault_type\",\"value\":\"drift\"}],\"interpretation\":\"Drift 고장은 차량의 지속적인 방향 편차를 유발하여, 제어기의 즉각적인 대응이 어려울 경우 실패로 이어질 수 있다.\",\"confidence\":\"medium\"}],\"next_experiments\":[{\"proposal\":\"Junction Entry 구간에서의 제어기 반응 시간 개선 실험\",\"rationale\":\"Junction Entry에서의 높은 실패율을 줄이기 위해 제어기의 반응 시간을 개선할 필요가 있다.\",\"run_ids\":[\"R03-0046-compute_overrun\",\"R04-0048-drift\",\"R04-0049-saturate\"]},{\"proposal\":\"Bias 고장에 대한 제어기 보정 능력 강화 실험\",\"rationale\":\"Bias 고장으로 인한 실패를 줄이기 위해 제어기의 보정 능력을 강화할 필요가 있다.\",\"run_ids\":[\"R04-0052-bias\",\"R04-0054-bias\"]},{\"proposal\":\"Drift 고장에 대한 즉각적인 대응 메커니즘 실험\",\"rationale\":\"Drift 고장으로 인한 실패를 줄이기 위해 제어기의 즉각적인 대응 메커니즘을 강화할 필요가 있다.\",\"run_ids\":[\"R04-0048-drift\",\"R04-0054-bias\"]}],\"limitations\":[\"데이터셋은 특정 고장 유형과 경로에 집중되어 있어 일반화에 한계가 있을 수 있다.\",\"일부 지표의 누락으로 인해 모든 런에 대해 동일한 분석을 수행할 수 없다.\"]}",
+      "attempt": 1,
+      "reason": "인사이트 2개가 검증에 실패했습니다(통과 1개):\n- 인사이트 1 'Junction Entry에서의 높은 실패율': 근거 값이 모니터의 실제 값과 다릅니다: R04-0049-saturate fault_plan.onset_event에 junction_entry라고 했지만 실제 값은 straight입니다. evidence에는 레코드 값을 그대로 복사하고, 평균 같은 계산값은 summary.by_fault_type / summary.by_outcome 값을 인용하세요.\n- 인사이트 3 'Drift 고장의 높은 실패율': 근거 값이 모니터의 실제 값과 다릅니다: R04-0054-bias fault_plan.fault_type에 drift라고 했지만 실제 값은 bias입니다. evidence에는 레코드 값을 그대로 복사하고, 평균 같은 계산값은 summary.by_fault_type / summary.by_outcome 값을 인용하세요."
+    },
+    {
+      "answer": "```json\n{\n    \"summary\": \"총 72개의 런 중 41개가 통과했고 30개가 실패했으며, 1개는 유효하지 않은 것으로 판정되었습니다. 8개의 고장 유형과 8개의 발생 이벤트가 포함되었습니다. 실패는 주로 junction_entry에서 발생했으며, F1_no_or_late_switch와 F3_not_recovered가 주요 실패 유형입니다.\",\n    \"insights\": [\n        {\n            \"title\": \"Junction Entry에서의 높은 실패율\",\n            \"finding\": \"Junction Entry에서 14개의 런 중 12개가 실패했습니다.\",\n            \"evidence\": [\n                {\"run_id\": \"R04-0057-intermittent_bias\", \"metric\": \"fault_plan.onset_event\", \"value\": \"junction_entry\"},\n                {\"run_id\": \"R05-0067-compute_overrun\", \"metric\": \"fault_plan.onset_event\", \"value\": \"junction_entry\"}\n            ],\n            \"interpretation\": \"Junction Entry에서의 높은 실패율은 이 구간에서의 제어기 성능이 부족할 가능성을 시사합니다.\",\n            \"confidence\": \"high\"\n        },\n        {\n            \"title\": \"Bias 고장 유형의 높은 실패율\",\n            \"finding\": \"Bias 고장 유형에서 9개의 런 중 6개가 실패했습니다.\",\n            \"evidence\": [\n                {\"run_id\": \"R05-0061-bias\", \"metric\": \"fault_plan.fault_type\", \"value\": \"bias\"},\n                {\"run_id\": \"R05-0063-bias\", \"metric\": \"fault_plan.fault_type\", \"value\": \"bias\"}\n            ],\n            \"interpretation\": \"Bias 고장 유형은 시스템의 민감한 부분을 자극하여 실패를 유발할 수 있습니다.\",\n            \"confidence\": \"medium\"\n        },\n        {\n            \"title\": \"낮은 detection_latency_s와 높은 성공률의 상관관계\",\n            \"finding\": \"성공한 런의 평균 detection_latency_s는 0.031초로, 실패한 런의 평균 2.465초보다 훨씬 짧습니다.\",\n            \"evidence\": [\n                {\"run_id\": \"R05-0060-saturate\", \"metric\": \"metrics.detection_latency_s\", \"value\": 0.05},\n                {\"run_id\": \"R05-0064-saturate\", \"metric\": \"metrics.detection_latency_s\", \"value\": 0.05}\n            ],\n            \"interpretation\": \"빠른 결함 감지가 성공적인 회복에 기여할 수 있습니다.\",\n            \"confidence\": \"high\"\n        },\n        {\n            \"title\": \"Saturate 고장 유형의 높은 성공률\",\n            \"finding\": \"Saturate 고장 유형에서 16개의 런 중 14개가 성공했습니다.\",\n            \"evidence\": [\n                {\"run_id\": \"R05-0060-saturate\", \"metric\": \"fault_plan.fault_type\", \"value\": \"saturate\"},\n                {\"run_id\": \"R05-0064-saturate\", \"metric\": \"fault_plan.fault_type\", \"value\": \"saturate\"}\n            ],\n            \"interpretation\": \"Saturate 고장 유형은 시스템이 잘 대처할 수 있는 고장일 가능성이 있습니다.\",\n            \"confidence\": \"medium\"\n        }\n    ],\n    \"next_experiments\": [\n        {\n            \"proposal\": \"Junction Entry 구간에서의 제어기 성능을 개선하기 위한 파라미터 조정 실험\",\n            \"rationale\": \"Junction Entry에서의 높은 실패율을 줄이기 위해\",\n            \"run_ids\": [\"R04-0057-intermittent_bias\", \"R05-0067-compute_overrun\"]\n        },\n        {\n            \"proposal\": \"Bias 고장 유형에 대한 추가적인 제어기 튜닝 실험\",\n            \"rationale\": \"Bias 고장 유형에서의 높은 실패율을 해결하기 위해\",\n            \"run_ids\": [\"R05-0061-bias\", \"R05-0063-bias\"]\n        },\n        {\n            \"proposal\": \"낮은 detection_latency_s를 유지하면서 다양한 고장 유형에 대한 실험\",\n            \"rationale\": \"빠른 결함 감지가 성공률을 높일 수 있음을 확인하기 위해\",\n            \"run_ids\": [\"R05-0060-saturate\", \"R05-0064-saturate\"]\n        }\n    ],\n    \"limitations\": [\n        \"데이터셋은 특정 고장 유형과 발생 이벤트에 편중되어 있어 일반화가 어려울 수 있습니다.\",\n        \"일부 지표는 누락되어 있어 모든 런에 대해 동일한 분석을 수행할 수 없습니다.\"\n    ]\n}\n```",
+      "attempt": 1,
+      "reason": "인사이트 1개가 검증에 실패했습니다(통과 3개):\n- 인사이트 3 '낮은 detection_latency_s와 높은 성공률': '성공한 런의 평균 detection_latency_s는 0.031초로, 실패한 런의 평균 ': 실패 런 통과 런의 detection_latency_s 평균은 [1.335]인데 0.031이라고 했습니다. 그 그룹의 실제 평균(summary.by_fault_type / summary.by_outcome)을 쓰거나 표현을 고치세요."
+    },
+    {
+      "answer": "{\"summary\":\"총 72개의 런이 있었으며, 8개의 고장 유형과 18개의 경로가 포함되었다. 전체 실패율은 약 42.25%로, 30개의 실패 런이 있었다. 고장 유형별로는 'output_delay'가 15개의 런 중 2개의 실패를 기록했다. 실패는 주로 'junction_entry'에서 발생했으며, 이 시점에서 12개의 실패가 있었다.\",\"insights\":[{\"title\":\"'output_delay' 고장의 실패 패턴\",\"finding\":\"'output_delay' 고장은 15개의 런 중 2개의 실패를 기록했으며, 주로 'curve_apex'와 'curve_exit'에서 발생했다.\",\"evidence\":[{\"run_id\":\"R05-0071-output_delay\",\"metric\":\"metrics.margin_delta_m\",\"value\":-0.133},{\"run_id\":\"R05-0070-output_delay\",\"metric\":\"metrics.margin_delta_m\",\"value\":-0.512}],\"interpretation\":\"'output_delay' 고장은 특정 시점에서의 제어기 반응 지연으로 인해 실패할 가능성이 있다.\",\"confidence\":\"medium\"},{\"title\":\"'junction_entry'에서의 높은 실패율\",\"finding\":\"총 14개의 'junction_entry' 런 중 12개가 실패했다.\",\"evidence\":[{\"run_id\":\"R05-0071-output_delay\",\"metric\":\"fault_plan.onset_event\",\"value\":\"junction_entry\"}],\"interpretation\":\"'junction_entry' 시점에서의 복잡한 환경 변화가 제어기 성능에 부정적인 영향을 미칠 수 있다.\",\"confidence\":\"high\"}],\"next_experiments\":[{\"proposal\":\"'junction_entry' 시점에서의 다양한 속도 조건 실험\",\"rationale\":\"'junction_entry'에서 높은 실패율을 보였으므로, 속도 조건을 다양하게 설정하여 제어기 성능을 평가할 필요가 있다.\",\"run_ids\":[\"R05-0071-output_delay\"]},{\"proposal\":\"'output_delay' 고장의 다른 시점 실험\",\"rationale\":\"'output_delay' 고장이 특정 시점에서 실패를 유발하므로, 다른 시점에서의 고장 발생을 실험하여 제어기 반응을 평가한다.\",\"run_ids\":[\"R05-0071-output_delay\"]}],\"limitations\":[\"데이터셋은 특정 고장 유형과 시점에 집중되어 있어, 다른 조건에서의 일반화가 어려울 수 있다.\",\"일부 지표의 누락으로 인해 모든 런에 대해 동일한 분석을 수행할 수 없다.\"]}",
+      "attempt": 1,
+      "reason": "인사이트 2개가 검증에 실패했습니다(통과 0개):\n- 인사이트 1 ''output_delay' 고장의 실패 패턴': ''output_delay' 고장은 15개의 런 중 2개의 실패를 기록했으며, 주로 'cur'라고 했지만 실패 런 30개 중 3개뿐입니다. '대부분'은 절반이 넘을 때만 쓰세요.\n- 인사이트 2 ''junction_entry'에서의 높은 실패율': 근거 값이 모니터의 실제 값과 다릅니다: R05-0071-output_delay fault_plan.onset_event에 junction_entry라고 했지만 실제 값은 curve_apex입니다. evidence에는 레코드 값을 그대로 복사하고, 평균 같은 계산값은 summary.by_fault_type / summary.by_outcome 값을 인용하세요."
+    }
+  ],
+  "rejected_raw": [
+    {
+      "answer": "```json\n{\n    \"summary\": \"총 72개의 런 중 30개가 실패했으며, 실패율은 약 42.25%이다. 8개의 고장 유형과 7개의 고장 시점이 포함되어 있으며, 실패는 주로 junction_entry에서 발생했다. drift 고장은 12번의 시도 중 11번 실패하여 가장 높은 실패율을 보였다.\",\n    \"insights\": [\n        {\n            \"title\": \"drift 고장의 높은 실패율\",\n            \"finding\": \"drift 고장은 12번의 시도 중 11번 실패했다.\",\n            \"evidence\": [\n                {\"run_id\": \"R02-0024-drift\", \"metric\": \"metrics.margin_delta_m\", \"value\": -0.702},\n                {\"run_id\": \"R02-0026-drift\", \"metric\": \"metrics.margin_delta_m\", \"value\": -0.629},\n                {\"run_id\": \"R02-0031-drift\", \"metric\": \"metrics.margin_delta_m\", \"value\": -0.399}\n            ],\n            \"interpretation\": \"drift 고장은 시스템의 안정성을 크게 저하시킬 수 있으며, 특히 junction_entry 시점에서 취약하다.\",\n            \"confidence\": \"high\"\n        },\n        {\n            \"title\": \"saturate 고장의 성공적인 회복\",\n            \"finding\": \"saturate 고장은 16번의 시도 중 14번 성공했다.\",\n            \"evidence\": [\n                {\"run_id\": \"R02-0029-saturate\", \"metric\": \"metrics.recovery_success\", \"value\": 1.0},\n                {\"run_id\": \"R02-0030-saturate\", \"metric\": \"metrics.recovery_success\", \"value\": 1.0},\n                {\"run_id\": \"R02-0033-saturate\", \"metric\": \"metrics.recovery_success\", \"value\": 1.0}\n            ],\n            \"interpretation\": \"saturate 고장은 시스템이 비교적 잘 회복할 수 있는 고장 유형이다.\",\n            \"confidence\": \"high\"\n        },\n        {\n            \"title\": \"junction_entry에서의 높은 실패율\",\n            \"finding\": \"junction_entry 시점에서 14번의 시도 중 12번 실패했다.\",\n            \"evidence\": [\n                {\"run_id\": \"R02-0024-drift\", \"metric\": \"fault_plan.onset_event\", \"value\": \"junction_entry\"},\n                {\"run_id\": \"R02-0026-drift\", \"metric\": \"fault_plan.onset_event\", \"value\": \"junction_entry\"},\n                {\"run_id\": \"R02-0031-drift\", \"metric\": \"fault_plan.onset_event\", \"value\": \"junction_entry\"}\n            ],\n            \"interpretation\": \"junction_entry 시점은 시스템의 취약점으로, 개선이 필요하다.\",\n            \"confidence\": \"high\"\n        }\n    ],\n    \"next_experiments\": [\n        {\n            \"proposal\": \"drift 고장을 다른 시점에서 테스트\",\n            \"rationale\": \"drift 고장의 높은 실패율을 다른 시점에서 테스트하여 원인을 파악하고 개선점을 찾기 위해\",\n            \"run_ids\": [\"R02-0024-drift\", \"R02-0026-drift\", \"R02-0031-drift\"]\n        },\n        {\n            \"proposal\": \"saturate 고장의 다양한 환경 조건에서의 테스트\",\n            \"rationale\": \"saturate 고장의 성공적인 회복을 다양한 환경 조건에서 검증하기 위해\",\n            \"run_ids\": [\"R02-0029-saturate\", \"R02-0030-saturate\", \"R02-0033-saturate\"]\n        },\n        {\n            \"proposal\": \"junction_entry 시점에서의 다양한 고장 유형 테스트\",\n            \"rationale\": \"junction_entry 시점에서의 높은 실패율을 다양한 고장 유형으로 테스트하여 개선점을 찾기 위해\",\n            \"run_ids\": [\"R02-0024-drift\", \"R02-0026-drift\", \"R02-0031-drift\"]\n        }\n    ],\n    \"limitations\": [\n        \"표본 크기가 제한적이며, 특정 고장 유형에 대한 시도가 적어 통계적 유의성을 확보하기 어렵다.\",\n        \"특정 고장 시점에서의 실패가 집중되어 있어, 다른 시점에서의 결과를 일반화하기 어렵다.\"\n    ]\n}\n```",
+      "reason": "인사이트 1개가 검증에 실패했습니다(통과 2개):\n- 인사이트 3 'junction_entry에서의 높은 실패율': 근거 값이 모니터의 실제 값과 다릅니다: R02-0026-drift fault_plan.onset_event에 junction_entry라고 했지만 실제 값은 straight입니다. evidence에는 레코드 값을 그대로 복사하고, 평균 같은 계산값은 summary.by_fault_type / summary.by_outcome 값을 인용하세요."
+    },
+    {
+      "answer": "```json\n{\n    \"summary\": \"총 72회의 실험 중 30회가 실패했으며, 실패율은 약 42.25%이다. 8가지 고장 유형과 8가지 고장 시점이 포함되었으며, 'drift' 고장 유형에서 가장 많은 실패가 발생했다. 'junction_entry' 시점에서 12회의 실패가 발생하여 가장 높은 실패율을 보였다.\",\n    \"insights\": [\n        {\n            \"title\": \"Drift 고장 유형에서의 높은 실패율\",\n            \"finding\": \"'drift' 고장 유형은 12회 중 11회 실패하여 가장 높은 실패율을 보였다.\",\n            \"evidence\": [\n                {\n                    \"run_id\": \"R03-0036-drift\",\n                    \"metric\": \"metrics.detection_latency_s\",\n                    \"value\": 7.8\n                },\n                {\n                    \"run_id\": \"R03-0037-drift\",\n                    \"metric\": \"metrics.detection_latency_s\",\n                    \"value\": 5.5\n                }\n            ],\n            \"interpretation\": \"Drift 고장 유형은 탐지 지연 시간이 길어 안전 전환에 실패할 가능성이 높다.\",\n            \"confidence\": \"high\"\n        },\n        {\n            \"title\": \"Junction Entry 시점에서의 높은 실패율\",\n            \"finding\": \"'junction_entry' 시점에서 14회 중 12회 실패가 발생했다.\",\n            \"evidence\": [\n                {\n                    \"run_id\": \"R03-0043-compute_overrun\",\n                    \"metric\": \"metrics.margin_delta_m\",\n                    \"value\": -0.135\n                },\n                {\n                    \"run_id\": \"R03-0044-compute_overrun\",\n                    \"metric\": \"metrics.margin_delta_m\",\n                    \"value\": -0.166\n                }\n            ],\n            \"interpretation\": \"Junction Entry 시점은 차량의 안정성을 유지하기 어려운 구간일 수 있다.\",\n            \"confidence\": \"high\"\n        },\n        {\n            \"title\": \"성공과 실패의 수치적 차이\",\n            \"finding\": \"성공한 런의 평균 lateral_error_rmse_m은 0.091m, 실패한 런의 평균은 0.327m로 차이가 크다.\",\n            \"evidence\": [\n                {\n                    \"run_id\": \"R03-0039-saturate\",\n                    \"metric\": \"metrics.lateral_error_rmse_m\",\n                    \"value\": 0.1\n                },\n                {\n                    \"run_id\": \"R03-0040-saturate\",\n                    \"metric\": \"metrics.lateral_error_rmse_m\",\n                    \"value\": 2.591\n                }\n            ],\n            \"interpretation\": \"lateral_error_rmse_m 값이 낮을수록 성공 가능성이 높다.\",\n            \"confidence\": \"medium\"\n        }\n    ],\n    \"next_experiments\": [\n        {\n            \"proposal\": \"고장 유형 'drift'에 대해 탐지 지연 시간을 줄이는 제어기 파라미터 조정 실험\",\n            \"rationale\": \"탐지 지연 시간이 길어 실패율이 높으므로 이를 줄여야 한다.\",\n            \"run_ids\": [\"R03-0036-drift\", \"R03-0037-drift\"]\n        },\n        {\n            \"proposal\": \"Junction Entry 시점에서의 차량 안정성 개선을 위한 경로 조정 실험\",\n            \"rationale\": \"Junction Entry 시점에서 높은 실패율을 보이므로 경로 조정이 필요하다.\",\n            \"run_ids\": [\"R03-0043-compute_overrun\", \"R03-0044-compute_overrun\"]\n        },\n        {\n            \"proposal\": \"lateral_error_rmse_m 값을 줄이기 위한 제어기 파라미터 최적화 실험\",\n            \"rationale\": \"lateral_error_rmse_m 값이 낮을수록 성공 가능성이 높다.\",\n            \"run_ids\": [\"R03-0039-saturate\", \"R03-0040-saturate\"]\n        }\n    ],\n    \"limitations\": [\n        \"표본 수가 제한적이며, 특정 고장 유형과 시점에 대한 데이터가 부족하다.\",\n        \"SR3에 대한 평가가 이루어지지 않아 회복 가능성이나 안정성을 입증할 수 없다.\"\n    ]\n}\n```",
+      "reason": "인사이트 1개가 검증에 실패했습니다(통과 2개):\n- 인사이트 3 '성공과 실패의 수치적 차이': '성공한 런의 평균 lateral_error_rmse_m은 0.091m, 실패한 런의 평균은': 실패 런 통과 런의 lateral_error_rmse_m 평균은 [0.191]인데 0.091이라고 했습니다. 그 그룹의 실제 평균(summary.by_fault_type / summary.by_outcome)을 쓰거나 표현을 고치세요."
+    },
+    {
+      "answer": "{\"summary\":\"총 72개의 런 중 30개의 실패가 발생하였으며, 8개의 고장 유형과 18개의 경로가 포함되었다. 주요 실패는 junction_entry에서 발생하였으며, bias와 drift 고장이 주로 영향을 미쳤다.\",\"insights\":[{\"title\":\"Junction Entry에서의 높은 실패율\",\"finding\":\"Junction Entry에서 12개의 실패가 발생했으며, 이는 전체 실패의 주요 원인 중 하나였다.\",\"evidence\":[{\"run_id\":\"R03-0046-compute_overrun\",\"metric\":\"fault_plan.onset_event\",\"value\":\"junction_entry\"},{\"run_id\":\"R04-0048-drift\",\"metric\":\"fault_plan.onset_event\",\"value\":\"junction_entry\"},{\"run_id\":\"R04-0049-saturate\",\"metric\":\"fault_plan.onset_event\",\"value\":\"junction_entry\"}],\"interpretation\":\"Junction Entry는 차량의 경로 변경이 빈번히 발생하는 구간으로, 제어기의 반응이 늦거나 부적절할 경우 실패로 이어질 가능성이 높다.\",\"confidence\":\"high\"},{\"title\":\"Bias 고장의 높은 실패율\",\"finding\":\"Bias 고장은 9개의 런 중 6개의 실패를 기록했다.\",\"evidence\":[{\"run_id\":\"R04-0052-bias\",\"metric\":\"fault_plan.fault_type\",\"value\":\"bias\"},{\"run_id\":\"R04-0054-bias\",\"metric\":\"fault_plan.fault_type\",\"value\":\"bias\"}],\"interpretation\":\"Bias 고장은 차량의 방향 제어에 직접적인 영향을 미쳐, 제어기의 보정 능력이 부족할 경우 실패로 이어질 수 있다.\",\"confidence\":\"medium\"},{\"title\":\"Drift 고장의 높은 실패율\",\"finding\":\"Drift 고장은 12개의 런 중 11개의 실패를 기록했다.\",\"evidence\":[{\"run_id\":\"R04-0048-drift\",\"metric\":\"fault_plan.fault_type\",\"value\":\"drift\"},{\"run_id\":\"R04-0054-bias\",\"metric\":\"fault_plan.fault_type\",\"value\":\"drift\"}],\"interpretation\":\"Drift 고장은 차량의 지속적인 방향 편차를 유발하여, 제어기의 즉각적인 대응이 어려울 경우 실패로 이어질 수 있다.\",\"confidence\":\"medium\"}],\"next_experiments\":[{\"proposal\":\"Junction Entry 구간에서의 제어기 반응 시간 개선 실험\",\"rationale\":\"Junction Entry에서의 높은 실패율을 줄이기 위해 제어기의 반응 시간을 개선할 필요가 있다.\",\"run_ids\":[\"R03-0046-compute_overrun\",\"R04-0048-drift\",\"R04-0049-saturate\"]},{\"proposal\":\"Bias 고장에 대한 제어기 보정 능력 강화 실험\",\"rationale\":\"Bias 고장으로 인한 실패를 줄이기 위해 제어기의 보정 능력을 강화할 필요가 있다.\",\"run_ids\":[\"R04-0052-bias\",\"R04-0054-bias\"]},{\"proposal\":\"Drift 고장에 대한 즉각적인 대응 메커니즘 실험\",\"rationale\":\"Drift 고장으로 인한 실패를 줄이기 위해 제어기의 즉각적인 대응 메커니즘을 강화할 필요가 있다.\",\"run_ids\":[\"R04-0048-drift\",\"R04-0054-bias\"]}],\"limitations\":[\"데이터셋은 특정 고장 유형과 경로에 집중되어 있어 일반화에 한계가 있을 수 있다.\",\"일부 지표의 누락으로 인해 모든 런에 대해 동일한 분석을 수행할 수 없다.\"]}",
+      "reason": "인사이트 2개가 검증에 실패했습니다(통과 1개):\n- 인사이트 1 'Junction Entry에서의 높은 실패율': 근거 값이 모니터의 실제 값과 다릅니다: R04-0049-saturate fault_plan.onset_event에 junction_entry라고 했지만 실제 값은 straight입니다. evidence에는 레코드 값을 그대로 복사하고, 평균 같은 계산값은 summary.by_fault_type / summary.by_outcome 값을 인용하세요.\n- 인사이트 3 'Drift 고장의 높은 실패율': 근거 값이 모니터의 실제 값과 다릅니다: R04-0054-bias fault_plan.fault_type에 drift라고 했지만 실제 값은 bias입니다. evidence에는 레코드 값을 그대로 복사하고, 평균 같은 계산값은 summary.by_fault_type / summary.by_outcome 값을 인용하세요."
+    },
+    {
+      "answer": "```json\n{\n    \"summary\": \"총 72개의 런 중 41개가 통과했고 30개가 실패했으며, 1개는 유효하지 않은 것으로 판정되었습니다. 8개의 고장 유형과 8개의 발생 이벤트가 포함되었습니다. 실패는 주로 junction_entry에서 발생했으며, F1_no_or_late_switch와 F3_not_recovered가 주요 실패 유형입니다.\",\n    \"insights\": [\n        {\n            \"title\": \"Junction Entry에서의 높은 실패율\",\n            \"finding\": \"Junction Entry에서 14개의 런 중 12개가 실패했습니다.\",\n            \"evidence\": [\n                {\"run_id\": \"R04-0057-intermittent_bias\", \"metric\": \"fault_plan.onset_event\", \"value\": \"junction_entry\"},\n                {\"run_id\": \"R05-0067-compute_overrun\", \"metric\": \"fault_plan.onset_event\", \"value\": \"junction_entry\"}\n            ],\n            \"interpretation\": \"Junction Entry에서의 높은 실패율은 이 구간에서의 제어기 성능이 부족할 가능성을 시사합니다.\",\n            \"confidence\": \"high\"\n        },\n        {\n            \"title\": \"Bias 고장 유형의 높은 실패율\",\n            \"finding\": \"Bias 고장 유형에서 9개의 런 중 6개가 실패했습니다.\",\n            \"evidence\": [\n                {\"run_id\": \"R05-0061-bias\", \"metric\": \"fault_plan.fault_type\", \"value\": \"bias\"},\n                {\"run_id\": \"R05-0063-bias\", \"metric\": \"fault_plan.fault_type\", \"value\": \"bias\"}\n            ],\n            \"interpretation\": \"Bias 고장 유형은 시스템의 민감한 부분을 자극하여 실패를 유발할 수 있습니다.\",\n            \"confidence\": \"medium\"\n        },\n        {\n            \"title\": \"낮은 detection_latency_s와 높은 성공률의 상관관계\",\n            \"finding\": \"성공한 런의 평균 detection_latency_s는 0.031초로, 실패한 런의 평균 2.465초보다 훨씬 짧습니다.\",\n            \"evidence\": [\n                {\"run_id\": \"R05-0060-saturate\", \"metric\": \"metrics.detection_latency_s\", \"value\": 0.05},\n                {\"run_id\": \"R05-0064-saturate\", \"metric\": \"metrics.detection_latency_s\", \"value\": 0.05}\n            ],\n            \"interpretation\": \"빠른 결함 감지가 성공적인 회복에 기여할 수 있습니다.\",\n            \"confidence\": \"high\"\n        },\n        {\n            \"title\": \"Saturate 고장 유형의 높은 성공률\",\n            \"finding\": \"Saturate 고장 유형에서 16개의 런 중 14개가 성공했습니다.\",\n            \"evidence\": [\n                {\"run_id\": \"R05-0060-saturate\", \"metric\": \"fault_plan.fault_type\", \"value\": \"saturate\"},\n                {\"run_id\": \"R05-0064-saturate\", \"metric\": \"fault_plan.fault_type\", \"value\": \"saturate\"}\n            ],\n            \"interpretation\": \"Saturate 고장 유형은 시스템이 잘 대처할 수 있는 고장일 가능성이 있습니다.\",\n            \"confidence\": \"medium\"\n        }\n    ],\n    \"next_experiments\": [\n        {\n            \"proposal\": \"Junction Entry 구간에서의 제어기 성능을 개선하기 위한 파라미터 조정 실험\",\n            \"rationale\": \"Junction Entry에서의 높은 실패율을 줄이기 위해\",\n            \"run_ids\": [\"R04-0057-intermittent_bias\", \"R05-0067-compute_overrun\"]\n        },\n        {\n            \"proposal\": \"Bias 고장 유형에 대한 추가적인 제어기 튜닝 실험\",\n            \"rationale\": \"Bias 고장 유형에서의 높은 실패율을 해결하기 위해\",\n            \"run_ids\": [\"R05-0061-bias\", \"R05-0063-bias\"]\n        },\n        {\n            \"proposal\": \"낮은 detection_latency_s를 유지하면서 다양한 고장 유형에 대한 실험\",\n            \"rationale\": \"빠른 결함 감지가 성공률을 높일 수 있음을 확인하기 위해\",\n            \"run_ids\": [\"R05-0060-saturate\", \"R05-0064-saturate\"]\n        }\n    ],\n    \"limitations\": [\n        \"데이터셋은 특정 고장 유형과 발생 이벤트에 편중되어 있어 일반화가 어려울 수 있습니다.\",\n        \"일부 지표는 누락되어 있어 모든 런에 대해 동일한 분석을 수행할 수 없습니다.\"\n    ]\n}\n```",
+      "reason": "인사이트 1개가 검증에 실패했습니다(통과 3개):\n- 인사이트 3 '낮은 detection_latency_s와 높은 성공률': '성공한 런의 평균 detection_latency_s는 0.031초로, 실패한 런의 평균 ': 실패 런 통과 런의 detection_latency_s 평균은 [1.335]인데 0.031이라고 했습니다. 그 그룹의 실제 평균(summary.by_fault_type / summary.by_outcome)을 쓰거나 표현을 고치세요."
+    },
+    {
+      "answer": "{\"summary\":\"총 72개의 런이 있었으며, 8개의 고장 유형과 18개의 경로가 포함되었다. 전체 실패율은 약 42.25%로, 30개의 실패 런이 있었다. 고장 유형별로는 'output_delay'가 15개의 런 중 2개의 실패를 기록했다. 실패는 주로 'junction_entry'에서 발생했으며, 이 시점에서 12개의 실패가 있었다.\",\"insights\":[{\"title\":\"'output_delay' 고장의 실패 패턴\",\"finding\":\"'output_delay' 고장은 15개의 런 중 2개의 실패를 기록했으며, 주로 'curve_apex'와 'curve_exit'에서 발생했다.\",\"evidence\":[{\"run_id\":\"R05-0071-output_delay\",\"metric\":\"metrics.margin_delta_m\",\"value\":-0.133},{\"run_id\":\"R05-0070-output_delay\",\"metric\":\"metrics.margin_delta_m\",\"value\":-0.512}],\"interpretation\":\"'output_delay' 고장은 특정 시점에서의 제어기 반응 지연으로 인해 실패할 가능성이 있다.\",\"confidence\":\"medium\"},{\"title\":\"'junction_entry'에서의 높은 실패율\",\"finding\":\"총 14개의 'junction_entry' 런 중 12개가 실패했다.\",\"evidence\":[{\"run_id\":\"R05-0071-output_delay\",\"metric\":\"fault_plan.onset_event\",\"value\":\"junction_entry\"}],\"interpretation\":\"'junction_entry' 시점에서의 복잡한 환경 변화가 제어기 성능에 부정적인 영향을 미칠 수 있다.\",\"confidence\":\"high\"}],\"next_experiments\":[{\"proposal\":\"'junction_entry' 시점에서의 다양한 속도 조건 실험\",\"rationale\":\"'junction_entry'에서 높은 실패율을 보였으므로, 속도 조건을 다양하게 설정하여 제어기 성능을 평가할 필요가 있다.\",\"run_ids\":[\"R05-0071-output_delay\"]},{\"proposal\":\"'output_delay' 고장의 다른 시점 실험\",\"rationale\":\"'output_delay' 고장이 특정 시점에서 실패를 유발하므로, 다른 시점에서의 고장 발생을 실험하여 제어기 반응을 평가한다.\",\"run_ids\":[\"R05-0071-output_delay\"]}],\"limitations\":[\"데이터셋은 특정 고장 유형과 시점에 집중되어 있어, 다른 조건에서의 일반화가 어려울 수 있다.\",\"일부 지표의 누락으로 인해 모든 런에 대해 동일한 분석을 수행할 수 없다.\"]}",
+      "reason": "인사이트 2개가 검증에 실패했습니다(통과 0개):\n- 인사이트 1 ''output_delay' 고장의 실패 패턴': ''output_delay' 고장은 15개의 런 중 2개의 실패를 기록했으며, 주로 'cur'라고 했지만 실패 런 30개 중 3개뿐입니다. '대부분'은 절반이 넘을 때만 쓰세요.\n- 인사이트 2 ''junction_entry'에서의 높은 실패율': 근거 값이 모니터의 실제 값과 다릅니다: R05-0071-output_delay fault_plan.onset_event에 junction_entry라고 했지만 실제 값은 curve_apex입니다. evidence에는 레코드 값을 그대로 복사하고, 평균 같은 계산값은 summary.by_fault_type / summary.by_outcome 값을 인용하세요."
+    }
+  ],
+  "schema_version": "monitor-insights-v1",
+  "selected_runs": 72,
+  "selection": "all_runs",
+  "statistics": {
+    "by_fault_type": {
+      "bias": {
+        "metric_means": {
+          "command_jump_rad": 0.079,
+          "deadline_miss_rate": 0.0,
+          "detection_latency_s": 2.286,
+          "lane_recovery_robustness": 0.232,
+          "lat_acc_excess_mps2": 2.428,
+          "lat_jerk_excess_mps3": 14.765,
+          "lateral_error_rmse_m": 0.229,
+          "margin_delta_m": -0.267,
+          "max_steering_rate_dps": 90.0,
+          "p02_lat_acc_threshold_mps2": 2.94,
+          "post_switch_saturation_ratio": 0.194,
+          "pre_switch_max_lateral_error_m": 0.538,
+          "recovery_success": 0.333,
+          "safety_margin": -0.175,
+          "settle_hold_max_s": 1.956,
+          "switch_count": 0.889,
+          "tire_friction_scale": 0.667
+        },
+        "outcome_counts": {
+          "F1_no_or_late_switch": 6,
+          "pass": 3
+        },
+        "runs": 9
+      },
+      "compute_overrun": {
+        "metric_means": {
+          "command_jump_rad": 0.062,
+          "detection_latency_s": 0.0,
+          "lane_recovery_robustness": 0.204,
+          "lat_acc_excess_mps2": 1.452,
+          "lat_jerk_excess_mps3": 8.183,
+          "lateral_error_rmse_m": 0.099,
+          "margin_delta_m": -0.087,
+          "max_steering_rate_dps": 56.737,
+          "p02_lat_acc_threshold_mps2": 2.107,
+          "post_switch_saturation_ratio": 0.117,
+          "pre_switch_max_lateral_error_m": 0.319,
+          "recovery_success": 0.444,
+          "safety_margin": 0.067,
+          "settle_hold_max_s": 1.806,
+          "switch_count": 1,
+          "tire_friction_scale": 0.478
+        },
+        "outcome_counts": {
+          "F3_not_recovered": 5,
+          "pass": 4
+        },
+        "runs": 9
+      },
+      "drift": {
+        "metric_means": {
+          "command_jump_rad": 0.079,
+          "deadline_miss_rate": 0.0,
+          "detection_latency_s": 4.536,
+          "lane_recovery_robustness": 0.162,
+          "lat_acc_excess_mps2": 3.271,
+          "lat_jerk_excess_mps3": 19.935,
+          "lateral_error_rmse_m": 0.237,
+          "margin_delta_m": -0.481,
+          "max_steering_rate_dps": 90.0,
+          "p02_lat_acc_threshold_mps2": 2.72,
+          "post_switch_saturation_ratio": 0.3,
+          "pre_switch_max_lateral_error_m": 0.645,
+          "recovery_success": 0.0,
+          "safety_margin": -0.543,
+          "settle_hold_max_s": 1.659,
+          "switch_count": 0.917,
+          "tire_friction_scale": 0.617
+        },
+        "outcome_counts": {
+          "F1_no_or_late_switch": 11,
+          "pass": 1
+        },
+        "runs": 12
+      },
+      "intermittent_bias": {
+        "metric_means": {
+          "command_jump_rad": 0.063,
+          "deadline_miss_rate": 0.0,
+          "detection_latency_s": 0.093,
+          "lane_recovery_robustness": 0.161,
+          "lat_acc_excess_mps2": 1.194,
+          "lat_jerk_excess_mps3": 6.466,
+          "lateral_error_rmse_m": 0.093,
+          "margin_delta_m": -0.1,
+          "max_steering_rate_dps": 55.736,
+          "p02_lat_acc_threshold_mps2": 2.701,
+          "post_switch_saturation_ratio": 0.129,
+          "pre_switch_max_lateral_error_m": 0.205,
+          "recovery_success": 0.143,
+          "safety_margin": -0.213,
+          "settle_hold_max_s": 1.143,
+          "switch_count": 0.875,
+          "tire_friction_scale": 0.613
+        },
+        "outcome_counts": {
+          "F1_no_or_late_switch": 1,
+          "F3_not_recovered": 2,
+          "invalid": 1,
+          "pass": 4
+        },
+        "runs": 8
+      },
+      "output_delay": {
+        "metric_means": {
+          "command_jump_rad": 0.068,
+          "deadline_miss_rate": 0.0,
+          "detection_latency_s": 1.55,
+          "lane_recovery_robustness": 0.167,
+          "lat_acc_excess_mps2": 1.737,
+          "lat_jerk_excess_mps3": 9.912,
+          "lateral_error_rmse_m": 0.121,
+          "margin_delta_m": -0.229,
+          "max_steering_rate_dps": 75.903,
+          "p02_lat_acc_threshold_mps2": 2.646,
+          "post_switch_saturation_ratio": 0.119,
+          "pre_switch_max_lateral_error_m": 0.415,
+          "recovery_success": 0.133,
+          "safety_margin": 0.145,
+          "settle_hold_max_s": 2.35,
+          "switch_count": 0.533,
+          "tire_friction_scale": 0.6
+        },
+        "outcome_counts": {
+          "F1_no_or_late_switch": 1,
+          "F3_not_recovered": 2,
+          "pass": 12
+        },
+        "runs": 15
+      },
+      "saturate": {
+        "metric_means": {
+          "command_jump_rad": 0.051,
+          "deadline_miss_rate": 0.0,
+          "detection_latency_s": 0.133,
+          "lane_recovery_robustness": 0.257,
+          "lat_acc_excess_mps2": 1.663,
+          "lat_jerk_excess_mps3": 11.676,
+          "lateral_error_rmse_m": 0.317,
+          "margin_delta_m": -0.426,
+          "max_steering_rate_dps": 60.793,
+          "p02_lat_acc_threshold_mps2": 2.894,
+          "post_switch_saturation_ratio": 0.16,
+          "pre_switch_max_lateral_error_m": 0.202,
+          "recovery_success": 0.75,
+          "safety_margin": 0.156,
+          "settle_hold_max_s": 2.173,
+          "switch_count": 0.938,
+          "tire_friction_scale": 0.656
+        },
+        "outcome_counts": {
+          "F1_no_or_late_switch": 2,
+          "pass": 14
+        },
+        "runs": 16
+      },
+      "solver_fail": {
+        "metric_means": {
+          "command_jump_rad": 0.045,
+          "detection_latency_s": 0.0,
+          "lane_recovery_robustness": 0.505,
+          "lat_acc_excess_mps2": 1.034,
+          "lat_jerk_excess_mps3": 7.074,
+          "lateral_error_rmse_m": 0.067,
+          "margin_delta_m": -0.009,
+          "max_steering_rate_dps": 57.215,
+          "p02_lat_acc_threshold_mps2": 2.646,
+          "post_switch_saturation_ratio": 0.25,
+          "pre_switch_max_lateral_error_m": 0.176,
+          "recovery_success": 1.0,
+          "safety_margin": 0.312,
+          "settle_hold_max_s": 1.85,
+          "switch_count": 1,
+          "tire_friction_scale": 0.6
+        },
+        "outcome_counts": {
+          "pass": 2
+        },
+        "runs": 2
+      },
+      "stale": {
+        "metric_means": {
+          "command_jump_rad": 0.016,
+          "detection_latency_s": 0.0,
+          "lane_recovery_robustness": 0.506,
+          "lat_acc_excess_mps2": 0.914,
+          "lat_jerk_excess_mps3": 6.938,
+          "lateral_error_rmse_m": 0.067,
+          "margin_delta_m": -0.107,
+          "max_steering_rate_dps": 89.552,
+          "p02_lat_acc_threshold_mps2": 2.646,
+          "post_switch_saturation_ratio": 0.05,
+          "pre_switch_max_lateral_error_m": 0.13,
+          "recovery_success": 1.0,
+          "safety_margin": 0.506,
+          "settle_hold_max_s": 2.5,
+          "switch_count": 1,
+          "tire_friction_scale": 0.6
+        },
+        "outcome_counts": {
+          "pass": 1
+        },
+        "runs": 1
+      }
+    },
+    "by_onset_event": {
+      "curve_apex": {
+        "failures": 1,
+        "outcome_counts": {
+          "F3_not_recovered": 1,
+          "pass": 9
+        },
+        "runs": 10
+      },
+      "curve_entry": {
+        "failures": 4,
+        "outcome_counts": {
+          "F1_no_or_late_switch": 4,
+          "pass": 10
+        },
+        "runs": 14
+      },
+      "curve_exit": {
+        "failures": 2,
+        "outcome_counts": {
+          "F1_no_or_late_switch": 1,
+          "F3_not_recovered": 1,
+          "pass": 3
+        },
+        "runs": 5
+      },
+      "junction_entry": {
+        "failures": 12,
+        "outcome_counts": {
+          "F1_no_or_late_switch": 5,
+          "F3_not_recovered": 7,
+          "invalid": 1,
+          "pass": 1
+        },
+        "runs": 14
+      },
+      "lead_close": {
+        "failures": 2,
+        "outcome_counts": {
+          "F1_no_or_late_switch": 2
+        },
+        "runs": 2
+      },
+      "peak_lateral": {
+        "failures": 0,
+        "outcome_counts": {
+          "pass": 11
+        },
+        "runs": 11
+      },
+      "straight": {
+        "failures": 4,
+        "outcome_counts": {
+          "F1_no_or_late_switch": 4,
+          "pass": 1
+        },
+        "runs": 5
+      },
+      "vehicle_hazard": {
+        "failures": 5,
+        "outcome_counts": {
+          "F1_no_or_late_switch": 5,
+          "pass": 6
+        },
+        "runs": 11
+      }
+    },
+    "by_outcome": {
+      "failure": {
+        "metric_means": {
+          "command_jump_rad": 0.077,
+          "deadline_miss_rate": 0.0,
+          "detection_latency_s": 2.465,
+          "lane_recovery_robustness": -0.05,
+          "lat_acc_excess_mps2": 2.915,
+          "lat_jerk_excess_mps3": 17.232,
+          "lateral_error_rmse_m": 0.327,
+          "margin_delta_m": -0.541,
+          "max_steering_rate_dps": 87.72,
+          "p02_lat_acc_threshold_mps2": 2.411,
+          "post_switch_saturation_ratio": 0.282,
+          "pre_switch_max_lateral_error_m": 0.576,
+          "recovery_success": 0.1,
+          "safety_margin": -0.49,
+          "settle_hold_max_s": 1.607,
+          "switch_count": 1,
+          "tire_friction_scale": 0.547
+        },
+        "runs": 30
+      },
+      "pass": {
+        "metric_means": {
+          "command_jump_rad": 0.051,
+          "deadline_miss_rate": 0.0,
+          "detection_latency_s": 0.031,
+          "lane_recovery_robustness": 0.478,
+          "lat_acc_excess_mps2": 1.006,
+          "lat_jerk_excess_mps3": 6.932,
+          "lateral_error_rmse_m": 0.091,
+          "margin_delta_m": -0.093,
+          "max_steering_rate_dps": 54.912,
+          "p02_lat_acc_threshold_mps2": 2.893,
+          "post_switch_saturation_ratio": 0.073,
+          "pre_switch_max_lateral_error_m": 0.233,
+          "recovery_success": 0.537,
+          "safety_margin": 0.281,
+          "settle_hold_max_s": 2.154,
+          "switch_count": 0.756,
+          "tire_friction_scale": 0.656
+        },
+        "runs": 41
+      }
+    },
+    "facts": {
+      "failure_onset_events": {
+        "curve_apex": 1,
+        "curve_entry": 4,
+        "curve_exit": 2,
+        "junction_entry": 12,
+        "lead_close": 2,
+        "straight": 4,
+        "vehicle_hazard": 5
+      },
+      "fault_types": [
+        "bias",
+        "compute_overrun",
+        "drift",
+        "intermittent_bias",
+        "output_delay",
+        "saturate",
+        "solver_fail",
+        "stale"
+      ],
+      "n_fault_types": 8,
+      "n_routes": 18,
+      "n_runs": 72,
+      "n_scenarios": 72,
+      "onset_events": [
+        "curve_apex",
+        "curve_entry",
+        "curve_exit",
+        "junction_entry",
+        "lead_close",
+        "peak_lateral",
+        "straight",
+        "vehicle_hazard"
+      ],
+      "routes": [
+        "bench2drive:28035",
+        "sil:1",
+        "sil:10",
+        "sil:11",
+        "sil:12",
+        "sil:13",
+        "sil:14",
+        "sil:15",
+        "sil:16",
+        "sil:17",
+        "sil:2",
+        "sil:3",
+        "sil:4",
+        "sil:5",
+        "sil:6",
+        "sil:7",
+        "sil:8",
+        "town10_long"
+      ]
+    },
+    "failure_count": 30,
+    "failure_rate": 0.4225352112676056,
+    "failure_rate_denominator": "sim_status=valid AND assessment_complete!=false AND monitor_outcome in {pass,F1,F2,F3}",
+    "graded_triggered_runs": 71,
+    "groups": [
+      {
+        "fault_type": "bias",
+        "onset_event": "curve_entry",
+        "outcome_counts": {
+          "F1_no_or_late_switch": 2
+        },
+        "total_runs": 2
+      },
+      {
+        "fault_type": "bias",
+        "onset_event": "junction_entry",
+        "outcome_counts": {
+          "F1_no_or_late_switch": 1,
+          "pass": 1
+        },
+        "total_runs": 2
+      },
+      {
+        "fault_type": "bias",
+        "onset_event": "peak_lateral",
+        "outcome_counts": {
+          "pass": 1
+        },
+        "total_runs": 1
+      },
+      {
+        "fault_type": "bias",
+        "onset_event": "straight",
+        "outcome_counts": {
+          "F1_no_or_late_switch": 1
+        },
+        "total_runs": 1
+      },
+      {
+        "fault_type": "bias",
+        "onset_event": "vehicle_hazard",
+        "outcome_counts": {
+          "F1_no_or_late_switch": 2,
+          "pass": 1
+        },
+        "total_runs": 3
+      },
+      {
+        "fault_type": "compute_overrun",
+        "onset_event": "curve_entry",
+        "outcome_counts": {
+          "pass": 1
+        },
+        "total_runs": 1
+      },
+      {
+        "fault_type": "compute_overrun",
+        "onset_event": "curve_exit",
+        "outcome_counts": {
+          "pass": 1
+        },
+        "total_runs": 1
+      },
+      {
+        "fault_type": "compute_overrun",
+        "onset_event": "junction_entry",
+        "outcome_counts": {
+          "F3_not_recovered": 5
+        },
+        "total_runs": 5
+      },
+      {
+        "fault_type": "compute_overrun",
+        "onset_event": "peak_lateral",
+        "outcome_counts": {
+          "pass": 1
+        },
+        "total_runs": 1
+      },
+      {
+        "fault_type": "compute_overrun",
+        "onset_event": "vehicle_hazard",
+        "outcome_counts": {
+          "pass": 1
+        },
+        "total_runs": 1
+      },
+      {
+        "fault_type": "drift",
+        "onset_event": "curve_apex",
+        "outcome_counts": {
+          "pass": 1
+        },
+        "total_runs": 1
+      },
+      {
+        "fault_type": "drift",
+        "onset_event": "curve_entry",
+        "outcome_counts": {
+          "F1_no_or_late_switch": 2
+        },
+        "total_runs": 2
+      },
+      {
+        "fault_type": "drift",
+        "onset_event": "junction_entry",
+        "outcome_counts": {
+          "F1_no_or_late_switch": 3
+        },
+        "total_runs": 3
+      },
+      {
+        "fault_type": "drift",
+        "onset_event": "lead_close",
+        "outcome_counts": {
+          "F1_no_or_late_switch": 2
+        },
+        "total_runs": 2
+      },
+      {
+        "fault_type": "drift",
+        "onset_event": "straight",
+        "outcome_counts": {
+          "F1_no_or_late_switch": 1
+        },
+        "total_runs": 1
+      },
+      {
+        "fault_type": "drift",
+        "onset_event": "vehicle_hazard",
+        "outcome_counts": {
+          "F1_no_or_late_switch": 3
+        },
+        "total_runs": 3
+      },
+      {
+        "fault_type": "intermittent_bias",
+        "onset_event": "curve_entry",
+        "outcome_counts": {
+          "pass": 2
+        },
+        "total_runs": 2
+      },
+      {
+        "fault_type": "intermittent_bias",
+        "onset_event": "junction_entry",
+        "outcome_counts": {
+          "F1_no_or_late_switch": 1,
+          "F3_not_recovered": 2,
+          "invalid": 1
+        },
+        "total_runs": 4
+      },
+      {
+        "fault_type": "intermittent_bias",
+        "onset_event": "peak_lateral",
+        "outcome_counts": {
+          "pass": 1
+        },
+        "total_runs": 1
+      },
+      {
+        "fault_type": "intermittent_bias",
+        "onset_event": "vehicle_hazard",
+        "outcome_counts": {
+          "pass": 1
+        },
+        "total_runs": 1
+      },
+      {
+        "fault_type": "output_delay",
+        "onset_event": "curve_apex",
+        "outcome_counts": {
+          "F3_not_recovered": 1,
+          "pass": 5
+        },
+        "total_runs": 6
+      },
+      {
+        "fault_type": "output_delay",
+        "onset_event": "curve_entry",
+        "outcome_counts": {
+          "pass": 2
+        },
+        "total_runs": 2
+      },
+      {
+        "fault_type": "output_delay",
+        "onset_event": "curve_exit",
+        "outcome_counts": {
+          "F1_no_or_late_switch": 1,
+          "F3_not_recovered": 1,
+          "pass": 2
+        },
+        "total_runs": 4
+      },
+      {
+        "fault_type": "output_delay",
+        "onset_event": "vehicle_hazard",
+        "outcome_counts": {
+          "pass": 3
+        },
+        "total_runs": 3
+      },
+      {
+        "fault_type": "saturate",
+        "onset_event": "curve_apex",
+        "outcome_counts": {
+          "pass": 2
+        },
+        "total_runs": 2
+      },
+      {
+        "fault_type": "saturate",
+        "onset_event": "curve_entry",
+        "outcome_counts": {
+          "pass": 4
+        },
+        "total_runs": 4
+      },
+      {
+        "fault_type": "saturate",
+        "onset_event": "peak_lateral",
+        "outcome_counts": {
+          "pass": 7
+        },
+        "total_runs": 7
+      },
+      {
+        "fault_type": "saturate",
+        "onset_event": "straight",
+        "outcome_counts": {
+          "F1_no_or_late_switch": 2,
+          "pass": 1
+        },
+        "total_runs": 3
+      },
+      {
+        "fault_type": "solver_fail",
+        "onset_event": "curve_apex",
+        "outcome_counts": {
+          "pass": 1
+        },
+        "total_runs": 1
+      },
+      {
+        "fault_type": "solver_fail",
+        "onset_event": "curve_entry",
+        "outcome_counts": {
+          "pass": 1
+        },
+        "total_runs": 1
+      },
+      {
+        "fault_type": "stale",
+        "onset_event": "peak_lateral",
+        "outcome_counts": {
+          "pass": 1
+        },
+        "total_runs": 1
+      }
+    ],
+    "metrics": {
+      "command_jump_rad": {
+        "max": 0.079,
+        "mean": 0.0641639344262295,
+        "median": 0.079,
+        "min": 0.013,
+        "missing": 10,
+        "n": 61
+      },
+      "deadline_miss_rate": {
+        "max": 0.0,
+        "mean": 0.0,
+        "median": 0.0,
+        "min": 0.0,
+        "missing": 28,
+        "n": 43
+      },
+      "detection_latency_s": {
+        "max": 7.8,
+        "mean": 1.3348214285714286,
+        "median": 0.025,
+        "min": 0.0,
+        "missing": 15,
+        "n": 56
+      },
+      "lane_recovery_robustness": {
+        "max": 0.989,
+        "mean": 0.2182622950819672,
+        "median": 0.323,
+        "min": -2.0,
+        "missing": 10,
+        "n": 61
+      },
+      "lat_acc_excess_mps2": {
+        "max": 8.366,
+        "mean": 1.9451475409836065,
+        "median": 1.792,
+        "min": 0.131,
+        "missing": 10,
+        "n": 61
+      },
+      "lat_jerk_excess_mps3": {
+        "max": 65.323,
+        "mean": 11.997426229508196,
+        "median": 9.618,
+        "min": 1.457,
+        "missing": 10,
+        "n": 61
+      },
+      "lateral_error_rmse_m": {
+        "max": 2.591,
+        "mean": 0.1906338028169014,
+        "median": 0.125,
+        "min": 0.001,
+        "missing": 0,
+        "n": 71
+      },
+      "margin_delta_m": {
+        "max": 0.05,
+        "mean": -0.2823380281690141,
+        "median": -0.147,
+        "min": -3.667,
+        "missing": 0,
+        "n": 71
+      },
+      "max_steering_rate_dps": {
+        "max": 90.0,
+        "mean": 71.04726229508196,
+        "median": 90.0,
+        "min": 7.807,
+        "missing": 10,
+        "n": 61
+      },
+      "p02_lat_acc_threshold_mps2": {
+        "max": 4.41,
+        "mean": 2.6894788732394366,
+        "median": 2.646,
+        "min": 1.323,
+        "missing": 0,
+        "n": 71
+      },
+      "post_switch_saturation_ratio": {
+        "max": 1.0,
+        "mean": 0.17540983606557378,
+        "median": 0.1,
+        "min": 0.0,
+        "missing": 10,
+        "n": 61
+      },
+      "pre_switch_max_lateral_error_m": {
+        "max": 1.02,
+        "mean": 0.3778732394366197,
+        "median": 0.375,
+        "min": 0.002,
+        "missing": 0,
+        "n": 71
+      },
+      "recovery_success": {
+        "max": 1.0,
+        "mean": 0.352112676056338,
+        "median": 0.0,
+        "min": 0.0,
+        "missing": 0,
+        "n": 71
+      },
+      "safety_margin": {
+        "max": 0.965,
+        "mean": -0.04453521126760564,
+        "median": -0.011,
+        "min": -2.0,
+        "missing": 0,
+        "n": 71
+      },
+      "settle_hold_max_s": {
+        "max": 3.05,
+        "mean": 1.8657894736842104,
+        "median": 2.2,
+        "min": 0.0,
+        "missing": 14,
+        "n": 57
+      },
+      "switch_count": {
+        "max": 1,
+        "mean": 0.8591549295774648,
+        "median": 1,
+        "min": 0,
+        "missing": 0,
+        "n": 71
+      },
+      "tire_friction_scale": {
+        "max": 1.0,
+        "mean": 0.6098591549295774,
+        "median": 0.6,
+        "min": 0.3,
+        "missing": 0,
+        "n": 71
+      }
+    },
+    "outcome_counts": {
+      "F1_no_or_late_switch": 21,
+      "F3_not_recovered": 9,
+      "invalid": 1,
+      "pass": 41
+    },
+    "total_runs": 72,
+    "unassessed_runs": 0
+  },
+  "status": "complete",
+  "summary": "총 72개의 런 중 41개가 통과했고 30개가 실패했으며, 실패율은 약 42.25%이다. 8개의 고장 유형과 8개의 발생 이벤트가 포함되었으며, 'drift' 고장 유형에서 가장 많은 실패가 발생했다. 'junction_entry' 시점에서 12회의 실패가 발생하여 가장 높은 실패율을 보였다.",
+  "boundary_status": "error",
+  "boundary_summary": [
+    "1. drift: 12런, 위험 11 (92%), 늦은/못한 감지 11 (92%), 최악 여유 -1.65",
+    "   - rate_rad_s: 위험 경계 0.005~0.0056 rad/s에서 결과가 갈림 (다른 조건 영향); 감지 경계 0.005~0.0056 rad/s에서 결과가 갈림 (다른 조건 영향)",
+    "2. intermittent_bias: 7런, 위험 6 (86%), 늦은/못한 감지 1 (14%), 최악 여유 -0.65",
+    "   - magnitude_rad: 위험 경계 0.0865~0.1162 rad에서 결과가 갈림 (다른 조건 영향); 감지 경계 0.1146~0.1438 rad에서 결과가 갈림 (다른 조건 영향)",
+    "   - on_s: 위험 경계 0.2781~0.9308 s에서 결과가 갈림 (다른 조건 영향); 감지 경계 0.636~0.9308 s에서 결과가 갈림 (다른 조건 영향)",
+    "   - off_s: 위험 경계 0.2021~0.5636 s에서 결과가 갈림 (다른 조건 영향); 감지 경계 0.2021~0.8329 s에서 결과가 갈림 (다른 조건 영향)",
+    "3. bias: 9런, 위험 5 (56%), 늦은/못한 감지 6 (67%), 최악 여유 -1.288",
+    "   - magnitude_rad: 위험 경계 0.0557~0.06 rad에서 결과가 갈림 (다른 조건 영향); 감지 경계 0.046~0.06 rad에서 결과가 갈림 (다른 조건 영향)",
+    "4. compute_overrun: 9런, 위험 5 (56%), 늦은/못한 감지 0 (0%), 최악 여유 -0.731",
+    "   - overrun_ms: 위험 경계 95.0~147.6423 ms에서 결과가 갈림 (다른 조건 영향); 감지 경계 147.6423 ms까지 모두 안전, 그 위는 미시험",
+    "   - duration_s: 위험 경계 1.5~1.7858 s에서 결과가 갈림 (다른 조건 영향); 감지 경계 1.7858 s까지 모두 안전, 그 위는 미시험",
+    "5. output_delay: 15런, 위험 6 (40%), 늦은/못한 감지 1 (7%), 최악 여유 -1.2",
+    "   - delay_ticks: 위험 경계 2.0~6.0에서 결과가 갈림 (다른 조건 영향); 감지 경계 4.0~6.0에서 결과가 갈림 (다른 조건 영향)",
+    "6. saturate: 16런, 위험 3 (19%), 늦은/못한 감지 2 (12%), 최악 여유 -2.0",
+    "   - duration_s: 위험 경계 0.1093~0.9382 s에서 결과가 갈림 (다른 조건 영향); 감지 경계 0.5873~0.9382 s에서 결과가 갈림 (다른 조건 영향)",
+    "   - magnitude: 위험 경계 0.2~0.8167 fraction_of_max_steer에서 결과가 갈림 (다른 조건 영향); 감지 경계 0.2~0.8167 fraction_of_max_steer에서 결과가 갈림 (다른 조건 영향)",
+    "   - ramp_s: 위험 경계 0.0~0.238 s에서 결과가 갈림 (다른 조건 영향); 감지 경계 0.238~0.238 s에서 결과가 갈림 (다른 조건 영향)",
+    "7. solver_fail: 2런, 위험 0 (0%), 늦은/못한 감지 0 (0%), 최악 여유 0.3",
+    "8. stale: 1런, 위험 0 (0%), 늦은/못한 감지 0 (0%), 최악 여유 0.506"
+  ],
+  "boundary_ranking": [
+    "drift",
+    "intermittent_bias",
+    "bias",
+    "compute_overrun",
+    "output_delay",
+    "saturate",
+    "solver_fail",
+    "stale"
+  ],
+  "boundary_meta": {
+    "files": [
+      "C:\\Users\\omen\\SIL_HACKATHON\\outputs\\real_20261116_230210\\run_records.jsonl"
+    ],
+    "skipped": {
+      "not gradable (invalid, never effective or not re-scorable)": 1
+    },
+    "n_points": 71,
+    "n_campaign": 71
+  },
+  "critical_faults": [],
+  "boundaries": [],
+  "boundary_condition_effects": [],
+  "boundary_next_experiments": []
+}

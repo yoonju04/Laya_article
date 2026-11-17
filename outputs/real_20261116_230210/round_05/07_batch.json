@@ -1,0 +1,192 @@
+[
+  {
+    "scenario_id": "SC-b6b16a08ac",
+    "source": "counterfactual",
+    "selected_by": "counterfactual_check",
+    "gp_mean": {
+      "recovery_success": -19.89352163014782,
+      "switched_indicator": 0.9528088439046769,
+      "switched_indicator__latent": 5.148813644419915
+    },
+    "gp_std": {
+      "recovery_success": 0.6288984948888177,
+      "switched_indicator": 0.21204752033850796,
+      "switched_indicator__latent": 2.4922207257060327
+    }
+  },
+  {
+    "scenario_id": "SC-83cd51bb19",
+    "source": "counterfactual",
+    "selected_by": "counterfactual_check",
+    "gp_mean": {
+      "recovery_success": -3.3334038275357174,
+      "switched_indicator": 0.8639276925441663,
+      "switched_indicator__latent": 3.57084948737118
+    },
+    "gp_std": {
+      "recovery_success": 0.2101881387336024,
+      "switched_indicator": 0.34286533012172393,
+      "switched_indicator__latent": 2.727256083106592
+    }
+  },
+  {
+    "scenario_id": "SC-480efaf8f2",
+    "source": "nemotron_a",
+    "selected_by": "nemotron_a_share",
+    "gp_mean": {
+      "recovery_success": 2.683033999736234,
+      "switched_indicator": 0.5000000128770702,
+      "switched_indicator__latent": 2.1571137425636347e-07
+    },
+    "gp_std": {
+      "recovery_success": 3.083981697525462,
+      "switched_indicator": 0.49999999999999983,
+      "switched_indicator__latent": 4.472135954999573
+    }
+  },
+  {
+    "scenario_id": "SC-4f7c554c35",
+    "source": "nemotron_a",
+    "selected_by": "nemotron_a_share",
+    "gp_mean": {
+      "recovery_success": 3.8435887386537484,
+      "switched_indicator": 0.4700491115444194,
+      "switched_indicator__latent": -0.31642316412541005
+    },
+    "gp_std": {
+      "recovery_success": 2.98711383889273,
+      "switched_indicator": 0.4991021381247744,
+      "switched_indicator__latent": 3.8199730059036447
+    }
+  },
+  {
+    "scenario_id": "SC-6194c7115e",
+    "source": "nemotron_a",
+    "selected_by": "nemotron_a_share",
+    "gp_mean": {
+      "recovery_success": 1.390260726245897e-06,
+      "switched_indicator": 0.7265082022930756,
+      "switched_indicator__latent": 2.51503381664708
+    },
+    "gp_std": {
+      "recovery_success": 5.7499629846569045,
+      "switched_indicator": 0.4457510900648019,
+      "switched_indicator__latent": 3.779400838147862
+    }
+  },
+  {
+    "scenario_id": "SC-f0add2bfb4",
+    "source": "rare_seed",
+    "selected_by": "rare_type_seed:curve_entry",
+    "gp_mean": {
+      "recovery_success": 3.948910340601776,
+      "switched_indicator": 0.5000000100961148,
+      "switched_indicator__latent": 1.821550204506922e-07
+    },
+    "gp_std": {
+      "recovery_success": 3.0845524607481334,
+      "switched_indicator": 0.4999999999999999,
+      "switched_indicator__latent": 4.472135954999573
+    },
+    "rare_seed_source": "curve_entry",
+    "rare_seed_score": {
+      "gp_boundary": 8.76539,
+      "nearest_rare_distance": 1.4977
+    }
+  },
+  {
+    "scenario_id": "SC-cb6d28f054",
+    "source": "rare_seed",
+    "selected_by": "rare_type_seed:bias_sub_threshold",
+    "gp_mean": {
+      "recovery_success": 0.014134702453363079,
+      "switched_indicator": 0.48183531685099723,
+      "switched_indicator__latent": -0.20349823694435903
+    },
+    "gp_std": {
+      "recovery_success": 5.749933444317651,
+      "switched_indicator": 0.4996699353434188,
+      "switched_indicator__latent": 4.099589494885292
+    },
+    "rare_seed_source": "bias_sub_threshold",
+    "rare_seed_score": {
+      "gp_boundary": 7.8317,
+      "nearest_rare_distance": 2.1431
+    }
+  },
+  {
+    "scenario_id": "SC-bcc70b5cee",
+    "source": "nemotron_a",
+    "selected_by": "control_cap_for_SC-bdfd1cc3c5",
+    "gp_mean": {
+      "recovery_success": -2.170196822991406,
+      "switched_indicator": 0.7491885235064615,
+      "switched_indicator__latent": 2.1248373652442663
+    },
+    "gp_std": {
+      "recovery_success": 2.528833188406635,
+      "switched_indicator": 0.4334801953407672,
+      "switched_indicator__latent": 2.6328852149222244
+    }
+  },
+  {
+    "scenario_id": "SC-7f281b8372",
+    "source": "nemotron_a",
+    "selected_by": "control_cap_for_SC-2e438b23df",
+    "gp_mean": {
+      "recovery_success": 3.841048838068784e-07,
+      "switched_indicator": 0.7686121801127683,
+      "switched_indicator__latent": 2.995613101169596
+    },
+    "gp_std": {
+      "recovery_success": 5.749962984657143,
+      "switched_indicator": 0.42171968971707463,
+      "switched_indicator__latent": 3.6724704146226803
+    }
+  },
+  {
+    "scenario_id": "SC-af5151a3c5",
+    "source": "nemotron_a",
+    "selected_by": "control_cap_for_SC-0468160800",
+    "gp_mean": {
+      "recovery_success": 2.3635948287187123,
+      "switched_indicator": 0.7853207790410579,
+      "switched_indicator__latent": 3.2373166649140903
+    },
+    "gp_std": {
+      "recovery_success": 2.951328098871815,
+      "switched_indicator": 0.41059962621439855,
+      "switched_indicator__latent": 3.6902971228186
+    }
+  },
+  {
+    "scenario_id": "SC-beec8411a9",
+    "source": "space_filling",
+    "selected_by": "acquisition",
+    "gp_mean": {
+      "recovery_success": 2.5409886376932773,
+      "switched_indicator": 0.5000000116120533,
+      "switched_indicator__latent": 2.0044706820840084e-07
+    },
+    "gp_std": {
+      "recovery_success": 4.121217013610361,
+      "switched_indicator": 0.49999999999999983,
+      "switched_indicator__latent": 4.472135954999573
+    }
+  },
+  {
+    "scenario_id": "SC-8289c65fc6",
+    "source": "nemotron_a",
+    "selected_by": "control_cap_for_SC-b65a378e4c",
+    "gp_mean": {
+      "recovery_success": -1.5770290777552087,
+      "switched_indicator": 0.7866972891742989,
+      "switched_indicator__latent": 3.284798644416585
+    },
+    "gp_std": {
+      "recovery_success": 5.434937945045896,
+      "switched_indicator": 0.4096396762767352,
+      "switched_indicator__latent": 3.7291958054281737
+    }
+  }
+]

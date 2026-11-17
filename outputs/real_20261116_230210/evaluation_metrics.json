@@ -1,0 +1,633 @@
+{
+  "n_runs": 72,
+  "n_valid": 71,
+  "n_switched": 61,
+  "n_final_safe_recovery": 25,
+  "n_failures": 36,
+  "both_sides_observed": true,
+  "boundary_band_runs": 11,
+  "boundary_band": 0.2,
+  "boundary_target": "safety_margin",
+  "boundary_band_runs_lrr": 21,
+  "target_negative_runs": 36,
+  "failures_per_simulation": 0.5,
+  "simulations_to_first_failure": 2,
+  "unique_failure_conditions": 21,
+  "outcome_counts": {
+    "safe_recovery": 35,
+    "no_switch": 10,
+    "unsettled": 9,
+    "recovered_after_departure": 10,
+    "unrecovered": 3,
+    "truncated_window_failure": 4,
+    "simulation_invalid": 1
+  },
+  "trigger_counts": {
+    "steer_rate_exceeded": 26,
+    "tracking_divergence": 23,
+    "None": 11,
+    "deadline_miss": 9,
+    "solver_failure": 2,
+    "stale_sequence": 1
+  },
+  "sr_outcome_counts": {
+    "pass": 41,
+    "F1_no_or_late_switch": 21,
+    "F3_not_recovered": 9,
+    "invalid": 1
+  },
+  "explanations": 22,
+  "explanations_accepted": 17,
+  "explanation_acceptance_rate": 0.7727272727272727,
+  "hallucination_rate": 0.2272727272727273,
+  "boundary_metrics": {
+    "band": 0.2,
+    "target": "safety_margin",
+    "boundary_band_runs": 14,
+    "boundary_band_runs_0.5": 43,
+    "n_target": 71,
+    "target_negative": 36,
+    "safety_margin_binding": {
+      "lane": 27,
+      "lat_jerk": 22,
+      "settle": 9,
+      "lat_acc": 13
+    },
+    "boundary_band_runs_lrr": 21,
+    "n_lrr": 61,
+    "per_fault_mode": {
+      "bias": {
+        "n": 9,
+        "outcomes": {
+          "safe_recovery": 6,
+          "no_switch": 1,
+          "unsettled": 1,
+          "recovered_after_departure": 1
+        },
+        "final_safe": 3,
+        "mixed": true
+      },
+      "drift": {
+        "n": 12,
+        "outcomes": {
+          "safe_recovery": 7,
+          "unsettled": 4,
+          "no_switch": 1
+        },
+        "final_safe": 0,
+        "mixed": false
+      },
+      "saturate": {
+        "n": 16,
+        "outcomes": {
+          "safe_recovery": 12,
+          "no_switch": 1,
+          "unsettled": 1,
+          "unrecovered": 2
+        },
+        "final_safe": 12,
+        "mixed": true
+      },
+      "output_delay": {
+        "n": 15,
+        "outcomes": {
+          "no_switch": 7,
+          "safe_recovery": 2,
+          "recovered_after_departure": 1,
+          "truncated_window_failure": 4,
+          "unrecovered": 1
+        },
+        "final_safe": 2,
+        "mixed": true
+      },
+      "intermittent_bias": {
+        "n": 7,
+        "outcomes": {
+          "safe_recovery": 1,
+          "unsettled": 3,
+          "recovered_after_departure": 3
+        },
+        "final_safe": 1,
+        "mixed": true
+      },
+      "compute_overrun": {
+        "n": 9,
+        "outcomes": {
+          "safe_recovery": 4,
+          "recovered_after_departure": 5
+        },
+        "final_safe": 4,
+        "mixed": true
+      },
+      "solver_fail": {
+        "n": 2,
+        "outcomes": {
+          "safe_recovery": 2
+        },
+        "final_safe": 2,
+        "mixed": false
+      },
+      "stale": {
+        "n": 1,
+        "outcomes": {
+          "safe_recovery": 1
+        },
+        "final_safe": 1,
+        "mixed": false
+      }
+    },
+    "modes_with_mixed_outcome": [
+      "bias",
+      "compute_overrun",
+      "intermittent_bias",
+      "output_delay",
+      "saturate"
+    ],
+    "gp_prediction_diversity": {
+      "recovery_success": {
+        "n": 60,
+        "distinct": 58,
+        "min": -19.987448,
+        "max": 3.914783,
+        "std": 5.082471209752599
+      },
+      "switched_indicator": {
+        "n": 60,
+        "distinct": 51,
+        "min": 0.39133,
+        "max": 0.954776,
+        "std": 0.1601552552419917
+      }
+    },
+    "selection_sources": {
+      "nemotron_a": 16,
+      "space_filling": 21,
+      "counterfactual": 8,
+      "rare_seed": 4,
+      "perturbation": 23
+    },
+    "nemotron_a_share": 0.2222222222222222
+  },
+  "gp_boundary_sign_accuracy": {
+    "n": 61,
+    "accuracy": 0.7049180327868853,
+    "truth": "leave-one-out on observed runs",
+    "truth_safe_fraction": 0.4098360655737705,
+    "majority_baseline": 0.5901639344262295,
+    "balanced_accuracy": 0.7011111111111111,
+    "predicted_safe_fraction": 0.4426229508196721,
+    "vs_final_safe": {
+      "n": 61,
+      "accuracy": 0.7049180327868853,
+      "truth_safe_fraction": 0.4098360655737705,
+      "majority_baseline": 0.5901639344262295,
+      "balanced_accuracy": 0.7011111111111111,
+      "predicted_safe_fraction": 0.4426229508196721
+    }
+  },
+  "a_schema_valid_items": 87,
+  "a_items_returned": 87,
+  "rejected_candidates": 78,
+  "nemotron_a": {
+    "proposals_in_pool": 16,
+    "executed": 16,
+    "share_of_executed_runs": 0.2222222222222222,
+    "share_after_cold_start": 0.21666666666666667,
+    "proposals_with_range_extreme": 1,
+    "proposals_extreme_unjustified": 1,
+    "mean_edge_distance": 0.20453869047619047,
+    "expected_side": {
+      "boundary": 16
+    },
+    "backend": "gpt",
+    "model": "gpt-4o"
+  },
+  "nemotron_b": {
+    "judge": "system_one",
+    "b_hallucination_rate": 0.24102079395085066,
+    "agreement_with_code": 0.5014177693761814,
+    "agreement_with_outcome": 0.5630252100840336,
+    "low_confidence_rate": 0.678193769648471,
+    "hallucination_definition": "code question answered outside the code's allowed set with confidence >= low_confidence (System One judges give no citations, so there is no citation check)",
+    "per_question": {
+      "J1": {
+        "asked": 422,
+        "checked": 383,
+        "matched": 338,
+        "hallucinated": 0,
+        "low_confidence": 395,
+        "answers": {
+          "deviation_accumulation": 308,
+          "no_dedicated_check": 50,
+          "immediate_check": 64
+        },
+        "label_source": "code",
+        "regression": {
+          "n_states": 422,
+          "n_labels": 326,
+          "classes": [
+            "deviation_accumulation",
+            "immediate_check",
+            "no_dedicated_check"
+          ],
+          "n_judges": 4,
+          "method": "logistic_l2",
+          "inputs": "compressed",
+          "cv_folds": 5,
+          "regression": {
+            "accuracy": 0.8343558282208589,
+            "brier": 0.3870428635624178,
+            "ece": 0.29512482102462934
+          },
+          "judge_mean": {
+            "accuracy": 0.30368098159509205,
+            "brier": 0.8294397989976339,
+            "ece": 0.09645775906469876
+          },
+          "single_judge_accuracy": {
+            "en_notes": 0.138,
+            "en_notes_rev": 0.322,
+            "ko": 0.313,
+            "focus_supervisor": 0.322
+          },
+          "agreement_allowed_set": 0.8825065274151436,
+          "agreement_allowed_set_note": "in-sample (fit includes these states); out-of-fold numbers above"
+        }
+      },
+      "J4": {
+        "asked": 422,
+        "checked": 383,
+        "matched": 317,
+        "hallucinated": 14,
+        "low_confidence": 166,
+        "answers": {
+          "corrupted_mpc": 224,
+          "stale_mpc": 40,
+          "lqr_early": 158
+        },
+        "label_source": "code",
+        "regression": {
+          "n_states": 422,
+          "n_labels": 326,
+          "classes": [
+            "corrupted_mpc",
+            "lqr_early",
+            "stale_mpc"
+          ],
+          "n_judges": 3,
+          "method": "logistic_l2",
+          "inputs": "compressed",
+          "cv_folds": 5,
+          "regression": {
+            "accuracy": 0.8128834355828221,
+            "brier": 0.3124867667271637,
+            "ece": 0.16903973755924992
+          },
+          "judge_mean": {
+            "accuracy": 0.3220858895705521,
+            "brier": 1.0109105951912192,
+            "ece": 0.36001128172264296
+          },
+          "single_judge_accuracy": {
+            "en_notes": 0.322,
+            "en_notes_rev": 0.23,
+            "focus_switch_rev": 0.248
+          },
+          "agreement_allowed_set": 0.8276762402088773,
+          "agreement_allowed_set_note": "in-sample (fit includes these states); out-of-fold numbers above"
+        }
+      },
+      "J7": {
+        "asked": 422,
+        "checked": 383,
+        "matched": 320,
+        "hallucinated": 37,
+        "low_confidence": 124,
+        "answers": {
+          "continuous_from_faulted": 347,
+          "continuous_from_clean": 75
+        },
+        "label_source": "code",
+        "regression": {
+          "n_states": 422,
+          "n_labels": 326,
+          "classes": [
+            "continuous_from_clean",
+            "continuous_from_faulted"
+          ],
+          "n_judges": 3,
+          "method": "logistic_l2",
+          "inputs": "compressed",
+          "cv_folds": 5,
+          "regression": {
+            "accuracy": 0.7730061349693251,
+            "brier": 0.2922792678196229,
+            "ece": 0.18527455158985076
+          },
+          "judge_mean": {
+            "accuracy": 0.15030674846625766,
+            "brier": 1.0098170035851846,
+            "ece": 0.6143662971867222
+          },
+          "single_judge_accuracy": {
+            "en_notes": 0.0,
+            "en_notes_rev": 0.15,
+            "focus_switch_rev": 0.15
+          },
+          "agreement_allowed_set": 0.835509138381201,
+          "agreement_allowed_set_note": "in-sample (fit includes these states); out-of-fold numbers above"
+        }
+      },
+      "J8": {
+        "asked": 422,
+        "checked": 422,
+        "matched": 0,
+        "hallucinated": 422,
+        "low_confidence": 0,
+        "answers": {
+          "also_reaches_lqr": 422
+        },
+        "label_source": "code",
+        "regression": {
+          "n_states": 422,
+          "n_labels": 422,
+          "classes": [
+            "mpc_output_only"
+          ],
+          "n_judges": 2,
+          "method": "report_only",
+          "inputs": "compressed",
+          "regression": {
+            "accuracy": 0.0,
+            "brier": 1.9008490807431468,
+            "ece": 0.960274090112857
+          },
+          "judge_mean": {
+            "accuracy": 0.0,
+            "brier": 1.9008490807431468,
+            "ece": 0.960274090112857
+          },
+          "single_judge_accuracy": {
+            "en_notes": 0.0,
+            "focus_fault": 0.0
+          },
+          "agreement_allowed_set": 0.0,
+          "agreement_allowed_set_note": "in-sample (fit includes these states); out-of-fold numbers above"
+        }
+      },
+      "J9": {
+        "asked": 422,
+        "checked": 422,
+        "matched": 0,
+        "hallucinated": 0,
+        "low_confidence": 422,
+        "answers": {
+          "returns_to_mpc": 422
+        },
+        "label_source": "code",
+        "regression": {
+          "n_states": 422,
+          "n_labels": 422,
+          "classes": [
+            "latched_no_return"
+          ],
+          "n_judges": 2,
+          "method": "report_only",
+          "inputs": "compressed",
+          "regression": {
+            "accuracy": 0.0,
+            "brier": 0.8416325078606015,
+            "ece": 0.47056736076528616
+          },
+          "judge_mean": {
+            "accuracy": 0.0,
+            "brier": 0.8416325078606015,
+            "ece": 0.47056736076528616
+          },
+          "single_judge_accuracy": {
+            "en_notes": 0.0,
+            "focus_switch_rev": 0.149
+          },
+          "agreement_allowed_set": 0.0,
+          "agreement_allowed_set_note": "in-sample (fit includes these states); out-of-fold numbers above"
+        }
+      },
+      "J2": {
+        "asked": 422,
+        "checked": 42,
+        "matched": 21,
+        "hallucinated": 0,
+        "low_confidence": 422,
+        "answers": {
+          "under_0_5s": 422
+        },
+        "label_source": "outcome",
+        "regression": {
+          "n_states": 422,
+          "n_labels": 42,
+          "classes": [
+            "0_5_to_2s",
+            "2_to_5s",
+            "over_5s_or_never",
+            "under_0_5s"
+          ],
+          "n_judges": 3,
+          "method": "ordinal_logistic",
+          "inputs": "compressed",
+          "cv_folds": 3,
+          "regression": {
+            "accuracy": 0.5,
+            "brier": 0.6566489422556421,
+            "ece": 0.028727263203438325
+          },
+          "judge_mean": {
+            "accuracy": 0.07142857142857142,
+            "brier": 0.7740624446131072,
+            "ece": 0.2477036150903457
+          },
+          "single_judge_accuracy": {
+            "en_notes": 0.238,
+            "en_notes_rev": 0.19,
+            "focus_supervisor": 0.19
+          },
+          "agreement_allowed_set": 0.5,
+          "agreement_allowed_set_note": "in-sample (fit includes these states); out-of-fold numbers above"
+        }
+      },
+      "J5": {
+        "asked": 422,
+        "checked": 42,
+        "matched": 27,
+        "hallucinated": 0,
+        "low_confidence": 422,
+        "answers": {
+          "high": 259,
+          "low": 163
+        },
+        "label_source": "outcome",
+        "regression": {
+          "n_states": 422,
+          "n_labels": 42,
+          "classes": [
+            "high",
+            "low",
+            "moderate",
+            "near_or_departed"
+          ],
+          "n_judges": 3,
+          "method": "ordinal_logistic",
+          "inputs": "compressed",
+          "cv_folds": 2,
+          "regression": {
+            "accuracy": 0.5476190476190477,
+            "brier": 0.659236589169196,
+            "ece": 0.17682285429562658
+          },
+          "judge_mean": {
+            "accuracy": 0.30952380952380953,
+            "brier": 0.8648217215356127,
+            "ece": 0.27971411763200626
+          },
+          "single_judge_accuracy": {
+            "en_notes": 0.238,
+            "en_notes_rev": 0.405,
+            "ko": 0.238
+          },
+          "agreement_allowed_set": 0.6428571428571429,
+          "agreement_allowed_set_note": "in-sample (fit includes these states); out-of-fold numbers above"
+        }
+      },
+      "J6": {
+        "asked": 422,
+        "checked": 35,
+        "matched": 19,
+        "hallucinated": 0,
+        "low_confidence": 422,
+        "answers": {
+          "rate_limited": 422
+        },
+        "label_source": "outcome",
+        "regression": {
+          "n_states": 422,
+          "n_labels": 35,
+          "classes": [
+            "rate_limited",
+            "within_limit"
+          ],
+          "n_judges": 2,
+          "method": "logistic_l2",
+          "inputs": "compressed",
+          "cv_folds": 5,
+          "regression": {
+            "accuracy": 0.5428571428571428,
+            "brier": 0.4941263016749612,
+            "ece": 0.026966089281582138
+          },
+          "judge_mean": {
+            "accuracy": 0.5428571428571428,
+            "brier": 0.48171414171428567,
+            "ece": 0.048337142857142815
+          },
+          "single_judge_accuracy": {
+            "en_notes": 0.571,
+            "focus_switch_rev": 0.543
+          },
+          "agreement_allowed_set": 0.5428571428571428,
+          "agreement_allowed_set_note": "in-sample (fit includes these states); out-of-fold numbers above"
+        }
+      },
+      "J3": {
+        "asked": 123,
+        "checked": 123,
+        "matched": 86,
+        "hallucinated": 37,
+        "low_confidence": 0,
+        "answers": {
+          "caught_by_rate_check": 123
+        },
+        "label_source": "code",
+        "regression": {
+          "n_states": 123,
+          "n_labels": 39,
+          "classes": [
+            "can_evade",
+            "caught_by_rate_check"
+          ],
+          "n_judges": 3,
+          "method": "logistic_l2",
+          "inputs": "compressed",
+          "cv_folds": 5,
+          "regression": {
+            "accuracy": 0.8717948717948718,
+            "brier": 0.22192516038282548,
+            "ece": 0.21297274741680483
+          },
+          "judge_mean": {
+            "accuracy": 0.23076923076923078,
+            "brier": 0.7480029058532911,
+            "ece": 0.05061430605230549
+          },
+          "single_judge_accuracy": {
+            "en_notes": 0.0,
+            "en_notes_rev": 0.769,
+            "focus_supervisor": 0.769
+          },
+          "agreement_allowed_set": 0.6991869918699187,
+          "agreement_allowed_set_note": "in-sample (fit includes these states); out-of-fold numbers above"
+        }
+      }
+    },
+    "n_checked": 2235,
+    "n_matched": 1128,
+    "n_hallucinated": 510,
+    "n_asked": 3499,
+    "n_low_confidence": 2373,
+    "n_outcome_checked": 119,
+    "backend": "laya in-process model=multilingual",
+    "judges_per_state": 25,
+    "requests": 422,
+    "input_tokens": 14076180,
+    "cost_usd": 0.0,
+    "gp_b_columns": 17,
+    "gp_b_dropped_constant_columns": [],
+    "gp_b_constant_over_runs": 0,
+    "gp_b_questions": [
+      "B_blind_spot",
+      "B_first_check_accumulated",
+      "B_first_check_immediate",
+      "J2",
+      "J3",
+      "J4",
+      "J5",
+      "J6",
+      "J7"
+    ],
+    "b_keys": 422
+  },
+  "llm_usage": {
+    "A": {
+      "calls": 6,
+      "prompt_tokens": 219079,
+      "completion_tokens": 13283,
+      "stub": false
+    },
+    "B_judge": {
+      "calls": 422,
+      "prompt_tokens": 14076180,
+      "completion_tokens": 0,
+      "stub": false
+    },
+    "C": {
+      "calls": 24,
+      "prompt_tokens": 295418,
+      "completion_tokens": 9421,
+      "stub": false
+    },
+    "A_refine": {
+      "calls": 5,
+      "prompt_tokens": 171309,
+      "completion_tokens": 944,
+      "stub": false
+    }
+  }
+}

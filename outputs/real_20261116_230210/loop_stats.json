@@ -1,0 +1,2010 @@
+{
+  "a_calls": [
+    {
+      "schema_errors": 0,
+      "parse_error": null,
+      "truncated": false,
+      "response_format": "json_object",
+      "model": "gpt-4o-2024-08-06",
+      "backend": "gpt",
+      "usage": {
+        "prompt_tokens": 16581,
+        "completion_tokens": 1073,
+        "total_tokens": 17654,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      },
+      "schema_error_examples": [],
+      "items_returned": 6,
+      "items_valid": 6,
+      "round": 0,
+      "requested": 6,
+      "boundary_regions_given": 0,
+      "range_extreme_unjustified": 1
+    },
+    {
+      "schema_errors": 0,
+      "parse_error": null,
+      "truncated": false,
+      "response_format": "json_object",
+      "model": "gpt-4o-2024-08-06",
+      "backend": "gpt",
+      "usage": {
+        "prompt_tokens": 31615,
+        "completion_tokens": 2367,
+        "total_tokens": 33982,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      },
+      "schema_error_examples": [],
+      "items_returned": 15,
+      "items_valid": 15,
+      "round": 1,
+      "requested": 15,
+      "boundary_regions_given": 6,
+      "range_extreme_unjustified": 2
+    },
+    {
+      "schema_errors": 0,
+      "parse_error": null,
+      "truncated": false,
+      "response_format": "json_object",
+      "model": "gpt-4o-2024-08-06",
+      "backend": "gpt",
+      "usage": {
+        "prompt_tokens": 25465,
+        "completion_tokens": 225,
+        "total_tokens": 25690,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      },
+      "schema_error_examples": [],
+      "items_returned": 1,
+      "items_valid": 1,
+      "round": 1,
+      "requested": 3,
+      "refine": true
+    },
+    {
+      "schema_errors": 0,
+      "parse_error": null,
+      "truncated": false,
+      "response_format": "json_object",
+      "model": "gpt-4o-2024-08-06",
+      "backend": "gpt",
+      "usage": {
+        "prompt_tokens": 36757,
+        "completion_tokens": 2568,
+        "total_tokens": 39325,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      },
+      "schema_error_examples": [],
+      "items_returned": 15,
+      "items_valid": 15,
+      "round": 2,
+      "requested": 15,
+      "boundary_regions_given": 6,
+      "range_extreme_unjustified": 1
+    },
+    {
+      "schema_errors": 0,
+      "parse_error": null,
+      "truncated": false,
+      "response_format": "json_object",
+      "model": "gpt-4o-2024-08-06",
+      "backend": "gpt",
+      "usage": {
+        "prompt_tokens": 30522,
+        "completion_tokens": 160,
+        "total_tokens": 30682,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      },
+      "schema_error_examples": [],
+      "items_returned": 1,
+      "items_valid": 1,
+      "round": 2,
+      "requested": 3,
+      "refine": true
+    },
+    {
+      "schema_errors": 1,
+      "parse_error": null,
+      "truncated": false,
+      "response_format": "json_object",
+      "model": "gpt-4o-2024-08-06",
+      "backend": "gpt",
+      "usage": {
+        "prompt_tokens": 41118,
+        "completion_tokens": 2520,
+        "total_tokens": 43638,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      },
+      "schema_error_examples": [
+        "$.candidates: more than 15 items"
+      ],
+      "items_returned": 16,
+      "items_valid": 16,
+      "round": 3,
+      "requested": 15,
+      "boundary_regions_given": 6,
+      "range_extreme_unjustified": 2
+    },
+    {
+      "schema_errors": 0,
+      "parse_error": null,
+      "truncated": false,
+      "response_format": "json_object",
+      "model": "gpt-4o-2024-08-06",
+      "backend": "gpt",
+      "usage": {
+        "prompt_tokens": 34984,
+        "completion_tokens": 180,
+        "total_tokens": 35164,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      },
+      "schema_error_examples": [],
+      "items_returned": 1,
+      "items_valid": 1,
+      "round": 3,
+      "requested": 3,
+      "refine": true
+    },
+    {
+      "schema_errors": 0,
+      "parse_error": null,
+      "truncated": false,
+      "response_format": "json_object",
+      "model": "gpt-4o-2024-08-06",
+      "backend": "gpt",
+      "usage": {
+        "prompt_tokens": 46605,
+        "completion_tokens": 2448,
+        "total_tokens": 49053,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      },
+      "schema_error_examples": [],
+      "items_returned": 15,
+      "items_valid": 15,
+      "round": 4,
+      "requested": 15,
+      "boundary_regions_given": 6,
+      "range_extreme_unjustified": 1
+    },
+    {
+      "schema_errors": 0,
+      "parse_error": null,
+      "truncated": false,
+      "response_format": "json_object",
+      "model": "gpt-4o-2024-08-06",
+      "backend": "gpt",
+      "usage": {
+        "prompt_tokens": 39892,
+        "completion_tokens": 206,
+        "total_tokens": 40098,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      },
+      "schema_error_examples": [],
+      "items_returned": 1,
+      "items_valid": 1,
+      "round": 4,
+      "requested": 3,
+      "refine": true
+    },
+    {
+      "schema_errors": 0,
+      "parse_error": null,
+      "truncated": false,
+      "response_format": "json_object",
+      "model": "gpt-4o-2024-08-06",
+      "backend": "gpt",
+      "usage": {
+        "prompt_tokens": 46403,
+        "completion_tokens": 2307,
+        "total_tokens": 48710,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      },
+      "schema_error_examples": [],
+      "items_returned": 15,
+      "items_valid": 15,
+      "round": 5,
+      "requested": 15,
+      "boundary_regions_given": 6,
+      "range_extreme_unjustified": 0
+    },
+    {
+      "schema_errors": 0,
+      "parse_error": null,
+      "truncated": false,
+      "response_format": "json_object",
+      "model": "gpt-4o-2024-08-06",
+      "backend": "gpt",
+      "usage": {
+        "prompt_tokens": 40446,
+        "completion_tokens": 173,
+        "total_tokens": 40619,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      },
+      "schema_error_examples": [],
+      "items_returned": 1,
+      "items_valid": 1,
+      "round": 5,
+      "requested": 3,
+      "refine": true
+    }
+  ],
+  "rejected": [
+    {
+      "scenario_id": "SC-3c1beb6daf",
+      "source": "nemotron_a",
+      "tags": [
+        "G-02_reject"
+      ],
+      "problems": [
+        "max_speed_kmh 40.0 on sil:7 >= route_max_speed_kmh 40 (fault-free baseline fails at that speed)"
+      ]
+    },
+    {
+      "scenario_id": "SC-3d54f4baf0",
+      "source": "nemotron_a",
+      "tags": [
+        "G-02_reject"
+      ],
+      "problems": [
+        "max_speed_kmh 45.0 on sil:9 >= route_max_speed_kmh 45 (fault-free baseline fails at that speed)"
+      ]
+    },
+    {
+      "scenario_id": "SC-d6afd9b95b",
+      "source": "nemotron_a",
+      "tags": [
+        "G-02_reject"
+      ],
+      "problems": [
+        "onset_event curve_apex excluded on bench2drive:28048 at 40.0 km/h (route_onset_exclusions: < 6 s left after the event, V-03)"
+      ]
+    },
+    {
+      "scenario_id": "SC-e7d0a3a12a",
+      "source": "nemotron_a",
+      "tags": [
+        "G-02_reject"
+      ],
+      "problems": [
+        "max_speed_kmh 40.0 on sil:7 >= route_max_speed_kmh 40 (fault-free baseline fails at that speed)"
+      ]
+    },
+    {
+      "scenario_id": "SC-3c5c5df680",
+      "tags": [
+        "G-01_reject"
+      ],
+      "problems": [
+        "route has no vehicle_hazard (baseline event detection)"
+      ]
+    },
+    {
+      "scenario_id": "SC-6f101b759d",
+      "tags": [
+        "G-04_reject"
+      ],
+      "problems": [
+        "G-04 baseline footprint leaves the lane in the evaluation window"
+      ]
+    },
+    {
+      "scenario_id": "SC-2a8b651441",
+      "tags": [
+        "G-01_reject"
+      ],
+      "problems": [
+        "route has no vehicle_hazard (baseline event detection)"
+      ]
+    },
+    {
+      "scenario_id": "SC-52d331edcf",
+      "tags": [
+        "G-05_onset_outside_window"
+      ],
+      "problems": [
+        "onset 37.98 s outside the vehicle_hazard window [36.65, 37.85] s (event 37.15 s, offset +0.82 s)"
+      ]
+    },
+    {
+      "scenario_id": "SC-69216c335b",
+      "tags": [
+        "G-01_reject"
+      ],
+      "problems": [
+        "route has no vehicle_hazard (baseline event detection)"
+      ]
+    },
+    {
+      "scenario_id": "SC-2d70594c6b",
+      "tags": [
+        "G-01_reject"
+      ],
+      "problems": [
+        "route has no vehicle_hazard (baseline event detection)"
+      ]
+    },
+    {
+      "scenario_id": "SC-d9211a4585",
+      "tags": [
+        "G-01_reject"
+      ],
+      "problems": [
+        "route has no vehicle_hazard (baseline event detection)"
+      ]
+    },
+    {
+      "scenario_id": "SC-8390f72f4f",
+      "tags": [
+        "G-01_reject"
+      ],
+      "problems": [
+        "route has no vehicle_hazard (baseline event detection)"
+      ]
+    },
+    {
+      "scenario_id": "SC-cedfb0abf4",
+      "tags": [
+        "G-04_reject"
+      ],
+      "problems": [
+        "G-04 baseline switches MPC -> LQR at 21.50 s without a fault (before the evaluation window ends)"
+      ]
+    },
+    {
+      "scenario_id": "SC-586cb914a1",
+      "tags": [
+        "G-01_reject"
+      ],
+      "problems": [
+        "route has no vehicle_hazard (baseline event detection)"
+      ]
+    },
+    {
+      "scenario_id": "SC-55b9e9e6ed",
+      "tags": [
+        "G-01_reject"
+      ],
+      "problems": [
+        "route has no vehicle_hazard (baseline event detection)"
+      ]
+    },
+    {
+      "scenario_id": "SC-acc3e8d6dd",
+      "tags": [
+        "G-01_reject"
+      ],
+      "problems": [
+        "route has no vehicle_hazard (baseline event detection)"
+      ]
+    },
+    {
+      "scenario_id": "SC-d340f0b7c8",
+      "source": "rare_seed",
+      "tags": [
+        "G-02_reject"
+      ],
+      "problems": [
+        "max_speed_kmh 40.0 on sil:6 >= route_max_speed_kmh 40 (fault-free baseline fails at that speed)"
+      ]
+    },
+    {
+      "scenario_id": "SC-01fd6c1685",
+      "source": "B",
+      "tags": [
+        "G-01_reject"
+      ],
+      "problems": []
+    },
+    {
+      "scenario_id": "SC-ae40d826b0",
+      "tags": [
+        "G-04_reject"
+      ],
+      "problems": [
+        "G-04 baseline footprint leaves the lane in the evaluation window"
+      ]
+    },
+    {
+      "scenario_id": "SC-9595f16bcd",
+      "tags": [
+        "G-04_reject"
+      ],
+      "problems": [
+        "G-04 baseline switches MPC -> LQR at 25.30 s without a fault (before the evaluation window ends)"
+      ]
+    },
+    {
+      "scenario_id": "SC-7f76a1b74c",
+      "tags": [
+        "G-01_reject"
+      ],
+      "problems": [
+        "route has no vehicle_hazard (baseline event detection)"
+      ]
+    },
+    {
+      "scenario_id": "SC-fbbb5c924c",
+      "source": "nemotron_a",
+      "tags": [
+        "G-02_reject"
+      ],
+      "problems": [
+        "max_speed_kmh 40.0 on sil:5 >= route_max_speed_kmh 40 (fault-free baseline fails at that speed)"
+      ]
+    },
+    {
+      "scenario_id": "SC-eca091c1d5",
+      "source": "nemotron_a",
+      "tags": [
+        "G-02_reject"
+      ],
+      "problems": [
+        "max_speed_kmh 40.0 on sil:7 >= route_max_speed_kmh 40 (fault-free baseline fails at that speed)"
+      ]
+    },
+    {
+      "scenario_id": "SC-01fd6c1685",
+      "source": "B",
+      "tags": [
+        "G-01_reject"
+      ],
+      "problems": []
+    },
+    {
+      "scenario_id": "SC-0699d9dda2",
+      "tags": [
+        "G-04_reject"
+      ],
+      "problems": [
+        "baseline failed"
+      ]
+    },
+    {
+      "scenario_id": "SC-b5cdf6a201",
+      "tags": [
+        "G-01_reject"
+      ],
+      "problems": [
+        "route has no vehicle_hazard (baseline event detection)"
+      ]
+    },
+    {
+      "scenario_id": "SC-9d4d4e58fa",
+      "tags": [
+        "G-04_reject"
+      ],
+      "problems": [
+        "G-04 baseline switches MPC -> LQR at 25.05 s without a fault (before the evaluation window ends)"
+      ]
+    },
+    {
+      "scenario_id": "SC-b93578dd44",
+      "tags": [
+        "G-04_reject"
+      ],
+      "problems": [
+        "G-04 baseline footprint leaves the lane in the evaluation window"
+      ]
+    },
+    {
+      "scenario_id": "SC-5379cb152f",
+      "tags": [
+        "G-04_reject"
+      ],
+      "problems": [
+        "G-04 baseline footprint leaves the lane in the evaluation window"
+      ]
+    },
+    {
+      "scenario_id": "SC-8cd8473c11",
+      "tags": [
+        "G-04_reject"
+      ],
+      "problems": [
+        "G-04 baseline footprint leaves the lane in the evaluation window"
+      ]
+    },
+    {
+      "scenario_id": "SC-7763390f1a",
+      "tags": [
+        "G-04_reject"
+      ],
+      "problems": [
+        "G-04 baseline switches MPC -> LQR at 26.15 s without a fault (before the evaluation window ends)"
+      ]
+    },
+    {
+      "scenario_id": "SC-461d3ba76f",
+      "tags": [
+        "G-04_reject"
+      ],
+      "problems": [
+        "G-04 baseline switches MPC -> LQR at 24.70 s without a fault (before the evaluation window ends)"
+      ]
+    },
+    {
+      "scenario_id": "SC-001f3354fd",
+      "tags": [
+        "G-04_reject"
+      ],
+      "problems": [
+        "G-04 baseline footprint leaves the lane in the evaluation window"
+      ]
+    },
+    {
+      "scenario_id": "SC-2a3e29327a",
+      "tags": [
+        "G-04_reject"
+      ],
+      "problems": [
+        "G-04 baseline switches MPC -> LQR at 25.75 s without a fault (before the evaluation window ends)"
+      ]
+    },
+    {
+      "scenario_id": "SC-d14d3bcc62",
+      "tags": [
+        "G-04_reject"
+      ],
+      "problems": [
+        "G-04 baseline switches MPC -> LQR at 27.60 s without a fault (before the evaluation window ends)"
+      ]
+    },
+    {
+      "scenario_id": "SC-3ba3867649",
+      "tags": [
+        "G-04_reject"
+      ],
+      "problems": [
+        "G-04 baseline switches MPC -> LQR at 26.20 s without a fault (before the evaluation window ends)"
+      ]
+    },
+    {
+      "scenario_id": "SC-bdbf2dfe78",
+      "tags": [
+        "G-04_reject"
+      ],
+      "problems": [
+        "G-04 baseline switches MPC -> LQR at 27.55 s without a fault (before the evaluation window ends)"
+      ]
+    },
+    {
+      "scenario_id": "SC-5a9ed81b8c",
+      "tags": [
+        "G-05_onset_outside_window"
+      ],
+      "problems": [
+        "onset 100.94 s outside the peak_lateral window [97.35, 100.90] s (event 100.05 s, offset +0.89 s)"
+      ]
+    },
+    {
+      "scenario_id": "SC-8f90afa88f",
+      "tags": [
+        "G-05_onset_outside_window"
+      ],
+      "problems": [
+        "onset 21.75 s outside the vehicle_hazard window [20.40, 21.60] s (event 20.90 s, offset +0.85 s)"
+      ]
+    },
+    {
+      "scenario_id": "SC-079105766a",
+      "tags": [
+        "G-01_reject"
+      ],
+      "problems": [
+        "route has no vehicle_hazard (baseline event detection)"
+      ]
+    },
+    {
+      "scenario_id": "SC-de755e1fc3",
+      "tags": [
+        "G-01_reject"
+      ],
+      "problems": [
+        "route has no vehicle_hazard (baseline event detection)"
+      ]
+    },
+    {
+      "scenario_id": "SC-4ccc1fecd4",
+      "tags": [
+        "G-01_reject"
+      ],
+      "problems": [
+        "route has no vehicle_hazard (baseline event detection)"
+      ]
+    },
+    {
+      "scenario_id": "SC-4e7ec15ddd",
+      "tags": [
+        "G-04_reject"
+      ],
+      "problems": [
+        "G-04 baseline switches MPC -> LQR at 26.40 s without a fault (before the evaluation window ends)"
+      ]
+    },
+    {
+      "scenario_id": "SC-15336f72b8",
+      "tags": [
+        "G-04_reject"
+      ],
+      "problems": [
+        "G-04 baseline switches MPC -> LQR at 26.40 s without a fault (before the evaluation window ends)"
+      ]
+    },
+    {
+      "scenario_id": "SC-b6317b7495",
+      "tags": [
+        "G-04_reject"
+      ],
+      "problems": [
+        "G-04 baseline switches MPC -> LQR at 25.05 s without a fault (before the evaluation window ends)"
+      ]
+    },
+    {
+      "scenario_id": "SC-3ce9776e43",
+      "tags": [
+        "G-04_reject"
+      ],
+      "problems": [
+        "G-04 baseline switches MPC -> LQR at 26.40 s without a fault (before the evaluation window ends)"
+      ]
+    },
+    {
+      "scenario_id": "SC-171cf73b9a",
+      "tags": [
+        "G-04_reject"
+      ],
+      "problems": [
+        "G-04 baseline switches MPC -> LQR at 26.40 s without a fault (before the evaluation window ends)"
+      ]
+    },
+    {
+      "scenario_id": "SC-8089d83acf",
+      "tags": [
+        "G-04_reject"
+      ],
+      "problems": [
+        "G-04 baseline switches MPC -> LQR at 32.25 s without a fault (before the evaluation window ends)"
+      ]
+    },
+    {
+      "scenario_id": "SC-a70f8aff51",
+      "source": "nemotron_a",
+      "tags": [
+        "G-02_reject"
+      ],
+      "problems": [
+        "max_speed_kmh 40.0 on sil:6 >= route_max_speed_kmh 40 (fault-free baseline fails at that speed)"
+      ]
+    },
+    {
+      "scenario_id": "SC-8fc4bc6343",
+      "source": "nemotron_a",
+      "tags": [
+        "G-02_reject"
+      ],
+      "problems": [
+        "max_speed_kmh 45.0 on sil:9 >= route_max_speed_kmh 45 (fault-free baseline fails at that speed)"
+      ]
+    },
+    {
+      "scenario_id": "SC-18515e1339",
+      "source": "rare_seed",
+      "tags": [
+        "stress_test",
+        "G-05_onset_outside_window"
+      ],
+      "problems": [
+        "onset 24.70 s outside the junction_entry window [24.85, 26.65] s (event 25.35 s, offset -0.65 s)"
+      ]
+    },
+    {
+      "scenario_id": "SC-01fd6c1685",
+      "source": "B",
+      "tags": [
+        "G-01_reject"
+      ],
+      "problems": []
+    },
+    {
+      "scenario_id": "SC-4d71abd587",
+      "tags": [
+        "G-04_reject"
+      ],
+      "problems": [
+        "G-04 baseline switches MPC -> LQR at 27.10 s without a fault (before the evaluation window ends)"
+      ]
+    },
+    {
+      "scenario_id": "SC-febb2a7bb2",
+      "tags": [
+        "G-01_reject"
+      ],
+      "problems": [
+        "route has no vehicle_hazard (baseline event detection)"
+      ]
+    },
+    {
+      "scenario_id": "SC-9f67393749",
+      "tags": [
+        "G-04_reject"
+      ],
+      "problems": [
+        "G-04 baseline switches MPC -> LQR at 26.95 s without a fault (before the evaluation window ends)"
+      ]
+    },
+    {
+      "scenario_id": "SC-a64294c4e1",
+      "tags": [
+        "G-05_onset_outside_window"
+      ],
+      "problems": [
+        "onset 31.31 s outside the junction_entry window [31.40, 33.65] s (event 31.90 s, offset -0.59 s)"
+      ]
+    },
+    {
+      "scenario_id": "SC-2665603357",
+      "tags": [
+        "G-04_reject"
+      ],
+      "problems": [
+        "G-04 baseline switches MPC -> LQR at 27.10 s without a fault (before the evaluation window ends)"
+      ]
+    },
+    {
+      "scenario_id": "SC-fd1cb6561d",
+      "tags": [
+        "G-04_reject"
+      ],
+      "problems": [
+        "G-04 baseline switches MPC -> LQR at 27.25 s without a fault (before the evaluation window ends)"
+      ]
+    },
+    {
+      "scenario_id": "SC-c19cde1626",
+      "tags": [
+        "G-04_reject"
+      ],
+      "problems": [
+        "G-04 baseline switches MPC -> LQR at 25.75 s without a fault (before the evaluation window ends)"
+      ]
+    },
+    {
+      "scenario_id": "SC-49c1d82726",
+      "source": "nemotron_a",
+      "tags": [
+        "G-02_reject"
+      ],
+      "problems": [
+        "onset_event curve_apex excluded on bench2drive:28048 at 35.0 km/h (route_onset_exclusions: < 6 s left after the event, V-03)"
+      ]
+    },
+    {
+      "scenario_id": "SC-af288823b5",
+      "source": "nemotron_a",
+      "tags": [
+        "G-02_reject"
+      ],
+      "problems": [
+        "max_speed_kmh 40.0 on sil:6 >= route_max_speed_kmh 40 (fault-free baseline fails at that speed)"
+      ]
+    },
+    {
+      "scenario_id": "SC-01fd6c1685",
+      "source": "B",
+      "tags": [
+        "G-01_reject"
+      ],
+      "problems": []
+    },
+    {
+      "scenario_id": "SC-480efaf8f2",
+      "tags": [
+        "G-04_reject"
+      ],
+      "problems": [
+        "G-04 baseline switches MPC -> LQR at 24.20 s without a fault (before the evaluation window ends)"
+      ]
+    },
+    {
+      "scenario_id": "SC-f0add2bfb4",
+      "tags": [
+        "G-04_reject"
+      ],
+      "problems": [
+        "G-04 baseline footprint leaves the lane in the evaluation window"
+      ]
+    },
+    {
+      "scenario_id": "SC-cb6d28f054",
+      "tags": [
+        "G-01_reject"
+      ],
+      "problems": [
+        "route has no lead_close (baseline event detection)"
+      ]
+    },
+    {
+      "scenario_id": "SC-bcc70b5cee",
+      "tags": [
+        "G-04_reject"
+      ],
+      "problems": [
+        "G-04 baseline switches MPC -> LQR at 25.05 s without a fault (before the evaluation window ends)"
+      ]
+    },
+    {
+      "scenario_id": "SC-bdfd1cc3c5",
+      "tags": [
+        "G-04_reject"
+      ],
+      "problems": [
+        "G-04 baseline switches MPC -> LQR at 24.70 s without a fault (before the evaluation window ends)"
+      ]
+    },
+    {
+      "scenario_id": "SC-172bf6c8ea",
+      "tags": [
+        "G-04_reject"
+      ],
+      "problems": [
+        "G-04 baseline footprint leaves the lane in the evaluation window"
+      ]
+    },
+    {
+      "scenario_id": "SC-2e438b23df",
+      "tags": [
+        "G-04_reject"
+      ],
+      "problems": [
+        "G-04 baseline footprint leaves the lane in the evaluation window"
+      ]
+    },
+    {
+      "scenario_id": "SC-0468160800",
+      "tags": [
+        "G-04_reject"
+      ],
+      "problems": [
+        "G-04 baseline footprint leaves the lane in the evaluation window"
+      ]
+    },
+    {
+      "scenario_id": "SC-557291f7fa",
+      "tags": [
+        "G-04_reject"
+      ],
+      "problems": [
+        "G-04 baseline footprint leaves the lane in the evaluation window"
+      ]
+    },
+    {
+      "scenario_id": "SC-5ab74addca",
+      "tags": [
+        "G-04_reject"
+      ],
+      "problems": [
+        "G-04 baseline switches MPC -> LQR at 24.20 s without a fault (before the evaluation window ends)"
+      ]
+    },
+    {
+      "scenario_id": "SC-fee0f249eb",
+      "tags": [
+        "G-04_reject"
+      ],
+      "problems": [
+        "G-04 baseline switches MPC -> LQR at 24.20 s without a fault (before the evaluation window ends)"
+      ]
+    },
+    {
+      "scenario_id": "SC-54bcf277e2",
+      "tags": [
+        "G-04_reject"
+      ],
+      "problems": [
+        "G-04 baseline footprint leaves the lane in the evaluation window"
+      ]
+    },
+    {
+      "scenario_id": "SC-ad6ae5ebe6",
+      "tags": [
+        "G-04_reject"
+      ],
+      "problems": [
+        "G-04 baseline footprint leaves the lane in the evaluation window"
+      ]
+    },
+    {
+      "scenario_id": "SC-260112231a",
+      "tags": [
+        "G-04_reject"
+      ],
+      "problems": [
+        "G-04 baseline footprint leaves the lane in the evaluation window"
+      ]
+    },
+    {
+      "scenario_id": "SC-e5e7478fe0",
+      "tags": [
+        "G-04_reject"
+      ],
+      "problems": [
+        "G-04 baseline switches MPC -> LQR at 24.20 s without a fault (before the evaluation window ends)"
+      ]
+    },
+    {
+      "scenario_id": "SC-a71ff63e7b",
+      "tags": [
+        "G-04_reject"
+      ],
+      "problems": [
+        "G-04 baseline footprint leaves the lane in the evaluation window"
+      ]
+    }
+  ],
+  "llm_errors": [],
+  "proposer": {
+    "backend": "gpt",
+    "model": "gpt-4o"
+  },
+  "vision_backend": "gpt",
+  "nemotron_b": {
+    "judge": "system_one",
+    "b_hallucination_rate": 0.24102079395085066,
+    "agreement_with_code": 0.5014177693761814,
+    "agreement_with_outcome": 0.5630252100840336,
+    "low_confidence_rate": 0.678193769648471,
+    "hallucination_definition": "code question answered outside the code's allowed set with confidence >= low_confidence (System One judges give no citations, so there is no citation check)",
+    "per_question": {
+      "J1": {
+        "asked": 422,
+        "checked": 383,
+        "matched": 338,
+        "hallucinated": 0,
+        "low_confidence": 395,
+        "answers": {
+          "deviation_accumulation": 308,
+          "no_dedicated_check": 50,
+          "immediate_check": 64
+        },
+        "label_source": "code",
+        "regression": {
+          "n_states": 422,
+          "n_labels": 326,
+          "classes": [
+            "deviation_accumulation",
+            "immediate_check",
+            "no_dedicated_check"
+          ],
+          "n_judges": 4,
+          "method": "logistic_l2",
+          "inputs": "compressed",
+          "cv_folds": 5,
+          "regression": {
+            "accuracy": 0.8343558282208589,
+            "brier": 0.3870428635624178,
+            "ece": 0.29512482102462934
+          },
+          "judge_mean": {
+            "accuracy": 0.30368098159509205,
+            "brier": 0.8294397989976339,
+            "ece": 0.09645775906469876
+          },
+          "single_judge_accuracy": {
+            "en_notes": 0.138,
+            "en_notes_rev": 0.322,
+            "ko": 0.313,
+            "focus_supervisor": 0.322
+          },
+          "agreement_allowed_set": 0.8825065274151436,
+          "agreement_allowed_set_note": "in-sample (fit includes these states); out-of-fold numbers above"
+        }
+      },
+      "J4": {
+        "asked": 422,
+        "checked": 383,
+        "matched": 317,
+        "hallucinated": 14,
+        "low_confidence": 166,
+        "answers": {
+          "corrupted_mpc": 224,
+          "stale_mpc": 40,
+          "lqr_early": 158
+        },
+        "label_source": "code",
+        "regression": {
+          "n_states": 422,
+          "n_labels": 326,
+          "classes": [
+            "corrupted_mpc",
+            "lqr_early",
+            "stale_mpc"
+          ],
+          "n_judges": 3,
+          "method": "logistic_l2",
+          "inputs": "compressed",
+          "cv_folds": 5,
+          "regression": {
+            "accuracy": 0.8128834355828221,
+            "brier": 0.3124867667271637,
+            "ece": 0.16903973755924992
+          },
+          "judge_mean": {
+            "accuracy": 0.3220858895705521,
+            "brier": 1.0109105951912192,
+            "ece": 0.36001128172264296
+          },
+          "single_judge_accuracy": {
+            "en_notes": 0.322,
+            "en_notes_rev": 0.23,
+            "focus_switch_rev": 0.248
+          },
+          "agreement_allowed_set": 0.8276762402088773,
+          "agreement_allowed_set_note": "in-sample (fit includes these states); out-of-fold numbers above"
+        }
+      },
+      "J7": {
+        "asked": 422,
+        "checked": 383,
+        "matched": 320,
+        "hallucinated": 37,
+        "low_confidence": 124,
+        "answers": {
+          "continuous_from_faulted": 347,
+          "continuous_from_clean": 75
+        },
+        "label_source": "code",
+        "regression": {
+          "n_states": 422,
+          "n_labels": 326,
+          "classes": [
+            "continuous_from_clean",
+            "continuous_from_faulted"
+          ],
+          "n_judges": 3,
+          "method": "logistic_l2",
+          "inputs": "compressed",
+          "cv_folds": 5,
+          "regression": {
+            "accuracy": 0.7730061349693251,
+            "brier": 0.2922792678196229,
+            "ece": 0.18527455158985076
+          },
+          "judge_mean": {
+            "accuracy": 0.15030674846625766,
+            "brier": 1.0098170035851846,
+            "ece": 0.6143662971867222
+          },
+          "single_judge_accuracy": {
+            "en_notes": 0.0,
+            "en_notes_rev": 0.15,
+            "focus_switch_rev": 0.15
+          },
+          "agreement_allowed_set": 0.835509138381201,
+          "agreement_allowed_set_note": "in-sample (fit includes these states); out-of-fold numbers above"
+        }
+      },
+      "J8": {
+        "asked": 422,
+        "checked": 422,
+        "matched": 0,
+        "hallucinated": 422,
+        "low_confidence": 0,
+        "answers": {
+          "also_reaches_lqr": 422
+        },
+        "label_source": "code",
+        "regression": {
+          "n_states": 422,
+          "n_labels": 422,
+          "classes": [
+            "mpc_output_only"
+          ],
+          "n_judges": 2,
+          "method": "report_only",
+          "inputs": "compressed",
+          "regression": {
+            "accuracy": 0.0,
+            "brier": 1.9008490807431468,
+            "ece": 0.960274090112857
+          },
+          "judge_mean": {
+            "accuracy": 0.0,
+            "brier": 1.9008490807431468,
+            "ece": 0.960274090112857
+          },
+          "single_judge_accuracy": {
+            "en_notes": 0.0,
+            "focus_fault": 0.0
+          },
+          "agreement_allowed_set": 0.0,
+          "agreement_allowed_set_note": "in-sample (fit includes these states); out-of-fold numbers above"
+        }
+      },
+      "J9": {
+        "asked": 422,
+        "checked": 422,
+        "matched": 0,
+        "hallucinated": 0,
+        "low_confidence": 422,
+        "answers": {
+          "returns_to_mpc": 422
+        },
+        "label_source": "code",
+        "regression": {
+          "n_states": 422,
+          "n_labels": 422,
+          "classes": [
+            "latched_no_return"
+          ],
+          "n_judges": 2,
+          "method": "report_only",
+          "inputs": "compressed",
+          "regression": {
+            "accuracy": 0.0,
+            "brier": 0.8416325078606015,
+            "ece": 0.47056736076528616
+          },
+          "judge_mean": {
+            "accuracy": 0.0,
+            "brier": 0.8416325078606015,
+            "ece": 0.47056736076528616
+          },
+          "single_judge_accuracy": {
+            "en_notes": 0.0,
+            "focus_switch_rev": 0.149
+          },
+          "agreement_allowed_set": 0.0,
+          "agreement_allowed_set_note": "in-sample (fit includes these states); out-of-fold numbers above"
+        }
+      },
+      "J2": {
+        "asked": 422,
+        "checked": 42,
+        "matched": 21,
+        "hallucinated": 0,
+        "low_confidence": 422,
+        "answers": {
+          "under_0_5s": 422
+        },
+        "label_source": "outcome",
+        "regression": {
+          "n_states": 422,
+          "n_labels": 42,
+          "classes": [
+            "0_5_to_2s",
+            "2_to_5s",
+            "over_5s_or_never",
+            "under_0_5s"
+          ],
+          "n_judges": 3,
+          "method": "ordinal_logistic",
+          "inputs": "compressed",
+          "cv_folds": 3,
+          "regression": {
+            "accuracy": 0.5,
+            "brier": 0.6566489422556421,
+            "ece": 0.028727263203438325
+          },
+          "judge_mean": {
+            "accuracy": 0.07142857142857142,
+            "brier": 0.7740624446131072,
+            "ece": 0.2477036150903457
+          },
+          "single_judge_accuracy": {
+            "en_notes": 0.238,
+            "en_notes_rev": 0.19,
+            "focus_supervisor": 0.19
+          },
+          "agreement_allowed_set": 0.5,
+          "agreement_allowed_set_note": "in-sample (fit includes these states); out-of-fold numbers above"
+        }
+      },
+      "J5": {
+        "asked": 422,
+        "checked": 42,
+        "matched": 27,
+        "hallucinated": 0,
+        "low_confidence": 422,
+        "answers": {
+          "high": 259,
+          "low": 163
+        },
+        "label_source": "outcome",
+        "regression": {
+          "n_states": 422,
+          "n_labels": 42,
+          "classes": [
+            "high",
+            "low",
+            "moderate",
+            "near_or_departed"
+          ],
+          "n_judges": 3,
+          "method": "ordinal_logistic",
+          "inputs": "compressed",
+          "cv_folds": 2,
+          "regression": {
+            "accuracy": 0.5476190476190477,
+            "brier": 0.659236589169196,
+            "ece": 0.17682285429562658
+          },
+          "judge_mean": {
+            "accuracy": 0.30952380952380953,
+            "brier": 0.8648217215356127,
+            "ece": 0.27971411763200626
+          },
+          "single_judge_accuracy": {
+            "en_notes": 0.238,
+            "en_notes_rev": 0.405,
+            "ko": 0.238
+          },
+          "agreement_allowed_set": 0.6428571428571429,
+          "agreement_allowed_set_note": "in-sample (fit includes these states); out-of-fold numbers above"
+        }
+      },
+      "J6": {
+        "asked": 422,
+        "checked": 35,
+        "matched": 19,
+        "hallucinated": 0,
+        "low_confidence": 422,
+        "answers": {
+          "rate_limited": 422
+        },
+        "label_source": "outcome",
+        "regression": {
+          "n_states": 422,
+          "n_labels": 35,
+          "classes": [
+            "rate_limited",
+            "within_limit"
+          ],
+          "n_judges": 2,
+          "method": "logistic_l2",
+          "inputs": "compressed",
+          "cv_folds": 5,
+          "regression": {
+            "accuracy": 0.5428571428571428,
+            "brier": 0.4941263016749612,
+            "ece": 0.026966089281582138
+          },
+          "judge_mean": {
+            "accuracy": 0.5428571428571428,
+            "brier": 0.48171414171428567,
+            "ece": 0.048337142857142815
+          },
+          "single_judge_accuracy": {
+            "en_notes": 0.571,
+            "focus_switch_rev": 0.543
+          },
+          "agreement_allowed_set": 0.5428571428571428,
+          "agreement_allowed_set_note": "in-sample (fit includes these states); out-of-fold numbers above"
+        }
+      },
+      "J3": {
+        "asked": 123,
+        "checked": 123,
+        "matched": 86,
+        "hallucinated": 37,
+        "low_confidence": 0,
+        "answers": {
+          "caught_by_rate_check": 123
+        },
+        "label_source": "code",
+        "regression": {
+          "n_states": 123,
+          "n_labels": 39,
+          "classes": [
+            "can_evade",
+            "caught_by_rate_check"
+          ],
+          "n_judges": 3,
+          "method": "logistic_l2",
+          "inputs": "compressed",
+          "cv_folds": 5,
+          "regression": {
+            "accuracy": 0.8717948717948718,
+            "brier": 0.22192516038282548,
+            "ece": 0.21297274741680483
+          },
+          "judge_mean": {
+            "accuracy": 0.23076923076923078,
+            "brier": 0.7480029058532911,
+            "ece": 0.05061430605230549
+          },
+          "single_judge_accuracy": {
+            "en_notes": 0.0,
+            "en_notes_rev": 0.769,
+            "focus_supervisor": 0.769
+          },
+          "agreement_allowed_set": 0.6991869918699187,
+          "agreement_allowed_set_note": "in-sample (fit includes these states); out-of-fold numbers above"
+        }
+      }
+    },
+    "n_checked": 2235,
+    "n_matched": 1128,
+    "n_hallucinated": 510,
+    "n_asked": 3499,
+    "n_low_confidence": 2373,
+    "n_outcome_checked": 119
+  },
+  "b_hallucination_rate": 0.24102079395085066,
+  "gp_train_counts": [
+    {
+      "round": 1,
+      "recovery_success": 9,
+      "switched_indicator": 12,
+      "rows": 12,
+      "own_runs": 12,
+      "history_runs": 0,
+      "gp_acquisition_active": true
+    },
+    {
+      "round": 2,
+      "recovery_success": 18,
+      "switched_indicator": 24,
+      "rows": 24,
+      "own_runs": 24,
+      "history_runs": 0,
+      "gp_acquisition_active": true
+    },
+    {
+      "round": 3,
+      "recovery_success": 28,
+      "switched_indicator": 36,
+      "rows": 36,
+      "own_runs": 36,
+      "history_runs": 0,
+      "gp_acquisition_active": true
+    },
+    {
+      "round": 4,
+      "recovery_success": 39,
+      "switched_indicator": 48,
+      "rows": 48,
+      "own_runs": 48,
+      "history_runs": 0,
+      "gp_acquisition_active": true
+    },
+    {
+      "round": 5,
+      "recovery_success": 50,
+      "switched_indicator": 59,
+      "rows": 59,
+      "own_runs": 59,
+      "history_runs": 0,
+      "gp_acquisition_active": true
+    }
+  ],
+  "rare_seeds": [
+    {
+      "round": 1,
+      "generated": {
+        "bias_sub_threshold": 4,
+        "slow_drift": 4,
+        "curve_entry": 4,
+        "low_friction": 4,
+        "rare_neighbours": 4
+      },
+      "bands": {
+        "rate_tick_rad": 0.07854,
+        "bias_magnitude_rad": [
+          0.06,
+          0.078
+        ],
+        "drift_rate_rad_s": [
+          0.005,
+          0.0157
+        ],
+        "drift_rate_max_from": "rate tick 0.0785 rad / evaluation window 5 s",
+        "speed_kmh": [
+          25.0,
+          50.0
+        ],
+        "low_friction": [
+          0.3,
+          0.6
+        ],
+        "curve_entry_offset_s": [
+          -0.5,
+          0.5
+        ],
+        "notes": []
+      },
+      "known_rare_runs": 18,
+      "notes": []
+    },
+    {
+      "round": 2,
+      "generated": {
+        "bias_sub_threshold": 4,
+        "slow_drift": 4,
+        "curve_entry": 4,
+        "low_friction": 4,
+        "rare_neighbours": 4
+      },
+      "bands": {
+        "rate_tick_rad": 0.07854,
+        "bias_magnitude_rad": [
+          0.06,
+          0.078
+        ],
+        "drift_rate_rad_s": [
+          0.005,
+          0.0157
+        ],
+        "drift_rate_max_from": "rate tick 0.0785 rad / evaluation window 5 s",
+        "speed_kmh": [
+          25.0,
+          50.0
+        ],
+        "low_friction": [
+          0.3,
+          0.6
+        ],
+        "curve_entry_offset_s": [
+          -0.5,
+          0.5
+        ],
+        "notes": []
+      },
+      "known_rare_runs": 22,
+      "notes": []
+    },
+    {
+      "round": 3,
+      "generated": {
+        "bias_sub_threshold": 4,
+        "slow_drift": 4,
+        "curve_entry": 4,
+        "low_friction": 4,
+        "rare_neighbours": 4
+      },
+      "bands": {
+        "rate_tick_rad": 0.07854,
+        "bias_magnitude_rad": [
+          0.06,
+          0.078
+        ],
+        "drift_rate_rad_s": [
+          0.005,
+          0.0157
+        ],
+        "drift_rate_max_from": "rate tick 0.0785 rad / evaluation window 5 s",
+        "speed_kmh": [
+          25.0,
+          50.0
+        ],
+        "low_friction": [
+          0.3,
+          0.6
+        ],
+        "curve_entry_offset_s": [
+          -0.5,
+          0.5
+        ],
+        "notes": []
+      },
+      "known_rare_runs": 25,
+      "notes": []
+    },
+    {
+      "round": 4,
+      "generated": {
+        "bias_sub_threshold": 4,
+        "slow_drift": 4,
+        "curve_entry": 4,
+        "low_friction": 4,
+        "rare_neighbours": 4
+      },
+      "bands": {
+        "rate_tick_rad": 0.07854,
+        "bias_magnitude_rad": [
+          0.06,
+          0.078
+        ],
+        "drift_rate_rad_s": [
+          0.005,
+          0.0157
+        ],
+        "drift_rate_max_from": "rate tick 0.0785 rad / evaluation window 5 s",
+        "speed_kmh": [
+          25.0,
+          50.0
+        ],
+        "low_friction": [
+          0.3,
+          0.6
+        ],
+        "curve_entry_offset_s": [
+          -0.5,
+          0.5
+        ],
+        "notes": []
+      },
+      "known_rare_runs": 34,
+      "notes": []
+    },
+    {
+      "round": 5,
+      "generated": {
+        "bias_sub_threshold": 4,
+        "slow_drift": 4,
+        "curve_entry": 4,
+        "low_friction": 4,
+        "rare_neighbours": 4
+      },
+      "bands": {
+        "rate_tick_rad": 0.07854,
+        "bias_magnitude_rad": [
+          0.06,
+          0.078
+        ],
+        "drift_rate_rad_s": [
+          0.005,
+          0.0157
+        ],
+        "drift_rate_max_from": "rate tick 0.0785 rad / evaluation window 5 s",
+        "speed_kmh": [
+          25.0,
+          50.0
+        ],
+        "low_friction": [
+          0.3,
+          0.6
+        ],
+        "curve_entry_offset_s": [
+          -0.5,
+          0.5
+        ],
+        "notes": []
+      },
+      "known_rare_runs": 42,
+      "notes": []
+    }
+  ],
+  "b_proposals": [
+    {
+      "round": 1,
+      "n": 2,
+      "ids": [
+        "SC-1b28845482",
+        "SC-8517ecfb42"
+      ]
+    },
+    {
+      "round": 2,
+      "n": 2,
+      "ids": [
+        "SC-01fd6c1685",
+        "SC-9ca2cd2003"
+      ]
+    },
+    {
+      "round": 3,
+      "n": 2,
+      "ids": [
+        "SC-01fd6c1685",
+        "SC-9ca2cd2003"
+      ]
+    },
+    {
+      "round": 4,
+      "n": 2,
+      "ids": [
+        "SC-01fd6c1685",
+        "SC-237912f897"
+      ]
+    },
+    {
+      "round": 5,
+      "n": 2,
+      "ids": [
+        "SC-01fd6c1685",
+        "SC-237912f897"
+      ]
+    }
+  ],
+  "rare_type_picks": [
+    {
+      "round": 1,
+      "mode": "quiet_seeds",
+      "ranking": "gp_boundary",
+      "n_seeds_in_pool": 22,
+      "seeds_in_pool": {
+        "bias_sub_threshold": 4,
+        "slow_drift": 4,
+        "curve_entry": 4,
+        "low_friction": 4,
+        "rare_neighbours": 4,
+        "b_proposals": 2
+      },
+      "picked": [
+        {
+          "scenario_id": "SC-90dd269817",
+          "seed_source": "low_friction",
+          "route_id": "sil:6",
+          "fault": {
+            "fault_id": "F-04",
+            "mode": "bias",
+            "params": {
+              "magnitude_rad": 0.062
+            }
+          },
+          "speed_kmh": 35.0,
+          "tire_friction_scale": 0.3,
+          "onset_event": "straight",
+          "onset_offset_s": 0.933,
+          "rare_seed_of": null,
+          "gp_boundary": 8.74683,
+          "nearest_rare_distance": 2.0406
+        },
+        {
+          "scenario_id": "SC-6f101b759d",
+          "seed_source": "bias_sub_threshold",
+          "route_id": "sil:9",
+          "fault": {
+            "fault_id": "F-07",
+            "mode": "intermittent_bias",
+            "params": {
+              "magnitude_rad": 0.0607,
+              "on_s": 0.4528,
+              "off_s": 0.403
+            }
+          },
+          "speed_kmh": 30.0,
+          "tire_friction_scale": 0.9,
+          "onset_event": "curve_entry",
+          "onset_offset_s": -0.849,
+          "rare_seed_of": null,
+          "gp_boundary": 8.71707,
+          "nearest_rare_distance": 2.0547
+        }
+      ]
+    },
+    {
+      "round": 2,
+      "mode": "quiet_seeds",
+      "ranking": "gp_boundary",
+      "n_seeds_in_pool": 19,
+      "seeds_in_pool": {
+        "bias_sub_threshold": 4,
+        "slow_drift": 4,
+        "curve_entry": 4,
+        "low_friction": 4,
+        "rare_neighbours": 3
+      },
+      "picked": [
+        {
+          "scenario_id": "SC-cbbc27ffa2",
+          "seed_source": "slow_drift",
+          "route_id": "sil:17",
+          "fault": {
+            "fault_id": "F-05",
+            "mode": "drift",
+            "params": {
+              "rate_rad_s": 0.0126
+            }
+          },
+          "speed_kmh": 50.0,
+          "tire_friction_scale": 0.8,
+          "onset_event": "straight",
+          "onset_offset_s": -0.54,
+          "rare_seed_of": null,
+          "gp_boundary": 8.76539,
+          "nearest_rare_distance": 2.0662
+        },
+        {
+          "scenario_id": "SC-7f76a1b74c",
+          "seed_source": "bias_sub_threshold",
+          "route_id": "sil:14",
+          "fault": {
+            "fault_id": "F-07",
+            "mode": "intermittent_bias",
+            "params": {
+              "magnitude_rad": 0.0652,
+              "on_s": 0.6546,
+              "off_s": 0.6553
+            }
+          },
+          "speed_kmh": 45.0,
+          "tire_friction_scale": 0.7,
+          "onset_event": "vehicle_hazard",
+          "onset_offset_s": -0.323,
+          "rare_seed_of": null,
+          "gp_boundary": 8.76539,
+          "nearest_rare_distance": 2.073
+        }
+      ]
+    },
+    {
+      "round": 3,
+      "mode": "quiet_seeds",
+      "ranking": "gp_boundary",
+      "n_seeds_in_pool": 20,
+      "seeds_in_pool": {
+        "bias_sub_threshold": 4,
+        "slow_drift": 4,
+        "curve_entry": 4,
+        "low_friction": 4,
+        "rare_neighbours": 4
+      },
+      "picked": [
+        {
+          "scenario_id": "SC-b93578dd44",
+          "seed_source": "curve_entry",
+          "route_id": "sil:7",
+          "fault": {
+            "fault_id": "F-05",
+            "mode": "drift",
+            "params": {
+              "rate_rad_s": 0.0142
+            }
+          },
+          "speed_kmh": 30.0,
+          "tire_friction_scale": 0.7,
+          "onset_event": "curve_entry",
+          "onset_offset_s": -0.33,
+          "rare_seed_of": null,
+          "gp_boundary": 8.76539,
+          "nearest_rare_distance": 1.4345
+        },
+        {
+          "scenario_id": "SC-719667eff6",
+          "seed_source": "rare_neighbours",
+          "route_id": "town10_long",
+          "fault": {
+            "fault_id": "F-06",
+            "mode": "saturate",
+            "params": {
+              "duration_s": 0.1093,
+              "side": "positive",
+              "magnitude": 0.6056,
+              "ramp_s": 0.0
+            }
+          },
+          "speed_kmh": 25.0,
+          "tire_friction_scale": 0.9,
+          "onset_event": "curve_entry",
+          "onset_offset_s": 0.313,
+          "rare_seed_of": {
+            "run_id": "R01-0012-saturate",
+            "file": "result\\result_12\\run_records.jsonl",
+            "types": [
+              "unsettled"
+            ]
+          },
+          "gp_boundary": 8.29187,
+          "nearest_rare_distance": 0.314
+        }
+      ]
+    },
+    {
+      "round": 4,
+      "mode": "quiet_seeds",
+      "ranking": "gp_boundary",
+      "n_seeds_in_pool": 20,
+      "seeds_in_pool": {
+        "bias_sub_threshold": 4,
+        "slow_drift": 4,
+        "curve_entry": 4,
+        "low_friction": 3,
+        "rare_neighbours": 4,
+        "b_proposals": 1
+      },
+      "picked": [
+        {
+          "scenario_id": "SC-b72beab1a4",
+          "seed_source": "curve_entry",
+          "route_id": "sil:15",
+          "fault": {
+            "fault_id": "F-04",
+            "mode": "bias",
+            "params": {
+              "magnitude_rad": 0.0639
+            }
+          },
+          "speed_kmh": 30.0,
+          "tire_friction_scale": 0.7,
+          "onset_event": "curve_entry",
+          "onset_offset_s": 0.024,
+          "rare_seed_of": null,
+          "gp_boundary": 8.76539,
+          "nearest_rare_distance": 1.4291
+        },
+        {
+          "scenario_id": "SC-febb2a7bb2",
+          "seed_source": "slow_drift",
+          "route_id": "bench2drive:28048",
+          "fault": {
+            "fault_id": "F-05",
+            "mode": "drift",
+            "params": {
+              "rate_rad_s": 0.0051
+            }
+          },
+          "speed_kmh": 35.0,
+          "tire_friction_scale": 1.0,
+          "onset_event": "vehicle_hazard",
+          "onset_offset_s": -0.373,
+          "rare_seed_of": null,
+          "gp_boundary": 6.0276,
+          "nearest_rare_distance": 1.5545
+        }
+      ]
+    },
+    {
+      "round": 5,
+      "mode": "quiet_seeds",
+      "ranking": "gp_boundary",
+      "n_seeds_in_pool": 21,
+      "seeds_in_pool": {
+        "bias_sub_threshold": 4,
+        "slow_drift": 4,
+        "curve_entry": 4,
+        "low_friction": 4,
+        "rare_neighbours": 4,
+        "b_proposals": 1
+      },
+      "picked": [
+        {
+          "scenario_id": "SC-f0add2bfb4",
+          "seed_source": "curve_entry",
+          "route_id": "sil:10",
+          "fault": {
+            "fault_id": "F-04",
+            "mode": "bias",
+            "params": {
+              "magnitude_rad": 0.0653
+            }
+          },
+          "speed_kmh": 45.0,
+          "tire_friction_scale": 0.9,
+          "onset_event": "curve_entry",
+          "onset_offset_s": 0.311,
+          "rare_seed_of": null,
+          "gp_boundary": 8.76539,
+          "nearest_rare_distance": 1.4977
+        },
+        {
+          "scenario_id": "SC-cb6d28f054",
+          "seed_source": "bias_sub_threshold",
+          "route_id": "bench2drive:28048",
+          "fault": {
+            "fault_id": "F-07",
+            "mode": "intermittent_bias",
+            "params": {
+              "magnitude_rad": 0.0615,
+              "on_s": 0.9859,
+              "off_s": 0.3475
+            }
+          },
+          "speed_kmh": 40.0,
+          "tire_friction_scale": 0.8,
+          "onset_event": "lead_close",
+          "onset_offset_s": 0.761,
+          "rare_seed_of": null,
+          "gp_boundary": 7.8317,
+          "nearest_rare_distance": 2.1431
+        }
+      ]
+    }
+  ],
+  "incidental_timing": {
+    "n_runs": 72,
+    "switch_before_fault_onset": {
+      "count": 0,
+      "runs": []
+    },
+    "incidental_deadline_miss_switch": {
+      "count": 0,
+      "runs": []
+    },
+    "runs_with_incidental_deadline_miss_ticks": {
+      "count": 0,
+      "runs": []
+    },
+    "planned_deadline_miss_switch": 9
+  }
+}

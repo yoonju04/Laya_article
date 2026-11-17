@@ -1,0 +1,115 @@
+{
+  "mode": "real",
+  "ablation": "X-5",
+  "flags": {
+    "name": "full_code_aware",
+    "use_a": true,
+    "use_gp": true,
+    "use_df": true,
+    "use_b": true
+  },
+  "video_explainer": true,
+  "seed": 0,
+  "cold_start": 12,
+  "supervisor": "tight",
+  "gp_target": "safety_margin",
+  "proposer": {
+    "backend": "gpt",
+    "model": "gpt-4o",
+    "stub": false
+  },
+  "llm_provider": "gpt",
+  "vision_backend": "gpt",
+  "judge_b": "laya",
+  "judges": {
+    "backend": "laya",
+    "model": "multilingual",
+    "client": "laya in-process model=multilingual",
+    "judges_per_state": 25,
+    "context": "full",
+    "fewshot": false,
+    "variants": "full",
+    "regression": {
+      "inputs": "compressed",
+      "model": "logistic_l2",
+      "ordinal": [
+        "J2",
+        "J5"
+      ]
+    }
+  },
+  "rare_type_picks": {
+    "enabled": true,
+    "picks_per_round": 2,
+    "mode": "quiet_seeds",
+    "weight": 1.0,
+    "rare_types": [
+      "lane_departure",
+      "unsettled",
+      "lat_acc"
+    ],
+    "min_train_runs": 12,
+    "seeds": {
+      "sources": [
+        "bias_sub_threshold",
+        "slow_drift",
+        "curve_entry",
+        "low_friction",
+        "rare_neighbours",
+        "b_proposals"
+      ],
+      "per_source": 4,
+      "max_picks_per_source": 1,
+      "speed_kmh": [
+        25.0,
+        50.0
+      ],
+      "bias_sub_threshold": {
+        "magnitude_rad": [
+          0.06,
+          0.078
+        ],
+        "max_tick_frac": 0.995
+      },
+      "slow_drift": {
+        "rate_rad_s_min": null,
+        "rate_rad_s_max": null
+      },
+      "curve_entry": {
+        "offset_s": [
+          -0.5,
+          0.5
+        ]
+      },
+      "low_friction": {
+        "tire_friction_scale": [
+          0.3,
+          0.6
+        ]
+      },
+      "rare_neighbours": {
+        "types": [
+          "lane_departure",
+          "unsettled",
+          "lat_acc"
+        ],
+        "include_sr4_footprint": true,
+        "history": [
+          "result/result_8/run_records.jsonl",
+          "result/result_9/run_records.jsonl",
+          "result/result_10/run_records.jsonl",
+          "result/result_11/run_records.jsonl",
+          "result/result_12/run_records.jsonl"
+        ],
+        "neighbours_per_run": 1,
+        "jitter": 0.08
+      },
+      "ranking": "gp_boundary"
+    }
+  },
+  "batch_size": 12,
+  "rounds": 5,
+  "synthetic": false,
+  "scenario_space": "C:\\Users\\omen\\SIL_HACKATHON\\pipeline\\04_feasibility_expansion\\scenario_space_av_stack.yaml",
+  "av_stack": "C:\\Users\\omen\\SIL_HACKATHON\\pipeline\\08_carla_paired_run\\av_stack"
+}

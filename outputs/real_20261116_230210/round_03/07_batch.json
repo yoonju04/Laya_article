@@ -1,0 +1,200 @@
+[
+  {
+    "scenario_id": "SC-c9d99e610a",
+    "source": "counterfactual",
+    "selected_by": "counterfactual_check",
+    "gp_mean": {
+      "recovery_success": -4.99869245206458,
+      "switched_indicator": 0.9461776900720906,
+      "switched_indicator__latent": 4.7175818789422195
+    },
+    "gp_std": {
+      "recovery_success": 0.15049665360705777,
+      "switched_indicator": 0.22566672081176134,
+      "switched_indicator__latent": 2.3153171415271747
+    }
+  },
+  {
+    "scenario_id": "SC-a0e2f0e42e",
+    "source": "counterfactual",
+    "selected_by": "counterfactual_check",
+    "gp_mean": {
+      "recovery_success": -13.057078234745,
+      "switched_indicator": 0.9424780047562535,
+      "switched_indicator__latent": 4.654502351483951
+    },
+    "gp_std": {
+      "recovery_success": 0.27368342459708545,
+      "switched_indicator": 0.2328373151084784,
+      "switched_indicator__latent": 2.3442915567017133
+    }
+  },
+  {
+    "scenario_id": "SC-0699d9dda2",
+    "source": "nemotron_a",
+    "selected_by": "nemotron_a_share",
+    "gp_mean": {
+      "recovery_success": 0.08049915997518399,
+      "switched_indicator": 0.5894447729606611,
+      "switched_indicator__latent": 1.06018581909414
+    },
+    "gp_std": {
+      "recovery_success": 5.2523638225088805,
+      "switched_indicator": 0.4919345816163118,
+      "switched_indicator__latent": 4.337600606440387
+    }
+  },
+  {
+    "scenario_id": "SC-b5cdf6a201",
+    "source": "nemotron_a",
+    "selected_by": "nemotron_a_share",
+    "gp_mean": {
+      "recovery_success": -0.3873354096898877,
+      "switched_indicator": 0.4182210235529453,
+      "switched_indicator__latent": -0.9084474172782908
+    },
+    "gp_std": {
+      "recovery_success": 5.248574050698378,
+      "switched_indicator": 0.49326686388938806,
+      "switched_indicator__latent": 4.026315316342704
+    }
+  },
+  {
+    "scenario_id": "SC-9d4d4e58fa",
+    "source": "nemotron_a",
+    "selected_by": "nemotron_a_share",
+    "gp_mean": {
+      "recovery_success": 0.08049624852112948,
+      "switched_indicator": 0.6185794895808385,
+      "switched_indicator__latent": 1.3791561911640775
+    },
+    "gp_std": {
+      "recovery_success": 5.252363848935206,
+      "switched_indicator": 0.48573542659635993,
+      "switched_indicator__latent": 4.210132661807906
+    }
+  },
+  {
+    "scenario_id": "SC-b93578dd44",
+    "source": "rare_seed",
+    "selected_by": "rare_type_seed:curve_entry",
+    "gp_mean": {
+      "recovery_success": -0.15781566544969605,
+      "switched_indicator": 0.4999999876323281,
+      "switched_indicator__latent": -8.8903905965004e-08
+    },
+    "gp_std": {
+      "recovery_success": 5.252248796865288,
+      "switched_indicator": 0.49999999999999983,
+      "switched_indicator__latent": 4.472135954999573
+    },
+    "rare_seed_source": "curve_entry",
+    "rare_seed_score": {
+      "gp_boundary": 8.76539,
+      "nearest_rare_distance": 1.4345
+    }
+  },
+  {
+    "scenario_id": "SC-719667eff6",
+    "source": "rare_seed",
+    "selected_by": "rare_type_seed:rare_neighbours",
+    "gp_mean": {
+      "recovery_success": -0.3097580410653883,
+      "switched_indicator": 0.4891960180446482,
+      "switched_indicator__latent": -0.12590755053854943
+    },
+    "gp_std": {
+      "recovery_success": 5.248634665415587,
+      "switched_indicator": 0.4998832603457616,
+      "switched_indicator__latent": 4.294783434019399
+    },
+    "rare_seed_source": "rare_neighbours",
+    "rare_seed_of": {
+      "run_id": "R01-0012-saturate",
+      "file": "result\\result_12\\run_records.jsonl",
+      "types": [
+        "unsettled"
+      ]
+    },
+    "rare_seed_score": {
+      "gp_boundary": 8.29187,
+      "nearest_rare_distance": 0.314
+    }
+  },
+  {
+    "scenario_id": "SC-5379cb152f",
+    "source": "space_filling",
+    "selected_by": "acquisition",
+    "gp_mean": {
+      "recovery_success": -0.11519471841025601,
+      "switched_indicator": 0.49999998780519633,
+      "switched_indicator__latent": -8.681799401408229e-08
+    },
+    "gp_std": {
+      "recovery_success": 5.252234033989529,
+      "switched_indicator": 0.49999999999999983,
+      "switched_indicator__latent": 4.472135954999574
+    }
+  },
+  {
+    "scenario_id": "SC-8cd8473c11",
+    "source": "space_filling",
+    "selected_by": "acquisition",
+    "gp_mean": {
+      "recovery_success": -0.11653065855788519,
+      "switched_indicator": 0.49999998724062317,
+      "switched_indicator__latent": -9.363040770948974e-08
+    },
+    "gp_std": {
+      "recovery_success": 5.252227925654531,
+      "switched_indicator": 0.49999999999999983,
+      "switched_indicator__latent": 4.472135954999573
+    }
+  },
+  {
+    "scenario_id": "SC-6c3d13d3a7",
+    "source": "space_filling",
+    "selected_by": "acquisition",
+    "gp_mean": {
+      "recovery_success": -0.45585933931734324,
+      "switched_indicator": 0.5483486685166383,
+      "switched_indicator__latent": 0.5634042690122729
+    },
+    "gp_std": {
+      "recovery_success": 5.250026945315602,
+      "switched_indicator": 0.4976569162110261,
+      "switched_indicator__latent": 4.2826698723644245
+    }
+  },
+  {
+    "scenario_id": "SC-7763390f1a",
+    "source": "rare_seed",
+    "selected_by": "acquisition",
+    "gp_mean": {
+      "recovery_success": -0.11643993293138939,
+      "switched_indicator": 0.5536615214168563,
+      "switched_indicator__latent": 0.6123989487463626
+    },
+    "gp_std": {
+      "recovery_success": 5.252227595132692,
+      "switched_indicator": 0.4971121011595154,
+      "switched_indicator__latent": 4.176564070289255
+    },
+    "rare_seed_source": "curve_entry"
+  },
+  {
+    "scenario_id": "SC-461d3ba76f",
+    "source": "space_filling",
+    "selected_by": "random_space_filling",
+    "gp_mean": {
+      "recovery_success": 0.053300536906311966,
+      "switched_indicator": 0.7637512558981143,
+      "switched_indicator__latent": 2.995615261235997
+    },
+    "gp_std": {
+      "recovery_success": 5.252302343966449,
+      "switched_indicator": 0.4247767354883827,
+      "switched_indicator__latent": 3.77169829284425
+    }
+  }
+]

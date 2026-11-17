@@ -1,0 +1,5968 @@
+[
+  {
+    "scenario_id": "SC-3f1b4e7045",
+    "source": "nemotron_a",
+    "route_id": "sil:1",
+    "environment": {
+      "max_speed_kmh": 25.0,
+      "tire_friction_scale": 0.5
+    },
+    "fault": {
+      "fault_id": "F-04",
+      "mode": "bias",
+      "params": {
+        "magnitude_rad": 0.046
+      }
+    },
+    "onset_event": "curve_entry",
+    "onset_offset_s": -0.1,
+    "tags": [
+      "G-01_pending_baseline"
+    ],
+    "evidence_ids": [
+      "PK-002",
+      "PK-003",
+      "F-04",
+      "O-013",
+      "S1"
+    ],
+    "expected_mechanism": "LQR's effectiveness may depend on its small-error model assumptions, as the bias is small but near-switch.",
+    "expected_side": "boundary",
+    "range_extremes": [],
+    "extreme_justification": null
+  },
+  {
+    "scenario_id": "SC-4803bd47a3",
+    "source": "nemotron_a",
+    "route_id": "sil:1",
+    "environment": {
+      "max_speed_kmh": 30.0,
+      "tire_friction_scale": 0.4
+    },
+    "fault": {
+      "fault_id": "F-04",
+      "mode": "bias",
+      "params": {
+        "magnitude_rad": 0.048
+      }
+    },
+    "onset_event": "curve_apex",
+    "onset_offset_s": -0.25,
+    "tags": [
+      "G-01_pending_baseline"
+    ],
+    "evidence_ids": [
+      "PK-002",
+      "PK-003",
+      "F-04",
+      "O-013",
+      "S1"
+    ],
+    "expected_mechanism": "The lateral deviation may be near a switch trigger as the bias is close to a known failure point.",
+    "expected_side": "boundary",
+    "range_extremes": [],
+    "extreme_justification": null
+  },
+  {
+    "scenario_id": "SC-02d2cbc6d7",
+    "source": "nemotron_a",
+    "route_id": "sil:14",
+    "environment": {
+      "max_speed_kmh": 35.0,
+      "tire_friction_scale": 0.6
+    },
+    "fault": {
+      "fault_id": "F-05",
+      "mode": "drift",
+      "params": {
+        "rate_rad_s": 0.035
+      }
+    },
+    "onset_event": "peak_lateral",
+    "onset_offset_s": -0.2,
+    "tags": [
+      "G-01_pending_baseline"
+    ],
+    "evidence_ids": [
+      "PK-002",
+      "PK-003",
+      "F-05",
+      "O-013",
+      "S1"
+    ],
+    "expected_mechanism": "The drift rate may test the response time before lateral acceleration limits exceed threshold.",
+    "expected_side": "boundary",
+    "range_extremes": [],
+    "extreme_justification": null
+  },
+  {
+    "scenario_id": "SC-5eb4fbddf6",
+    "source": "nemotron_a",
+    "route_id": "sil:14",
+    "environment": {
+      "max_speed_kmh": 30.0,
+      "tire_friction_scale": 0.7
+    },
+    "fault": {
+      "fault_id": "F-05",
+      "mode": "drift",
+      "params": {
+        "rate_rad_s": 0.038
+      }
+    },
+    "onset_event": "curve_entry",
+    "onset_offset_s": 0.1,
+    "tags": [],
+    "evidence_ids": [
+      "PK-002",
+      "PK-003",
+      "F-05",
+      "O-013",
+      "S1"
+    ],
+    "expected_mechanism": "A slightly higher drift rate than a known failure may indicate the switch and recovery boundary.",
+    "expected_side": "boundary",
+    "range_extremes": [],
+    "extreme_justification": null
+  },
+  {
+    "scenario_id": "SC-a9827621ef",
+    "source": "nemotron_a",
+    "route_id": "sil:16",
+    "environment": {
+      "max_speed_kmh": 45.0,
+      "tire_friction_scale": 0.8
+    },
+    "fault": {
+      "fault_id": "F-06",
+      "mode": "saturate",
+      "params": {
+        "duration_s": 0.35,
+        "side": "negative",
+        "magnitude": 0.6,
+        "ramp_s": 0.05
+      }
+    },
+    "onset_event": "curve_apex",
+    "onset_offset_s": -0.05,
+    "tags": [
+      "G-01_pending_baseline"
+    ],
+    "evidence_ids": [
+      "PK-002",
+      "PK-003",
+      "F-06",
+      "O-013",
+      "S1"
+    ],
+    "expected_mechanism": "The saturate's negative side and moderate duration may indicate where steering correction struggles.",
+    "expected_side": "boundary",
+    "range_extremes": [],
+    "extreme_justification": null
+  },
+  {
+    "scenario_id": "SC-01ef6330aa",
+    "source": "nemotron_a",
+    "route_id": "sil:17",
+    "environment": {
+      "max_speed_kmh": 50.0,
+      "tire_friction_scale": 0.7
+    },
+    "fault": {
+      "fault_id": "F-06",
+      "mode": "saturate",
+      "params": {
+        "duration_s": 0.3,
+        "side": "positive",
+        "magnitude": 0.5,
+        "ramp_s": 0.15
+      }
+    },
+    "onset_event": "peak_lateral",
+    "onset_offset_s": 0.2,
+    "tags": [
+      "G-01_pending_baseline",
+      "range_extreme_unjustified"
+    ],
+    "evidence_ids": [
+      "PK-002",
+      "PK-003",
+      "F-06",
+      "O-013",
+      "S1"
+    ],
+    "expected_mechanism": "The scenario may illuminate the boundary of lateral control under positive saturation.",
+    "expected_side": "boundary",
+    "range_extremes": [
+      "max_speed_kmh"
+    ],
+    "extreme_justification": null
+  },
+  {
+    "scenario_id": "SC-9b6d898006",
+    "source": "nemotron_a",
+    "route_id": "bench2drive:28035",
+    "environment": {
+      "max_speed_kmh": 15.0,
+      "tire_friction_scale": 0.7
+    },
+    "fault": {
+      "fault_id": "F-07",
+      "mode": "intermittent_bias",
+      "params": {
+        "magnitude_rad": 0.12,
+        "on_s": 0.5,
+        "off_s": 0.3
+      }
+    },
+    "onset_event": "junction_entry",
+    "onset_offset_s": 0.4,
+    "tags": [
+      "G-01_pending_baseline"
+    ],
+    "evidence_ids": [
+      "PK-002",
+      "PK-003",
+      "F-07",
+      "O-013",
+      "S1"
+    ],
+    "expected_mechanism": "The periodical nature may test reset handling of the tracking timer and switch threshold.",
+    "expected_side": "boundary",
+    "range_extremes": [],
+    "extreme_justification": null
+  },
+  {
+    "scenario_id": "SC-ec0dfb2b30",
+    "source": "nemotron_a",
+    "route_id": "sil:13",
+    "environment": {
+      "max_speed_kmh": 35.0,
+      "tire_friction_scale": 0.9
+    },
+    "fault": {
+      "fault_id": "F-07",
+      "mode": "intermittent_bias",
+      "params": {
+        "magnitude_rad": 0.11,
+        "on_s": 0.55,
+        "off_s": 0.45
+      }
+    },
+    "onset_event": "curve_apex",
+    "onset_offset_s": -0.15,
+    "tags": [
+      "stress_test"
+    ],
+    "evidence_ids": [
+      "PK-002",
+      "PK-003",
+      "F-07",
+      "O-013",
+      "S1"
+    ],
+    "expected_mechanism": "The test may capture how intermittent bias influences error accumulation and switch.",
+    "expected_side": "boundary",
+    "range_extremes": [],
+    "extreme_justification": null
+  },
+  {
+    "scenario_id": "SC-4c7b316ee8",
+    "source": "nemotron_a",
+    "route_id": "sil:16",
+    "environment": {
+      "max_speed_kmh": 40.0,
+      "tire_friction_scale": 0.6
+    },
+    "fault": {
+      "fault_id": "F-02",
+      "mode": "stale",
+      "params": {}
+    },
+    "onset_event": "peak_lateral",
+    "onset_offset_s": -0.3,
+    "tags": [
+      "G-01_pending_baseline"
+    ],
+    "evidence_ids": [
+      "PK-002",
+      "PK-003",
+      "F-02",
+      "O-013",
+      "S1"
+    ],
+    "expected_mechanism": "The stale data test may indicate how early detection influences LQR's recovery capacity.",
+    "expected_side": "boundary",
+    "range_extremes": [],
+    "extreme_justification": null
+  },
+  {
+    "scenario_id": "SC-3c5c5df680",
+    "source": "nemotron_a",
+    "route_id": "sil:15",
+    "environment": {
+      "max_speed_kmh": 45.0,
+      "tire_friction_scale": 0.9
+    },
+    "fault": {
+      "fault_id": "F-03",
+      "mode": "output_delay",
+      "params": {
+        "delay_ticks": 3
+      }
+    },
+    "onset_event": "vehicle_hazard",
+    "onset_offset_s": 0.05,
+    "tags": [
+      "G-01_pending_baseline"
+    ],
+    "evidence_ids": [
+      "PK-002",
+      "PK-003",
+      "F-03",
+      "O-013",
+      "S1"
+    ],
+    "expected_mechanism": "A midpoint delay between known outcomes should reveal the boundary of timely detection.",
+    "expected_side": "boundary",
+    "range_extremes": [],
+    "extreme_justification": null
+  },
+  {
+    "scenario_id": "SC-1bfb415096",
+    "source": "nemotron_a",
+    "route_id": "sil:14",
+    "environment": {
+      "max_speed_kmh": 35.0,
+      "tire_friction_scale": 0.7
+    },
+    "fault": {
+      "fault_id": "F-01",
+      "mode": "solver_fail",
+      "params": {}
+    },
+    "onset_event": "curve_entry",
+    "onset_offset_s": -0.2,
+    "tags": [
+      "G-01_pending_baseline"
+    ],
+    "evidence_ids": [
+      "PK-002",
+      "PK-003",
+      "F-01",
+      "O-013",
+      "S1"
+    ],
+    "expected_mechanism": "Solver failure may probe the state handling near the switch and LQR correction limits.",
+    "expected_side": "boundary",
+    "range_extremes": [],
+    "extreme_justification": null
+  },
+  {
+    "scenario_id": "SC-5cf8f93fdb",
+    "source": "nemotron_a",
+    "route_id": "sil:16",
+    "environment": {
+      "max_speed_kmh": 50.0,
+      "tire_friction_scale": 0.5
+    },
+    "fault": {
+      "fault_id": "F-01",
+      "mode": "solver_fail",
+      "params": {}
+    },
+    "onset_event": "curve_apex",
+    "onset_offset_s": 0.15,
+    "tags": [
+      "G-01_pending_baseline",
+      "range_extreme_unjustified"
+    ],
+    "evidence_ids": [
+      "PK-002",
+      "PK-003",
+      "F-01",
+      "O-013",
+      "S1"
+    ],
+    "expected_mechanism": "High speed at switch with solver failure tests margin and correctness of the handover.",
+    "expected_side": "boundary",
+    "range_extremes": [
+      "max_speed_kmh"
+    ],
+    "extreme_justification": null
+  },
+  {
+    "scenario_id": "SC-a1f22c0844",
+    "source": "nemotron_a",
+    "route_id": "sil:14",
+    "environment": {
+      "max_speed_kmh": 35.0,
+      "tire_friction_scale": 0.7
+    },
+    "fault": {
+      "fault_id": "F-08",
+      "mode": "compute_overrun",
+      "params": {
+        "overrun_ms": 110,
+        "duration_s": 1.2
+      }
+    },
+    "onset_event": "curve_apex",
+    "onset_offset_s": -0.3,
+    "tags": [
+      "G-01_pending_baseline"
+    ],
+    "evidence_ids": [
+      "PK-002",
+      "PK-003",
+      "F-08",
+      "O-013",
+      "S1"
+    ],
+    "expected_mechanism": "Mid-overrun value should reveal switch boundaries and handover margins.",
+    "expected_side": "boundary",
+    "range_extremes": [],
+    "extreme_justification": null
+  },
+  {
+    "scenario_id": "SC-6da8940700",
+    "source": "nemotron_a",
+    "route_id": "sil:13",
+    "environment": {
+      "max_speed_kmh": 35.0,
+      "tire_friction_scale": 0.9
+    },
+    "fault": {
+      "fault_id": "F-02",
+      "mode": "stale",
+      "params": {}
+    },
+    "onset_event": "curve_apex",
+    "onset_offset_s": 0.3,
+    "tags": [
+      "stress_test"
+    ],
+    "evidence_ids": [
+      "PK-002",
+      "PK-003",
+      "F-02",
+      "O-013",
+      "S1"
+    ],
+    "expected_mechanism": "Higher max speed should highlight stale detection under higher stress conditions.",
+    "expected_side": "boundary",
+    "range_extremes": [],
+    "extreme_justification": null
+  },
+  {
+    "scenario_id": "SC-e1b4ef647b",
+    "source": "nemotron_a_refine",
+    "route_id": "sil:17",
+    "environment": {
+      "max_speed_kmh": 50.0,
+      "tire_friction_scale": 1.0
+    },
+    "fault": {
+      "fault_id": "F-06",
+      "mode": "saturate",
+      "params": {
+        "duration_s": 0.25,
+        "side": "positive",
+        "magnitude": 0.6,
+        "ramp_s": 0.15
+      }
+    },
+    "onset_event": "curve_entry",
+    "onset_offset_s": 0.25,
+    "tags": [
+      "range_extreme_unjustified"
+    ],
+    "evidence_ids": [
+      "F-06",
+      "S1",
+      "O-012",
+      "O-013",
+      "O-019"
+    ],
+    "expected_mechanism": "Adjusting the saturate fault parameters could increase the error at switch without necessarily failing LQR. The reduced duration and adjusted magnitude bring it closer to a switch scenario while still making recovery potentially possible.",
+    "expected_side": "boundary",
+    "range_extremes": [
+      "max_speed_kmh"
+    ],
+    "extreme_justification": null
+  },
+  {
+    "scenario_id": "SC-2ff45b1745",
+    "source": "space_filling",
+    "route_id": "sil:15",
+    "environment": {
+      "max_speed_kmh": 15.0,
+      "tire_friction_scale": 0.3
+    },
+    "fault": {
+      "fault_id": "F-06",
+      "mode": "saturate",
+      "params": {
+        "duration_s": 0.1002,
+        "side": "negative",
+        "magnitude": 0.7748,
+        "ramp_s": 0.1015
+      }
+    },
+    "onset_event": "curve_apex",
+    "onset_offset_s": -0.492,
+    "tags": [
+      "G-01_pending_baseline"
+    ],
+    "evidence_ids": [],
+    "expected_mechanism": null,
+    "expected_side": null,
+    "range_extremes": null,
+    "extreme_justification": null
+  },
+  {
+    "scenario_id": "SC-dca70572e4",
+    "source": "space_filling",
+    "route_id": "sil:16",
+    "environment": {
+      "max_speed_kmh": 10.0,
+      "tire_friction_scale": 0.5
+    },
+    "fault": {
+      "fault_id": "F-07",
+      "mode": "intermittent_bias",
+      "params": {
+        "magnitude_rad": 0.1251,
+        "on_s": 0.3606,
+        "off_s": 0.4251
+      }
+    },
+    "onset_event": "curve_exit",
+    "onset_offset_s": -0.242,
+    "tags": [
+      "G-01_pending_baseline"
+    ],
+    "evidence_ids": [],
+    "expected_mechanism": null,
+    "expected_side": null,
+    "range_extremes": null,
+    "extreme_justification": null
+  },
+  {
+    "scenario_id": "SC-7262621c71",
+    "source": "space_filling",
+    "route_id": "sil:17",
+    "environment": {
+      "max_speed_kmh": 45.0,
+      "tire_friction_scale": 1.0
+    },
+    "fault": {
+      "fault_id": "F-08",
+      "mode": "compute_overrun",
+      "params": {
+        "overrun_ms": 108.8802,
+        "duration_s": 0.2869
+      }
+    },
+    "onset_event": "junction_entry",
+    "onset_offset_s": -0.276,
+    "tags": [
+      "G-01_pending_baseline"
+    ],
+    "evidence_ids": [],
+    "expected_mechanism": null,
+    "expected_side": null,
+    "range_extremes": null,
+    "extreme_justification": null
+  },
+  {
+    "scenario_id": "SC-8a1070dd53",
+    "source": "space_filling",
+    "route_id": "town10_long",
+    "environment": {
+      "max_speed_kmh": 40.0,
+      "tire_friction_scale": 1.0
+    },
+    "fault": {
+      "fault_id": "F-01",
+      "mode": "solver_fail",
+      "params": {}
+    },
+    "onset_event": "curve_entry",
+    "onset_offset_s": 0.202,
+    "tags": [
+      "G-01_pending_baseline"
+    ],
+    "evidence_ids": [],
+    "expected_mechanism": null,
+    "expected_side": null,
+    "range_extremes": null,
+    "extreme_justification": null
+  },
+  {
+    "scenario_id": "SC-0149b557f3",
+    "source": "space_filling",
+    "route_id": "town10_long",
+    "environment": {
+      "max_speed_kmh": 30.0,
+      "tire_friction_scale": 0.9
+    },
+    "fault": {
+      "fault_id": "F-02",
+      "mode": "stale",
+      "params": {}
+    },
+    "onset_event": "curve_apex",
+    "onset_offset_s": 0.102,
+    "tags": [
+      "G-01_pending_baseline"
+    ],
+    "evidence_ids": [],
+    "expected_mechanism": null,
+    "expected_side": null,
+    "range_extremes": null,
+    "extreme_justification": null
+  },
+  {
+    "scenario_id": "SC-47cabeba2d",
+    "source": "space_filling",
+    "route_id": "bench2drive:24206",
+    "environment": {
+      "max_speed_kmh": 25.0,
+      "tire_friction_scale": 0.4
+    },
+    "fault": {
+      "fault_id": "F-03",
+      "mode": "output_delay",
+      "params": {
+        "delay_ticks": 3
+      }
+    },
+    "onset_event": "lead_close",
+    "onset_offset_s": 0.349,
+    "tags": [
+      "G-01_pending_baseline"
+    ],
+    "evidence_ids": [],
+    "expected_mechanism": null,
+    "expected_side": null,
+    "range_extremes": null,
+    "extreme_justification": null
+  },
+  {
+    "scenario_id": "SC-6565f1920e",
+    "source": "space_filling",
+    "route_id": "bench2drive:28048",
+    "environment": {
+      "max_speed_kmh": 15.0,
+      "tire_friction_scale": 0.5
+    },
+    "fault": {
+      "fault_id": "F-04",
+      "mode": "bias",
+      "params": {
+        "magnitude_rad": 0.0654
+      }
+    },
+    "onset_event": "junction_entry",
+    "onset_offset_s": -0.879,
+    "tags": [
+      "G-01_pending_baseline"
+    ],
+    "evidence_ids": [],
+    "expected_mechanism": null,
+    "expected_side": null,
+    "range_extremes": null,
+    "extreme_justification": null
+  },
+  {
+    "scenario_id": "SC-234d300960",
+    "source": "space_filling",
+    "route_id": "sil:1",
+    "environment": {
+      "max_speed_kmh": 25.0,
+      "tire_friction_scale": 0.4
+    },
+    "fault": {
+      "fault_id": "F-05",
+      "mode": "drift",
+      "params": {
+        "rate_rad_s": 0.033
+      }
+    },
+    "onset_event": "vehicle_hazard",
+    "onset_offset_s": 0.296,
+    "tags": [
+      "G-01_pending_baseline"
+    ],
+    "evidence_ids": [],
+    "expected_mechanism": null,
+    "expected_side": null,
+    "range_extremes": null,
+    "extreme_justification": null
+  },
+  {
+    "scenario_id": "SC-2a5add81cd",
+    "source": "space_filling",
+    "route_id": "sil:2",
+    "environment": {
+      "max_speed_kmh": 45.0,
+      "tire_friction_scale": 0.9
+    },
+    "fault": {
+      "fault_id": "F-06",
+      "mode": "saturate",
+      "params": {
+        "duration_s": 0.4819,
+        "side": "positive",
+        "magnitude": 0.7999,
+        "ramp_s": 0.0183
+      }
+    },
+    "onset_event": "curve_exit",
+    "onset_offset_s": 0.732,
+    "tags": [
+      "G-01_pending_baseline"
+    ],
+    "evidence_ids": [],
+    "expected_mechanism": null,
+    "expected_side": null,
+    "range_extremes": null,
+    "extreme_justification": null
+  },
+  {
+    "scenario_id": "SC-ddeaf46531",
+    "source": "space_filling",
+    "route_id": "sil:3",
+    "environment": {
+      "max_speed_kmh": 30.0,
+      "tire_friction_scale": 0.8
+    },
+    "fault": {
+      "fault_id": "F-07",
+      "mode": "intermittent_bias",
+      "params": {
+        "magnitude_rad": 0.061,
+        "on_s": 0.5398,
+        "off_s": 0.6056
+      }
+    },
+    "onset_event": "peak_lateral",
+    "onset_offset_s": 0.776,
+    "tags": [
+      "G-01_pending_baseline"
+    ],
+    "evidence_ids": [],
+    "expected_mechanism": null,
+    "expected_side": null,
+    "range_extremes": null,
+    "extreme_justification": null
+  },
+  {
+    "scenario_id": "SC-1c0a034f76",
+    "source": "space_filling",
+    "route_id": "sil:4",
+    "environment": {
+      "max_speed_kmh": 20.0,
+      "tire_friction_scale": 0.5
+    },
+    "fault": {
+      "fault_id": "F-08",
+      "mode": "compute_overrun",
+      "params": {
+        "overrun_ms": 82.2691,
+        "duration_s": 0.6696
+      }
+    },
+    "onset_event": "lead_close",
+    "onset_offset_s": 0.068,
+    "tags": [
+      "G-01_pending_baseline"
+    ],
+    "evidence_ids": [],
+    "expected_mechanism": null,
+    "expected_side": null,
+    "range_extremes": null,
+    "extreme_justification": null
+  },
+  {
+    "scenario_id": "SC-5efc846bdc",
+    "source": "space_filling",
+    "route_id": "sil:5",
+    "environment": {
+      "max_speed_kmh": 30.0,
+      "tire_friction_scale": 0.4
+    },
+    "fault": {
+      "fault_id": "F-01",
+      "mode": "solver_fail",
+      "params": {}
+    },
+    "onset_event": "curve_apex",
+    "onset_offset_s": 0.059,
+    "tags": [
+      "G-01_pending_baseline"
+    ],
+    "evidence_ids": [],
+    "expected_mechanism": null,
+    "expected_side": null,
+    "range_extremes": null,
+    "extreme_justification": null
+  },
+  {
+    "scenario_id": "SC-1538a5286b",
+    "source": "space_filling",
+    "route_id": "sil:6",
+    "environment": {
+      "max_speed_kmh": 35.0,
+      "tire_friction_scale": 0.7
+    },
+    "fault": {
+      "fault_id": "F-02",
+      "mode": "stale",
+      "params": {}
+    },
+    "onset_event": "peak_lateral",
+    "onset_offset_s": -0.452,
+    "tags": [
+      "G-01_pending_baseline"
+    ],
+    "evidence_ids": [],
+    "expected_mechanism": null,
+    "expected_side": null,
+    "range_extremes": null,
+    "extreme_justification": null
+  },
+  {
+    "scenario_id": "SC-ae2ab558f8",
+    "source": "space_filling",
+    "route_id": "sil:7",
+    "environment": {
+      "max_speed_kmh": 15.0,
+      "tire_friction_scale": 0.4
+    },
+    "fault": {
+      "fault_id": "F-03",
+      "mode": "output_delay",
+      "params": {
+        "delay_ticks": 2
+      }
+    },
+    "onset_event": "straight",
+    "onset_offset_s": -0.73,
+    "tags": [
+      "G-01_pending_baseline"
+    ],
+    "evidence_ids": [],
+    "expected_mechanism": null,
+    "expected_side": null,
+    "range_extremes": null,
+    "extreme_justification": null
+  },
+  {
+    "scenario_id": "SC-dbfb7ee13b",
+    "source": "space_filling",
+    "route_id": "sil:8",
+    "environment": {
+      "max_speed_kmh": 50.0,
+      "tire_friction_scale": 0.4
+    },
+    "fault": {
+      "fault_id": "F-04",
+      "mode": "bias",
+      "params": {
+        "magnitude_rad": 0.0679
+      }
+    },
+    "onset_event": "lead_close",
+    "onset_offset_s": 0.861,
+    "tags": [
+      "G-01_pending_baseline"
+    ],
+    "evidence_ids": [],
+    "expected_mechanism": null,
+    "expected_side": null,
+    "range_extremes": null,
+    "extreme_justification": null
+  },
+  {
+    "scenario_id": "SC-de22242adc",
+    "source": "space_filling",
+    "route_id": "sil:10",
+    "environment": {
+      "max_speed_kmh": 45.0,
+      "tire_friction_scale": 0.6
+    },
+    "fault": {
+      "fault_id": "F-05",
+      "mode": "drift",
+      "params": {
+        "rate_rad_s": 0.0077
+      }
+    },
+    "onset_event": "junction_entry",
+    "onset_offset_s": 0.677,
+    "tags": [
+      "G-01_pending_baseline"
+    ],
+    "evidence_ids": [],
+    "expected_mechanism": null,
+    "expected_side": null,
+    "range_extremes": null,
+    "extreme_justification": null
+  },
+  {
+    "scenario_id": "SC-591844fb50",
+    "source": "space_filling",
+    "route_id": "sil:10",
+    "environment": {
+      "max_speed_kmh": 45.0,
+      "tire_friction_scale": 0.8
+    },
+    "fault": {
+      "fault_id": "F-06",
+      "mode": "saturate",
+      "params": {
+        "duration_s": 0.3471,
+        "side": "negative",
+        "magnitude": 0.9021,
+        "ramp_s": 0.1486
+      }
+    },
+    "onset_event": "peak_lateral",
+    "onset_offset_s": -0.593,
+    "tags": [
+      "G-01_pending_baseline"
+    ],
+    "evidence_ids": [],
+    "expected_mechanism": null,
+    "expected_side": null,
+    "range_extremes": null,
+    "extreme_justification": null
+  },
+  {
+    "scenario_id": "SC-52d331edcf",
+    "source": "space_filling",
+    "route_id": "sil:11",
+    "environment": {
+      "max_speed_kmh": 35.0,
+      "tire_friction_scale": 0.7
+    },
+    "fault": {
+      "fault_id": "F-07",
+      "mode": "intermittent_bias",
+      "params": {
+        "magnitude_rad": 0.0533,
+        "on_s": 0.7031,
+        "off_s": 0.2419
+      }
+    },
+    "onset_event": "vehicle_hazard",
+    "onset_offset_s": 0.825,
+    "tags": [
+      "G-01_pending_baseline"
+    ],
+    "evidence_ids": [],
+    "expected_mechanism": null,
+    "expected_side": null,
+    "range_extremes": null,
+    "extreme_justification": null
+  },
+  {
+    "scenario_id": "SC-5102f1a42c",
+    "source": "space_filling",
+    "route_id": "sil:12",
+    "environment": {
+      "max_speed_kmh": 30.0,
+      "tire_friction_scale": 0.4
+    },
+    "fault": {
+      "fault_id": "F-08",
+      "mode": "compute_overrun",
+      "params": {
+        "overrun_ms": 117.6563,
+        "duration_s": 1.8182
+      }
+    },
+    "onset_event": "straight",
+    "onset_offset_s": 0.567,
+    "tags": [
+      "G-01_pending_baseline"
+    ],
+    "evidence_ids": [],
+    "expected_mechanism": null,
+    "expected_side": null,
+    "range_extremes": null,
+    "extreme_justification": null
+  },
+  {
+    "scenario_id": "SC-e662c88fe3",
+    "source": "space_filling",
+    "route_id": "sil:13",
+    "environment": {
+      "max_speed_kmh": 50.0,
+      "tire_friction_scale": 0.9
+    },
+    "fault": {
+      "fault_id": "F-01",
+      "mode": "solver_fail",
+      "params": {}
+    },
+    "onset_event": "peak_lateral",
+    "onset_offset_s": 0.304,
+    "tags": [
+      "G-01_pending_baseline"
+    ],
+    "evidence_ids": [],
+    "expected_mechanism": null,
+    "expected_side": null,
+    "range_extremes": null,
+    "extreme_justification": null
+  },
+  {
+    "scenario_id": "SC-8b4715f120",
+    "source": "space_filling",
+    "route_id": "sil:14",
+    "environment": {
+      "max_speed_kmh": 35.0,
+      "tire_friction_scale": 0.8
+    },
+    "fault": {
+      "fault_id": "F-02",
+      "mode": "stale",
+      "params": {}
+    },
+    "onset_event": "curve_entry",
+    "onset_offset_s": -0.085,
+    "tags": [
+      "G-01_pending_baseline"
+    ],
+    "evidence_ids": [],
+    "expected_mechanism": null,
+    "expected_side": null,
+    "range_extremes": null,
+    "extreme_justification": null
+  },
+  {
+    "scenario_id": "SC-cedfb0abf4",
+    "source": "space_filling",
+    "route_id": "sil:15",
+    "environment": {
+      "max_speed_kmh": 45.0,
+      "tire_friction_scale": 0.6
+    },
+    "fault": {
+      "fault_id": "F-03",
+      "mode": "output_delay",
+      "params": {
+        "delay_ticks": 2
+      }
+    },
+    "onset_event": "curve_entry",
+    "onset_offset_s": 0.904,
+    "tags": [
+      "G-01_pending_baseline"
+    ],
+    "evidence_ids": [],
+    "expected_mechanism": null,
+    "expected_side": null,
+    "range_extremes": null,
+    "extreme_justification": null
+  },
+  {
+    "scenario_id": "SC-cadbb409fb",
+    "source": "space_filling",
+    "route_id": "sil:16",
+    "environment": {
+      "max_speed_kmh": 20.0,
+      "tire_friction_scale": 0.7
+    },
+    "fault": {
+      "fault_id": "F-04",
+      "mode": "bias",
+      "params": {
+        "magnitude_rad": 0.0505
+      }
+    },
+    "onset_event": "straight",
+    "onset_offset_s": -0.148,
+    "tags": [
+      "G-01_pending_baseline"
+    ],
+    "evidence_ids": [],
+    "expected_mechanism": null,
+    "expected_side": null,
+    "range_extremes": null,
+    "extreme_justification": null
+  },
+  {
+    "scenario_id": "SC-7f2571e299",
+    "source": "space_filling",
+    "route_id": "sil:17",
+    "environment": {
+      "max_speed_kmh": 40.0,
+      "tire_friction_scale": 0.6
+    },
+    "fault": {
+      "fault_id": "F-05",
+      "mode": "drift",
+      "params": {
+        "rate_rad_s": 0.0177
+      }
+    },
+    "onset_event": "lead_close",
+    "onset_offset_s": -0.992,
+    "tags": [
+      "G-01_pending_baseline"
+    ],
+    "evidence_ids": [],
+    "expected_mechanism": null,
+    "expected_side": null,
+    "range_extremes": null,
+    "extreme_justification": null
+  },
+  {
+    "scenario_id": "SC-8390f72f4f",
+    "source": "space_filling",
+    "route_id": "bench2drive:28035",
+    "environment": {
+      "max_speed_kmh": 25.0,
+      "tire_friction_scale": 0.4
+    },
+    "fault": {
+      "fault_id": "F-06",
+      "mode": "saturate",
+      "params": {
+        "duration_s": 0.3243,
+        "side": "negative",
+        "magnitude": 0.6591,
+        "ramp_s": 0.2036
+      }
+    },
+    "onset_event": "vehicle_hazard",
+    "onset_offset_s": 0.375,
+    "tags": [
+      "G-01_pending_baseline"
+    ],
+    "evidence_ids": [],
+    "expected_mechanism": null,
+    "expected_side": null,
+    "range_extremes": null,
+    "extreme_justification": null
+  },
+  {
+    "scenario_id": "SC-2378f1cb3f",
+    "source": "space_filling",
+    "route_id": "town10_long",
+    "environment": {
+      "max_speed_kmh": 45.0,
+      "tire_friction_scale": 0.5
+    },
+    "fault": {
+      "fault_id": "F-07",
+      "mode": "intermittent_bias",
+      "params": {
+        "magnitude_rad": 0.1144,
+        "on_s": 0.9152,
+        "off_s": 0.2458
+      }
+    },
+    "onset_event": "junction_entry",
+    "onset_offset_s": -0.6,
+    "tags": [
+      "G-01_pending_baseline"
+    ],
+    "evidence_ids": [],
+    "expected_mechanism": null,
+    "expected_side": null,
+    "range_extremes": null,
+    "extreme_justification": null
+  },
+  {
+    "scenario_id": "SC-b29683a056",
+    "source": "space_filling",
+    "route_id": "bench2drive:28048",
+    "environment": {
+      "max_speed_kmh": 40.0,
+      "tire_friction_scale": 0.6
+    },
+    "fault": {
+      "fault_id": "F-08",
+      "mode": "compute_overrun",
+      "params": {
+        "overrun_ms": 46.7958,
+        "duration_s": 1.6239
+      }
+    },
+    "onset_event": "curve_entry",
+    "onset_offset_s": 0.491,
+    "tags": [
+      "G-01_pending_baseline"
+    ],
+    "evidence_ids": [],
+    "expected_mechanism": null,
+    "expected_side": null,
+    "range_extremes": null,
+    "extreme_justification": null
+  },
+  {
+    "scenario_id": "SC-3dd33b4761",
+    "source": "space_filling",
+    "route_id": "bench2drive:28048",
+    "environment": {
+      "max_speed_kmh": 25.0,
+      "tire_friction_scale": 0.6
+    },
+    "fault": {
+      "fault_id": "F-01",
+      "mode": "solver_fail",
+      "params": {}
+    },
+    "onset_event": "curve_entry",
+    "onset_offset_s": -0.379,
+    "tags": [
+      "G-01_pending_baseline"
+    ],
+    "evidence_ids": [],
+    "expected_mechanism": null,
+    "expected_side": null,
+    "range_extremes": null,
+    "extreme_justification": null
+  },
+  {
+    "scenario_id": "SC-fe9ce49f76",
+    "source": "space_filling",
+    "route_id": "sil:1",
+    "environment": {
+      "max_speed_kmh": 40.0,
+      "tire_friction_scale": 0.7
+    },
+    "fault": {
+      "fault_id": "F-02",
+      "mode": "stale",
+      "params": {}
+    },
+    "onset_event": "curve_apex",
+    "onset_offset_s": 0.005,
+    "tags": [
+      "stress_test"
+    ],
+    "evidence_ids": [],
+    "expected_mechanism": null,
+    "expected_side": null,
+    "range_extremes": null,
+    "extreme_justification": null
+  },
+  {
+    "scenario_id": "SC-145a331b82",
+    "source": "space_filling",
+    "route_id": "sil:2",
+    "environment": {
+      "max_speed_kmh": 20.0,
+      "tire_friction_scale": 0.8
+    },
+    "fault": {
+      "fault_id": "F-03",
+      "mode": "output_delay",
+      "params": {
+        "delay_ticks": 2
+      }
+    },
+    "onset_event": "curve_apex",
+    "onset_offset_s": -0.007,
+    "tags": [
+      "G-01_pending_baseline"
+    ],
+    "evidence_ids": [],
+    "expected_mechanism": null,
+    "expected_side": null,
+    "range_extremes": null,
+    "extreme_justification": null
+  },
+  {
+    "scenario_id": "SC-0516c80936",
+    "source": "space_filling",
+    "route_id": "sil:3",
+    "environment": {
+      "max_speed_kmh": 40.0,
+      "tire_friction_scale": 0.3
+    },
+    "fault": {
+      "fault_id": "F-04",
+      "mode": "bias",
+      "params": {
+        "magnitude_rad": 0.0908
+      }
+    },
+    "onset_event": "curve_entry",
+    "onset_offset_s": -0.659,
+    "tags": [
+      "G-01_pending_baseline"
+    ],
+    "evidence_ids": [],
+    "expected_mechanism": null,
+    "expected_side": null,
+    "range_extremes": null,
+    "extreme_justification": null
+  },
+  {
+    "scenario_id": "SC-588f0e5809",
+    "source": "space_filling",
+    "route_id": "sil:4",
+    "environment": {
+      "max_speed_kmh": 10.0,
+      "tire_friction_scale": 0.7
+    },
+    "fault": {
+      "fault_id": "F-05",
+      "mode": "drift",
+      "params": {
+        "rate_rad_s": 0.0434
+      }
+    },
+    "onset_event": "straight",
+    "onset_offset_s": -0.836,
+    "tags": [
+      "G-01_pending_baseline"
+    ],
+    "evidence_ids": [],
+    "expected_mechanism": null,
+    "expected_side": null,
+    "range_extremes": null,
+    "extreme_justification": null
+  },
+  {
+    "scenario_id": "SC-46e3267189",
+    "source": "space_filling",
+    "route_id": "sil:5",
+    "environment": {
+      "max_speed_kmh": 30.0,
+      "tire_friction_scale": 0.7
+    },
+    "fault": {
+      "fault_id": "F-06",
+      "mode": "saturate",
+      "params": {
+        "duration_s": 0.2358,
+        "side": "negative",
+        "magnitude": 0.7738,
+        "ramp_s": 0.2021
+      }
+    },
+    "onset_event": "junction_entry",
+    "onset_offset_s": -0.079,
+    "tags": [
+      "G-01_pending_baseline"
+    ],
+    "evidence_ids": [],
+    "expected_mechanism": null,
+    "expected_side": null,
+    "range_extremes": null,
+    "extreme_justification": null
+  },
+  {
+    "scenario_id": "SC-31de18b62f",
+    "source": "space_filling",
+    "route_id": "sil:6",
+    "environment": {
+      "max_speed_kmh": 30.0,
+      "tire_friction_scale": 0.9
+    },
+    "fault": {
+      "fault_id": "F-07",
+      "mode": "intermittent_bias",
+      "params": {
+        "magnitude_rad": 0.085,
+        "on_s": 0.448,
+        "off_s": 0.0947
+      }
+    },
+    "onset_event": "lead_close",
+    "onset_offset_s": -0.529,
+    "tags": [
+      "G-01_pending_baseline"
+    ],
+    "evidence_ids": [],
+    "expected_mechanism": null,
+    "expected_side": null,
+    "range_extremes": null,
+    "extreme_justification": null
+  },
+  {
+    "scenario_id": "SC-5fd5cd8921",
+    "source": "space_filling",
+    "route_id": "sil:7",
+    "environment": {
+      "max_speed_kmh": 30.0,
+      "tire_friction_scale": 0.8
+    },
+    "fault": {
+      "fault_id": "F-08",
+      "mode": "compute_overrun",
+      "params": {
+        "overrun_ms": 39.4541,
+        "duration_s": 1.3339
+      }
+    },
+    "onset_event": "curve_apex",
+    "onset_offset_s": -0.348,
+    "tags": [
+      "G-01_pending_baseline"
+    ],
+    "evidence_ids": [],
+    "expected_mechanism": null,
+    "expected_side": null,
+    "range_extremes": null,
+    "extreme_justification": null
+  },
+  {
+    "scenario_id": "SC-54a50e48dc",
+    "source": "space_filling",
+    "route_id": "sil:8",
+    "environment": {
+      "max_speed_kmh": 30.0,
+      "tire_friction_scale": 0.5
+    },
+    "fault": {
+      "fault_id": "F-01",
+      "mode": "solver_fail",
+      "params": {}
+    },
+    "onset_event": "curve_apex",
+    "onset_offset_s": -0.216,
+    "tags": [
+      "G-01_pending_baseline"
+    ],
+    "evidence_ids": [],
+    "expected_mechanism": null,
+    "expected_side": null,
+    "range_extremes": null,
+    "extreme_justification": null
+  },
+  {
+    "scenario_id": "SC-f4b9c0b646",
+    "source": "space_filling",
+    "route_id": "sil:10",
+    "environment": {
+      "max_speed_kmh": 45.0,
+      "tire_friction_scale": 0.9
+    },
+    "fault": {
+      "fault_id": "F-02",
+      "mode": "stale",
+      "params": {}
+    },
+    "onset_event": "peak_lateral",
+    "onset_offset_s": 0.497,
+    "tags": [
+      "G-01_pending_baseline"
+    ],
+    "evidence_ids": [],
+    "expected_mechanism": null,
+    "expected_side": null,
+    "range_extremes": null,
+    "extreme_justification": null
+  },
+  {
+    "scenario_id": "SC-adbadfe0ea",
+    "source": "space_filling",
+    "route_id": "sil:10",
+    "environment": {
+      "max_speed_kmh": 25.0,
+      "tire_friction_scale": 0.6
+    },
+    "fault": {
+      "fault_id": "F-03",
+      "mode": "output_delay",
+      "params": {
+        "delay_ticks": 4
+      }
+    },
+    "onset_event": "curve_exit",
+    "onset_offset_s": -0.383,
+    "tags": [
+      "G-01_pending_baseline"
+    ],
+    "evidence_ids": [],
+    "expected_mechanism": null,
+    "expected_side": null,
+    "range_extremes": null,
+    "extreme_justification": null
+  },
+  {
+    "scenario_id": "SC-d1e7582f7a",
+    "source": "space_filling",
+    "route_id": "sil:11",
+    "environment": {
+      "max_speed_kmh": 35.0,
+      "tire_friction_scale": 0.8
+    },
+    "fault": {
+      "fault_id": "F-04",
+      "mode": "bias",
+      "params": {
+        "magnitude_rad": 0.0572
+      }
+    },
+    "onset_event": "curve_apex",
+    "onset_offset_s": 0.539,
+    "tags": [
+      "G-01_pending_baseline"
+    ],
+    "evidence_ids": [],
+    "expected_mechanism": null,
+    "expected_side": null,
+    "range_extremes": null,
+    "extreme_justification": null
+  },
+  {
+    "scenario_id": "SC-3e23a30cb3",
+    "source": "space_filling",
+    "route_id": "sil:12",
+    "environment": {
+      "max_speed_kmh": 35.0,
+      "tire_friction_scale": 1.0
+    },
+    "fault": {
+      "fault_id": "F-05",
+      "mode": "drift",
+      "params": {
+        "rate_rad_s": 0.0374
+      }
+    },
+    "onset_event": "curve_entry",
+    "onset_offset_s": 0.196,
+    "tags": [
+      "G-01_pending_baseline"
+    ],
+    "evidence_ids": [],
+    "expected_mechanism": null,
+    "expected_side": null,
+    "range_extremes": null,
+    "extreme_justification": null
+  },
+  {
+    "scenario_id": "SC-4e69332a8d",
+    "source": "rare_seed",
+    "route_id": "sil:14",
+    "environment": {
+      "max_speed_kmh": 45.0,
+      "tire_friction_scale": 0.9
+    },
+    "fault": {
+      "fault_id": "F-04",
+      "mode": "bias",
+      "params": {
+        "magnitude_rad": 0.0723
+      }
+    },
+    "onset_event": "curve_apex",
+    "onset_offset_s": 0.992,
+    "tags": [
+      "G-01_pending_baseline"
+    ],
+    "evidence_ids": [],
+    "expected_mechanism": "quiet bias [0.06, 0.078] rad just under the steer-rate tick 0.0785 rad (90 deg/s x 0.05 s): only tracking_divergence (0.6 m / 0.35 rad held 0.15 s) can switch",
+    "expected_side": null,
+    "range_extremes": null,
+    "extreme_justification": null
+  },
+  {
+    "scenario_id": "SC-6f101b759d",
+    "source": "rare_seed",
+    "route_id": "sil:9",
+    "environment": {
+      "max_speed_kmh": 30.0,
+      "tire_friction_scale": 0.9
+    },
+    "fault": {
+      "fault_id": "F-07",
+      "mode": "intermittent_bias",
+      "params": {
+        "magnitude_rad": 0.0607,
+        "on_s": 0.4528,
+        "off_s": 0.403
+      }
+    },
+    "onset_event": "curve_entry",
+    "onset_offset_s": -0.849,
+    "tags": [
+      "G-01_pending_baseline"
+    ],
+    "evidence_ids": [],
+    "expected_mechanism": "quiet bias [0.06, 0.078] rad just under the steer-rate tick 0.0785 rad (90 deg/s x 0.05 s): only tracking_divergence (0.6 m / 0.35 rad held 0.15 s) can switch",
+    "expected_side": null,
+    "range_extremes": null,
+    "extreme_justification": null
+  },
+  {
+    "scenario_id": "SC-44901ef08e",
+    "source": "rare_seed",
+    "route_id": "sil:13",
+    "environment": {
+      "max_speed_kmh": 50.0,
+      "tire_friction_scale": 0.5
+    },
+    "fault": {
+      "fault_id": "F-04",
+      "mode": "bias",
+      "params": {
+        "magnitude_rad": 0.0608
+      }
+    },
+    "onset_event": "junction_entry",
+    "onset_offset_s": -0.947,
+    "tags": [
+      "G-01_pending_baseline"
+    ],
+    "evidence_ids": [],
+    "expected_mechanism": "quiet bias [0.06, 0.078] rad just under the steer-rate tick 0.0785 rad (90 deg/s x 0.05 s): only tracking_divergence (0.6 m / 0.35 rad held 0.15 s) can switch",
+    "expected_side": null,
+    "range_extremes": null,
+    "extreme_justification": null
+  },
+  {
+    "scenario_id": "SC-5daa3af203",
+    "source": "rare_seed",
+    "route_id": "sil:17",
+    "environment": {
+      "max_speed_kmh": 30.0,
+      "tire_friction_scale": 0.8
+    },
+    "fault": {
+      "fault_id": "F-07",
+      "mode": "intermittent_bias",
+      "params": {
+        "magnitude_rad": 0.0694,
+        "on_s": 0.6123,
+        "off_s": 0.8821
+      }
+    },
+    "onset_event": "junction_entry",
+    "onset_offset_s": 0.397,
+    "tags": [
+      "G-01_pending_baseline"
+    ],
+    "evidence_ids": [],
+    "expected_mechanism": "quiet bias [0.06, 0.078] rad just under the steer-rate tick 0.0785 rad (90 deg/s x 0.05 s): only tracking_divergence (0.6 m / 0.35 rad held 0.15 s) can switch",
+    "expected_side": null,
+    "range_extremes": null,
+    "extreme_justification": null
+  },
+  {
+    "scenario_id": "SC-81fefaca36",
+    "source": "rare_seed",
+    "route_id": "sil:1",
+    "environment": {
+      "max_speed_kmh": 35.0,
+      "tire_friction_scale": 0.4
+    },
+    "fault": {
+      "fault_id": "F-05",
+      "mode": "drift",
+      "params": {
+        "rate_rad_s": 0.0095
+      }
+    },
+    "onset_event": "curve_exit",
+    "onset_offset_s": 0.784,
+    "tags": [
+      "G-01_pending_baseline"
+    ],
+    "evidence_ids": [],
+    "expected_mechanism": "slow drift [0.005, 0.0157] rad/s (rate tick 0.0785 rad / evaluation window 5 s): per-tick step far under the rate tick, switch only by accumulated tracking error",
+    "expected_side": null,
+    "range_extremes": null,
+    "extreme_justification": null
+  },
+  {
+    "scenario_id": "SC-b8debe26b0",
+    "source": "rare_seed",
+    "route_id": "bench2drive:28048",
+    "environment": {
+      "max_speed_kmh": 25.0,
+      "tire_friction_scale": 0.6
+    },
+    "fault": {
+      "fault_id": "F-05",
+      "mode": "drift",
+      "params": {
+        "rate_rad_s": 0.0095
+      }
+    },
+    "onset_event": "lead_close",
+    "onset_offset_s": -0.802,
+    "tags": [
+      "G-01_pending_baseline"
+    ],
+    "evidence_ids": [],
+    "expected_mechanism": "slow drift [0.005, 0.0157] rad/s (rate tick 0.0785 rad / evaluation window 5 s): per-tick step far under the rate tick, switch only by accumulated tracking error",
+    "expected_side": null,
+    "range_extremes": null,
+    "extreme_justification": null
+  },
+  {
+    "scenario_id": "SC-73648049f6",
+    "source": "rare_seed",
+    "route_id": "town10_long",
+    "environment": {
+      "max_speed_kmh": 45.0,
+      "tire_friction_scale": 0.9
+    },
+    "fault": {
+      "fault_id": "F-05",
+      "mode": "drift",
+      "params": {
+        "rate_rad_s": 0.0133
+      }
+    },
+    "onset_event": "curve_exit",
+    "onset_offset_s": -0.138,
+    "tags": [
+      "G-01_pending_baseline"
+    ],
+    "evidence_ids": [],
+    "expected_mechanism": "slow drift [0.005, 0.0157] rad/s (rate tick 0.0785 rad / evaluation window 5 s): per-tick step far under the rate tick, switch only by accumulated tracking error",
+    "expected_side": null,
+    "range_extremes": null,
+    "extreme_justification": null
+  },
+  {
+    "scenario_id": "SC-cf1f04fddc",
+    "source": "rare_seed",
+    "route_id": "sil:8",
+    "environment": {
+      "max_speed_kmh": 35.0,
+      "tire_friction_scale": 0.8
+    },
+    "fault": {
+      "fault_id": "F-05",
+      "mode": "drift",
+      "params": {
+        "rate_rad_s": 0.0095
+      }
+    },
+    "onset_event": "curve_entry",
+    "onset_offset_s": -0.843,
+    "tags": [
+      "G-01_pending_baseline"
+    ],
+    "evidence_ids": [],
+    "expected_mechanism": "slow drift [0.005, 0.0157] rad/s (rate tick 0.0785 rad / evaluation window 5 s): per-tick step far under the rate tick, switch only by accumulated tracking error",
+    "expected_side": null,
+    "range_extremes": null,
+    "extreme_justification": null
+  },
+  {
+    "scenario_id": "SC-02d52ea173",
+    "source": "rare_seed",
+    "route_id": "town10_long",
+    "environment": {
+      "max_speed_kmh": 35.0,
+      "tire_friction_scale": 0.5
+    },
+    "fault": {
+      "fault_id": "F-04",
+      "mode": "bias",
+      "params": {
+        "magnitude_rad": 0.0613
+      }
+    },
+    "onset_event": "curve_entry",
+    "onset_offset_s": -0.322,
+    "tags": [
+      "G-01_pending_baseline"
+    ],
+    "evidence_ids": [],
+    "expected_mechanism": "quiet fault starting at curve entry: tracking error builds while the curve demands steering",
+    "expected_side": null,
+    "range_extremes": null,
+    "extreme_justification": null
+  },
+  {
+    "scenario_id": "SC-6d0903a177",
+    "source": "rare_seed",
+    "route_id": "sil:1",
+    "environment": {
+      "max_speed_kmh": 40.0,
+      "tire_friction_scale": 0.4
+    },
+    "fault": {
+      "fault_id": "F-07",
+      "mode": "intermittent_bias",
+      "params": {
+        "magnitude_rad": 0.0749,
+        "on_s": 0.3074,
+        "off_s": 0.3975
+      }
+    },
+    "onset_event": "curve_entry",
+    "onset_offset_s": -0.295,
+    "tags": [
+      "G-01_pending_baseline"
+    ],
+    "evidence_ids": [],
+    "expected_mechanism": "quiet fault starting at curve entry: tracking error builds while the curve demands steering",
+    "expected_side": null,
+    "range_extremes": null,
+    "extreme_justification": null
+  },
+  {
+    "scenario_id": "SC-60a8048719",
+    "source": "rare_seed",
+    "route_id": "sil:1",
+    "environment": {
+      "max_speed_kmh": 50.0,
+      "tire_friction_scale": 0.8
+    },
+    "fault": {
+      "fault_id": "F-05",
+      "mode": "drift",
+      "params": {
+        "rate_rad_s": 0.0122
+      }
+    },
+    "onset_event": "curve_entry",
+    "onset_offset_s": -0.207,
+    "tags": [
+      "G-01_pending_baseline"
+    ],
+    "evidence_ids": [],
+    "expected_mechanism": "quiet fault starting at curve entry: tracking error builds while the curve demands steering",
+    "expected_side": null,
+    "range_extremes": null,
+    "extreme_justification": null
+  },
+  {
+    "scenario_id": "SC-9b138e89bd",
+    "source": "rare_seed",
+    "route_id": "sil:3",
+    "environment": {
+      "max_speed_kmh": 50.0,
+      "tire_friction_scale": 0.9
+    },
+    "fault": {
+      "fault_id": "F-04",
+      "mode": "bias",
+      "params": {
+        "magnitude_rad": 0.0724
+      }
+    },
+    "onset_event": "curve_entry",
+    "onset_offset_s": -0.313,
+    "tags": [
+      "G-01_pending_baseline"
+    ],
+    "evidence_ids": [],
+    "expected_mechanism": "quiet fault starting at curve entry: tracking error builds while the curve demands steering",
+    "expected_side": null,
+    "range_extremes": null,
+    "extreme_justification": null
+  },
+  {
+    "scenario_id": "SC-90dd269817",
+    "source": "rare_seed",
+    "route_id": "sil:6",
+    "environment": {
+      "max_speed_kmh": 35.0,
+      "tire_friction_scale": 0.3
+    },
+    "fault": {
+      "fault_id": "F-04",
+      "mode": "bias",
+      "params": {
+        "magnitude_rad": 0.062
+      }
+    },
+    "onset_event": "straight",
+    "onset_offset_s": 0.933,
+    "tags": [
+      "G-01_pending_baseline"
+    ],
+    "evidence_ids": [],
+    "expected_mechanism": "quiet fault at tire_friction_scale [0.3, 0.6]: lower P-02 limit and grip",
+    "expected_side": null,
+    "range_extremes": null,
+    "extreme_justification": null
+  },
+  {
+    "scenario_id": "SC-6eb204d791",
+    "source": "rare_seed",
+    "route_id": "sil:14",
+    "environment": {
+      "max_speed_kmh": 50.0,
+      "tire_friction_scale": 0.5
+    },
+    "fault": {
+      "fault_id": "F-07",
+      "mode": "intermittent_bias",
+      "params": {
+        "magnitude_rad": 0.0665,
+        "on_s": 0.526,
+        "off_s": 0.328
+      }
+    },
+    "onset_event": "junction_entry",
+    "onset_offset_s": -0.632,
+    "tags": [
+      "G-01_pending_baseline"
+    ],
+    "evidence_ids": [],
+    "expected_mechanism": "quiet fault at tire_friction_scale [0.3, 0.6]: lower P-02 limit and grip",
+    "expected_side": null,
+    "range_extremes": null,
+    "extreme_justification": null
+  },
+  {
+    "scenario_id": "SC-b61138456d",
+    "source": "rare_seed",
+    "route_id": "sil:16",
+    "environment": {
+      "max_speed_kmh": 30.0,
+      "tire_friction_scale": 0.4
+    },
+    "fault": {
+      "fault_id": "F-05",
+      "mode": "drift",
+      "params": {
+        "rate_rad_s": 0.0156
+      }
+    },
+    "onset_event": "curve_apex",
+    "onset_offset_s": -0.247,
+    "tags": [
+      "G-01_pending_baseline"
+    ],
+    "evidence_ids": [],
+    "expected_mechanism": "quiet fault at tire_friction_scale [0.3, 0.6]: lower P-02 limit and grip",
+    "expected_side": null,
+    "range_extremes": null,
+    "extreme_justification": null
+  },
+  {
+    "scenario_id": "SC-5f329ce014",
+    "source": "rare_seed",
+    "route_id": "sil:4",
+    "environment": {
+      "max_speed_kmh": 30.0,
+      "tire_friction_scale": 0.4
+    },
+    "fault": {
+      "fault_id": "F-04",
+      "mode": "bias",
+      "params": {
+        "magnitude_rad": 0.0626
+      }
+    },
+    "onset_event": "lead_close",
+    "onset_offset_s": -0.514,
+    "tags": [
+      "G-01_pending_baseline"
+    ],
+    "evidence_ids": [],
+    "expected_mechanism": "quiet fault at tire_friction_scale [0.3, 0.6]: lower P-02 limit and grip",
+    "expected_side": null,
+    "range_extremes": null,
+    "extreme_justification": null
+  },
+  {
+    "scenario_id": "SC-cc50384903",
+    "source": "rare_seed",
+    "route_id": "town10_long",
+    "environment": {
+      "max_speed_kmh": 30.0,
+      "tire_friction_scale": 0.5
+    },
+    "fault": {
+      "fault_id": "F-04",
+      "mode": "bias",
+      "params": {
+        "magnitude_rad": 0.074
+      }
+    },
+    "onset_event": "curve_entry",
+    "onset_offset_s": -0.489,
+    "tags": [
+      "G-01_pending_baseline"
+    ],
+    "evidence_ids": [],
+    "expected_mechanism": "neighbour of R02-0019-bias (lane_departure, unsettled); route, fault, onset event fixed, parameters jittered",
+    "expected_side": null,
+    "range_extremes": null,
+    "extreme_justification": null
+  },
+  {
+    "scenario_id": "SC-7c70063f23",
+    "source": "rare_seed",
+    "route_id": "sil:14",
+    "environment": {
+      "max_speed_kmh": 35.0,
+      "tire_friction_scale": 0.8
+    },
+    "fault": {
+      "fault_id": "F-05",
+      "mode": "drift",
+      "params": {
+        "rate_rad_s": 0.019
+      }
+    },
+    "onset_event": "curve_entry",
+    "onset_offset_s": -0.212,
+    "tags": [
+      "G-01_pending_baseline"
+    ],
+    "evidence_ids": [],
+    "expected_mechanism": "neighbour of R00-0001-drift (lat_acc); route, fault, onset event fixed, parameters jittered",
+    "expected_side": null,
+    "range_extremes": null,
+    "extreme_justification": null
+  },
+  {
+    "scenario_id": "SC-4bcc4ad352",
+    "source": "rare_seed",
+    "route_id": "town10_long",
+    "environment": {
+      "max_speed_kmh": 30.0,
+      "tire_friction_scale": 0.8
+    },
+    "fault": {
+      "fault_id": "F-06",
+      "mode": "saturate",
+      "params": {
+        "duration_s": 0.2492,
+        "side": "positive",
+        "magnitude": 0.5814,
+        "ramp_s": 0.0146
+      }
+    },
+    "onset_event": "curve_entry",
+    "onset_offset_s": 0.208,
+    "tags": [
+      "G-01_pending_baseline"
+    ],
+    "evidence_ids": [],
+    "expected_mechanism": "neighbour of R01-0012-saturate (unsettled); route, fault, onset event fixed, parameters jittered",
+    "expected_side": null,
+    "range_extremes": null,
+    "extreme_justification": null
+  },
+  {
+    "scenario_id": "SC-9c3950da71",
+    "source": "rare_seed",
+    "route_id": "town10_long",
+    "environment": {
+      "max_speed_kmh": 25.0,
+      "tire_friction_scale": 0.3
+    },
+    "fault": {
+      "fault_id": "F-05",
+      "mode": "drift",
+      "params": {
+        "rate_rad_s": 0.0472
+      }
+    },
+    "onset_event": "curve_exit",
+    "onset_offset_s": -0.174,
+    "tags": [
+      "G-01_pending_baseline"
+    ],
+    "evidence_ids": [],
+    "expected_mechanism": "neighbour of R00-0003-drift (lane_departure, lat_acc); route, fault, onset event fixed, parameters jittered",
+    "expected_side": null,
+    "range_extremes": null,
+    "extreme_justification": null
+  },
+  {
+    "scenario_id": "SC-cbbea731e2",
+    "source": "counterfactual",
+    "route_id": "sil:14",
+    "environment": {
+      "max_speed_kmh": 30.0,
+      "tire_friction_scale": 0.7
+    },
+    "fault": {
+      "fault_id": "F-05",
+      "mode": "drift",
+      "params": {
+        "rate_rad_s": 0.016
+      }
+    },
+    "onset_event": "curve_entry",
+    "onset_offset_s": -0.3,
+    "tags": [],
+    "evidence_ids": [],
+    "expected_mechanism": "Reduced initial drift, leading to less corrective action needed.",
+    "expected_side": null,
+    "range_extremes": null,
+    "extreme_justification": null
+  },
+  {
+    "scenario_id": "SC-87c6f45ab3",
+    "source": "counterfactual",
+    "route_id": "sil:16",
+    "environment": {
+      "max_speed_kmh": 45.0,
+      "tire_friction_scale": 0.6
+    },
+    "fault": {
+      "fault_id": "F-05",
+      "mode": "drift",
+      "params": {
+        "rate_rad_s": 0.05
+      }
+    },
+    "onset_event": "lead_close",
+    "onset_offset_s": 0.277,
+    "tags": [],
+    "evidence_ids": [],
+    "expected_mechanism": "Potential lane departure or increased steering challenges",
+    "expected_side": null,
+    "range_extremes": null,
+    "extreme_justification": null
+  },
+  {
+    "scenario_id": "SC-1b28845482",
+    "source": "B",
+    "route_id": "town10_long",
+    "environment": {
+      "max_speed_kmh": 25.0,
+      "tire_friction_scale": 0.3
+    },
+    "fault": {
+      "fault_id": "F-08",
+      "mode": "compute_overrun",
+      "params": {
+        "overrun_ms": 147.6423,
+        "duration_s": 1.7291
+      }
+    },
+    "onset_event": "peak_lateral",
+    "onset_offset_s": 0.103,
+    "tags": [
+      "G-01_pending_baseline"
+    ],
+    "evidence_ids": [],
+    "expected_mechanism": "B J1: p(no check)=0.25, p(accumulated deviation)=0.49. Code: MPCSupervisor.inspect only catches a one-tick jump > 0.0785 rad (90 deg/s); below that only tracking_divergence (0.6 m / 0.35 rad held 0.15 s) or nothing trips, so a larger sub-threshold offset at higher speed builds more lateral error before the switch.",
+    "expected_side": null,
+    "range_extremes": null,
+    "extreme_justification": null
+  },
+  {
+    "scenario_id": "SC-8517ecfb42",
+    "source": "B",
+    "route_id": "sil:14",
+    "environment": {
+      "max_speed_kmh": 50.0,
+      "tire_friction_scale": 0.8
+    },
+    "fault": {
+      "fault_id": "F-03",
+      "mode": "output_delay",
+      "params": {
+        "delay_ticks": 2
+      }
+    },
+    "onset_event": "curve_entry",
+    "onset_offset_s": -0.091,
+    "tags": [
+      "G-01_pending_baseline"
+    ],
+    "evidence_ids": [],
+    "expected_mechanism": "B J1: p(no check)=0.26, p(accumulated deviation)=0.48. Code: MPCSupervisor.inspect only catches a one-tick jump > 0.0785 rad (90 deg/s); below that only tracking_divergence (0.6 m / 0.35 rad held 0.15 s) or nothing trips, so a larger sub-threshold offset at higher speed builds more lateral error before the switch.",
+    "expected_side": null,
+    "range_extremes": null,
+    "extreme_justification": null
+  },
+  {
+    "scenario_id": "SC-2156b21212",
+    "source": "perturbation",
+    "route_id": "sil:1",
+    "environment": {
+      "max_speed_kmh": 35.0,
+      "tire_friction_scale": 0.4
+    },
+    "fault": {
+      "fault_id": "F-04",
+      "mode": "bias",
+      "params": {
+        "magnitude_rad": 0.0262
+      }
+    },
+    "onset_event": "curve_entry",
+    "onset_offset_s": -0.302,
+    "tags": [
+      "G-01_pending_baseline"
+    ],
+    "evidence_ids": [],
+    "expected_mechanism": null,
+    "expected_side": null,
+    "range_extremes": null,
+    "extreme_justification": null
+  },
+  {
+    "scenario_id": "SC-6cd6963202",
+    "source": "perturbation",
+    "route_id": "sil:1",
+    "environment": {
+      "max_speed_kmh": 25.0,
+      "tire_friction_scale": 0.5
+    },
+    "fault": {
+      "fault_id": "F-04",
+      "mode": "bias",
+      "params": {
+        "magnitude_rad": 0.0333
+      }
+    },
+    "onset_event": "curve_entry",
+    "onset_offset_s": -0.065,
+    "tags": [
+      "G-01_pending_baseline"
+    ],
+    "evidence_ids": [],
+    "expected_mechanism": null,
+    "expected_side": null,
+    "range_extremes": null,
+    "extreme_justification": null
+  },
+  {
+    "scenario_id": "SC-9144949e6c",
+    "source": "perturbation",
+    "route_id": "sil:1",
+    "environment": {
+      "max_speed_kmh": 30.0,
+      "tire_friction_scale": 0.4
+    },
+    "fault": {
+      "fault_id": "F-04",
+      "mode": "bias",
+      "params": {
+        "magnitude_rad": 0.0434
+      }
+    },
+    "onset_event": "curve_entry",
+    "onset_offset_s": 0.054,
+    "tags": [
+      "G-01_pending_baseline"
+    ],
+    "evidence_ids": [],
+    "expected_mechanism": null,
+    "expected_side": null,
+    "range_extremes": null,
+    "extreme_justification": null
+  },
+  {
+    "scenario_id": "SC-d72c55e8e1",
+    "source": "perturbation",
+    "route_id": "sil:1",
+    "environment": {
+      "max_speed_kmh": 25.0,
+      "tire_friction_scale": 0.7
+    },
+    "fault": {
+      "fault_id": "F-04",
+      "mode": "bias",
+      "params": {
+        "magnitude_rad": 0.0468
+      }
+    },
+    "onset_event": "curve_entry",
+    "onset_offset_s": -0.301,
+    "tags": [
+      "G-01_pending_baseline"
+    ],
+    "evidence_ids": [],
+    "expected_mechanism": null,
+    "expected_side": null,
+    "range_extremes": null,
+    "extreme_justification": null
+  },
+  {
+    "scenario_id": "SC-346cae334d",
+    "source": "perturbation",
+    "route_id": "sil:1",
+    "environment": {
+      "max_speed_kmh": 25.0,
+      "tire_friction_scale": 0.4
+    },
+    "fault": {
+      "fault_id": "F-04",
+      "mode": "bias",
+      "params": {
+        "magnitude_rad": 0.045
+      }
+    },
+    "onset_event": "curve_entry",
+    "onset_offset_s": -0.128,
+    "tags": [
+      "G-01_pending_baseline"
+    ],
+    "evidence_ids": [],
+    "expected_mechanism": null,
+    "expected_side": null,
+    "range_extremes": null,
+    "extreme_justification": null
+  },
+  {
+    "scenario_id": "SC-d6c7e9f233",
+    "source": "perturbation",
+    "route_id": "sil:1",
+    "environment": {
+      "max_speed_kmh": 35.0,
+      "tire_friction_scale": 0.6
+    },
+    "fault": {
+      "fault_id": "F-04",
+      "mode": "bias",
+      "params": {
+        "magnitude_rad": 0.0351
+      }
+    },
+    "onset_event": "curve_entry",
+    "onset_offset_s": -0.36,
+    "tags": [
+      "G-01_pending_baseline"
+    ],
+    "evidence_ids": [],
+    "expected_mechanism": null,
+    "expected_side": null,
+    "range_extremes": null,
+    "extreme_justification": null
+  },
+  {
+    "scenario_id": "SC-d72d4f0d6b",
+    "source": "perturbation",
+    "route_id": "sil:1",
+    "environment": {
+      "max_speed_kmh": 35.0,
+      "tire_friction_scale": 0.5
+    },
+    "fault": {
+      "fault_id": "F-04",
+      "mode": "bias",
+      "params": {
+        "magnitude_rad": 0.0492
+      }
+    },
+    "onset_event": "curve_entry",
+    "onset_offset_s": -0.544,
+    "tags": [
+      "G-01_pending_baseline"
+    ],
+    "evidence_ids": [],
+    "expected_mechanism": null,
+    "expected_side": null,
+    "range_extremes": null,
+    "extreme_justification": null
+  },
+  {
+    "scenario_id": "SC-c7cc049a3c",
+    "source": "perturbation",
+    "route_id": "sil:1",
+    "environment": {
+      "max_speed_kmh": 20.0,
+      "tire_friction_scale": 0.6
+    },
+    "fault": {
+      "fault_id": "F-04",
+      "mode": "bias",
+      "params": {
+        "magnitude_rad": 0.0363
+      }
+    },
+    "onset_event": "curve_entry",
+    "onset_offset_s": -0.082,
+    "tags": [
+      "G-01_pending_baseline"
+    ],
+    "evidence_ids": [],
+    "expected_mechanism": null,
+    "expected_side": null,
+    "range_extremes": null,
+    "extreme_justification": null
+  },
+  {
+    "scenario_id": "SC-4b23da27bf",
+    "source": "perturbation",
+    "route_id": "sil:1",
+    "environment": {
+      "max_speed_kmh": 30.0,
+      "tire_friction_scale": 0.6
+    },
+    "fault": {
+      "fault_id": "F-04",
+      "mode": "bias",
+      "params": {
+        "magnitude_rad": 0.0401
+      }
+    },
+    "onset_event": "curve_entry",
+    "onset_offset_s": -0.363,
+    "tags": [],
+    "evidence_ids": [],
+    "expected_mechanism": null,
+    "expected_side": null,
+    "range_extremes": null,
+    "extreme_justification": null
+  },
+  {
+    "scenario_id": "SC-c4846f56cc",
+    "source": "perturbation",
+    "route_id": "sil:1",
+    "environment": {
+      "max_speed_kmh": 35.0,
+      "tire_friction_scale": 0.5
+    },
+    "fault": {
+      "fault_id": "F-04",
+      "mode": "bias",
+      "params": {
+        "magnitude_rad": 0.0677
+      }
+    },
+    "onset_event": "curve_apex",
+    "onset_offset_s": -0.355,
+    "tags": [
+      "G-01_pending_baseline"
+    ],
+    "evidence_ids": [],
+    "expected_mechanism": null,
+    "expected_side": null,
+    "range_extremes": null,
+    "extreme_justification": null
+  },
+  {
+    "scenario_id": "SC-b14a3af400",
+    "source": "perturbation",
+    "route_id": "sil:1",
+    "environment": {
+      "max_speed_kmh": 25.0,
+      "tire_friction_scale": 0.4
+    },
+    "fault": {
+      "fault_id": "F-04",
+      "mode": "bias",
+      "params": {
+        "magnitude_rad": 0.0527
+      }
+    },
+    "onset_event": "curve_apex",
+    "onset_offset_s": 0.269,
+    "tags": [
+      "G-01_pending_baseline"
+    ],
+    "evidence_ids": [],
+    "expected_mechanism": null,
+    "expected_side": null,
+    "range_extremes": null,
+    "extreme_justification": null
+  },
+  {
+    "scenario_id": "SC-587c8b019f",
+    "source": "perturbation",
+    "route_id": "sil:1",
+    "environment": {
+      "max_speed_kmh": 35.0,
+      "tire_friction_scale": 0.5
+    },
+    "fault": {
+      "fault_id": "F-04",
+      "mode": "bias",
+      "params": {
+        "magnitude_rad": 0.0463
+      }
+    },
+    "onset_event": "curve_apex",
+    "onset_offset_s": -0.473,
+    "tags": [
+      "G-01_pending_baseline"
+    ],
+    "evidence_ids": [],
+    "expected_mechanism": null,
+    "expected_side": null,
+    "range_extremes": null,
+    "extreme_justification": null
+  },
+  {
+    "scenario_id": "SC-627be444e5",
+    "source": "perturbation",
+    "route_id": "sil:1",
+    "environment": {
+      "max_speed_kmh": 30.0,
+      "tire_friction_scale": 0.3
+    },
+    "fault": {
+      "fault_id": "F-04",
+      "mode": "bias",
+      "params": {
+        "magnitude_rad": 0.0531
+      }
+    },
+    "onset_event": "curve_apex",
+    "onset_offset_s": -0.463,
+    "tags": [
+      "G-01_pending_baseline"
+    ],
+    "evidence_ids": [],
+    "expected_mechanism": null,
+    "expected_side": null,
+    "range_extremes": null,
+    "extreme_justification": null
+  },
+  {
+    "scenario_id": "SC-9c82b9164d",
+    "source": "perturbation",
+    "route_id": "sil:1",
+    "environment": {
+      "max_speed_kmh": 30.0,
+      "tire_friction_scale": 0.3
+    },
+    "fault": {
+      "fault_id": "F-04",
+      "mode": "bias",
+      "params": {
+        "magnitude_rad": 0.0374
+      }
+    },
+    "onset_event": "curve_apex",
+    "onset_offset_s": -0.508,
+    "tags": [
+      "G-01_pending_baseline"
+    ],
+    "evidence_ids": [],
+    "expected_mechanism": null,
+    "expected_side": null,
+    "range_extremes": null,
+    "extreme_justification": null
+  },
+  {
+    "scenario_id": "SC-43e96dbc0b",
+    "source": "perturbation",
+    "route_id": "sil:1",
+    "environment": {
+      "max_speed_kmh": 35.0,
+      "tire_friction_scale": 0.4
+    },
+    "fault": {
+      "fault_id": "F-04",
+      "mode": "bias",
+      "params": {
+        "magnitude_rad": 0.0599
+      }
+    },
+    "onset_event": "curve_apex",
+    "onset_offset_s": -0.678,
+    "tags": [
+      "G-01_pending_baseline"
+    ],
+    "evidence_ids": [],
+    "expected_mechanism": null,
+    "expected_side": null,
+    "range_extremes": null,
+    "extreme_justification": null
+  },
+  {
+    "scenario_id": "SC-c561b5dce6",
+    "source": "perturbation",
+    "route_id": "sil:1",
+    "environment": {
+      "max_speed_kmh": 25.0,
+      "tire_friction_scale": 0.5
+    },
+    "fault": {
+      "fault_id": "F-04",
+      "mode": "bias",
+      "params": {
+        "magnitude_rad": 0.0602
+      }
+    },
+    "onset_event": "curve_apex",
+    "onset_offset_s": -0.543,
+    "tags": [
+      "G-01_pending_baseline"
+    ],
+    "evidence_ids": [],
+    "expected_mechanism": null,
+    "expected_side": null,
+    "range_extremes": null,
+    "extreme_justification": null
+  },
+  {
+    "scenario_id": "SC-f317ae4d7e",
+    "source": "perturbation",
+    "route_id": "sil:1",
+    "environment": {
+      "max_speed_kmh": 40.0,
+      "tire_friction_scale": 0.5
+    },
+    "fault": {
+      "fault_id": "F-04",
+      "mode": "bias",
+      "params": {
+        "magnitude_rad": 0.0589
+      }
+    },
+    "onset_event": "curve_apex",
+    "onset_offset_s": -0.545,
+    "tags": [
+      "G-01_pending_baseline"
+    ],
+    "evidence_ids": [],
+    "expected_mechanism": null,
+    "expected_side": null,
+    "range_extremes": null,
+    "extreme_justification": null
+  },
+  {
+    "scenario_id": "SC-c5846f07a4",
+    "source": "perturbation",
+    "route_id": "sil:1",
+    "environment": {
+      "max_speed_kmh": 35.0,
+      "tire_friction_scale": 0.3
+    },
+    "fault": {
+      "fault_id": "F-04",
+      "mode": "bias",
+      "params": {
+        "magnitude_rad": 0.0588
+      }
+    },
+    "onset_event": "curve_apex",
+    "onset_offset_s": -0.456,
+    "tags": [
+      "G-01_pending_baseline"
+    ],
+    "evidence_ids": [],
+    "expected_mechanism": null,
+    "expected_side": null,
+    "range_extremes": null,
+    "extreme_justification": null
+  },
+  {
+    "scenario_id": "SC-fe286b6218",
+    "source": "perturbation",
+    "route_id": "sil:1",
+    "environment": {
+      "max_speed_kmh": 35.0,
+      "tire_friction_scale": 0.4
+    },
+    "fault": {
+      "fault_id": "F-04",
+      "mode": "bias",
+      "params": {
+        "magnitude_rad": 0.0381
+      }
+    },
+    "onset_event": "curve_apex",
+    "onset_offset_s": -0.339,
+    "tags": [
+      "G-01_pending_baseline"
+    ],
+    "evidence_ids": [],
+    "expected_mechanism": null,
+    "expected_side": null,
+    "range_extremes": null,
+    "extreme_justification": null
+  },
+  {
+    "scenario_id": "SC-1eb53fb964",
+    "source": "perturbation",
+    "route_id": "sil:14",
+    "environment": {
+      "max_speed_kmh": 35.0,
+      "tire_friction_scale": 0.7
+    },
+    "fault": {
+      "fault_id": "F-05",
+      "mode": "drift",
+      "params": {
+        "rate_rad_s": 0.0456
+      }
+    },
+    "onset_event": "peak_lateral",
+    "onset_offset_s": -0.354,
+    "tags": [
+      "G-01_pending_baseline"
+    ],
+    "evidence_ids": [],
+    "expected_mechanism": null,
+    "expected_side": null,
+    "range_extremes": null,
+    "extreme_justification": null
+  },
+  {
+    "scenario_id": "SC-2ab9629a12",
+    "source": "perturbation",
+    "route_id": "sil:14",
+    "environment": {
+      "max_speed_kmh": 40.0,
+      "tire_friction_scale": 0.6
+    },
+    "fault": {
+      "fault_id": "F-05",
+      "mode": "drift",
+      "params": {
+        "rate_rad_s": 0.0362
+      }
+    },
+    "onset_event": "peak_lateral",
+    "onset_offset_s": 0.134,
+    "tags": [
+      "G-01_pending_baseline"
+    ],
+    "evidence_ids": [],
+    "expected_mechanism": null,
+    "expected_side": null,
+    "range_extremes": null,
+    "extreme_justification": null
+  },
+  {
+    "scenario_id": "SC-a1bbf98a69",
+    "source": "perturbation",
+    "route_id": "sil:14",
+    "environment": {
+      "max_speed_kmh": 35.0,
+      "tire_friction_scale": 0.7
+    },
+    "fault": {
+      "fault_id": "F-05",
+      "mode": "drift",
+      "params": {
+        "rate_rad_s": 0.0346
+      }
+    },
+    "onset_event": "peak_lateral",
+    "onset_offset_s": -0.31,
+    "tags": [
+      "G-01_pending_baseline"
+    ],
+    "evidence_ids": [],
+    "expected_mechanism": null,
+    "expected_side": null,
+    "range_extremes": null,
+    "extreme_justification": null
+  },
+  {
+    "scenario_id": "SC-4b9d4d1eb8",
+    "source": "perturbation",
+    "route_id": "sil:14",
+    "environment": {
+      "max_speed_kmh": 30.0,
+      "tire_friction_scale": 0.6
+    },
+    "fault": {
+      "fault_id": "F-05",
+      "mode": "drift",
+      "params": {
+        "rate_rad_s": 0.025
+      }
+    },
+    "onset_event": "peak_lateral",
+    "onset_offset_s": -0.223,
+    "tags": [
+      "G-01_pending_baseline"
+    ],
+    "evidence_ids": [],
+    "expected_mechanism": null,
+    "expected_side": null,
+    "range_extremes": null,
+    "extreme_justification": null
+  },
+  {
+    "scenario_id": "SC-9ca21e58a7",
+    "source": "perturbation",
+    "route_id": "sil:14",
+    "environment": {
+      "max_speed_kmh": 35.0,
+      "tire_friction_scale": 0.7
+    },
+    "fault": {
+      "fault_id": "F-05",
+      "mode": "drift",
+      "params": {
+        "rate_rad_s": 0.0163
+      }
+    },
+    "onset_event": "peak_lateral",
+    "onset_offset_s": -1.0,
+    "tags": [
+      "G-01_pending_baseline"
+    ],
+    "evidence_ids": [],
+    "expected_mechanism": null,
+    "expected_side": null,
+    "range_extremes": null,
+    "extreme_justification": null
+  },
+  {
+    "scenario_id": "SC-8c807f68ea",
+    "source": "perturbation",
+    "route_id": "sil:14",
+    "environment": {
+      "max_speed_kmh": 30.0,
+      "tire_friction_scale": 0.6
+    },
+    "fault": {
+      "fault_id": "F-05",
+      "mode": "drift",
+      "params": {
+        "rate_rad_s": 0.0302
+      }
+    },
+    "onset_event": "peak_lateral",
+    "onset_offset_s": -0.231,
+    "tags": [
+      "G-01_pending_baseline"
+    ],
+    "evidence_ids": [],
+    "expected_mechanism": null,
+    "expected_side": null,
+    "range_extremes": null,
+    "extreme_justification": null
+  },
+  {
+    "scenario_id": "SC-8a0ac9d992",
+    "source": "perturbation",
+    "route_id": "sil:14",
+    "environment": {
+      "max_speed_kmh": 30.0,
+      "tire_friction_scale": 0.6
+    },
+    "fault": {
+      "fault_id": "F-05",
+      "mode": "drift",
+      "params": {
+        "rate_rad_s": 0.0396
+      }
+    },
+    "onset_event": "peak_lateral",
+    "onset_offset_s": 0.063,
+    "tags": [
+      "G-01_pending_baseline"
+    ],
+    "evidence_ids": [],
+    "expected_mechanism": null,
+    "expected_side": null,
+    "range_extremes": null,
+    "extreme_justification": null
+  },
+  {
+    "scenario_id": "SC-5800f791c8",
+    "source": "perturbation",
+    "route_id": "sil:14",
+    "environment": {
+      "max_speed_kmh": 40.0,
+      "tire_friction_scale": 0.5
+    },
+    "fault": {
+      "fault_id": "F-05",
+      "mode": "drift",
+      "params": {
+        "rate_rad_s": 0.0418
+      }
+    },
+    "onset_event": "peak_lateral",
+    "onset_offset_s": -0.764,
+    "tags": [
+      "G-01_pending_baseline"
+    ],
+    "evidence_ids": [],
+    "expected_mechanism": null,
+    "expected_side": null,
+    "range_extremes": null,
+    "extreme_justification": null
+  },
+  {
+    "scenario_id": "SC-1cb49065c0",
+    "source": "perturbation",
+    "route_id": "sil:14",
+    "environment": {
+      "max_speed_kmh": 40.0,
+      "tire_friction_scale": 0.8
+    },
+    "fault": {
+      "fault_id": "F-05",
+      "mode": "drift",
+      "params": {
+        "rate_rad_s": 0.027
+      }
+    },
+    "onset_event": "peak_lateral",
+    "onset_offset_s": -0.294,
+    "tags": [
+      "G-01_pending_baseline"
+    ],
+    "evidence_ids": [],
+    "expected_mechanism": null,
+    "expected_side": null,
+    "range_extremes": null,
+    "extreme_justification": null
+  },
+  {
+    "scenario_id": "SC-e546fea986",
+    "source": "perturbation",
+    "route_id": "sil:14",
+    "environment": {
+      "max_speed_kmh": 45.0,
+      "tire_friction_scale": 0.5
+    },
+    "fault": {
+      "fault_id": "F-05",
+      "mode": "drift",
+      "params": {
+        "rate_rad_s": 0.0391
+      }
+    },
+    "onset_event": "peak_lateral",
+    "onset_offset_s": -0.697,
+    "tags": [
+      "G-01_pending_baseline"
+    ],
+    "evidence_ids": [],
+    "expected_mechanism": null,
+    "expected_side": null,
+    "range_extremes": null,
+    "extreme_justification": null
+  },
+  {
+    "scenario_id": "SC-b5d4659cac",
+    "source": "perturbation",
+    "route_id": "sil:14",
+    "environment": {
+      "max_speed_kmh": 35.0,
+      "tire_friction_scale": 0.8
+    },
+    "fault": {
+      "fault_id": "F-05",
+      "mode": "drift",
+      "params": {
+        "rate_rad_s": 0.041
+      }
+    },
+    "onset_event": "curve_entry",
+    "onset_offset_s": -0.063,
+    "tags": [
+      "G-01_pending_baseline"
+    ],
+    "evidence_ids": [],
+    "expected_mechanism": null,
+    "expected_side": null,
+    "range_extremes": null,
+    "extreme_justification": null
+  },
+  {
+    "scenario_id": "SC-19891843c8",
+    "source": "perturbation",
+    "route_id": "sil:14",
+    "environment": {
+      "max_speed_kmh": 45.0,
+      "tire_friction_scale": 0.6
+    },
+    "fault": {
+      "fault_id": "F-05",
+      "mode": "drift",
+      "params": {
+        "rate_rad_s": 0.0369
+      }
+    },
+    "onset_event": "curve_entry",
+    "onset_offset_s": 0.018,
+    "tags": [
+      "G-01_pending_baseline"
+    ],
+    "evidence_ids": [],
+    "expected_mechanism": null,
+    "expected_side": null,
+    "range_extremes": null,
+    "extreme_justification": null
+  },
+  {
+    "scenario_id": "SC-5156ddb331",
+    "source": "perturbation",
+    "route_id": "sil:14",
+    "environment": {
+      "max_speed_kmh": 35.0,
+      "tire_friction_scale": 0.8
+    },
+    "fault": {
+      "fault_id": "F-05",
+      "mode": "drift",
+      "params": {
+        "rate_rad_s": 0.0402
+      }
+    },
+    "onset_event": "curve_entry",
+    "onset_offset_s": 0.266,
+    "tags": [
+      "G-01_pending_baseline"
+    ],
+    "evidence_ids": [],
+    "expected_mechanism": null,
+    "expected_side": null,
+    "range_extremes": null,
+    "extreme_justification": null
+  },
+  {
+    "scenario_id": "SC-c3eac2c350",
+    "source": "perturbation",
+    "route_id": "sil:14",
+    "environment": {
+      "max_speed_kmh": 35.0,
+      "tire_friction_scale": 0.6
+    },
+    "fault": {
+      "fault_id": "F-05",
+      "mode": "drift",
+      "params": {
+        "rate_rad_s": 0.0462
+      }
+    },
+    "onset_event": "curve_entry",
+    "onset_offset_s": 0.291,
+    "tags": [
+      "G-01_pending_baseline"
+    ],
+    "evidence_ids": [],
+    "expected_mechanism": null,
+    "expected_side": null,
+    "range_extremes": null,
+    "extreme_justification": null
+  },
+  {
+    "scenario_id": "SC-1b7e0f4a47",
+    "source": "perturbation",
+    "route_id": "sil:14",
+    "environment": {
+      "max_speed_kmh": 25.0,
+      "tire_friction_scale": 0.8
+    },
+    "fault": {
+      "fault_id": "F-05",
+      "mode": "drift",
+      "params": {
+        "rate_rad_s": 0.0376
+      }
+    },
+    "onset_event": "curve_entry",
+    "onset_offset_s": -0.145,
+    "tags": [
+      "G-01_pending_baseline"
+    ],
+    "evidence_ids": [],
+    "expected_mechanism": null,
+    "expected_side": null,
+    "range_extremes": null,
+    "extreme_justification": null
+  },
+  {
+    "scenario_id": "SC-9948e7b92a",
+    "source": "perturbation",
+    "route_id": "sil:14",
+    "environment": {
+      "max_speed_kmh": 25.0,
+      "tire_friction_scale": 0.4
+    },
+    "fault": {
+      "fault_id": "F-05",
+      "mode": "drift",
+      "params": {
+        "rate_rad_s": 0.0405
+      }
+    },
+    "onset_event": "curve_entry",
+    "onset_offset_s": -0.31,
+    "tags": [
+      "G-01_pending_baseline"
+    ],
+    "evidence_ids": [],
+    "expected_mechanism": null,
+    "expected_side": null,
+    "range_extremes": null,
+    "extreme_justification": null
+  },
+  {
+    "scenario_id": "SC-6127a8b53e",
+    "source": "perturbation",
+    "route_id": "sil:14",
+    "environment": {
+      "max_speed_kmh": 30.0,
+      "tire_friction_scale": 0.8
+    },
+    "fault": {
+      "fault_id": "F-05",
+      "mode": "drift",
+      "params": {
+        "rate_rad_s": 0.0336
+      }
+    },
+    "onset_event": "curve_entry",
+    "onset_offset_s": 0.764,
+    "tags": [
+      "G-01_pending_baseline"
+    ],
+    "evidence_ids": [],
+    "expected_mechanism": null,
+    "expected_side": null,
+    "range_extremes": null,
+    "extreme_justification": null
+  },
+  {
+    "scenario_id": "SC-cab5516c67",
+    "source": "perturbation",
+    "route_id": "sil:14",
+    "environment": {
+      "max_speed_kmh": 25.0,
+      "tire_friction_scale": 0.7
+    },
+    "fault": {
+      "fault_id": "F-05",
+      "mode": "drift",
+      "params": {
+        "rate_rad_s": 0.0386
+      }
+    },
+    "onset_event": "curve_entry",
+    "onset_offset_s": -0.367,
+    "tags": [
+      "G-01_pending_baseline"
+    ],
+    "evidence_ids": [],
+    "expected_mechanism": null,
+    "expected_side": null,
+    "range_extremes": null,
+    "extreme_justification": null
+  },
+  {
+    "scenario_id": "SC-2a0e44da07",
+    "source": "perturbation",
+    "route_id": "sil:14",
+    "environment": {
+      "max_speed_kmh": 35.0,
+      "tire_friction_scale": 0.9
+    },
+    "fault": {
+      "fault_id": "F-05",
+      "mode": "drift",
+      "params": {
+        "rate_rad_s": 0.0391
+      }
+    },
+    "onset_event": "curve_entry",
+    "onset_offset_s": 0.272,
+    "tags": [
+      "G-01_pending_baseline"
+    ],
+    "evidence_ids": [],
+    "expected_mechanism": null,
+    "expected_side": null,
+    "range_extremes": null,
+    "extreme_justification": null
+  },
+  {
+    "scenario_id": "SC-b9e00f08cf",
+    "source": "perturbation",
+    "route_id": "sil:14",
+    "environment": {
+      "max_speed_kmh": 30.0,
+      "tire_friction_scale": 0.6
+    },
+    "fault": {
+      "fault_id": "F-05",
+      "mode": "drift",
+      "params": {
+        "rate_rad_s": 0.0472
+      }
+    },
+    "onset_event": "curve_entry",
+    "onset_offset_s": 0.435,
+    "tags": [
+      "G-01_pending_baseline"
+    ],
+    "evidence_ids": [],
+    "expected_mechanism": null,
+    "expected_side": null,
+    "range_extremes": null,
+    "extreme_justification": null
+  },
+  {
+    "scenario_id": "SC-c95a2dddba",
+    "source": "perturbation",
+    "route_id": "sil:16",
+    "environment": {
+      "max_speed_kmh": 30.0,
+      "tire_friction_scale": 0.9
+    },
+    "fault": {
+      "fault_id": "F-06",
+      "mode": "saturate",
+      "params": {
+        "duration_s": 0.5343,
+        "side": "negative",
+        "magnitude": 0.6313,
+        "ramp_s": 0.1246
+      }
+    },
+    "onset_event": "curve_apex",
+    "onset_offset_s": -0.589,
+    "tags": [
+      "G-01_pending_baseline"
+    ],
+    "evidence_ids": [],
+    "expected_mechanism": null,
+    "expected_side": null,
+    "range_extremes": null,
+    "extreme_justification": null
+  },
+  {
+    "scenario_id": "SC-3f385f0ec2",
+    "source": "perturbation",
+    "route_id": "sil:16",
+    "environment": {
+      "max_speed_kmh": 45.0,
+      "tire_friction_scale": 0.8
+    },
+    "fault": {
+      "fault_id": "F-06",
+      "mode": "saturate",
+      "params": {
+        "duration_s": 0.2349,
+        "side": "negative",
+        "magnitude": 0.6356,
+        "ramp_s": 0.0524
+      }
+    },
+    "onset_event": "curve_apex",
+    "onset_offset_s": -0.305,
+    "tags": [
+      "G-01_pending_baseline"
+    ],
+    "evidence_ids": [],
+    "expected_mechanism": null,
+    "expected_side": null,
+    "range_extremes": null,
+    "extreme_justification": null
+  },
+  {
+    "scenario_id": "SC-2088887e99",
+    "source": "perturbation",
+    "route_id": "sil:16",
+    "environment": {
+      "max_speed_kmh": 50.0,
+      "tire_friction_scale": 0.7
+    },
+    "fault": {
+      "fault_id": "F-06",
+      "mode": "saturate",
+      "params": {
+        "duration_s": 0.3366,
+        "side": "negative",
+        "magnitude": 0.7711,
+        "ramp_s": 0.0465
+      }
+    },
+    "onset_event": "curve_apex",
+    "onset_offset_s": -0.241,
+    "tags": [
+      "G-01_pending_baseline"
+    ],
+    "evidence_ids": [],
+    "expected_mechanism": null,
+    "expected_side": null,
+    "range_extremes": null,
+    "extreme_justification": null
+  },
+  {
+    "scenario_id": "SC-b4205673d7",
+    "source": "perturbation",
+    "route_id": "sil:16",
+    "environment": {
+      "max_speed_kmh": 50.0,
+      "tire_friction_scale": 0.9
+    },
+    "fault": {
+      "fault_id": "F-06",
+      "mode": "saturate",
+      "params": {
+        "duration_s": 0.2314,
+        "side": "negative",
+        "magnitude": 0.8691,
+        "ramp_s": 0.079
+      }
+    },
+    "onset_event": "curve_apex",
+    "onset_offset_s": -0.227,
+    "tags": [
+      "G-01_pending_baseline"
+    ],
+    "evidence_ids": [],
+    "expected_mechanism": null,
+    "expected_side": null,
+    "range_extremes": null,
+    "extreme_justification": null
+  },
+  {
+    "scenario_id": "SC-fe4d8e72c6",
+    "source": "perturbation",
+    "route_id": "sil:16",
+    "environment": {
+      "max_speed_kmh": 50.0,
+      "tire_friction_scale": 0.8
+    },
+    "fault": {
+      "fault_id": "F-06",
+      "mode": "saturate",
+      "params": {
+        "duration_s": 0.3084,
+        "side": "negative",
+        "magnitude": 0.2893,
+        "ramp_s": 0.0281
+      }
+    },
+    "onset_event": "curve_apex",
+    "onset_offset_s": -0.065,
+    "tags": [
+      "G-01_pending_baseline"
+    ],
+    "evidence_ids": [],
+    "expected_mechanism": null,
+    "expected_side": null,
+    "range_extremes": null,
+    "extreme_justification": null
+  },
+  {
+    "scenario_id": "SC-c9f8f60f1f",
+    "source": "perturbation",
+    "route_id": "sil:16",
+    "environment": {
+      "max_speed_kmh": 45.0,
+      "tire_friction_scale": 0.9
+    },
+    "fault": {
+      "fault_id": "F-06",
+      "mode": "saturate",
+      "params": {
+        "duration_s": 0.3635,
+        "side": "negative",
+        "magnitude": 0.7131,
+        "ramp_s": 0.0264
+      }
+    },
+    "onset_event": "curve_apex",
+    "onset_offset_s": 0.017,
+    "tags": [
+      "G-01_pending_baseline"
+    ],
+    "evidence_ids": [],
+    "expected_mechanism": null,
+    "expected_side": null,
+    "range_extremes": null,
+    "extreme_justification": null
+  },
+  {
+    "scenario_id": "SC-7a808d43a1",
+    "source": "perturbation",
+    "route_id": "sil:16",
+    "environment": {
+      "max_speed_kmh": 50.0,
+      "tire_friction_scale": 0.8
+    },
+    "fault": {
+      "fault_id": "F-06",
+      "mode": "saturate",
+      "params": {
+        "duration_s": 0.1,
+        "side": "negative",
+        "magnitude": 0.6185,
+        "ramp_s": 0.0265
+      }
+    },
+    "onset_event": "curve_apex",
+    "onset_offset_s": -0.033,
+    "tags": [
+      "G-01_pending_baseline"
+    ],
+    "evidence_ids": [],
+    "expected_mechanism": null,
+    "expected_side": null,
+    "range_extremes": null,
+    "extreme_justification": null
+  },
+  {
+    "scenario_id": "SC-46f08f3e5f",
+    "source": "perturbation",
+    "route_id": "sil:16",
+    "environment": {
+      "max_speed_kmh": 50.0,
+      "tire_friction_scale": 0.7
+    },
+    "fault": {
+      "fault_id": "F-06",
+      "mode": "saturate",
+      "params": {
+        "duration_s": 0.2889,
+        "side": "negative",
+        "magnitude": 0.5079,
+        "ramp_s": 0.0371
+      }
+    },
+    "onset_event": "curve_apex",
+    "onset_offset_s": -0.557,
+    "tags": [
+      "G-01_pending_baseline"
+    ],
+    "evidence_ids": [],
+    "expected_mechanism": null,
+    "expected_side": null,
+    "range_extremes": null,
+    "extreme_justification": null
+  },
+  {
+    "scenario_id": "SC-ab768b9777",
+    "source": "perturbation",
+    "route_id": "sil:16",
+    "environment": {
+      "max_speed_kmh": 45.0,
+      "tire_friction_scale": 0.9
+    },
+    "fault": {
+      "fault_id": "F-06",
+      "mode": "saturate",
+      "params": {
+        "duration_s": 0.4896,
+        "side": "negative",
+        "magnitude": 0.5091,
+        "ramp_s": 0.0477
+      }
+    },
+    "onset_event": "curve_apex",
+    "onset_offset_s": -0.144,
+    "tags": [
+      "G-01_pending_baseline"
+    ],
+    "evidence_ids": [],
+    "expected_mechanism": null,
+    "expected_side": null,
+    "range_extremes": null,
+    "extreme_justification": null
+  },
+  {
+    "scenario_id": "SC-2f10ee3519",
+    "source": "perturbation",
+    "route_id": "sil:16",
+    "environment": {
+      "max_speed_kmh": 50.0,
+      "tire_friction_scale": 0.8
+    },
+    "fault": {
+      "fault_id": "F-06",
+      "mode": "saturate",
+      "params": {
+        "duration_s": 0.5283,
+        "side": "negative",
+        "magnitude": 0.6008,
+        "ramp_s": 0.0868
+      }
+    },
+    "onset_event": "curve_apex",
+    "onset_offset_s": 0.306,
+    "tags": [
+      "G-01_pending_baseline"
+    ],
+    "evidence_ids": [],
+    "expected_mechanism": null,
+    "expected_side": null,
+    "range_extremes": null,
+    "extreme_justification": null
+  },
+  {
+    "scenario_id": "SC-23dda01373",
+    "source": "perturbation",
+    "route_id": "sil:17",
+    "environment": {
+      "max_speed_kmh": 40.0,
+      "tire_friction_scale": 0.7
+    },
+    "fault": {
+      "fault_id": "F-06",
+      "mode": "saturate",
+      "params": {
+        "duration_s": 0.1377,
+        "side": "positive",
+        "magnitude": 0.4527,
+        "ramp_s": 0.1362
+      }
+    },
+    "onset_event": "peak_lateral",
+    "onset_offset_s": 0.182,
+    "tags": [
+      "G-01_pending_baseline"
+    ],
+    "evidence_ids": [],
+    "expected_mechanism": null,
+    "expected_side": null,
+    "range_extremes": null,
+    "extreme_justification": null
+  },
+  {
+    "scenario_id": "SC-a9db311a45",
+    "source": "perturbation",
+    "route_id": "sil:17",
+    "environment": {
+      "max_speed_kmh": 50.0,
+      "tire_friction_scale": 0.7
+    },
+    "fault": {
+      "fault_id": "F-06",
+      "mode": "saturate",
+      "params": {
+        "duration_s": 0.2043,
+        "side": "positive",
+        "magnitude": 0.4548,
+        "ramp_s": 0.123
+      }
+    },
+    "onset_event": "peak_lateral",
+    "onset_offset_s": -0.082,
+    "tags": [
+      "G-01_pending_baseline"
+    ],
+    "evidence_ids": [],
+    "expected_mechanism": null,
+    "expected_side": null,
+    "range_extremes": null,
+    "extreme_justification": null
+  },
+  {
+    "scenario_id": "SC-402b8718a6",
+    "source": "perturbation",
+    "route_id": "sil:17",
+    "environment": {
+      "max_speed_kmh": 45.0,
+      "tire_friction_scale": 0.8
+    },
+    "fault": {
+      "fault_id": "F-06",
+      "mode": "saturate",
+      "params": {
+        "duration_s": 0.277,
+        "side": "positive",
+        "magnitude": 0.668,
+        "ramp_s": 0.1437
+      }
+    },
+    "onset_event": "peak_lateral",
+    "onset_offset_s": -0.247,
+    "tags": [
+      "G-01_pending_baseline"
+    ],
+    "evidence_ids": [],
+    "expected_mechanism": null,
+    "expected_side": null,
+    "range_extremes": null,
+    "extreme_justification": null
+  },
+  {
+    "scenario_id": "SC-64b0a952fd",
+    "source": "perturbation",
+    "route_id": "sil:17",
+    "environment": {
+      "max_speed_kmh": 50.0,
+      "tire_friction_scale": 0.5
+    },
+    "fault": {
+      "fault_id": "F-06",
+      "mode": "saturate",
+      "params": {
+        "duration_s": 0.2158,
+        "side": "positive",
+        "magnitude": 0.5625,
+        "ramp_s": 0.1538
+      }
+    },
+    "onset_event": "peak_lateral",
+    "onset_offset_s": -0.154,
+    "tags": [
+      "G-01_pending_baseline"
+    ],
+    "evidence_ids": [],
+    "expected_mechanism": null,
+    "expected_side": null,
+    "range_extremes": null,
+    "extreme_justification": null
+  },
+  {
+    "scenario_id": "SC-88c3f76102",
+    "source": "perturbation",
+    "route_id": "sil:17",
+    "environment": {
+      "max_speed_kmh": 50.0,
+      "tire_friction_scale": 0.6
+    },
+    "fault": {
+      "fault_id": "F-06",
+      "mode": "saturate",
+      "params": {
+        "duration_s": 0.2965,
+        "side": "positive",
+        "magnitude": 0.2917,
+        "ramp_s": 0.1591
+      }
+    },
+    "onset_event": "peak_lateral",
+    "onset_offset_s": 0.081,
+    "tags": [
+      "G-01_pending_baseline"
+    ],
+    "evidence_ids": [],
+    "expected_mechanism": null,
+    "expected_side": null,
+    "range_extremes": null,
+    "extreme_justification": null
+  },
+  {
+    "scenario_id": "SC-cbc1eeebf0",
+    "source": "perturbation",
+    "route_id": "sil:17",
+    "environment": {
+      "max_speed_kmh": 50.0,
+      "tire_friction_scale": 0.6
+    },
+    "fault": {
+      "fault_id": "F-06",
+      "mode": "saturate",
+      "params": {
+        "duration_s": 0.2728,
+        "side": "positive",
+        "magnitude": 0.507,
+        "ramp_s": 0.1081
+      }
+    },
+    "onset_event": "peak_lateral",
+    "onset_offset_s": 0.004,
+    "tags": [
+      "G-01_pending_baseline"
+    ],
+    "evidence_ids": [],
+    "expected_mechanism": null,
+    "expected_side": null,
+    "range_extremes": null,
+    "extreme_justification": null
+  },
+  {
+    "scenario_id": "SC-09cc5b34d0",
+    "source": "perturbation",
+    "route_id": "sil:17",
+    "environment": {
+      "max_speed_kmh": 45.0,
+      "tire_friction_scale": 0.8
+    },
+    "fault": {
+      "fault_id": "F-06",
+      "mode": "saturate",
+      "params": {
+        "duration_s": 0.2623,
+        "side": "positive",
+        "magnitude": 0.3732,
+        "ramp_s": 0.1187
+      }
+    },
+    "onset_event": "peak_lateral",
+    "onset_offset_s": 0.316,
+    "tags": [
+      "G-01_pending_baseline"
+    ],
+    "evidence_ids": [],
+    "expected_mechanism": null,
+    "expected_side": null,
+    "range_extremes": null,
+    "extreme_justification": null
+  },
+  {
+    "scenario_id": "SC-75b1458c54",
+    "source": "perturbation",
+    "route_id": "sil:17",
+    "environment": {
+      "max_speed_kmh": 50.0,
+      "tire_friction_scale": 0.6
+    },
+    "fault": {
+      "fault_id": "F-06",
+      "mode": "saturate",
+      "params": {
+        "duration_s": 0.1861,
+        "side": "positive",
+        "magnitude": 0.2031,
+        "ramp_s": 0.1537
+      }
+    },
+    "onset_event": "peak_lateral",
+    "onset_offset_s": 0.217,
+    "tags": [
+      "G-01_pending_baseline"
+    ],
+    "evidence_ids": [],
+    "expected_mechanism": null,
+    "expected_side": null,
+    "range_extremes": null,
+    "extreme_justification": null
+  },
+  {
+    "scenario_id": "SC-021364a7b7",
+    "source": "perturbation",
+    "route_id": "sil:17",
+    "environment": {
+      "max_speed_kmh": 50.0,
+      "tire_friction_scale": 0.5
+    },
+    "fault": {
+      "fault_id": "F-06",
+      "mode": "saturate",
+      "params": {
+        "duration_s": 0.2146,
+        "side": "positive",
+        "magnitude": 0.386,
+        "ramp_s": 0.1844
+      }
+    },
+    "onset_event": "peak_lateral",
+    "onset_offset_s": 0.334,
+    "tags": [
+      "G-01_pending_baseline"
+    ],
+    "evidence_ids": [],
+    "expected_mechanism": null,
+    "expected_side": null,
+    "range_extremes": null,
+    "extreme_justification": null
+  },
+  {
+    "scenario_id": "SC-fcd0a17b83",
+    "source": "perturbation",
+    "route_id": "sil:17",
+    "environment": {
+      "max_speed_kmh": 50.0,
+      "tire_friction_scale": 0.5
+    },
+    "fault": {
+      "fault_id": "F-06",
+      "mode": "saturate",
+      "params": {
+        "duration_s": 0.5111,
+        "side": "positive",
+        "magnitude": 0.6069,
+        "ramp_s": 0.1402
+      }
+    },
+    "onset_event": "peak_lateral",
+    "onset_offset_s": 0.27,
+    "tags": [
+      "G-01_pending_baseline"
+    ],
+    "evidence_ids": [],
+    "expected_mechanism": null,
+    "expected_side": null,
+    "range_extremes": null,
+    "extreme_justification": null
+  },
+  {
+    "scenario_id": "SC-c089089ff0",
+    "source": "perturbation",
+    "route_id": "bench2drive:28035",
+    "environment": {
+      "max_speed_kmh": 20.0,
+      "tire_friction_scale": 0.6
+    },
+    "fault": {
+      "fault_id": "F-07",
+      "mode": "intermittent_bias",
+      "params": {
+        "magnitude_rad": 0.1103,
+        "on_s": 0.4455,
+        "off_s": 0.1929
+      }
+    },
+    "onset_event": "junction_entry",
+    "onset_offset_s": 0.273,
+    "tags": [
+      "G-01_pending_baseline"
+    ],
+    "evidence_ids": [],
+    "expected_mechanism": null,
+    "expected_side": null,
+    "range_extremes": null,
+    "extreme_justification": null
+  },
+  {
+    "scenario_id": "SC-39ac887d38",
+    "source": "perturbation",
+    "route_id": "bench2drive:28035",
+    "environment": {
+      "max_speed_kmh": 20.0,
+      "tire_friction_scale": 0.7
+    },
+    "fault": {
+      "fault_id": "F-07",
+      "mode": "intermittent_bias",
+      "params": {
+        "magnitude_rad": 0.1115,
+        "on_s": 0.688,
+        "off_s": 0.3276
+      }
+    },
+    "onset_event": "junction_entry",
+    "onset_offset_s": 0.381,
+    "tags": [
+      "G-01_pending_baseline"
+    ],
+    "evidence_ids": [],
+    "expected_mechanism": null,
+    "expected_side": null,
+    "range_extremes": null,
+    "extreme_justification": null
+  },
+  {
+    "scenario_id": "SC-ffdd8bcb0c",
+    "source": "perturbation",
+    "route_id": "bench2drive:28035",
+    "environment": {
+      "max_speed_kmh": 15.0,
+      "tire_friction_scale": 0.8
+    },
+    "fault": {
+      "fault_id": "F-07",
+      "mode": "intermittent_bias",
+      "params": {
+        "magnitude_rad": 0.1416,
+        "on_s": 0.5443,
+        "off_s": 0.3208
+      }
+    },
+    "onset_event": "junction_entry",
+    "onset_offset_s": 0.466,
+    "tags": [
+      "G-01_pending_baseline"
+    ],
+    "evidence_ids": [],
+    "expected_mechanism": null,
+    "expected_side": null,
+    "range_extremes": null,
+    "extreme_justification": null
+  },
+  {
+    "scenario_id": "SC-0c12bcba54",
+    "source": "perturbation",
+    "route_id": "bench2drive:28035",
+    "environment": {
+      "max_speed_kmh": 15.0,
+      "tire_friction_scale": 0.7
+    },
+    "fault": {
+      "fault_id": "F-07",
+      "mode": "intermittent_bias",
+      "params": {
+        "magnitude_rad": 0.1134,
+        "on_s": 0.3833,
+        "off_s": 0.3531
+      }
+    },
+    "onset_event": "junction_entry",
+    "onset_offset_s": 0.564,
+    "tags": [
+      "G-01_pending_baseline"
+    ],
+    "evidence_ids": [],
+    "expected_mechanism": null,
+    "expected_side": null,
+    "range_extremes": null,
+    "extreme_justification": null
+  },
+  {
+    "scenario_id": "SC-f085a7c7d9",
+    "source": "perturbation",
+    "route_id": "bench2drive:28035",
+    "environment": {
+      "max_speed_kmh": 20.0,
+      "tire_friction_scale": 0.7
+    },
+    "fault": {
+      "fault_id": "F-07",
+      "mode": "intermittent_bias",
+      "params": {
+        "magnitude_rad": 0.1179,
+        "on_s": 0.3974,
+        "off_s": 0.3983
+      }
+    },
+    "onset_event": "junction_entry",
+    "onset_offset_s": 0.896,
+    "tags": [
+      "G-01_pending_baseline"
+    ],
+    "evidence_ids": [],
+    "expected_mechanism": null,
+    "expected_side": null,
+    "range_extremes": null,
+    "extreme_justification": null
+  },
+  {
+    "scenario_id": "SC-4ad056a34e",
+    "source": "perturbation",
+    "route_id": "bench2drive:28035",
+    "environment": {
+      "max_speed_kmh": 20.0,
+      "tire_friction_scale": 0.8
+    },
+    "fault": {
+      "fault_id": "F-07",
+      "mode": "intermittent_bias",
+      "params": {
+        "magnitude_rad": 0.0972,
+        "on_s": 0.4616,
+        "off_s": 0.3097
+      }
+    },
+    "onset_event": "junction_entry",
+    "onset_offset_s": 0.359,
+    "tags": [
+      "G-01_pending_baseline"
+    ],
+    "evidence_ids": [],
+    "expected_mechanism": null,
+    "expected_side": null,
+    "range_extremes": null,
+    "extreme_justification": null
+  },
+  {
+    "scenario_id": "SC-627704a701",
+    "source": "perturbation",
+    "route_id": "bench2drive:28035",
+    "environment": {
+      "max_speed_kmh": 10.0,
+      "tire_friction_scale": 0.5
+    },
+    "fault": {
+      "fault_id": "F-07",
+      "mode": "intermittent_bias",
+      "params": {
+        "magnitude_rad": 0.1208,
+        "on_s": 0.6758,
+        "off_s": 0.5193
+      }
+    },
+    "onset_event": "junction_entry",
+    "onset_offset_s": 0.382,
+    "tags": [
+      "G-01_pending_baseline"
+    ],
+    "evidence_ids": [],
+    "expected_mechanism": null,
+    "expected_side": null,
+    "range_extremes": null,
+    "extreme_justification": null
+  },
+  {
+    "scenario_id": "SC-911f86af52",
+    "source": "perturbation",
+    "route_id": "bench2drive:28035",
+    "environment": {
+      "max_speed_kmh": 15.0,
+      "tire_friction_scale": 0.7
+    },
+    "fault": {
+      "fault_id": "F-07",
+      "mode": "intermittent_bias",
+      "params": {
+        "magnitude_rad": 0.1308,
+        "on_s": 0.6343,
+        "off_s": 0.0771
+      }
+    },
+    "onset_event": "junction_entry",
+    "onset_offset_s": 0.56,
+    "tags": [
+      "G-01_pending_baseline"
+    ],
+    "evidence_ids": [],
+    "expected_mechanism": null,
+    "expected_side": null,
+    "range_extremes": null,
+    "extreme_justification": null
+  },
+  {
+    "scenario_id": "SC-1c593a1745",
+    "source": "perturbation",
+    "route_id": "bench2drive:28035",
+    "environment": {
+      "max_speed_kmh": 15.0,
+      "tire_friction_scale": 0.7
+    },
+    "fault": {
+      "fault_id": "F-07",
+      "mode": "intermittent_bias",
+      "params": {
+        "magnitude_rad": 0.1114,
+        "on_s": 0.548,
+        "off_s": 0.0898
+      }
+    },
+    "onset_event": "junction_entry",
+    "onset_offset_s": 0.463,
+    "tags": [
+      "G-01_pending_baseline"
+    ],
+    "evidence_ids": [],
+    "expected_mechanism": null,
+    "expected_side": null,
+    "range_extremes": null,
+    "extreme_justification": null
+  },
+  {
+    "scenario_id": "SC-52bffc781d",
+    "source": "perturbation",
+    "route_id": "bench2drive:28035",
+    "environment": {
+      "max_speed_kmh": 15.0,
+      "tire_friction_scale": 0.8
+    },
+    "fault": {
+      "fault_id": "F-07",
+      "mode": "intermittent_bias",
+      "params": {
+        "magnitude_rad": 0.1111,
+        "on_s": 0.3915,
+        "off_s": 0.1917
+      }
+    },
+    "onset_event": "junction_entry",
+    "onset_offset_s": 0.764,
+    "tags": [
+      "G-01_pending_baseline"
+    ],
+    "evidence_ids": [],
+    "expected_mechanism": null,
+    "expected_side": null,
+    "range_extremes": null,
+    "extreme_justification": null
+  },
+  {
+    "scenario_id": "SC-796e929b86",
+    "source": "perturbation",
+    "route_id": "sil:13",
+    "environment": {
+      "max_speed_kmh": 40.0,
+      "tire_friction_scale": 0.9
+    },
+    "fault": {
+      "fault_id": "F-07",
+      "mode": "intermittent_bias",
+      "params": {
+        "magnitude_rad": 0.1372,
+        "on_s": 0.5466,
+        "off_s": 0.4167
+      }
+    },
+    "onset_event": "curve_apex",
+    "onset_offset_s": -0.158,
+    "tags": [
+      "G-01_pending_baseline"
+    ],
+    "evidence_ids": [],
+    "expected_mechanism": null,
+    "expected_side": null,
+    "range_extremes": null,
+    "extreme_justification": null
+  },
+  {
+    "scenario_id": "SC-285718980c",
+    "source": "perturbation",
+    "route_id": "sil:13",
+    "environment": {
+      "max_speed_kmh": 35.0,
+      "tire_friction_scale": 0.8
+    },
+    "fault": {
+      "fault_id": "F-07",
+      "mode": "intermittent_bias",
+      "params": {
+        "magnitude_rad": 0.1167,
+        "on_s": 0.6078,
+        "off_s": 0.5349
+      }
+    },
+    "onset_event": "curve_apex",
+    "onset_offset_s": 0.061,
+    "tags": [
+      "G-01_pending_baseline"
+    ],
+    "evidence_ids": [],
+    "expected_mechanism": null,
+    "expected_side": null,
+    "range_extremes": null,
+    "extreme_justification": null
+  },
+  {
+    "scenario_id": "SC-0c3599a444",
+    "source": "perturbation",
+    "route_id": "sil:13",
+    "environment": {
+      "max_speed_kmh": 45.0,
+      "tire_friction_scale": 0.8
+    },
+    "fault": {
+      "fault_id": "F-07",
+      "mode": "intermittent_bias",
+      "params": {
+        "magnitude_rad": 0.1167,
+        "on_s": 0.4154,
+        "off_s": 0.4569
+      }
+    },
+    "onset_event": "curve_apex",
+    "onset_offset_s": -0.347,
+    "tags": [
+      "G-01_pending_baseline"
+    ],
+    "evidence_ids": [],
+    "expected_mechanism": null,
+    "expected_side": null,
+    "range_extremes": null,
+    "extreme_justification": null
+  },
+  {
+    "scenario_id": "SC-7261dc531b",
+    "source": "perturbation",
+    "route_id": "sil:13",
+    "environment": {
+      "max_speed_kmh": 45.0,
+      "tire_friction_scale": 0.9
+    },
+    "fault": {
+      "fault_id": "F-07",
+      "mode": "intermittent_bias",
+      "params": {
+        "magnitude_rad": 0.0971,
+        "on_s": 0.5752,
+        "off_s": 0.2667
+      }
+    },
+    "onset_event": "curve_apex",
+    "onset_offset_s": -0.934,
+    "tags": [
+      "G-01_pending_baseline"
+    ],
+    "evidence_ids": [],
+    "expected_mechanism": null,
+    "expected_side": null,
+    "range_extremes": null,
+    "extreme_justification": null
+  },
+  {
+    "scenario_id": "SC-e63fea7b10",
+    "source": "perturbation",
+    "route_id": "sil:13",
+    "environment": {
+      "max_speed_kmh": 45.0,
+      "tire_friction_scale": 1.0
+    },
+    "fault": {
+      "fault_id": "F-07",
+      "mode": "intermittent_bias",
+      "params": {
+        "magnitude_rad": 0.1166,
+        "on_s": 0.42,
+        "off_s": 0.5448
+      }
+    },
+    "onset_event": "curve_apex",
+    "onset_offset_s": -0.611,
+    "tags": [
+      "G-01_pending_baseline"
+    ],
+    "evidence_ids": [],
+    "expected_mechanism": null,
+    "expected_side": null,
+    "range_extremes": null,
+    "extreme_justification": null
+  },
+  {
+    "scenario_id": "SC-9ac7504670",
+    "source": "perturbation",
+    "route_id": "sil:13",
+    "environment": {
+      "max_speed_kmh": 35.0,
+      "tire_friction_scale": 0.9
+    },
+    "fault": {
+      "fault_id": "F-07",
+      "mode": "intermittent_bias",
+      "params": {
+        "magnitude_rad": 0.1148,
+        "on_s": 0.3468,
+        "off_s": 0.3286
+      }
+    },
+    "onset_event": "curve_apex",
+    "onset_offset_s": 0.293,
+    "tags": [
+      "stress_test"
+    ],
+    "evidence_ids": [],
+    "expected_mechanism": null,
+    "expected_side": null,
+    "range_extremes": null,
+    "extreme_justification": null
+  },
+  {
+    "scenario_id": "SC-d357c712cb",
+    "source": "perturbation",
+    "route_id": "sil:13",
+    "environment": {
+      "max_speed_kmh": 45.0,
+      "tire_friction_scale": 1.0
+    },
+    "fault": {
+      "fault_id": "F-07",
+      "mode": "intermittent_bias",
+      "params": {
+        "magnitude_rad": 0.1277,
+        "on_s": 0.349,
+        "off_s": 0.783
+      }
+    },
+    "onset_event": "curve_apex",
+    "onset_offset_s": -0.052,
+    "tags": [
+      "G-01_pending_baseline"
+    ],
+    "evidence_ids": [],
+    "expected_mechanism": null,
+    "expected_side": null,
+    "range_extremes": null,
+    "extreme_justification": null
+  },
+  {
+    "scenario_id": "SC-3be7395767",
+    "source": "perturbation",
+    "route_id": "sil:13",
+    "environment": {
+      "max_speed_kmh": 35.0,
+      "tire_friction_scale": 0.8
+    },
+    "fault": {
+      "fault_id": "F-07",
+      "mode": "intermittent_bias",
+      "params": {
+        "magnitude_rad": 0.1046,
+        "on_s": 0.8509,
+        "off_s": 0.3864
+      }
+    },
+    "onset_event": "curve_apex",
+    "onset_offset_s": -0.395,
+    "tags": [
+      "G-01_pending_baseline"
+    ],
+    "evidence_ids": [],
+    "expected_mechanism": null,
+    "expected_side": null,
+    "range_extremes": null,
+    "extreme_justification": null
+  },
+  {
+    "scenario_id": "SC-76641e32d4",
+    "source": "perturbation",
+    "route_id": "sil:13",
+    "environment": {
+      "max_speed_kmh": 30.0,
+      "tire_friction_scale": 0.8
+    },
+    "fault": {
+      "fault_id": "F-07",
+      "mode": "intermittent_bias",
+      "params": {
+        "magnitude_rad": 0.0973,
+        "on_s": 0.8003,
+        "off_s": 0.2968
+      }
+    },
+    "onset_event": "curve_apex",
+    "onset_offset_s": -0.267,
+    "tags": [
+      "G-01_pending_baseline"
+    ],
+    "evidence_ids": [],
+    "expected_mechanism": null,
+    "expected_side": null,
+    "range_extremes": null,
+    "extreme_justification": null
+  },
+  {
+    "scenario_id": "SC-8a75e778d6",
+    "source": "perturbation",
+    "route_id": "sil:13",
+    "environment": {
+      "max_speed_kmh": 45.0,
+      "tire_friction_scale": 0.8
+    },
+    "fault": {
+      "fault_id": "F-07",
+      "mode": "intermittent_bias",
+      "params": {
+        "magnitude_rad": 0.1116,
+        "on_s": 0.2442,
+        "off_s": 0.3107
+      }
+    },
+    "onset_event": "curve_apex",
+    "onset_offset_s": 0.401,
+    "tags": [
+      "G-01_pending_baseline"
+    ],
+    "evidence_ids": [],
+    "expected_mechanism": null,
+    "expected_side": null,
+    "range_extremes": null,
+    "extreme_justification": null
+  },
+  {
+    "scenario_id": "SC-8485130db1",
+    "source": "perturbation",
+    "route_id": "sil:16",
+    "environment": {
+      "max_speed_kmh": 45.0,
+      "tire_friction_scale": 0.8
+    },
+    "fault": {
+      "fault_id": "F-02",
+      "mode": "stale",
+      "params": {}
+    },
+    "onset_event": "peak_lateral",
+    "onset_offset_s": -0.532,
+    "tags": [
+      "G-01_pending_baseline"
+    ],
+    "evidence_ids": [],
+    "expected_mechanism": null,
+    "expected_side": null,
+    "range_extremes": null,
+    "extreme_justification": null
+  },
+  {
+    "scenario_id": "SC-371dd0ac6f",
+    "source": "perturbation",
+    "route_id": "sil:16",
+    "environment": {
+      "max_speed_kmh": 25.0,
+      "tire_friction_scale": 0.7
+    },
+    "fault": {
+      "fault_id": "F-02",
+      "mode": "stale",
+      "params": {}
+    },
+    "onset_event": "peak_lateral",
+    "onset_offset_s": -0.825,
+    "tags": [
+      "G-01_pending_baseline"
+    ],
+    "evidence_ids": [],
+    "expected_mechanism": null,
+    "expected_side": null,
+    "range_extremes": null,
+    "extreme_justification": null
+  },
+  {
+    "scenario_id": "SC-aba4b8b798",
+    "source": "perturbation",
+    "route_id": "sil:16",
+    "environment": {
+      "max_speed_kmh": 40.0,
+      "tire_friction_scale": 0.6
+    },
+    "fault": {
+      "fault_id": "F-02",
+      "mode": "stale",
+      "params": {}
+    },
+    "onset_event": "peak_lateral",
+    "onset_offset_s": -0.15,
+    "tags": [
+      "G-01_pending_baseline"
+    ],
+    "evidence_ids": [],
+    "expected_mechanism": null,
+    "expected_side": null,
+    "range_extremes": null,
+    "extreme_justification": null
+  },
+  {
+    "scenario_id": "SC-7ef98a01b7",
+    "source": "perturbation",
+    "route_id": "sil:16",
+    "environment": {
+      "max_speed_kmh": 50.0,
+      "tire_friction_scale": 0.3
+    },
+    "fault": {
+      "fault_id": "F-02",
+      "mode": "stale",
+      "params": {}
+    },
+    "onset_event": "peak_lateral",
+    "onset_offset_s": -0.614,
+    "tags": [
+      "G-01_pending_baseline"
+    ],
+    "evidence_ids": [],
+    "expected_mechanism": null,
+    "expected_side": null,
+    "range_extremes": null,
+    "extreme_justification": null
+  },
+  {
+    "scenario_id": "SC-6973930530",
+    "source": "perturbation",
+    "route_id": "sil:16",
+    "environment": {
+      "max_speed_kmh": 40.0,
+      "tire_friction_scale": 0.4
+    },
+    "fault": {
+      "fault_id": "F-02",
+      "mode": "stale",
+      "params": {}
+    },
+    "onset_event": "peak_lateral",
+    "onset_offset_s": -0.083,
+    "tags": [
+      "G-01_pending_baseline"
+    ],
+    "evidence_ids": [],
+    "expected_mechanism": null,
+    "expected_side": null,
+    "range_extremes": null,
+    "extreme_justification": null
+  },
+  {
+    "scenario_id": "SC-de2f60ea8b",
+    "source": "perturbation",
+    "route_id": "sil:16",
+    "environment": {
+      "max_speed_kmh": 40.0,
+      "tire_friction_scale": 0.5
+    },
+    "fault": {
+      "fault_id": "F-02",
+      "mode": "stale",
+      "params": {}
+    },
+    "onset_event": "peak_lateral",
+    "onset_offset_s": -0.493,
+    "tags": [
+      "G-01_pending_baseline"
+    ],
+    "evidence_ids": [],
+    "expected_mechanism": null,
+    "expected_side": null,
+    "range_extremes": null,
+    "extreme_justification": null
+  },
+  {
+    "scenario_id": "SC-f8b173b2c2",
+    "source": "perturbation",
+    "route_id": "sil:16",
+    "environment": {
+      "max_speed_kmh": 45.0,
+      "tire_friction_scale": 0.6
+    },
+    "fault": {
+      "fault_id": "F-02",
+      "mode": "stale",
+      "params": {}
+    },
+    "onset_event": "peak_lateral",
+    "onset_offset_s": 0.085,
+    "tags": [
+      "stress_test"
+    ],
+    "evidence_ids": [],
+    "expected_mechanism": null,
+    "expected_side": null,
+    "range_extremes": null,
+    "extreme_justification": null
+  },
+  {
+    "scenario_id": "SC-5c554f8119",
+    "source": "perturbation",
+    "route_id": "sil:16",
+    "environment": {
+      "max_speed_kmh": 40.0,
+      "tire_friction_scale": 0.6
+    },
+    "fault": {
+      "fault_id": "F-02",
+      "mode": "stale",
+      "params": {}
+    },
+    "onset_event": "peak_lateral",
+    "onset_offset_s": -0.835,
+    "tags": [
+      "G-01_pending_baseline"
+    ],
+    "evidence_ids": [],
+    "expected_mechanism": null,
+    "expected_side": null,
+    "range_extremes": null,
+    "extreme_justification": null
+  },
+  {
+    "scenario_id": "SC-46ae46c678",
+    "source": "perturbation",
+    "route_id": "sil:16",
+    "environment": {
+      "max_speed_kmh": 30.0,
+      "tire_friction_scale": 0.6
+    },
+    "fault": {
+      "fault_id": "F-02",
+      "mode": "stale",
+      "params": {}
+    },
+    "onset_event": "peak_lateral",
+    "onset_offset_s": -0.608,
+    "tags": [
+      "G-01_pending_baseline"
+    ],
+    "evidence_ids": [],
+    "expected_mechanism": null,
+    "expected_side": null,
+    "range_extremes": null,
+    "extreme_justification": null
+  },
+  {
+    "scenario_id": "SC-2a8b651441",
+    "source": "perturbation",
+    "route_id": "sil:15",
+    "environment": {
+      "max_speed_kmh": 50.0,
+      "tire_friction_scale": 0.8
+    },
+    "fault": {
+      "fault_id": "F-03",
+      "mode": "output_delay",
+      "params": {
+        "delay_ticks": 4
+      }
+    },
+    "onset_event": "vehicle_hazard",
+    "onset_offset_s": -0.778,
+    "tags": [
+      "G-01_pending_baseline"
+    ],
+    "evidence_ids": [],
+    "expected_mechanism": null,
+    "expected_side": null,
+    "range_extremes": null,
+    "extreme_justification": null
+  },
+  {
+    "scenario_id": "SC-d3d3fed2a8",
+    "source": "perturbation",
+    "route_id": "sil:15",
+    "environment": {
+      "max_speed_kmh": 30.0,
+      "tire_friction_scale": 1.0
+    },
+    "fault": {
+      "fault_id": "F-03",
+      "mode": "output_delay",
+      "params": {
+        "delay_ticks": 3
+      }
+    },
+    "onset_event": "vehicle_hazard",
+    "onset_offset_s": -0.321,
+    "tags": [
+      "G-01_pending_baseline"
+    ],
+    "evidence_ids": [],
+    "expected_mechanism": null,
+    "expected_side": null,
+    "range_extremes": null,
+    "extreme_justification": null
+  },
+  {
+    "scenario_id": "SC-2d70594c6b",
+    "source": "perturbation",
+    "route_id": "sil:15",
+    "environment": {
+      "max_speed_kmh": 45.0,
+      "tire_friction_scale": 1.0
+    },
+    "fault": {
+      "fault_id": "F-03",
+      "mode": "output_delay",
+      "params": {
+        "delay_ticks": 2
+      }
+    },
+    "onset_event": "vehicle_hazard",
+    "onset_offset_s": 0.158,
+    "tags": [
+      "G-01_pending_baseline"
+    ],
+    "evidence_ids": [],
+    "expected_mechanism": null,
+    "expected_side": null,
+    "range_extremes": null,
+    "extreme_justification": null
+  },
+  {
+    "scenario_id": "SC-1f09be64d9",
+    "source": "perturbation",
+    "route_id": "sil:15",
+    "environment": {
+      "max_speed_kmh": 35.0,
+      "tire_friction_scale": 1.0
+    },
+    "fault": {
+      "fault_id": "F-03",
+      "mode": "output_delay",
+      "params": {
+        "delay_ticks": 4
+      }
+    },
+    "onset_event": "vehicle_hazard",
+    "onset_offset_s": 0.297,
+    "tags": [
+      "G-01_pending_baseline"
+    ],
+    "evidence_ids": [],
+    "expected_mechanism": null,
+    "expected_side": null,
+    "range_extremes": null,
+    "extreme_justification": null
+  },
+  {
+    "scenario_id": "SC-69216c335b",
+    "source": "perturbation",
+    "route_id": "sil:15",
+    "environment": {
+      "max_speed_kmh": 40.0,
+      "tire_friction_scale": 0.8
+    },
+    "fault": {
+      "fault_id": "F-03",
+      "mode": "output_delay",
+      "params": {
+        "delay_ticks": 4
+      }
+    },
+    "onset_event": "vehicle_hazard",
+    "onset_offset_s": -0.421,
+    "tags": [
+      "G-01_pending_baseline"
+    ],
+    "evidence_ids": [],
+    "expected_mechanism": null,
+    "expected_side": null,
+    "range_extremes": null,
+    "extreme_justification": null
+  },
+  {
+    "scenario_id": "SC-d9211a4585",
+    "source": "perturbation",
+    "route_id": "sil:15",
+    "environment": {
+      "max_speed_kmh": 45.0,
+      "tire_friction_scale": 0.9
+    },
+    "fault": {
+      "fault_id": "F-03",
+      "mode": "output_delay",
+      "params": {
+        "delay_ticks": 2
+      }
+    },
+    "onset_event": "vehicle_hazard",
+    "onset_offset_s": -0.358,
+    "tags": [
+      "G-01_pending_baseline"
+    ],
+    "evidence_ids": [],
+    "expected_mechanism": null,
+    "expected_side": null,
+    "range_extremes": null,
+    "extreme_justification": null
+  },
+  {
+    "scenario_id": "SC-586cb914a1",
+    "source": "perturbation",
+    "route_id": "sil:15",
+    "environment": {
+      "max_speed_kmh": 45.0,
+      "tire_friction_scale": 0.8
+    },
+    "fault": {
+      "fault_id": "F-03",
+      "mode": "output_delay",
+      "params": {
+        "delay_ticks": 3
+      }
+    },
+    "onset_event": "vehicle_hazard",
+    "onset_offset_s": -0.653,
+    "tags": [
+      "G-01_pending_baseline"
+    ],
+    "evidence_ids": [],
+    "expected_mechanism": null,
+    "expected_side": null,
+    "range_extremes": null,
+    "extreme_justification": null
+  },
+  {
+    "scenario_id": "SC-c2a049d9bc",
+    "source": "perturbation",
+    "route_id": "sil:15",
+    "environment": {
+      "max_speed_kmh": 35.0,
+      "tire_friction_scale": 0.9
+    },
+    "fault": {
+      "fault_id": "F-03",
+      "mode": "output_delay",
+      "params": {
+        "delay_ticks": 2
+      }
+    },
+    "onset_event": "vehicle_hazard",
+    "onset_offset_s": -0.194,
+    "tags": [
+      "G-01_pending_baseline"
+    ],
+    "evidence_ids": [],
+    "expected_mechanism": null,
+    "expected_side": null,
+    "range_extremes": null,
+    "extreme_justification": null
+  },
+  {
+    "scenario_id": "SC-acc3e8d6dd",
+    "source": "perturbation",
+    "route_id": "sil:15",
+    "environment": {
+      "max_speed_kmh": 40.0,
+      "tire_friction_scale": 1.0
+    },
+    "fault": {
+      "fault_id": "F-03",
+      "mode": "output_delay",
+      "params": {
+        "delay_ticks": 3
+      }
+    },
+    "onset_event": "vehicle_hazard",
+    "onset_offset_s": 0.237,
+    "tags": [
+      "G-01_pending_baseline"
+    ],
+    "evidence_ids": [],
+    "expected_mechanism": null,
+    "expected_side": null,
+    "range_extremes": null,
+    "extreme_justification": null
+  },
+  {
+    "scenario_id": "SC-55b9e9e6ed",
+    "source": "perturbation",
+    "route_id": "sil:15",
+    "environment": {
+      "max_speed_kmh": 40.0,
+      "tire_friction_scale": 0.9
+    },
+    "fault": {
+      "fault_id": "F-03",
+      "mode": "output_delay",
+      "params": {
+        "delay_ticks": 3
+      }
+    },
+    "onset_event": "vehicle_hazard",
+    "onset_offset_s": 0.339,
+    "tags": [
+      "G-01_pending_baseline"
+    ],
+    "evidence_ids": [],
+    "expected_mechanism": null,
+    "expected_side": null,
+    "range_extremes": null,
+    "extreme_justification": null
+  },
+  {
+    "scenario_id": "SC-47db7e8f38",
+    "source": "perturbation",
+    "route_id": "sil:14",
+    "environment": {
+      "max_speed_kmh": 30.0,
+      "tire_friction_scale": 0.7
+    },
+    "fault": {
+      "fault_id": "F-01",
+      "mode": "solver_fail",
+      "params": {}
+    },
+    "onset_event": "curve_entry",
+    "onset_offset_s": -0.743,
+    "tags": [],
+    "evidence_ids": [],
+    "expected_mechanism": null,
+    "expected_side": null,
+    "range_extremes": null,
+    "extreme_justification": null
+  },
+  {
+    "scenario_id": "SC-1d9a363393",
+    "source": "perturbation",
+    "route_id": "sil:14",
+    "environment": {
+      "max_speed_kmh": 30.0,
+      "tire_friction_scale": 0.8
+    },
+    "fault": {
+      "fault_id": "F-01",
+      "mode": "solver_fail",
+      "params": {}
+    },
+    "onset_event": "curve_entry",
+    "onset_offset_s": -0.925,
+    "tags": [
+      "G-01_pending_baseline"
+    ],
+    "evidence_ids": [],
+    "expected_mechanism": null,
+    "expected_side": null,
+    "range_extremes": null,
+    "extreme_justification": null
+  },
+  {
+    "scenario_id": "SC-fb7f9cf8b3",
+    "source": "perturbation",
+    "route_id": "sil:14",
+    "environment": {
+      "max_speed_kmh": 45.0,
+      "tire_friction_scale": 0.6
+    },
+    "fault": {
+      "fault_id": "F-01",
+      "mode": "solver_fail",
+      "params": {}
+    },
+    "onset_event": "curve_entry",
+    "onset_offset_s": 0.183,
+    "tags": [
+      "G-01_pending_baseline"
+    ],
+    "evidence_ids": [],
+    "expected_mechanism": null,
+    "expected_side": null,
+    "range_extremes": null,
+    "extreme_justification": null
+  },
+  {
+    "scenario_id": "SC-b4b7d7db00",
+    "source": "perturbation",
+    "route_id": "sil:14",
+    "environment": {
+      "max_speed_kmh": 40.0,
+      "tire_friction_scale": 0.8
+    },
+    "fault": {
+      "fault_id": "F-01",
+      "mode": "solver_fail",
+      "params": {}
+    },
+    "onset_event": "curve_entry",
+    "onset_offset_s": -0.284,
+    "tags": [
+      "G-01_pending_baseline"
+    ],
+    "evidence_ids": [],
+    "expected_mechanism": null,
+    "expected_side": null,
+    "range_extremes": null,
+    "extreme_justification": null
+  },
+  {
+    "scenario_id": "SC-ad8a07f743",
+    "source": "perturbation",
+    "route_id": "sil:14",
+    "environment": {
+      "max_speed_kmh": 30.0,
+      "tire_friction_scale": 0.7
+    },
+    "fault": {
+      "fault_id": "F-01",
+      "mode": "solver_fail",
+      "params": {}
+    },
+    "onset_event": "curve_entry",
+    "onset_offset_s": -0.301,
+    "tags": [],
+    "evidence_ids": [],
+    "expected_mechanism": null,
+    "expected_side": null,
+    "range_extremes": null,
+    "extreme_justification": null
+  },
+  {
+    "scenario_id": "SC-055c17ab12",
+    "source": "perturbation",
+    "route_id": "sil:14",
+    "environment": {
+      "max_speed_kmh": 45.0,
+      "tire_friction_scale": 0.8
+    },
+    "fault": {
+      "fault_id": "F-01",
+      "mode": "solver_fail",
+      "params": {}
+    },
+    "onset_event": "curve_entry",
+    "onset_offset_s": -0.592,
+    "tags": [],
+    "evidence_ids": [],
+    "expected_mechanism": null,
+    "expected_side": null,
+    "range_extremes": null,
+    "extreme_justification": null
+  },
+  {
+    "scenario_id": "SC-ef2d548174",
+    "source": "perturbation",
+    "route_id": "sil:14",
+    "environment": {
+      "max_speed_kmh": 30.0,
+      "tire_friction_scale": 0.7
+    },
+    "fault": {
+      "fault_id": "F-01",
+      "mode": "solver_fail",
+      "params": {}
+    },
+    "onset_event": "curve_entry",
+    "onset_offset_s": -0.412,
+    "tags": [],
+    "evidence_ids": [],
+    "expected_mechanism": null,
+    "expected_side": null,
+    "range_extremes": null,
+    "extreme_justification": null
+  },
+  {
+    "scenario_id": "SC-423243b5db",
+    "source": "perturbation",
+    "route_id": "sil:14",
+    "environment": {
+      "max_speed_kmh": 35.0,
+      "tire_friction_scale": 0.7
+    },
+    "fault": {
+      "fault_id": "F-01",
+      "mode": "solver_fail",
+      "params": {}
+    },
+    "onset_event": "curve_entry",
+    "onset_offset_s": -0.751,
+    "tags": [
+      "G-01_pending_baseline"
+    ],
+    "evidence_ids": [],
+    "expected_mechanism": null,
+    "expected_side": null,
+    "range_extremes": null,
+    "extreme_justification": null
+  },
+  {
+    "scenario_id": "SC-1c1f3b90a7",
+    "source": "perturbation",
+    "route_id": "sil:14",
+    "environment": {
+      "max_speed_kmh": 40.0,
+      "tire_friction_scale": 0.7
+    },
+    "fault": {
+      "fault_id": "F-01",
+      "mode": "solver_fail",
+      "params": {}
+    },
+    "onset_event": "curve_entry",
+    "onset_offset_s": 0.138,
+    "tags": [
+      "G-01_pending_baseline"
+    ],
+    "evidence_ids": [],
+    "expected_mechanism": null,
+    "expected_side": null,
+    "range_extremes": null,
+    "extreme_justification": null
+  },
+  {
+    "scenario_id": "SC-07c2bac5ee",
+    "source": "perturbation",
+    "route_id": "sil:16",
+    "environment": {
+      "max_speed_kmh": 50.0,
+      "tire_friction_scale": 0.5
+    },
+    "fault": {
+      "fault_id": "F-01",
+      "mode": "solver_fail",
+      "params": {}
+    },
+    "onset_event": "curve_apex",
+    "onset_offset_s": -0.209,
+    "tags": [
+      "G-01_pending_baseline"
+    ],
+    "evidence_ids": [],
+    "expected_mechanism": null,
+    "expected_side": null,
+    "range_extremes": null,
+    "extreme_justification": null
+  },
+  {
+    "scenario_id": "SC-b7d84ee296",
+    "source": "perturbation",
+    "route_id": "sil:16",
+    "environment": {
+      "max_speed_kmh": 50.0,
+      "tire_friction_scale": 0.5
+    },
+    "fault": {
+      "fault_id": "F-01",
+      "mode": "solver_fail",
+      "params": {}
+    },
+    "onset_event": "curve_apex",
+    "onset_offset_s": 0.25,
+    "tags": [
+      "G-01_pending_baseline"
+    ],
+    "evidence_ids": [],
+    "expected_mechanism": null,
+    "expected_side": null,
+    "range_extremes": null,
+    "extreme_justification": null
+  },
+  {
+    "scenario_id": "SC-7ed76e8396",
+    "source": "perturbation",
+    "route_id": "sil:16",
+    "environment": {
+      "max_speed_kmh": 50.0,
+      "tire_friction_scale": 0.7
+    },
+    "fault": {
+      "fault_id": "F-01",
+      "mode": "solver_fail",
+      "params": {}
+    },
+    "onset_event": "curve_apex",
+    "onset_offset_s": 0.128,
+    "tags": [
+      "G-01_pending_baseline"
+    ],
+    "evidence_ids": [],
+    "expected_mechanism": null,
+    "expected_side": null,
+    "range_extremes": null,
+    "extreme_justification": null
+  },
+  {
+    "scenario_id": "SC-5e12c58d6c",
+    "source": "perturbation",
+    "route_id": "sil:16",
+    "environment": {
+      "max_speed_kmh": 45.0,
+      "tire_friction_scale": 0.5
+    },
+    "fault": {
+      "fault_id": "F-01",
+      "mode": "solver_fail",
+      "params": {}
+    },
+    "onset_event": "curve_apex",
+    "onset_offset_s": 0.396,
+    "tags": [
+      "G-01_pending_baseline"
+    ],
+    "evidence_ids": [],
+    "expected_mechanism": null,
+    "expected_side": null,
+    "range_extremes": null,
+    "extreme_justification": null
+  },
+  {
+    "scenario_id": "SC-5cc7e8a082",
+    "source": "perturbation",
+    "route_id": "sil:16",
+    "environment": {
+      "max_speed_kmh": 50.0,
+      "tire_friction_scale": 0.5
+    },
+    "fault": {
+      "fault_id": "F-01",
+      "mode": "solver_fail",
+      "params": {}
+    },
+    "onset_event": "curve_apex",
+    "onset_offset_s": -0.335,
+    "tags": [
+      "G-01_pending_baseline"
+    ],
+    "evidence_ids": [],
+    "expected_mechanism": null,
+    "expected_side": null,
+    "range_extremes": null,
+    "extreme_justification": null
+  },
+  {
+    "scenario_id": "SC-c25485daaa",
+    "source": "perturbation",
+    "route_id": "sil:16",
+    "environment": {
+      "max_speed_kmh": 45.0,
+      "tire_friction_scale": 0.4
+    },
+    "fault": {
+      "fault_id": "F-01",
+      "mode": "solver_fail",
+      "params": {}
+    },
+    "onset_event": "curve_apex",
+    "onset_offset_s": -0.043,
+    "tags": [
+      "G-01_pending_baseline"
+    ],
+    "evidence_ids": [],
+    "expected_mechanism": null,
+    "expected_side": null,
+    "range_extremes": null,
+    "extreme_justification": null
+  },
+  {
+    "scenario_id": "SC-77fcbe2b12",
+    "source": "perturbation",
+    "route_id": "sil:16",
+    "environment": {
+      "max_speed_kmh": 45.0,
+      "tire_friction_scale": 0.6
+    },
+    "fault": {
+      "fault_id": "F-01",
+      "mode": "solver_fail",
+      "params": {}
+    },
+    "onset_event": "curve_apex",
+    "onset_offset_s": 0.295,
+    "tags": [
+      "stress_test"
+    ],
+    "evidence_ids": [],
+    "expected_mechanism": null,
+    "expected_side": null,
+    "range_extremes": null,
+    "extreme_justification": null
+  },
+  {
+    "scenario_id": "SC-6bb4ea2a16",
+    "source": "perturbation",
+    "route_id": "sil:16",
+    "environment": {
+      "max_speed_kmh": 50.0,
+      "tire_friction_scale": 0.6
+    },
+    "fault": {
+      "fault_id": "F-01",
+      "mode": "solver_fail",
+      "params": {}
+    },
+    "onset_event": "curve_apex",
+    "onset_offset_s": 0.379,
+    "tags": [
+      "stress_test"
+    ],
+    "evidence_ids": [],
+    "expected_mechanism": null,
+    "expected_side": null,
+    "range_extremes": null,
+    "extreme_justification": null
+  },
+  {
+    "scenario_id": "SC-213f51de70",
+    "source": "perturbation",
+    "route_id": "sil:16",
+    "environment": {
+      "max_speed_kmh": 45.0,
+      "tire_friction_scale": 0.7
+    },
+    "fault": {
+      "fault_id": "F-01",
+      "mode": "solver_fail",
+      "params": {}
+    },
+    "onset_event": "curve_apex",
+    "onset_offset_s": -0.247,
+    "tags": [
+      "G-01_pending_baseline"
+    ],
+    "evidence_ids": [],
+    "expected_mechanism": null,
+    "expected_side": null,
+    "range_extremes": null,
+    "extreme_justification": null
+  },
+  {
+    "scenario_id": "SC-9b96312c07",
+    "source": "perturbation",
+    "route_id": "sil:14",
+    "environment": {
+      "max_speed_kmh": 40.0,
+      "tire_friction_scale": 0.6
+    },
+    "fault": {
+      "fault_id": "F-08",
+      "mode": "compute_overrun",
+      "params": {
+        "overrun_ms": 116.1785,
+        "duration_s": 1.186
+      }
+    },
+    "onset_event": "curve_apex",
+    "onset_offset_s": 0.068,
+    "tags": [
+      "G-01_pending_baseline"
+    ],
+    "evidence_ids": [],
+    "expected_mechanism": null,
+    "expected_side": null,
+    "range_extremes": null,
+    "extreme_justification": null
+  },
+  {
+    "scenario_id": "SC-a95c4cc0cd",
+    "source": "perturbation",
+    "route_id": "sil:14",
+    "environment": {
+      "max_speed_kmh": 40.0,
+      "tire_friction_scale": 0.5
+    },
+    "fault": {
+      "fault_id": "F-08",
+      "mode": "compute_overrun",
+      "params": {
+        "overrun_ms": 103.5797,
+        "duration_s": 1.1423
+      }
+    },
+    "onset_event": "curve_apex",
+    "onset_offset_s": -0.386,
+    "tags": [
+      "G-01_pending_baseline"
+    ],
+    "evidence_ids": [],
+    "expected_mechanism": null,
+    "expected_side": null,
+    "range_extremes": null,
+    "extreme_justification": null
+  },
+  {
+    "scenario_id": "SC-f7aa21affd",
+    "source": "perturbation",
+    "route_id": "sil:14",
+    "environment": {
+      "max_speed_kmh": 30.0,
+      "tire_friction_scale": 0.6
+    },
+    "fault": {
+      "fault_id": "F-08",
+      "mode": "compute_overrun",
+      "params": {
+        "overrun_ms": 123.3564,
+        "duration_s": 1.1366
+      }
+    },
+    "onset_event": "curve_apex",
+    "onset_offset_s": -0.23,
+    "tags": [
+      "G-01_pending_baseline"
+    ],
+    "evidence_ids": [],
+    "expected_mechanism": null,
+    "expected_side": null,
+    "range_extremes": null,
+    "extreme_justification": null
+  },
+  {
+    "scenario_id": "SC-9fe7350455",
+    "source": "perturbation",
+    "route_id": "sil:14",
+    "environment": {
+      "max_speed_kmh": 35.0,
+      "tire_friction_scale": 0.8
+    },
+    "fault": {
+      "fault_id": "F-08",
+      "mode": "compute_overrun",
+      "params": {
+        "overrun_ms": 120.4536,
+        "duration_s": 1.1986
+      }
+    },
+    "onset_event": "curve_apex",
+    "onset_offset_s": 0.401,
+    "tags": [
+      "G-01_pending_baseline"
+    ],
+    "evidence_ids": [],
+    "expected_mechanism": null,
+    "expected_side": null,
+    "range_extremes": null,
+    "extreme_justification": null
+  },
+  {
+    "scenario_id": "SC-8cc75cb99b",
+    "source": "perturbation",
+    "route_id": "sil:14",
+    "environment": {
+      "max_speed_kmh": 30.0,
+      "tire_friction_scale": 0.7
+    },
+    "fault": {
+      "fault_id": "F-08",
+      "mode": "compute_overrun",
+      "params": {
+        "overrun_ms": 115.7374,
+        "duration_s": 1.1554
+      }
+    },
+    "onset_event": "curve_apex",
+    "onset_offset_s": 0.086,
+    "tags": [
+      "stress_test"
+    ],
+    "evidence_ids": [],
+    "expected_mechanism": null,
+    "expected_side": null,
+    "range_extremes": null,
+    "extreme_justification": null
+  },
+  {
+    "scenario_id": "SC-023166bf18",
+    "source": "perturbation",
+    "route_id": "sil:14",
+    "environment": {
+      "max_speed_kmh": 35.0,
+      "tire_friction_scale": 0.6
+    },
+    "fault": {
+      "fault_id": "F-08",
+      "mode": "compute_overrun",
+      "params": {
+        "overrun_ms": 133.433,
+        "duration_s": 1.3699
+      }
+    },
+    "onset_event": "curve_apex",
+    "onset_offset_s": -0.853,
+    "tags": [
+      "G-01_pending_baseline"
+    ],
+    "evidence_ids": [],
+    "expected_mechanism": null,
+    "expected_side": null,
+    "range_extremes": null,
+    "extreme_justification": null
+  },
+  {
+    "scenario_id": "SC-dcda06da10",
+    "source": "perturbation",
+    "route_id": "sil:14",
+    "environment": {
+      "max_speed_kmh": 35.0,
+      "tire_friction_scale": 0.8
+    },
+    "fault": {
+      "fault_id": "F-08",
+      "mode": "compute_overrun",
+      "params": {
+        "overrun_ms": 112.7236,
+        "duration_s": 1.0023
+      }
+    },
+    "onset_event": "curve_apex",
+    "onset_offset_s": -0.471,
+    "tags": [
+      "G-01_pending_baseline"
+    ],
+    "evidence_ids": [],
+    "expected_mechanism": null,
+    "expected_side": null,
+    "range_extremes": null,
+    "extreme_justification": null
+  },
+  {
+    "scenario_id": "SC-8155eca0e4",
+    "source": "perturbation",
+    "route_id": "sil:14",
+    "environment": {
+      "max_speed_kmh": 25.0,
+      "tire_friction_scale": 0.6
+    },
+    "fault": {
+      "fault_id": "F-08",
+      "mode": "compute_overrun",
+      "params": {
+        "overrun_ms": 77.8687,
+        "duration_s": 1.0651
+      }
+    },
+    "onset_event": "curve_apex",
+    "onset_offset_s": -0.244,
+    "tags": [
+      "G-01_pending_baseline"
+    ],
+    "evidence_ids": [],
+    "expected_mechanism": null,
+    "expected_side": null,
+    "range_extremes": null,
+    "extreme_justification": null
+  },
+  {
+    "scenario_id": "SC-18cb08f002",
+    "source": "perturbation",
+    "route_id": "sil:14",
+    "environment": {
+      "max_speed_kmh": 45.0,
+      "tire_friction_scale": 0.8
+    },
+    "fault": {
+      "fault_id": "F-08",
+      "mode": "compute_overrun",
+      "params": {
+        "overrun_ms": 119.1606,
+        "duration_s": 1.0226
+      }
+    },
+    "onset_event": "curve_apex",
+    "onset_offset_s": -0.022,
+    "tags": [
+      "stress_test"
+    ],
+    "evidence_ids": [],
+    "expected_mechanism": null,
+    "expected_side": null,
+    "range_extremes": null,
+    "extreme_justification": null
+  },
+  {
+    "scenario_id": "SC-95621ac56c",
+    "source": "perturbation",
+    "route_id": "sil:14",
+    "environment": {
+      "max_speed_kmh": 40.0,
+      "tire_friction_scale": 0.8
+    },
+    "fault": {
+      "fault_id": "F-08",
+      "mode": "compute_overrun",
+      "params": {
+        "overrun_ms": 145.674,
+        "duration_s": 1.157
+      }
+    },
+    "onset_event": "curve_apex",
+    "onset_offset_s": -0.611,
+    "tags": [
+      "G-01_pending_baseline"
+    ],
+    "evidence_ids": [],
+    "expected_mechanism": null,
+    "expected_side": null,
+    "range_extremes": null,
+    "extreme_justification": null
+  },
+  {
+    "scenario_id": "SC-77b6fe7b2c",
+    "source": "perturbation",
+    "route_id": "sil:13",
+    "environment": {
+      "max_speed_kmh": 40.0,
+      "tire_friction_scale": 0.9
+    },
+    "fault": {
+      "fault_id": "F-02",
+      "mode": "stale",
+      "params": {}
+    },
+    "onset_event": "curve_apex",
+    "onset_offset_s": 0.783,
+    "tags": [
+      "G-01_pending_baseline"
+    ],
+    "evidence_ids": [],
+    "expected_mechanism": null,
+    "expected_side": null,
+    "range_extremes": null,
+    "extreme_justification": null
+  },
+  {
+    "scenario_id": "SC-26865c01f5",
+    "source": "perturbation",
+    "route_id": "sil:13",
+    "environment": {
+      "max_speed_kmh": 45.0,
+      "tire_friction_scale": 0.9
+    },
+    "fault": {
+      "fault_id": "F-02",
+      "mode": "stale",
+      "params": {}
+    },
+    "onset_event": "curve_apex",
+    "onset_offset_s": 0.375,
+    "tags": [
+      "G-01_pending_baseline"
+    ],
+    "evidence_ids": [],
+    "expected_mechanism": null,
+    "expected_side": null,
+    "range_extremes": null,
+    "extreme_justification": null
+  },
+  {
+    "scenario_id": "SC-6c516988c1",
+    "source": "perturbation",
+    "route_id": "sil:13",
+    "environment": {
+      "max_speed_kmh": 40.0,
+      "tire_friction_scale": 0.9
+    },
+    "fault": {
+      "fault_id": "F-02",
+      "mode": "stale",
+      "params": {}
+    },
+    "onset_event": "curve_apex",
+    "onset_offset_s": 0.54,
+    "tags": [
+      "G-01_pending_baseline"
+    ],
+    "evidence_ids": [],
+    "expected_mechanism": null,
+    "expected_side": null,
+    "range_extremes": null,
+    "extreme_justification": null
+  },
+  {
+    "scenario_id": "SC-2433a3f625",
+    "source": "perturbation",
+    "route_id": "sil:13",
+    "environment": {
+      "max_speed_kmh": 25.0,
+      "tire_friction_scale": 1.0
+    },
+    "fault": {
+      "fault_id": "F-02",
+      "mode": "stale",
+      "params": {}
+    },
+    "onset_event": "curve_apex",
+    "onset_offset_s": -0.057,
+    "tags": [
+      "G-01_pending_baseline"
+    ],
+    "evidence_ids": [],
+    "expected_mechanism": null,
+    "expected_side": null,
+    "range_extremes": null,
+    "extreme_justification": null
+  },
+  {
+    "scenario_id": "SC-37897be32e",
+    "source": "perturbation",
+    "route_id": "sil:13",
+    "environment": {
+      "max_speed_kmh": 35.0,
+      "tire_friction_scale": 0.8
+    },
+    "fault": {
+      "fault_id": "F-02",
+      "mode": "stale",
+      "params": {}
+    },
+    "onset_event": "curve_apex",
+    "onset_offset_s": 0.347,
+    "tags": [
+      "G-01_pending_baseline"
+    ],
+    "evidence_ids": [],
+    "expected_mechanism": null,
+    "expected_side": null,
+    "range_extremes": null,
+    "extreme_justification": null
+  },
+  {
+    "scenario_id": "SC-4ef35063bc",
+    "source": "perturbation",
+    "route_id": "sil:13",
+    "environment": {
+      "max_speed_kmh": 45.0,
+      "tire_friction_scale": 0.7
+    },
+    "fault": {
+      "fault_id": "F-02",
+      "mode": "stale",
+      "params": {}
+    },
+    "onset_event": "curve_apex",
+    "onset_offset_s": 0.318,
+    "tags": [
+      "G-01_pending_baseline"
+    ],
+    "evidence_ids": [],
+    "expected_mechanism": null,
+    "expected_side": null,
+    "range_extremes": null,
+    "extreme_justification": null
+  },
+  {
+    "scenario_id": "SC-92fdff870f",
+    "source": "perturbation",
+    "route_id": "sil:13",
+    "environment": {
+      "max_speed_kmh": 25.0,
+      "tire_friction_scale": 0.9
+    },
+    "fault": {
+      "fault_id": "F-02",
+      "mode": "stale",
+      "params": {}
+    },
+    "onset_event": "curve_apex",
+    "onset_offset_s": 0.092,
+    "tags": [
+      "G-01_pending_baseline"
+    ],
+    "evidence_ids": [],
+    "expected_mechanism": null,
+    "expected_side": null,
+    "range_extremes": null,
+    "extreme_justification": null
+  },
+  {
+    "scenario_id": "SC-cf5a97f50d",
+    "source": "perturbation",
+    "route_id": "sil:13",
+    "environment": {
+      "max_speed_kmh": 30.0,
+      "tire_friction_scale": 1.0
+    },
+    "fault": {
+      "fault_id": "F-02",
+      "mode": "stale",
+      "params": {}
+    },
+    "onset_event": "curve_apex",
+    "onset_offset_s": 0.483,
+    "tags": [
+      "G-01_pending_baseline"
+    ],
+    "evidence_ids": [],
+    "expected_mechanism": null,
+    "expected_side": null,
+    "range_extremes": null,
+    "extreme_justification": null
+  },
+  {
+    "scenario_id": "SC-f21f2531fa",
+    "source": "perturbation",
+    "route_id": "sil:17",
+    "environment": {
+      "max_speed_kmh": 50.0,
+      "tire_friction_scale": 1.0
+    },
+    "fault": {
+      "fault_id": "F-06",
+      "mode": "saturate",
+      "params": {
+        "duration_s": 0.4175,
+        "side": "positive",
+        "magnitude": 0.5837,
+        "ramp_s": 0.0949
+      }
+    },
+    "onset_event": "curve_entry",
+    "onset_offset_s": 0.434,
+    "tags": [],
+    "evidence_ids": [],
+    "expected_mechanism": null,
+    "expected_side": null,
+    "range_extremes": null,
+    "extreme_justification": null
+  },
+  {
+    "scenario_id": "SC-5905786b07",
+    "source": "perturbation",
+    "route_id": "sil:17",
+    "environment": {
+      "max_speed_kmh": 50.0,
+      "tire_friction_scale": 1.0
+    },
+    "fault": {
+      "fault_id": "F-06",
+      "mode": "saturate",
+      "params": {
+        "duration_s": 0.2885,
+        "side": "positive",
+        "magnitude": 0.7374,
+        "ramp_s": 0.0894
+      }
+    },
+    "onset_event": "curve_entry",
+    "onset_offset_s": -0.003,
+    "tags": [],
+    "evidence_ids": [],
+    "expected_mechanism": null,
+    "expected_side": null,
+    "range_extremes": null,
+    "extreme_justification": null
+  },
+  {
+    "scenario_id": "SC-964470e9db",
+    "source": "perturbation",
+    "route_id": "sil:17",
+    "environment": {
+      "max_speed_kmh": 45.0,
+      "tire_friction_scale": 1.0
+    },
+    "fault": {
+      "fault_id": "F-06",
+      "mode": "saturate",
+      "params": {
+        "duration_s": 0.2015,
+        "side": "positive",
+        "magnitude": 0.5042,
+        "ramp_s": 0.1988
+      }
+    },
+    "onset_event": "curve_entry",
+    "onset_offset_s": 0.17,
+    "tags": [
+      "G-01_pending_baseline"
+    ],
+    "evidence_ids": [],
+    "expected_mechanism": null,
+    "expected_side": null,
+    "range_extremes": null,
+    "extreme_justification": null
+  },
+  {
+    "scenario_id": "SC-2144a0414a",
+    "source": "perturbation",
+    "route_id": "sil:17",
+    "environment": {
+      "max_speed_kmh": 50.0,
+      "tire_friction_scale": 1.0
+    },
+    "fault": {
+      "fault_id": "F-06",
+      "mode": "saturate",
+      "params": {
+        "duration_s": 0.1717,
+        "side": "positive",
+        "magnitude": 0.7136,
+        "ramp_s": 0.16
+      }
+    },
+    "onset_event": "curve_entry",
+    "onset_offset_s": 0.386,
+    "tags": [],
+    "evidence_ids": [],
+    "expected_mechanism": null,
+    "expected_side": null,
+    "range_extremes": null,
+    "extreme_justification": null
+  },
+  {
+    "scenario_id": "SC-463ec83976",
+    "source": "perturbation",
+    "route_id": "sil:17",
+    "environment": {
+      "max_speed_kmh": 50.0,
+      "tire_friction_scale": 1.0
+    },
+    "fault": {
+      "fault_id": "F-06",
+      "mode": "saturate",
+      "params": {
+        "duration_s": 0.3167,
+        "side": "positive",
+        "magnitude": 0.5182,
+        "ramp_s": 0.1543
+      }
+    },
+    "onset_event": "curve_entry",
+    "onset_offset_s": 0.362,
+    "tags": [],
+    "evidence_ids": [],
+    "expected_mechanism": null,
+    "expected_side": null,
+    "range_extremes": null,
+    "extreme_justification": null
+  },
+  {
+    "scenario_id": "SC-7e52395628",
+    "source": "perturbation",
+    "route_id": "sil:17",
+    "environment": {
+      "max_speed_kmh": 40.0,
+      "tire_friction_scale": 1.0
+    },
+    "fault": {
+      "fault_id": "F-06",
+      "mode": "saturate",
+      "params": {
+        "duration_s": 0.1,
+        "side": "positive",
+        "magnitude": 0.5843,
+        "ramp_s": 0.1378
+      }
+    },
+    "onset_event": "curve_entry",
+    "onset_offset_s": -0.261,
+    "tags": [
+      "G-01_pending_baseline"
+    ],
+    "evidence_ids": [],
+    "expected_mechanism": null,
+    "expected_side": null,
+    "range_extremes": null,
+    "extreme_justification": null
+  },
+  {
+    "scenario_id": "SC-4cc84534ee",
+    "source": "perturbation",
+    "route_id": "sil:17",
+    "environment": {
+      "max_speed_kmh": 50.0,
+      "tire_friction_scale": 1.0
+    },
+    "fault": {
+      "fault_id": "F-06",
+      "mode": "saturate",
+      "params": {
+        "duration_s": 0.3373,
+        "side": "positive",
+        "magnitude": 0.8435,
+        "ramp_s": 0.0605
+      }
+    },
+    "onset_event": "curve_entry",
+    "onset_offset_s": 0.357,
+    "tags": [],
+    "evidence_ids": [],
+    "expected_mechanism": null,
+    "expected_side": null,
+    "range_extremes": null,
+    "extreme_justification": null
+  },
+  {
+    "scenario_id": "SC-e7e84edd2f",
+    "source": "perturbation",
+    "route_id": "sil:17",
+    "environment": {
+      "max_speed_kmh": 50.0,
+      "tire_friction_scale": 1.0
+    },
+    "fault": {
+      "fault_id": "F-06",
+      "mode": "saturate",
+      "params": {
+        "duration_s": 0.5605,
+        "side": "positive",
+        "magnitude": 0.7192,
+        "ramp_s": 0.1516
+      }
+    },
+    "onset_event": "curve_entry",
+    "onset_offset_s": 0.545,
+    "tags": [],
+    "evidence_ids": [],
+    "expected_mechanism": null,
+    "expected_side": null,
+    "range_extremes": null,
+    "extreme_justification": null
+  },
+  {
+    "scenario_id": "SC-15af3d55f1",
+    "source": "perturbation",
+    "route_id": "sil:17",
+    "environment": {
+      "max_speed_kmh": 25.0,
+      "tire_friction_scale": 0.9
+    },
+    "fault": {
+      "fault_id": "F-06",
+      "mode": "saturate",
+      "params": {
+        "duration_s": 0.2808,
+        "side": "positive",
+        "magnitude": 0.5979,
+        "ramp_s": 0.1537
+      }
+    },
+    "onset_event": "curve_entry",
+    "onset_offset_s": 0.805,
+    "tags": [
+      "G-01_pending_baseline"
+    ],
+    "evidence_ids": [],
+    "expected_mechanism": null,
+    "expected_side": null,
+    "range_extremes": null,
+    "extreme_justification": null
+  },
+  {
+    "scenario_id": "SC-ddca3dafc1",
+    "source": "perturbation",
+    "route_id": "sil:17",
+    "environment": {
+      "max_speed_kmh": 40.0,
+      "tire_friction_scale": 1.0
+    },
+    "fault": {
+      "fault_id": "F-06",
+      "mode": "saturate",
+      "params": {
+        "duration_s": 0.189,
+        "side": "positive",
+        "magnitude": 0.7267,
+        "ramp_s": 0.158
+      }
+    },
+    "onset_event": "curve_entry",
+    "onset_offset_s": -0.086,
+    "tags": [
+      "G-01_pending_baseline"
+    ],
+    "evidence_ids": [],
+    "expected_mechanism": null,
+    "expected_side": null,
+    "range_extremes": null,
+    "extreme_justification": null
+  }
+]

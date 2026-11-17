@@ -1,0 +1,478 @@
+{
+  "gp": {
+    "target": "safety_margin",
+    "metric_id": "recovery_success",
+    "n_train": 59,
+    "units": "dimensionless safety_margin = min over the final_safe_recovery criteria of (limit - observed) / limit (lane term: lane_recovery_robustness); >= 0 <=> final_safe_recovery, 0 = at the binding limit",
+    "level": 0.0,
+    "training_std": 0.659,
+    "meaning": "safety_margin = min(lane, settle, lat_acc, lat_jerk), clipped to [-2, 1]; >= 0 exactly when the run is final_safe_recovery. lane = lane_recovery_robustness = min over the window of lane margin / (lane_width/2 - vehicle half width), dimensionless: 1 = centred, 0 = body at the lane edge, < 0 departed, collision <= -2; settle = (longest hold with |e_y| <= 0.3 m, |e_psi| <= 0.1 rad, margin >= 0 within 3 s - 1 s) / 1 s; lat_acc = (4.41 * tire_friction_scale m/s^2 - lat_acc_excess) / limit; lat_jerk = (15 m/s^3 - lat_jerk_excess) / 15. Each run reports the binding (smallest) term; observed outcomes give every term in real units (observed.safety_margin)",
+    "ranking": "acquisition_score = max(recovery level-set score in training-std units - switch_penalty * (1 - p_switch), switch-classifier level-set score); the orchestrator picks runs with the same score",
+    "unexplored_rule": "gp_uncertainty_vs_training_std >= 0.75"
+  },
+  "boundary_regions": [
+    {
+      "fault_id": "F-03",
+      "fault_mode": "output_delay",
+      "params": {
+        "delay_ticks": 4
+      },
+      "route_id": "sil:10",
+      "max_speed_kmh": 25.0,
+      "onset_event": "curve_exit",
+      "onset_offset_s": -0.383,
+      "tire_friction_scale": 0.6,
+      "predicted_safety_margin": -0.205,
+      "predicted_safety_margin_std": 0.01,
+      "p_below_level": 1.0,
+      "p_switch": 0.75,
+      "gp_uncertainty_vs_training_std": 0.01,
+      "acquisition_score": 3.018,
+      "ranked_by": "switch_uncertainty",
+      "observed": {
+        "sim_status": "ok",
+        "switched": true,
+        "switch_delay_s": 6.2,
+        "trigger": "tracking_divergence",
+        "recovery_outcome": "recovered_after_departure",
+        "final_safe_recovery": false,
+        "lane_recovery_robustness": -0.206,
+        "lane_margin_min_m": -0.512,
+        "lat_acc_margin_mps2": -6.93,
+        "safety_margin": {
+          "value": -0.206,
+          "binding": "lane",
+          "failing": [
+            "lane"
+          ],
+          "terms": {
+            "lane": {
+              "margin": -0.206,
+              "observed": -0.206,
+              "limit": 0.0,
+              "unit": "lane_recovery_robustness (dimensionless)",
+              "min_lane_margin_m": -0.171
+            },
+            "settle": {
+              "margin": 1.35,
+              "observed": 2.35,
+              "limit": 1.0,
+              "unit": "s held"
+            },
+            "lat_acc": {
+              "margin": 0.326,
+              "observed": 1.782,
+              "limit": 2.646,
+              "unit": "m/s^2 over baseline"
+            },
+            "lat_jerk": {
+              "margin": 0.454,
+              "observed": 8.195,
+              "limit": 15.0,
+              "unit": "m/s^3 over baseline"
+            }
+          }
+        },
+        "failed_reason": "recovered_after_departure",
+        "failed_criteria": [
+          "lane"
+        ]
+      }
+    },
+    {
+      "fault_id": "F-03",
+      "fault_mode": "output_delay",
+      "params": {
+        "delay_ticks": 2
+      },
+      "route_id": "sil:8",
+      "max_speed_kmh": 20.0,
+      "onset_event": "curve_exit",
+      "onset_offset_s": -0.419,
+      "tire_friction_scale": 0.8,
+      "predicted_safety_margin": -0.1,
+      "predicted_safety_margin_std": 0.01,
+      "p_below_level": 1.0,
+      "p_switch": 0.75,
+      "gp_uncertainty_vs_training_std": 0.01,
+      "acquisition_score": 3.018,
+      "ranked_by": "switch_uncertainty",
+      "observed": {
+        "sim_status": "ok",
+        "switched": true,
+        "switch_delay_s": 12.1,
+        "trigger": "tracking_divergence",
+        "recovery_outcome": "truncated_window_failure",
+        "final_safe_recovery": false,
+        "lane_recovery_robustness": -0.1,
+        "lane_margin_min_m": 0.568,
+        "lat_acc_margin_mps2": 3.1,
+        "safety_margin": {
+          "value": -0.1,
+          "binding": "lane",
+          "failing": [
+            "lane"
+          ],
+          "terms": {
+            "lane": {
+              "margin": -0.1,
+              "observed": -0.1,
+              "limit": 0.0,
+              "unit": "lane_recovery_robustness (dimensionless)",
+              "min_lane_margin_m": -0.083
+            },
+            "lat_acc": {
+              "margin": 0.424,
+              "observed": 2.033,
+              "limit": 3.528,
+              "unit": "m/s^2 over baseline"
+            },
+            "lat_jerk": {
+              "margin": 0.456,
+              "observed": 8.154,
+              "limit": 15.0,
+              "unit": "m/s^3 over baseline"
+            }
+          }
+        },
+        "failed_reason": "truncated_window_failure",
+        "failed_criteria": [
+          "lane"
+        ]
+      }
+    },
+    {
+      "fault_id": "F-05",
+      "fault_mode": "drift",
+      "params": {
+        "rate_rad_s": 0.0056
+      },
+      "route_id": "sil:7",
+      "max_speed_kmh": 10.0,
+      "onset_event": "curve_apex",
+      "onset_offset_s": 0.817,
+      "tire_friction_scale": 0.7,
+      "predicted_safety_margin": -0.48,
+      "predicted_safety_margin_std": 0.458,
+      "p_below_level": 0.853,
+      "p_switch": 0.25,
+      "gp_uncertainty_vs_training_std": 0.7,
+      "acquisition_score": 3.018,
+      "ranked_by": "switch_uncertainty",
+      "observed": {
+        "sim_status": "ok",
+        "switched": false,
+        "recovery_outcome": "no_switch",
+        "final_safe_recovery": false,
+        "lane_margin_min_m": 0.094,
+        "lat_acc_margin_mps2": 2.52,
+        "safety_margin": {
+          "value": 0.113,
+          "binding": "lane",
+          "failing": [],
+          "terms": {
+            "lane": {
+              "margin": 0.113,
+              "observed": 0.113,
+              "limit": 0.0,
+              "unit": "dimensionless",
+              "min_lane_margin_m": 0.094
+            }
+          }
+        }
+      }
+    },
+    {
+      "fault_id": "F-06",
+      "fault_mode": "saturate",
+      "params": {
+        "duration_s": 0.1712,
+        "side": "positive",
+        "magnitude": 0.2719,
+        "ramp_s": 0.2273
+      },
+      "route_id": "sil:17",
+      "max_speed_kmh": 50.0,
+      "onset_event": "curve_entry",
+      "onset_offset_s": 0.415,
+      "tire_friction_scale": 1.0,
+      "predicted_safety_margin": 0.532,
+      "predicted_safety_margin_std": 0.233,
+      "p_below_level": 0.011,
+      "p_switch": 0.31,
+      "gp_uncertainty_vs_training_std": 0.35,
+      "acquisition_score": 2.744,
+      "ranked_by": "switch_uncertainty",
+      "observed": {
+        "sim_status": "ok",
+        "switched": false,
+        "recovery_outcome": "no_switch",
+        "final_safe_recovery": false,
+        "lane_margin_min_m": 0.492,
+        "lat_acc_margin_mps2": -0.89,
+        "safety_margin": {
+          "value": 0.592,
+          "binding": "lane",
+          "failing": [],
+          "terms": {
+            "lane": {
+              "margin": 0.592,
+              "observed": 0.592,
+              "limit": 0.0,
+              "unit": "dimensionless",
+              "min_lane_margin_m": 0.492
+            }
+          }
+        }
+      }
+    },
+    {
+      "fault_id": "F-04",
+      "fault_mode": "bias",
+      "params": {
+        "magnitude_rad": 0.0339
+      },
+      "route_id": "sil:15",
+      "max_speed_kmh": 30.0,
+      "onset_event": "vehicle_hazard",
+      "onset_offset_s": -0.255,
+      "tire_friction_scale": 0.9,
+      "predicted_safety_margin": 0.089,
+      "predicted_safety_margin_std": 0.158,
+      "p_below_level": 0.287,
+      "p_switch": 0.333,
+      "gp_uncertainty_vs_training_std": 0.24,
+      "acquisition_score": 2.708,
+      "ranked_by": "switch_uncertainty",
+      "observed": {
+        "sim_status": "ok",
+        "switched": false,
+        "recovery_outcome": "no_switch",
+        "final_safe_recovery": false,
+        "lane_margin_min_m": 0.583,
+        "lat_acc_margin_mps2": 3.43,
+        "safety_margin": {
+          "value": 0.701,
+          "binding": "lane",
+          "failing": [],
+          "terms": {
+            "lane": {
+              "margin": 0.701,
+              "observed": 0.701,
+              "limit": 0.0,
+              "unit": "dimensionless",
+              "min_lane_margin_m": 0.583
+            }
+          }
+        }
+      }
+    },
+    {
+      "fault_id": "F-07",
+      "fault_mode": "intermittent_bias",
+      "params": {
+        "magnitude_rad": 0.1438,
+        "on_s": 0.2781,
+        "off_s": 0.2104
+      },
+      "route_id": "sil:5",
+      "max_speed_kmh": 25.0,
+      "onset_event": "junction_entry",
+      "onset_offset_s": 0.256,
+      "tire_friction_scale": 0.5,
+      "predicted_safety_margin": -0.216,
+      "predicted_safety_margin_std": 0.01,
+      "p_below_level": 1.0,
+      "p_switch": 0.828,
+      "gp_uncertainty_vs_training_std": 0.01,
+      "acquisition_score": 2.642,
+      "ranked_by": "switch_uncertainty",
+      "observed": {
+        "sim_status": "ok",
+        "switched": true,
+        "switch_delay_s": 0.0,
+        "trigger": "steer_rate_exceeded",
+        "recovery_outcome": "recovered_after_departure",
+        "final_safe_recovery": false,
+        "lane_recovery_robustness": -0.216,
+        "lane_margin_min_m": -0.234,
+        "lat_acc_margin_mps2": -8.79,
+        "safety_margin": {
+          "value": -0.216,
+          "binding": "lane",
+          "failing": [
+            "lane"
+          ],
+          "terms": {
+            "lane": {
+              "margin": -0.216,
+              "observed": -0.216,
+              "limit": 0.0,
+              "unit": "lane_recovery_robustness (dimensionless)",
+              "min_lane_margin_m": -0.234
+            },
+            "settle": {
+              "margin": 0.35,
+              "observed": 1.35,
+              "limit": 1.0,
+              "unit": "s held"
+            },
+            "lat_acc": {
+              "margin": 0.026,
+              "observed": 2.148,
+              "limit": 2.205,
+              "unit": "m/s^2 over baseline"
+            },
+            "lat_jerk": {
+              "margin": 0.219,
+              "observed": 11.722,
+              "limit": 15.0,
+              "unit": "m/s^3 over baseline"
+            }
+          }
+        },
+        "failed_reason": "recovered_after_departure",
+        "failed_criteria": [
+          "lane"
+        ]
+      }
+    }
+  ],
+  "unexplored_regions": [
+    {
+      "fault_id": "F-03",
+      "fault_mode": "output_delay",
+      "params": {
+        "delay_ticks": 2
+      },
+      "route_id": "sil:14",
+      "max_speed_kmh": 45.0,
+      "onset_event": "curve_entry",
+      "onset_offset_s": -0.091,
+      "tire_friction_scale": 0.8,
+      "predicted_safety_margin": 0.169,
+      "predicted_safety_margin_std": 0.527,
+      "p_below_level": 0.375,
+      "p_switch": 0.144,
+      "gp_uncertainty_vs_training_std": 0.8,
+      "acquisition_score": 1.679,
+      "ranked_by": "switch_uncertainty",
+      "observed": {
+        "sim_status": "ok",
+        "switched": false,
+        "recovery_outcome": "no_switch",
+        "final_safe_recovery": false,
+        "lane_margin_min_m": 0.279,
+        "lat_acc_margin_mps2": -8.2,
+        "safety_margin": {
+          "value": 0.336,
+          "binding": "lane",
+          "failing": [],
+          "terms": {
+            "lane": {
+              "margin": 0.336,
+              "observed": 0.336,
+              "limit": 0.0,
+              "unit": "dimensionless",
+              "min_lane_margin_m": 0.279
+            }
+          }
+        }
+      }
+    }
+  ],
+  "recent_outcomes_by_fault_mode": {
+    "saturate": {
+      "n": 8,
+      "switched": 8,
+      "never_switched": 0,
+      "recovered": 5,
+      "failed": 3,
+      "unlabelled": 0,
+      "invalid": 0,
+      "failed_reasons": {
+        "unsettled": 1,
+        "unrecovered": 2
+      },
+      "status": "mixed"
+    },
+    "drift": {
+      "n": 4,
+      "switched": 4,
+      "never_switched": 0,
+      "recovered": 0,
+      "failed": 4,
+      "unlabelled": 0,
+      "invalid": 0,
+      "failed_reasons": {
+        "unsettled": 2,
+        "lat_acc_or_jerk_excess": 2
+      },
+      "status": "failed_whenever_switched"
+    },
+    "compute_overrun": {
+      "n": 6,
+      "switched": 6,
+      "never_switched": 0,
+      "recovered": 2,
+      "failed": 4,
+      "unlabelled": 0,
+      "invalid": 0,
+      "failed_reasons": {
+        "recovered_after_departure": 4
+      },
+      "status": "mixed"
+    },
+    "output_delay": {
+      "n": 3,
+      "switched": 2,
+      "never_switched": 1,
+      "recovered": 1,
+      "failed": 1,
+      "unlabelled": 0,
+      "invalid": 0,
+      "failed_reasons": {
+        "truncated_window_failure": 1
+      },
+      "status": "mixed"
+    },
+    "intermittent_bias": {
+      "n": 6,
+      "switched": 5,
+      "never_switched": 0,
+      "recovered": 0,
+      "failed": 5,
+      "unlabelled": 0,
+      "invalid": 1,
+      "failed_reasons": {
+        "unsettled": 2,
+        "recovered_after_departure": 3
+      },
+      "status": "failed_whenever_switched"
+    },
+    "bias": {
+      "n": 2,
+      "switched": 2,
+      "never_switched": 0,
+      "recovered": 0,
+      "failed": 2,
+      "unlabelled": 0,
+      "invalid": 0,
+      "failed_reasons": {
+        "recovered_after_departure": 1,
+        "lat_acc_or_jerk_excess": 1
+      },
+      "status": "failed_whenever_switched"
+    },
+    "solver_fail": {
+      "n": 1,
+      "switched": 1,
+      "never_switched": 0,
+      "recovered": 1,
+      "failed": 0,
+      "unlabelled": 0,
+      "invalid": 0,
+      "status": "recovered_whenever_switched"
+    }
+  }
+}

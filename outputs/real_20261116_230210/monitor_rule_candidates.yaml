@@ -1,0 +1,58 @@
+meta:
+  generated_by: engine/feedback.py taxonomy_proposals
+  auto_apply: false
+  note: Candidates only. A human must define/approve a rule before 09 monitor uses
+    it.
+  accepted_explanations: 17
+already_covered_by_monitor:
+  pre_switch_lateral_drift: metrics.pre_switch_max_lateral_error_m
+  stable_recovery: recovery_outcome safe_recovery
+  collision_after_departure: P-03 / unrecovered
+rule_candidates:
+- tag: steering_rate_limit
+  support_runs:
+  - R00-0001-drift
+  - R01-0012-drift
+  - R02-0031-drift
+  - R03-0036-drift
+  - R03-0037-drift
+  - R03-0040-saturate
+  - R04-0048-drift
+  - R04-0049-saturate
+  - R04-0054-bias
+  support: 9
+  proposed_rule: existing field handover_saturation.rate_saturation_ratio; candidate
+    label rate_limited_handover if > 0.2
+  status: proposed_for_human_review
+  auto_applied: false
+- tag: curve_entry_during_handover
+  support_runs:
+  - R01-0016-bias
+  - R02-0031-drift
+  - R03-0037-drift
+  - R04-0054-bias
+  support: 4
+  proposed_rule: 'label handover_in_curve: |kappa(t_sw)| > kappa_on (needs logging
+    L-3 kappa)'
+  status: proposed_for_human_review
+  auto_applied: false
+text_clusters:
+- size: 2
+  runs:
+  - R00-0001-drift
+  - R01-0012-drift
+  example: The fault caused lateral drift before the switch. The switch occurred at
+    16.9 seconds, with steering rate limit affecting initial correction. The vehicle
+    stabilized without leaving the lane.
+- size: 2
+  runs:
+  - R00-0005-drift
+  - R02-0026-drift
+  example: The vehicle experienced a lateral drift due to a fault, which was corrected
+    after the switch at 10.4 seconds, resulting in a stable recovery.
+- size: 2
+  runs:
+  - R02-0024-drift
+  - R05-0063-bias
+  example: The car experienced a lateral drift due to the fault, but the switch at
+    28.5 seconds stabilized it effectively without leaving the lane.
