@@ -13,7 +13,7 @@ param(
     [int]$Seed = 0,
     [int]$Port = 3000,
     [string]$CarlaExe = "C:\Users\omen\CARLA_0.9.15\WindowsNoEditor\CarlaUE4.exe",
-    [string]$CarlaQuality = "Epic",  # Low crashed on Town03 (shader compilation failure)
+    [string]$CarlaQuality = "Medium",  # Epic was ~6x slower than real time; Low crashed on Town03 (shader compilation failure)
     [string]$LogFile = ""            # optional: write run.py stdout+stderr to this file instead of the console
 )
 $ErrorActionPreference = "Stop"

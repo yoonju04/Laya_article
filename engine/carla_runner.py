@@ -76,8 +76,11 @@ class BaseRunner:
             # rerunning would also hit _run's fresh --out check and crash the campaign. Caller rejects it.
             return d, True
         res = self._run(c, d, fault_args=None)
-        if res.returncode == 0:
-            (d / ".complete").write_text(json.dumps(baseline_key(c, self.routes[c["route_id"]], self.seed)))
+        if res.returncode == 0 or results_completed(d):
+            # 2026-11-16: exit code 3 = libcarla abort at interpreter shutdown after a finished route; the
+            # results.json status decides, the exit code is kept for the record
+            (d / ".complete").write_text(json.dumps(dict(baseline_key(c, self.routes[c["route_id"]], self.seed),
+                                                         returncode=res.returncode)))
         return d, False
 
     def no_reaction_dir(self, c: dict, onset_s: float) -> Path:
@@ -93,8 +96,9 @@ class BaseRunner:
         if (d / "results.json").is_file():   # BUG-013: failed earlier, do not rerun into the same --out
             return d, True
         res = self.run_no_reaction(c, d, onset_s)
-        if res.returncode == 0:
-            (d / ".complete").write_text(json.dumps({"controller": NO_REACTION_CONTROLLER, "onset_s": onset_s}))
+        if res.returncode == 0 or results_completed(d):
+            (d / ".complete").write_text(json.dumps({"controller": NO_REACTION_CONTROLLER, "onset_s": onset_s,
+                                                     "returncode": res.returncode}))
         return d, False
 
     def run_fault(self, c: dict, run_dir: Path, onset_s: float) -> RunResult:
@@ -201,6 +205,18 @@ class CarlaRunner(BaseRunner):
 
     def run_no_reaction(self, c, run_dir, onset_s):
         return self._run(c, run_dir, self.fault_args(c, onset_s), controller=NO_REACTION_CONTROLLER)
+
+
+def results_completed(d: Path) -> bool:
+    """results.json of a run_benchmark.py out dir says the route ran to its end (leaderboard record status
+    'Completed', entry_status 'Finished') and steps.jsonl exists."""
+    try:
+        r = json.loads((d / "results.json").read_text(encoding="utf-8"))
+        recs = (r.get("_checkpoint") or {}).get("records") or []
+        return (r.get("entry_status") == "Finished" and len(recs) == 1 and recs[0].get("status") == "Completed"
+                and (d / "steps.jsonl").is_file())
+    except (OSError, ValueError, AttributeError):
+        return False
 
 
 def default_python(av_stack: Path) -> str:

@@ -5,6 +5,9 @@ import argparse
 import hashlib
 import json
 import math
+import os
+import sys
+import traceback
 from pathlib import Path
 import xml.etree.ElementTree as ET
 
@@ -131,5 +134,27 @@ def main() -> int:
     return evaluate(args, agent_config)
 
 
+def _exit_code(e: SystemExit) -> int:
+    if e.code is None:
+        return 0
+    if isinstance(e.code, int):
+        return e.code
+    print(e.code, file=sys.stderr)
+    return 1
+
+
 if __name__ == "__main__":
-    raise SystemExit(main())
+    # 2026-11-16: on Windows, carla.libcarla aborts during interpreter shutdown (exit code 3, "Fatal Python error:
+    # Aborted" in the run log) AFTER results.json, steps.jsonl and the videos are written. The runner then read a
+    # finished baseline as failed (no .complete) and dropped the candidate (G-04 "baseline failed": sil:7, sil:9,
+    # sil:12 in real_20261116_184603). Leave with os._exit once main() has returned, skipping that teardown.
+    try:
+        code = main()
+    except SystemExit as e:
+        code = _exit_code(e)
+    except BaseException:
+        traceback.print_exc()
+        code = 1
+    sys.stdout.flush()
+    sys.stderr.flush()
+    os._exit(int(code or 0))

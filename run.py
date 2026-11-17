@@ -50,7 +50,7 @@ from engine.feedback import (counterfactual_candidates, failure_table, few_shot,
 from engine.llm import (LLMError, StubClient, TokenFactoryClient, openai_client, proposer_client,
                                     proposer_settings, required_llm_keys, resolve_llm_provider, resolve_proposer,
                                     resolve_vision_backend, role_settings, vision_settings)
-from engine.monitor import (incidental_summary, compute_run_record, evaluate as monitor_evaluate, load_av_stack_run, monitor_timeline,
+from engine.monitor import (incidental_summary, compute_events, compute_run_record, evaluate as monitor_evaluate, load_av_stack_run, monitor_timeline,
                             scale_thresholds_for_friction, thresholds_from_config)
 from engine.surrogate import (MetricGPs, acquisition_score, boundary_score, boundary_score_parts, enforce_diversity,
                               select_batch_scored)
@@ -1355,6 +1355,11 @@ class Loop:
         chk = SRC.M.check_run(tr, onset, SRC.config_from_spec(self.cfg["safety_spec"], dt=run.dt), "baseline")
         if not chk.valid:
             return "; ".join(chk.reasons)
+        # 2026-11-16: a fault-free baseline that already handed over to LQR before the window ends is no reference
+        # (real_20261116_184603 sil:1: baseline tracking_divergence at 33.55 s, fault run switched at 32.90 s)
+        sw = compute_events(run).get("switch_time")
+        if sw is not None and float(sw) <= float(chk.window[1]) + 1e-9:
+            return f"G-04 baseline switches MPC -> LQR at {float(sw):.2f} s without a fault (before the evaluation window ends)"
         if float(np.min(chk.margin[chk.win])) < 0:
             return "G-04 baseline footprint leaves the lane in the evaluation window"
         hits = [x for x in tr.collisions_t if chk.window[0] <= x <= chk.window[1]]
