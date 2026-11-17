@@ -56,7 +56,7 @@ acquisition:                                    # 07 hook (run.py Loop.rare_type
     sources: [bias_sub_threshold, slow_drift, curve_entry, low_friction, rare_neighbours, b_proposals]
     per_source: 4                               # candidates generated per source per round (then 04 gate + dedup 0.05)
     max_picks_per_source: 1                     # the N picks come from different sources
-    speed_kmh: [25.0, 40.0]                     # quiet sources sample here ("higher speed": result_8..12, bias 0.06-0.078
+    speed_kmh: [25.0, 50.0]                     # quiet sources sample here ("higher speed": result_8..12, bias 0.06-0.078
                                                 #   rad at <= 20 km/h switched 1/13 times, at >= 25 km/h 6/7 -> no LQR, no label)
     bias_sub_threshold:                         # F-04 bias, F-07 intermittent_bias
       magnitude_rad: [0.06, 0.078]              # upper bound must stay under the rate tick = 90 deg/s x 0.05 s = 0.0785 rad

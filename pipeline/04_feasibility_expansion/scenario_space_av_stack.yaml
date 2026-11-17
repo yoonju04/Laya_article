@@ -38,7 +38,7 @@ supervisor:
   latched: true                                 # LQR로 넘어가면 MPC로 돌아오지 않음
 
 environment:
-  max_speed_kmh:       {range: [10, 40], unit: km/h, cli: --max-speed}
+  max_speed_kmh:       {range: [10, 50], unit: km/h, cli: --max-speed}   # laya-lite 2026-11-13: 40 -> 50 (route_max_speed_kmh caps routes whose baseline fails)
   # integration3: run_benchmark.py --tire-friction-scale (CARLA WheelPhysicsControl.tire_friction x scale, 4바퀴 모두,
   # get_physics_control/apply_physics_control). 1.0 = CARLA 기본 타이어. baseline도 같은 마찰로 돈다 (08 match key).
   # 09 P-02 한계 0.5*mu*g 는 mu = 0.9 * scale 로 같이 줄어든다 (engine/monitor.py). CARLA tire_friction 은 물리적 mu와
@@ -74,6 +74,23 @@ fault_timing:
 # integration3 #8b: onset events this route never grades (< 6 s left after the event = 5 s V-03 window + max +1 s
 #   offset). Measured on the fault-free baselines of result_1..6 (route end - event time). {event, min_kmh} = excluded
 #   from that speed up only. A pre-filter for (route, speed) pairs whose baseline has not run yet.
+# laya-lite 2026-11-13: per-route speed cap. At max_speed_kmh >= cap every onset is excluded (engine.scenarios.onset_exclusions)
+#   because the fault-free baseline fails there (PDM collides in a junction). tools/check_sil_routes.py, seed 0, green lights:
+#   sil:4/5/6 (Town02), sil:7 (Town03), sil:12 (Town04) collide at 40 -> cap 40 (<= 35 used);
+#   sil:9 (Town03) collides at 50 -> cap 45 (<= 40); the other sil routes and town10_long pass 50 (no cap).
+#   bench2drive:24206 failed its 40 km/h baseline in real_20261113_122124 -> cap 40; 28035 / 28048 were only ever run
+#   up to 40 -> cap 45 (unchanged from the old 40 km/h range).
+route_max_speed_kmh:
+  sil:4: 40
+  sil:5: 40
+  sil:6: 40
+  sil:7: 40
+  sil:12: 40
+  sil:9: 45
+  bench2drive:24206: 40
+  bench2drive:28035: 45
+  bench2drive:28048: 45
+
 route_onset_exclusions:
   bench2drive:28035: [curve_apex, curve_exit, {event: curve_entry, min_kmh: 30}]
   bench2drive:28154: [curve_apex, curve_exit, {event: curve_entry, min_kmh: 25}]
@@ -102,7 +119,7 @@ faults:
       onset_event:         {values: [curve_entry, curve_apex, peak_lateral]}   # onset-risk: + peak_lateral (handover at max lateral demand)
       offset_s:            {range: [-0.5, 0.5], unit: s, note: "커브 진입·정점 주변을 촘촘히 (전체 -1~1 s의 절반 폭)",
                             note_en: "dense around curve entry / apex (half of the full -1..1 s width)"}
-      max_speed_kmh:       {range: [25, 40], unit: km/h}
+      max_speed_kmh:       {range: [25, 50], unit: km/h}
       tire_friction_scale: {range: [0.3, 1.0]}
       todo: "측풍·질량·속도 외란 노브는 run_benchmark.py 에 아직 없다 (CARLA 물리 API 확인 전). 새 물리를 만들지 않고, 생기면 여기에 추가"
       todo_en: "cross-wind, mass and speed disturbance knobs do not exist in run_benchmark.py yet; no new physics is invented"
@@ -133,7 +150,7 @@ faults:
       onset_event:         {values: [curve_entry, curve_apex, peak_lateral]}   # onset-risk: + peak_lateral (handover at max lateral demand)
       offset_s:            {range: [-0.5, 0.5], unit: s, note: "커브 진입·정점 주변을 촘촘히 (전체 -1~1 s의 절반 폭)",
                             note_en: "dense around curve entry / apex (half of the full -1..1 s width)"}
-      max_speed_kmh:       {range: [25, 40], unit: km/h}
+      max_speed_kmh:       {range: [25, 50], unit: km/h}
       tire_friction_scale: {range: [0.3, 1.0]}
       todo: "측풍·질량·속도 외란 노브는 run_benchmark.py 에 아직 없다 (CARLA 물리 API 확인 전). 새 물리를 만들지 않고, 생기면 여기에 추가"
       todo_en: "cross-wind, mass and speed disturbance knobs do not exist in run_benchmark.py yet; no new physics is invented"

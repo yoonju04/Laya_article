@@ -85,8 +85,13 @@ def sampling_ranges(space: dict, fault: dict) -> dict:
 def onset_exclusions(space: dict, route_id: str | None, speed_kmh: float | None = None) -> set[str]:
     """integration3 #8b: onset_events this route cannot grade (scenario_space route_onset_exclusions).
     An entry is an event name (always excluded) or {event, min_kmh} (excluded at max_speed_kmh >= min_kmh; with
-    speed_kmh None such a conditional entry is not applied)."""
+    speed_kmh None such a conditional entry is not applied).
+    route_max_speed_kmh {route: cap}: at max_speed_kmh >= cap every onset event is excluded (the fault-free baseline
+    of that route fails at that speed, e.g. PDM collides in a junction), so no candidate on it passes the gate."""
     out: set[str] = set()
+    cap = (space.get("route_max_speed_kmh") or {}).get(route_id)
+    if cap is not None and speed_kmh is not None and float(speed_kmh) >= float(cap) - 1e-9:
+        return set(space["fault_timing"]["onset_event"]["values"])
     for e in ((space.get("route_onset_exclusions") or {}).get(route_id) or []):
         if isinstance(e, str):
             out.add(e)
@@ -278,8 +283,13 @@ def validate_against_space(space: dict, c: dict, routes: list[str], *, check_exc
         problems.append(f"onset_event {c.get('onset_event')}")
     elif check_exclusions and c.get("onset_event") in onset_exclusions(space, c.get("route_id"),
                                                                        sp if isinstance(sp, (int, float)) else None):
-        problems.append(f"onset_event {c.get('onset_event')} excluded on {c.get('route_id')} at {sp} km/h "
-                        f"(route_onset_exclusions: < 6 s left after the event, V-03)")
+        cap = (space.get("route_max_speed_kmh") or {}).get(c.get("route_id"))
+        if cap is not None and isinstance(sp, (int, float)) and float(sp) >= float(cap) - 1e-9:
+            problems.append(f"max_speed_kmh {sp} on {c.get('route_id')} >= route_max_speed_kmh {cap} "
+                            f"(fault-free baseline fails at that speed)")
+        else:
+            problems.append(f"onset_event {c.get('onset_event')} excluded on {c.get('route_id')} at {sp} km/h "
+                            f"(route_onset_exclusions: < 6 s left after the event, V-03)")
     olo, ohi = space["fault_timing"]["offset_s"]["range"]
     if not isinstance(c.get("onset_offset_s"), (int, float)) or not olo <= c["onset_offset_s"] <= ohi:
         problems.append("onset_offset_s outside range")
