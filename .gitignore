@@ -12,3 +12,10 @@ artifacts/
 *.mp4
 *.bag
 .DS_Store
+
+# exp-surrogate-falsif: results are committed (research artifacts); third-party models are not vendored
+!/results/
+!/results/**
+/experiments/models/*.mdl
+/experiments/models/*.mat
+/experiments/models/*.slx*
