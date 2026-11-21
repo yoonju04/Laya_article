@@ -321,7 +321,7 @@ def check_module_source(src: str) -> list[str]:
 
 
 def load_module(path: Path) -> list[dict]:
-    src = Path(path).read_text()
+    src = Path(path).read_text(encoding="utf-8")
     errs = check_module_source(src)
     if errs:
         raise ValueError(f"{path}: static check failed: {errs}")
