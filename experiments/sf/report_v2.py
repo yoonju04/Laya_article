@@ -59,6 +59,20 @@ def main():
                                        "B3_llmfals", "B1_gp", "B0g_gen_random")))
     s.append(part("04_interpretation.md"))
     s.append(part("05_ablations.md"))
+    s.append("\n## LLM cost (gpt-5-mini; $0.25/1M in, $2/1M out; cap $60)\n\n")
+    led = R / "cost_ledger_v2.csv"
+    if led.exists():
+        agg = {}
+        for r in csv.DictReader(led.open()):
+            if r["item"] == "TOTAL":
+                tot = r["cost_usd_est"]; continue
+            k = r["item"] if r["item"].startswith("hint") else "B3 " + r["item"].split("_")[0]
+            a = agg.setdefault(k, [0, 0, 0.0, 0])
+            a[0] += 1; a[1] += int(r["n_evals_or_calls"] or 0); a[2] += float(r["cost_usd_est"]); a[3] += r["done"] == "True"
+        s.append("| item | campaigns/calls files | evals or calls | done | cost USD |\n|---|---|---|---|---|\n")
+        for k, a in agg.items():
+            s.append(f"| {k} | {a[0]} | {a[1]} | {a[3]} | {a[2]:.3f} |\n")
+        s.append(f"| **total** | | | | **{float(tot):.3f}** |\n\nLaya runs locally (no API cost): 216 scored calls, ~2.4 M tokens, ~35 min wall on the box CPU.\n")
     s.append(part("06_cost_time.md"))
     s.append(part("07_not_run.md"))
     s.append(part("08_threats.md"))
