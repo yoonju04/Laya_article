@@ -159,3 +159,5 @@ or stub replaces Laya. Synthetic `--mock` runs are plumbing tests only. Losses a
 7. (04:55–04:59 PT, scheduling only; no design change) Free PC memory allowed extra lanes: second main lanes for CC4
    (seeds 30→22), AT6c (30→21) and AT6b (30→23, then 1–3) run the same runner/config; campaigns are deterministic per
    (spec, method, seed) and skipped when their `.done` exists, so the seed set, not the lane, defines the data.
+8. (05:45 PT, scheduling only) Extra B3 lane on AT6b/AT6c seeds 11–20 (protocol minimum was 10 seeds per spec);
+   same LLM-Falsifier settings; reported n per cell.
