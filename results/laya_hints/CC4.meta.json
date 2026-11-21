@@ -1,0 +1,68 @@
+{
+ "spec": "CC4",
+ "pool": "results/pools/CC_d20_n1024.npy",
+ "n": 1024,
+ "features": [
+  "h_violate",
+  "h_switch",
+  "h_guard"
+ ],
+ "questions": {
+  "Q-viol": {
+   "type": "choice",
+   "instructions": "Reading the system code and the candidate input, how likely is it that this input makes the system violate the requirement?",
+   "criteria": {
+    "likely": "the input drives the system across the requirement's bound",
+    "possible": "the input brings the system close to the requirement's bound",
+    "unlikely": "the input keeps the system far from the requirement's bound"
+   }
+  },
+  "Q-modes": {
+   "type": "choice",
+   "instructions": "How often will the discrete modes or states defined in the code switch while the requirement is being checked, for this input?",
+   "criteria": {
+    "none": "the active mode does not change",
+    "few": "the mode changes once or twice",
+    "many": "the mode changes repeatedly"
+   }
+  },
+  "Q-guard": {
+   "type": "choice",
+   "instructions": "Does this input keep a quantity tested in a transition guard of the code close to the guard's threshold, so that small input changes would flip which transition fires?",
+   "criteria": {
+    "near_guard": "the guarded quantity stays close to a guard threshold",
+    "far_from_guard": "the guarded quantity stays far from every guard threshold"
+   }
+  }
+ },
+ "laya_version": "0.4.17",
+ "router_model": "multilingual",
+ "model_id": "laya-rl-agent",
+ "routing": {
+  "model": "multilingual",
+  "repo": "convaiinnovations/laya/multilingual",
+  "reason": "explicit model='multilingual'",
+  "detection": null,
+  "workflow": null
+ },
+ "digest_chars": 818,
+ "example_state": "REQUIREMENT (STL, must hold): G[0,65] F[0,30] G[0,5] (y5 - y4 >= 8)\nOUTPUTS: positions y1..y5 of five cars\nCANDIDATE INPUT: throttle (range 0..1) at t=[0, 11.1, 22.2, 33.3, 44.4, 55.6, 66.7, 77.8, 88.9, 100] s: [0.0961, 0.0743, 0.63, 0.0197, 0.386, 0.0699, 0.661, 0.938, 0.205, 0.145]; pchip-interpolated | brake (range 0..1) at t=[0, 11.1, 22.2, 33.3, 44.4, 55.6, 66.7, 77.8, 88.9, 100] s: [0.261, 0.365, 0.36, 0.632, 0.94, 0.578, 0.87, 0.29, 0.593, 0.404]; pchip-interpolated\nSYSTEM CODE DIGEST:\nSTATEFLOW TRANSITIONS:\n- (default) -> Run : (no label)\n- (default) -> Keeping : (no label) (x4)\n- Chasing -> Keeping : [y - y_in <= 10] % [transition condition]{action} (x3)\n- Keeping -> Chasing : [y - y_in >=15] (x4)\n- Braking -> Chasing : [y - y_in >= 20] (x4)\n- Keeping -> Braking : [y - y_in <=5] (x4)\n- Chasing -> Keeping : [y - y_in <= 10]\nSTATEFLOW STATES:\n- Run during: v_dot = -Throttle - Brake * v; y_dot = v; y_out = y;\n- Chasing during: v_dot = 1; y_dot = -v; y_out = y; (x4)\n- Keeping during: y_dot = v; y_out = y; (x4)\n- Braking during: v_dot = -v; y_dot = -v; y_out = y; (x4)\nSTATEFLOW DATA:\n- input Throttle\n- input Brake\n- local y (x5)\n- output y_out (x5)\n- local v (x5)\n- input y_in (x4)\nINPORTS (all levels): In1, In2, Throttle, Brake, y_in\nOUTPORTS (all levels): y_out, Out1, Out2, Out3, Out4, Out5",
+ "calls": 1024,
+ "input_tokens": 2355125,
+ "state_tokens_max": 708,
+ "state_tokens_dropped_max": 0,
+ "truncated_calls": 0,
+ "latency_mean_s": 1.2549256552010775,
+ "wall_s": 1285.3,
+ "feature_mean": [
+  0.5226,
+  0.5534,
+  0.5007
+ ],
+ "feature_std": [
+  0.0052,
+  0.0083,
+  0.0003
+ ],
+ "inputs_used": "code digest + STL + candidate control points only (no simulation results)"
+}

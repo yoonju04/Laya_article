@@ -1,0 +1,68 @@
+{
+ "spec": "AT54",
+ "pool": "results/pools/AT_d10_n1024.npy",
+ "n": 1024,
+ "features": [
+  "h_violate",
+  "h_switch",
+  "h_guard"
+ ],
+ "questions": {
+  "Q-viol": {
+   "type": "choice",
+   "instructions": "Reading the system code and the candidate input, how likely is it that this input makes the system violate the requirement?",
+   "criteria": {
+    "likely": "the input drives the system across the requirement's bound",
+    "possible": "the input brings the system close to the requirement's bound",
+    "unlikely": "the input keeps the system far from the requirement's bound"
+   }
+  },
+  "Q-modes": {
+   "type": "choice",
+   "instructions": "How often will the discrete modes or states defined in the code switch while the requirement is being checked, for this input?",
+   "criteria": {
+    "none": "the active mode does not change",
+    "few": "the mode changes once or twice",
+    "many": "the mode changes repeatedly"
+   }
+  },
+  "Q-guard": {
+   "type": "choice",
+   "instructions": "Does this input keep a quantity tested in a transition guard of the code close to the guard's threshold, so that small input changes would flip which transition fires?",
+   "criteria": {
+    "near_guard": "the guarded quantity stays close to a guard threshold",
+    "far_from_guard": "the guarded quantity stays far from every guard threshold"
+   }
+  }
+ },
+ "laya_version": "0.4.17",
+ "router_model": "multilingual",
+ "model_id": "laya-rl-agent",
+ "routing": {
+  "model": "multilingual",
+  "repo": "convaiinnovations/laya/multilingual",
+  "reason": "explicit model='multilingual'",
+  "detection": null,
+  "workflow": null
+ },
+ "digest_chars": 2273,
+ "example_state": "REQUIREMENT (STL, must hold): G[0,30] ((not g4 and F[0.001,0.1] g4) -> F[0.001,0.1] G[0,2.5] g4), gi := (i-0.5 <= gear <= i+0.5)\nOUTPUTS: speed (mph), rpm, gear\nCANDIDATE INPUT: throttle (range 0..100) at t=[0, 8.3, 16.7, 25, 33.3, 41.7, 50] s: [9.62, 24.2, 91.3, 1.32, 48.9, 4.15, 71]; pchip-interpolated | brake (range 0..325) at t=[0, 25, 50] s: [176, 37.5, 27.9]; pchip-interpolated\nSYSTEM CODE DIGEST:\nSTATEFLOW TRANSITIONS:\n- (default) -> first : (no label)\n- second -> third : UP\n- first -> second : UP\n- third -> fourth : UP\n- second -> first : DOWN\n- fourth -> third : DOWN\n- third -> second : DOWN\n- (default) -> steady_state : (no label)\n- steady_state -> upshifting : [speed > up_th]\n- steady_state -> downshifting : [speed < down_th]\n- downshifting -> steady_state : [speed > down_th]\n- downshifting -> steady_state : after(TWAIT,tick) [speed <= down_th] {gear_state.DOWN}\n- upshifting -> steady_state : after(TWAIT,tick) [speed >= up_th] {gear_state.UP}\n- upshifting -> steady_state : [speed < up_th]\nSTATEFLOW STATES:\n- downshifting\n- gear_state\n- fourth entry: gear = 4;\n- second entry: gear = 2;\n- third entry: gear = 3;\n- first entry: gear = 1;\n- selection_state during: CALC_TH;\n- upshifting\n- steady_state\nSTATEFLOW DATA:\n- input speed\n- output gear\n- parameter TWAIT\n- input up_th\n- input down_th\nLOOKUP TABLES:\n- ?: InputValues=[-4:5], Table= rand(1,10)-0.5\n- ?: RowIndex=[0 1], ColumnIndex=[0 1], Table=[0 0;0 0]\n- EngineTorque: RowIndex=thvec[0 20 30 40 50 60 70 80 90 100], ColumnIndex=nevec[800 1200 1600 2000 2400 2800 3200 3600 4000 4400 4800], Table=emap[-40 -44 -49 -53 -57 -61 -65 -70 -74 -78 -82 215 117 85 66 44 29 10 -2 -13 -22 -32 245 208 ...]\n- interp_down: RowIndex=downth[0 5 40 50 90 100], ColumnIndex=[1:4], Table=downtab[0 5 20 35 0 5 20 35 0 5 25 40 0 5 30 50 0 30 50 80 0 30 50 80]\n- interp_up: RowIndex=upth[0 25 35 50 90 100], ColumnIndex=[1:4], Table=uptab[10 30 50 1e+06 10 30 50 1e+06 15 30 50 1e+06 23 41 60 1e+06 40 70 100 1e+06 40 70 100 1e+06]\n- FactorK: InputValues=speedratio, Table=Kfactor\n- TorqueRatio: InputValues=speedratio, Table=Torkratio\n- Look-Up Table: InputValues=[1 2 3 4], Table=[2.393 1.450 1.000 0.677]\nINPORTS (all levels): throttle, brake, Ti, Throttle, speed, up_th, down_th, gear, Ne, Nout, Nin, Tin, OutputTorque, BrakeTorque\nOUTPORTS (all levels): Ne, gear, CALC_TH(), down_th, up_th, Ti, Tt, Tout, Nin, VehicleSpeed, TransmissionRPM, speed, RPM\nMODEL WORKSPACE CONSTANTS USED IN THE MODEL:\n- converter_data=[0 137.5 2.232 0.1 137.1 2.075 0.2 135.9 1.975 0.3 135.7 1.846 0.4 137.6 1.72 0.5 140.4 1.564 0.6 145.3 1.409 0.7 152.9 1.254 ...]\n- vehicledata=[3.23 40 0.02 1 12.09 0]\n- Iei=[0.02199]\n- TWAIT=[2]",
+ "calls": 1024,
+ "input_tokens": 3145728,
+ "state_tokens_max": 1372,
+ "state_tokens_dropped_max": 422,
+ "truncated_calls": 1024,
+ "latency_mean_s": 1.8898069362621754,
+ "wall_s": 1935.4,
+ "feature_mean": [
+  0.5219,
+  0.5596,
+  0.4979
+ ],
+ "feature_std": [
+  0.0074,
+  0.0084,
+  0.0033
+ ],
+ "inputs_used": "code digest + STL + candidate control points only (no simulation results)"
+}

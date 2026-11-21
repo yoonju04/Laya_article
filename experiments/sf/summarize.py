@@ -66,8 +66,8 @@ def main(argv=None):
         out.append(dict(property=prop, method=m, n=n, budget=B, falsified=k, FR=round(k / n, 3), FR_lo=round(lo, 3), FR_hi=round(hi, 3),
                         TTFF_median=(f">{B}" if med > B else med), TTFF_mean_falsified=(round(np.mean([r["ttff"] for r in rs if r["ttff"]]), 2) if k else ""),
                         best_rho_median=(round(float(np.median(best)), 5) if best else ""), invalid=sum(r["invalid"] for r in rs),
-                        duplicates=sum(r["duplicates"] for r in rs), sim_s_mean=round(np.mean([r["sim_s"] for r in rs]), 1),
-                        acq_s_mean=round(np.mean([r.get("acq_s") or 0 for r in rs]), 2), wall_s_mean=round(np.mean([r["wall_s"] for r in rs]), 1),
+                        duplicates=sum(r["duplicates"] for r in rs), sim_s_mean=(round(float(np.mean([r["sim_s"] for r in rs if r.get("sim_s") is not None])), 1) if any(r.get("sim_s") is not None for r in rs) else ""),
+                        acq_s_mean=round(np.mean([r.get("acq_s") or 0 for r in rs]), 2), wall_s_mean=round(np.mean([r["wall_s"] for r in rs]), 1), llm_calls=sum(r.get("llm_calls") or 0 for r in rs), llm_tokens=sum(r.get("llm_tokens") or 0 for r in rs), llm_cost_usd_est=round(sum(r.get("llm_cost_usd_est") or 0 for r in rs), 3),
                         seeds=" ".join(str(r["seed"]) for r in sorted(rs, key=lambda r: r["seed"]))))
     a.out.parent.mkdir(parents=True, exist_ok=True)
     with a.out.open("w", newline="") as f:

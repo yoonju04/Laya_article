@@ -44,7 +44,7 @@ def main(argv=None):
         done = p.with_name(p.name.replace(".evals.jsonl", ".done"))
         if not done.exists():
             continue
-        wall = float(done.read_text().split("=")[1])
+        wall = float(done.read_text().split("=")[1].replace(",", "").strip())
         rows = [json.loads(l) for l in p.read_text().splitlines() if l.strip()]
         out_rows = []
         for r in rows:

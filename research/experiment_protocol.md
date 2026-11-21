@@ -1,6 +1,6 @@
 # Experiment protocol — LLM-guided surrogate falsification on ARCH-COMP (Instance 1)
 
-Status: **v1, written after the pilot (Phase 5) and before any main run.** The pilot was used only to check the
+Status: **v1 FROZEN 2026-11-21 (PST), after the pilot (Phase 5) and before any main run.** The pilot was used only to check the
 implementation (budget counting, replay, determinism, hint pipeline); nothing below was chosen to favour a method
 after looking at pilot outcomes. Every later change must be added to §9 with date and reason, and results produced
 under a changed protocol are labelled "post-hoc".
@@ -32,11 +32,21 @@ points), batch 12, LCB β = 2, features z-scored on the pool. Laya hints: 3 ques
 laya 0.4.17, laya-rl-agent, router 'multilingual', computed once per pool row before any simulation.
 
 ## 4. Budget and seeds (main)
-Budget **100 simulations per campaign** (= LLM-Falsifier's published budget; batch 12 → 12 + 7×12 + 4), stop at the
-first ρ < 0. Seeds 1–10 (ARCH convention, 10 runs) for all methods; B4 seeds 1–10 as well (cost estimate in the
-report). Every attempted simulation counts (invalid ones and duplicates included); LLM calls/tokens and wall time
-are recorded but not converted into simulations.
+Nested budget **192 simulations per campaign with checkpoints 24 / 48 / 96 / 192** (brief's suggestion; compared
+with the literature: LLM-Falsifier 100, Ramezani et al. 1000, ARCH-COMP 1500 — our budgets are deliberately small,
+the claim is small-budget efficiency). One campaign of 192 yields all four checkpoints (FR@B = first ρ < 0 at
+index ≤ B). Stop at the first ρ < 0. Seeds 1–10 for all methods including B4. Every attempted simulation counts
+(invalid ones and duplicates included); LLM calls/tokens and wall time are recorded, not converted into simulations.
 
+### 4.1 Candidate domain (decided from the pool oracle, before any main run)
+The post-hoc oracle pass over the fixed 1024-row Sobol pools (results/oracle/) found **0 falsifying rows for AT1
+(pool min ρ = 4.48), AT51 (all 1024 rows ρ = 0.5), AT54 (1016 rows 0.5, 8 rows 1.5) and CC4 (0 rows)**; CC1 has 48.
+Consequence, stated before the main run: on AT1/AT51/AT54/CC4 every pool-restricted method (B0, B1, B2, O1, O2,
+A1–A5) has FR = 0 at every budget by construction, whatever its features. v1 keeps the brief's design (fixed pool
+for all pool methods; continuous domain for B3a/B3b/B4) and reports this upper bound next to every pool result.
+A continuous-candidate variant of O1/O2 (per-round local candidates around the incumbent, Laya hints computed for
+them before simulation) would change the method and is **not** part of v1; it needs approval as protocol v2
+(see report, Phase 6 options).
 ## 5. Metrics
 Per (spec, method): FR (falsified/10, Wilson 95% CI); TTFF (simulations to first ρ < 0; non-falsified campaigns
 censored at budget+1; median and mean over falsified); best ρ; invalid / duplicate counts; wall, sim and
@@ -61,4 +71,4 @@ results/raw/<run>/<spec>/<method>_s<seed>.jsonl, results/raw/<run>/campaigns*.js
 results/figures/, research/final_experiment_report.md.
 
 ## 9. Changes after freezing
-(none)
+(none. §4 nested budgets and §4.1 were written before freezing, using the pool oracle only, not method outcomes.)
