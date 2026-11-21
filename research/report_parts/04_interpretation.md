@@ -12,8 +12,8 @@
 * O1_gp_hcode vs B0g_gen_random: **≈** — n=30, ΔTTFF=8.27 [-4.6, 21.5], p_Holm=0.908; FR 0.667 vs 0.8 (McNemar p_Holm=1.0); W/T/L 10/4/16
 * B1_gp vs B0g_gen_random: **≈** — n=30, ΔTTFF=9.7 [-0.8, 20.5], p_Holm=0.465; FR 0.6 vs 0.8 (McNemar p_Holm=0.8978); W/T/L 7/4/19
 * P1_gp_human vs B0g_gen_random: **≈** — n=30, ΔTTFF=-5.93 [-16.8, 4.47], p_Holm=0.908; FR 0.833 vs 0.8 (McNemar p_Holm=1.0); W/T/L 13/3/14
-* O3_gp_laya vs B3_llmfals: **<** — n=20, ΔTTFF=55.55 [40.85, 69.8], p_Holm=0.0005; FR 0.9 vs 1.0 (McNemar p_Holm=0.5); W/T/L 2/0/18
-* B1_gp vs B3_llmfals: **<** — n=20, ΔTTFF=66.9 [52.0, 80.5], p_Holm=0.0005; FR 0.6 vs 1.0 (McNemar p_Holm=0.0469); W/T/L 2/0/18
+* O3_gp_laya vs B3_llmfals: **<** — n=24, ΔTTFF=57.5 [44.75, 69.71], p_Holm=0.0; FR 0.917 vs 1.0 (McNemar p_Holm=0.5); W/T/L 2/0/22
+* B1_gp vs B3_llmfals: **<** — n=24, ΔTTFF=69.46 [56.21, 81.33], p_Holm=0.0; FR 0.583 vs 1.0 (McNemar p_Holm=0.0117); W/T/L 2/0/22
 
 Rule outcomes:
 * P1 does not beat B1 → **no ranking of hint methods on this spec** (test lacks power to rank hints).
@@ -31,8 +31,8 @@ Rule outcomes:
 * O1_gp_hcode vs B0g_gen_random: **≈** — n=30, ΔTTFF=-11.7 [-23.97, 0.77], p_Holm=0.4185; FR 0.933 vs 0.9 (McNemar p_Holm=1.0); W/T/L 19/4/7
 * B1_gp vs B0g_gen_random: **≈** — n=30, ΔTTFF=1.83 [-9.37, 12.9], p_Holm=1.0; FR 0.833 vs 0.9 (McNemar p_Holm=1.0); W/T/L 10/5/15
 * P1_gp_human vs B0g_gen_random: **≈** — n=30, ΔTTFF=-5.23 [-15.33, 4.53], p_Holm=0.9701; FR 0.933 vs 0.9 (McNemar p_Holm=1.0); W/T/L 15/4/11
-* O3_gp_laya vs B3_llmfals: **<** — n=20, ΔTTFF=48.15 [34.35, 61.6], p_Holm=0.0005; FR 0.9 vs 1.0 (McNemar p_Holm=1.0); W/T/L 2/0/18
-* B1_gp vs B3_llmfals: **<** — n=20, ΔTTFF=51.6 [38.0, 64.65], p_Holm=0.0005; FR 0.9 vs 1.0 (McNemar p_Holm=1.0); W/T/L 2/0/18
+* O3_gp_laya vs B3_llmfals: **<** — n=24, ΔTTFF=49.96 [37.75, 62.25], p_Holm=0.0; FR 0.875 vs 1.0 (McNemar p_Holm=1.0); W/T/L 2/0/22
+* B1_gp vs B3_llmfals: **<** — n=24, ΔTTFF=55.96 [43.71, 68.04], p_Holm=0.0; FR 0.833 vs 1.0 (McNemar p_Holm=0.75); W/T/L 2/0/22
 
 Rule outcomes:
 * P1 does not beat B1 → **no ranking of hint methods on this spec** (test lacks power to rank hints).
@@ -40,18 +40,18 @@ Rule outcomes:
 * Nothing beats B0g → **effect comes from the candidate generator**.
 
 ### CC4
-* P1_gp_human vs B1_gp: **≈** — n=23, ΔTTFF=-1.57 [-4.3, 0.0], p_Holm=1.0; FR 0.087 vs 0.0 (McNemar p_Holm=1.0); W/T/L 2/21/0
-* O3_gp_laya vs O1_gp_hcode: **≈** — n=21, ΔTTFF=-1.1 [-3.29, 0.0], p_Holm=1.0; FR 0.048 vs 0.0 (McNemar p_Holm=1.0); W/T/L 1/20/0
-* O3_gp_laya vs O2_ridge_hcode: **≈** — n=21, ΔTTFF=-1.05 [-3.29, 0.14], p_Holm=1.0; FR 0.048 vs 0.048 (McNemar p_Holm=1.0); W/T/L 1/19/1
-* O3_gp_laya vs B1_gp: **≈** — n=21, ΔTTFF=-1.1 [-3.29, 0.0], p_Holm=1.0; FR 0.048 vs 0.0 (McNemar p_Holm=1.0); W/T/L 1/20/0
-* O3_gp_laya vs B0g_gen_random: **≈** — n=21, ΔTTFF=-1.1 [-3.29, 0.0], p_Holm=1.0; FR 0.048 vs 0.0 (McNemar p_Holm=1.0); W/T/L 1/20/0
-* O4_gp_hcode_laya vs O1_gp_hcode: **≈** — n=21, ΔTTFF=0.0 [0.0, 0.0], p_Holm=1.0; FR 0.0 vs 0.0 (McNemar p_Holm=1.0); W/T/L 0/21/0
-* O1_gp_hcode vs B1_gp: **≈** — n=23, ΔTTFF=0.0 [0.0, 0.0], p_Holm=1.0; FR 0.0 vs 0.0 (McNemar p_Holm=1.0); W/T/L 0/23/0
-* O1_gp_hcode vs B0g_gen_random: **≈** — n=23, ΔTTFF=0.0 [0.0, 0.0], p_Holm=1.0; FR 0.0 vs 0.0 (McNemar p_Holm=1.0); W/T/L 0/23/0
-* B1_gp vs B0g_gen_random: **≈** — n=24, ΔTTFF=0.0 [0.0, 0.0], p_Holm=1.0; FR 0.0 vs 0.0 (McNemar p_Holm=1.0); W/T/L 0/24/0
-* P1_gp_human vs B0g_gen_random: **≈** — n=23, ΔTTFF=-1.57 [-4.3, 0.0], p_Holm=1.0; FR 0.087 vs 0.0 (McNemar p_Holm=1.0); W/T/L 2/21/0
-* O3_gp_laya vs B3_llmfals: **≈** — n=2, ΔTTFF=28.5 [18.0, 39.0], p_Holm=1.0; FR 0.0 vs 1.0 (McNemar p_Holm=1.0); W/T/L 0/0/2
-* B1_gp vs B3_llmfals: **≈** — n=2, ΔTTFF=28.5 [18.0, 39.0], p_Holm=1.0; FR 0.0 vs 1.0 (McNemar p_Holm=1.0); W/T/L 0/0/2
+* P1_gp_human vs B1_gp: **≈** — n=30, ΔTTFF=-1.03 [-5.6, 3.43], p_Holm=1.0; FR 0.1 vs 0.033 (McNemar p_Holm=1.0); W/T/L 3/26/1
+* O3_gp_laya vs O1_gp_hcode: **≈** — n=30, ΔTTFF=-0.77 [-2.3, 0.0], p_Holm=1.0; FR 0.033 vs 0.0 (McNemar p_Holm=1.0); W/T/L 1/29/0
+* O3_gp_laya vs O2_ridge_hcode: **≈** — n=30, ΔTTFF=-0.73 [-2.3, 0.1], p_Holm=1.0; FR 0.033 vs 0.033 (McNemar p_Holm=1.0); W/T/L 1/28/1
+* O3_gp_laya vs B1_gp: **≈** — n=30, ΔTTFF=0.87 [-2.3, 4.9], p_Holm=1.0; FR 0.033 vs 0.033 (McNemar p_Holm=1.0); W/T/L 1/28/1
+* O3_gp_laya vs B0g_gen_random: **≈** — n=30, ΔTTFF=-0.77 [-2.3, 0.0], p_Holm=1.0; FR 0.033 vs 0.0 (McNemar p_Holm=1.0); W/T/L 1/29/0
+* O4_gp_hcode_laya vs O1_gp_hcode: **≈** — n=30, ΔTTFF=0.0 [0.0, 0.0], p_Holm=1.0; FR 0.0 vs 0.0 (McNemar p_Holm=1.0); W/T/L 0/30/0
+* O1_gp_hcode vs B1_gp: **≈** — n=30, ΔTTFF=1.63 [0.0, 4.9], p_Holm=1.0; FR 0.0 vs 0.033 (McNemar p_Holm=1.0); W/T/L 0/29/1
+* O1_gp_hcode vs B0g_gen_random: **≈** — n=30, ΔTTFF=0.0 [0.0, 0.0], p_Holm=1.0; FR 0.0 vs 0.0 (McNemar p_Holm=1.0); W/T/L 0/30/0
+* B1_gp vs B0g_gen_random: **≈** — n=30, ΔTTFF=-1.63 [-4.9, 0.0], p_Holm=1.0; FR 0.033 vs 0.0 (McNemar p_Holm=1.0); W/T/L 1/29/0
+* P1_gp_human vs B0g_gen_random: **≈** — n=30, ΔTTFF=-2.67 [-6.5, 0.0], p_Holm=1.0; FR 0.1 vs 0.0 (McNemar p_Holm=1.0); W/T/L 3/27/0
+* O3_gp_laya vs B3_llmfals: **≈** — n=3, ΔTTFF=27.0 [18.0, 39.0], p_Holm=1.0; FR 0.0 vs 1.0 (McNemar p_Holm=1.0); W/T/L 0/0/3
+* B1_gp vs B3_llmfals: **≈** — n=3, ΔTTFF=27.0 [18.0, 39.0], p_Holm=1.0; FR 0.0 vs 1.0 (McNemar p_Holm=1.0); W/T/L 0/0/3
 
 Rule outcomes:
 * P1 does not beat B1 → **no ranking of hint methods on this spec** (test lacks power to rank hints).
@@ -69,8 +69,8 @@ Rule outcomes:
 * O1_gp_hcode vs B0g_gen_random: **≈** — n=30, ΔTTFF=1.13 [-4.93, 8.17], p_Holm=1.0; FR 1.0 vs 1.0 (McNemar p_Holm=1.0); W/T/L 8/12/10
 * B1_gp vs B0g_gen_random: **≈** — n=30, ΔTTFF=-1.63 [-7.17, 3.57], p_Holm=1.0; FR 1.0 vs 1.0 (McNemar p_Holm=1.0); W/T/L 11/11/8
 * P1_gp_human vs B0g_gen_random: **≈** — n=30, ΔTTFF=4.0 [-4.5, 12.93], p_Holm=1.0; FR 1.0 vs 1.0 (McNemar p_Holm=1.0); W/T/L 8/10/12
-* O3_gp_laya vs B3_llmfals: **≈** — n=4, ΔTTFF=-13.75 [-37.25, 1.5], p_Holm=1.0; FR 1.0 vs 1.0 (McNemar p_Holm=1.0); W/T/L 3/0/1
-* B1_gp vs B3_llmfals: **≈** — n=4, ΔTTFF=-11.25 [-35.75, 6.5], p_Holm=1.0; FR 1.0 vs 1.0 (McNemar p_Holm=1.0); W/T/L 2/0/2
+* O3_gp_laya vs B3_llmfals: **≈** — n=6, ΔTTFF=2.33 [-28.83, 44.5], p_Holm=1.0; FR 0.833 vs 1.0 (McNemar p_Holm=1.0); W/T/L 4/0/2
+* B1_gp vs B3_llmfals: **≈** — n=6, ΔTTFF=2.83 [-27.17, 42.02], p_Holm=1.0; FR 1.0 vs 1.0 (McNemar p_Holm=1.0); W/T/L 3/0/3
 
 Rule outcomes:
 * P1 does not beat B1 → **no ranking of hint methods on this spec** (test lacks power to rank hints).

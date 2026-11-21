@@ -10,3 +10,9 @@
 * **H-numeric ablation**: not defined precisely enough to freeze → not run (protocol §8).
 * **H-piBO, Dual Annealing, CMA-ES, TuRBO in v2**: optional, not run.
 * **CARLA case study**: not tonight's scope.
+* **Contamination variants** (renamed / threshold-changed, protocol §8): not started; awaiting the user's decision.
+* **B3 on CC5/CC4**: below the planned 10 seeds (6 and 3 done) because of about 35–100 s of LLM latency per evaluation.
+  Lanes were still running at report time; rerun or continue with
+  `llmfals_lane.ps1 -Jobs "CC5:…;CC4:…" -Budget 100 -Out results\raw\v2_b3`.
+* **Ablations**: AT6b has 10 seeds and AT6c 5. None ran on CC4/CC5, where there is no signal to decompose.
+* **B3 replay check** (`import_llmfals --replay all`) for the v2 campaigns: not run in this session.

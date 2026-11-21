@@ -1,11 +1,35 @@
 # Final report — LLM/Laya code hints for surrogate-based CPS falsification (v2-final)
 
-_Generated 2026-11-21 07:52 PST by `experiments/sf/report_v2.py`; observed results only. Sections marked IN PROGRESS had not finished when this file was generated._
+_Generated 2026-11-21 08:37 PST by `experiments/sf/report_v2.py`; observed results only. Sections marked IN PROGRESS had not finished when this file was generated._
 
-## Summary (IN PROGRESS — updated as campaigns finish)
+## Summary (observed results only; main runs complete at 08:36 PST)
 
-See the main table and the mechanically applied interpretation below. Headline observations so far are written at the
-end of the run; until then this section is intentionally empty to avoid claims ahead of data.
+* **Main runs are complete**: 4 specs × 9 surrogate-family arms × 30 seeds, budget 100 (1,080 campaigns). B3
+  (LLM-Falsifier, gpt-5-mini) has 24 seeds on AT6b and AT6c, 6 on CC5 and 3 on CC4 (CC B3 lanes were still running
+  at report time).
+* **No surrogate or hint arm beats the plain candidate generator (B0g)** on any spec after Holm correction. Under the
+  fixed rule this means the effect comes from the candidate generator. Final FR@100: AT6b B0g 0.80, B1 0.60, P1 0.83,
+  O1 0.67, O3 0.90; AT6c B0g 0.90, B1 0.83, P1 0.93, O1 0.93, O3 0.90.
+* **P1 (human hints) does not significantly beat B1 on any spec**, so per the rules **hint methods are not ranked**. The
+  closest case is AT6b: ΔTTFF −15.6 with CI [−26.3, −5.6] but p_Holm 0.058.
+* **Laya (O3) vs CAAFE-style features (O1, same GP):** no detectable difference on any spec.
+  - O3 > O2 (ridge surrogate) on AT6b only. The literal rule is met there, but this is reported as mixed/ambiguous
+    because O3 ≈ O1.
+  - Decomposition ablations (AT6b, 10 seeds; AT6c, 5 seeds): no AB arm differs significantly from O3 after Holm. That
+    includes fill-only, importance-only, the permuted-Laya control and the random-feature control.
+* **The B3 LLM-Falsifier dominates on AT6b/AT6c**: FR 1.00 with median TTFF 4–5, against 52–80 for the surrogate arms.
+  The paired difference against O3 and B1 is significant. It reads robustness feedback in its prompt, so it is a
+  reference, not an ablation.
+* **CC5 is easy** (random search already reaches FR 1.0, median TTFF 18), so it has no discriminative power.
+  **CC4 is hard for every surrogate arm** (FR@100 ≤ 0.10). B3 falsified CC4 in 3/3 completed seeds (TTFF 62–83), but n
+  is small.
+* **Laya fill-in accuracy**, all 8 specs, against chance:
+  - X: 0.84 vs 0.40 (p ≈ 1e-15);
+  - window: 0.70 vs 0.42 (p ≈ 2e-7);
+  - θ: 0.30 vs 0.17 (n = 10, p = 0.23, not significant).
+
+  Laya importance ratings were nearly uniform, so the O3 prior is close to flat.
+* **Cost:** gpt-5-mini total ≈ $10.2 of the $60 cap ($0.39 for hint generation, ≈ $9.8 for B3).
 
 ## Setup (details: `research/experiment_protocol.md` v2-final, frozen at 787eb54; deviations §14)
 
@@ -118,7 +142,7 @@ CC5 (max|ρ_s| = 0.175, p = 0.079); the Laya score passes on AT6b, AT6c and CC5 
 | AT6b | B0g_gen_random | 30 | 0.067 | 0.167 | 0.4 | 0.567 | 0.8 | 0.627 | 0.905 | 71.0 | 52.5 | 3.57827 | -0.48892 | 58.1 | 0.0 |
 | AT6b | B1_gp | 30 | 0.067 | 0.133 | 0.233 | 0.467 | 0.6 | 0.423 | 0.754 | 80.0 | 52.5 | 1.95552 | -0.33214 | 70.1 | 0.0 |
 | AT6b | B2_ridge | 30 | 0.067 | 0.1 | 0.233 | 0.233 | 0.3 | 0.167 | 0.479 | >100 | 39.9 | 4.63997 | 3.85039 | 76.2 | 0.0 |
-| AT6b | B3_llmfals | 20 | 1.0 | 1.0 | 1.0 | 1.0 | 1.0 | 0.839 | 1.0 | 4.0 | 4.3 | -6.04188 | -6.04188 | 261.6 | 1.017 |
+| AT6b | B3_llmfals | 24 | 1.0 | 1.0 | 1.0 | 1.0 | 1.0 | 0.862 | 1.0 | 4.0 | 4.5 | -5.5342 | -5.5342 | 270.0 | 1.263 |
 | AT6b | O1_gp_hcode | 30 | 0.067 | 0.133 | 0.233 | 0.5 | 0.667 | 0.488 | 0.808 | 76.0 | 55.2 | 3.61724 | -1.07508 | 76.3 | 0.0 |
 | AT6b | O2_ridge_hcode | 30 | 0.067 | 0.1 | 0.1 | 0.167 | 0.2 | 0.095 | 0.373 | >100 | 36.5 | 8.57329 | 4.63997 | 87.5 | 0.0 |
 | AT6b | O3_gp_laya | 30 | 0.067 | 0.133 | 0.367 | 0.633 | 0.9 | 0.744 | 0.965 | 66.0 | 57.4 | 1.09305 | -0.96469 | 65.4 | 0.0 |
@@ -128,27 +152,27 @@ CC5 (max|ρ_s| = 0.175, p = 0.079); the Laya score passes on AT6b, AT6c and CC5 
 | AT6c | B0g_gen_random | 30 | 0.1 | 0.2 | 0.4 | 0.767 | 0.9 | 0.744 | 0.965 | 61.5 | 52.4 | 1.11048 | -1.8419 | 53.6 | 0.0 |
 | AT6c | B1_gp | 30 | 0.1 | 0.133 | 0.4 | 0.633 | 0.833 | 0.664 | 0.927 | 52.0 | 50.7 | 1.12304 | -1.59169 | 58.2 | 0.0 |
 | AT6c | B2_ridge | 30 | 0.1 | 0.133 | 0.133 | 0.133 | 0.133 | 0.053 | 0.297 | >100 | 6.2 | 7.70649 | 6.86177 | 81.8 | 0.0 |
-| AT6c | B3_llmfals | 20 | 1.0 | 1.0 | 1.0 | 1.0 | 1.0 | 0.839 | 1.0 | 5.0 | 4.5 | -14.7687 | -14.7687 | 250.3 | 0.991 |
+| AT6c | B3_llmfals | 24 | 1.0 | 1.0 | 1.0 | 1.0 | 1.0 | 0.862 | 1.0 | 5.0 | 4.6 | -14.7687 | -14.7687 | 253.8 | 1.228 |
 | AT6c | O1_gp_hcode | 30 | 0.1 | 0.233 | 0.633 | 0.867 | 0.933 | 0.787 | 0.982 | 39.5 | 41.6 | -1.25916 | -2.06962 | 101.2 | 0.0 |
 | AT6c | O2_ridge_hcode | 30 | 0.1 | 0.167 | 0.367 | 0.567 | 0.633 | 0.455 | 0.781 | 64.5 | 43.3 | 3.43897 | -0.38938 | 134.7 | 0.0 |
 | AT6c | O3_gp_laya | 30 | 0.1 | 0.2 | 0.4 | 0.7 | 0.9 | 0.744 | 0.965 | 62.0 | 51.5 | 1.08522 | -1.50619 | 61.0 | 0.0 |
 | AT6c | O4_gp_hcode_laya | 30 | 0.1 | 0.267 | 0.5 | 0.833 | 0.9 | 0.744 | 0.965 | 48.5 | 41.7 | 0.08902 | -3.53925 | 107.4 | 0.0 |
 | AT6c | P1_gp_human | 30 | 0.1 | 0.167 | 0.433 | 0.8 | 0.933 | 0.787 | 0.982 | 55.0 | 48.5 | 2.16631 | -1.88792 | 51.3 | 0.0 |
-| CC4 | B0_random | 24 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.138 | >100 |  | 1.77436 | 1.76324 | 129.1 | 0.0 |
-| CC4 | B0g_gen_random | 24 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.138 | >100 |  | 1.75445 | 1.70147 | 119.2 | 0.0 |
-| CC4 | B1_gp | 24 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.138 | >100 |  | 1.74581 | 1.70164 | 127.5 | 0.0 |
-| CC4 | B2_ridge | 23 | 0.0 | 0.0 | 0.0 | 0.043 | 0.043 | 0.008 | 0.21 | >100 | 67.0 | 1.75931 | 1.69822 | 112.5 | 0.0 |
-| CC4 | B3_llmfals | 2 | 0.0 | 0.0 | 0.0 | 0.5 | 1.0 | 0.342 | 1.0 | 72.5 | 72.5 | 1.75295 | -0.22517 | 5563.3 | 2.218 |
-| CC4 | O1_gp_hcode | 23 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.143 | >100 |  | 1.76078 | 1.73921 | 189.2 | 0.0 |
-| CC4 | O2_ridge_hcode | 23 | 0.0 | 0.0 | 0.0 | 0.0 | 0.043 | 0.008 | 0.21 | >100 | 100.0 | 1.77959 | 1.74203 | 176.3 | 0.0 |
-| CC4 | O3_gp_laya | 21 | 0.0 | 0.0 | 0.0 | 0.0 | 0.048 | 0.008 | 0.227 | >100 | 78.0 | 1.73888 | 1.72591 | 133.7 | 0.0 |
-| CC4 | O4_gp_hcode_laya | 21 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.155 | >100 |  | 1.74855 | 1.72471 | 202.9 | 0.0 |
-| CC4 | P1_gp_human | 23 | 0.0 | 0.0 | 0.0 | 0.043 | 0.087 | 0.024 | 0.268 | >100 | 83.0 | 1.7838 | 1.74515 | 142.2 | 0.0 |
+| CC4 | B0_random | 30 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.114 | >100 |  | 1.77291 | 1.75485 | 120.3 | 0.0 |
+| CC4 | B0g_gen_random | 30 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.114 | >100 |  | 1.76066 | 1.70313 | 110.4 | 0.0 |
+| CC4 | B1_gp | 30 | 0.0 | 0.0 | 0.0 | 0.033 | 0.033 | 0.006 | 0.167 | >100 | 52.0 | 1.73198 | 1.6982 | 117.0 | 0.0 |
+| CC4 | B2_ridge | 30 | 0.0 | 0.0 | 0.0 | 0.033 | 0.033 | 0.006 | 0.167 | >100 | 67.0 | 1.75808 | 1.69089 | 104.5 | 0.0 |
+| CC4 | B3_llmfals | 3 | 0.0 | 0.0 | 0.0 | 0.333 | 1.0 | 0.438 | 1.0 | 77.0 | 74.0 | 1.82479 | -0.09226 | 5739.9 | 3.366 |
+| CC4 | O1_gp_hcode | 30 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.114 | >100 |  | 1.76374 | 1.73899 | 173.8 | 0.0 |
+| CC4 | O2_ridge_hcode | 30 | 0.0 | 0.0 | 0.0 | 0.0 | 0.033 | 0.006 | 0.167 | >100 | 100.0 | 1.77568 | 1.74034 | 159.2 | 0.0 |
+| CC4 | O3_gp_laya | 30 | 0.0 | 0.0 | 0.0 | 0.0 | 0.033 | 0.006 | 0.167 | >100 | 78.0 | 1.73561 | 1.72067 | 122.9 | 0.0 |
+| CC4 | O4_gp_hcode_laya | 30 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.114 | >100 |  | 1.73705 | 1.72306 | 180.8 | 0.0 |
+| CC4 | P1_gp_human | 30 | 0.0 | 0.0 | 0.0 | 0.067 | 0.1 | 0.035 | 0.256 | >100 | 74.3 | 1.78359 | 1.75421 | 129.7 | 0.0 |
 | CC5 | B0_random | 30 | 0.3 | 0.6 | 0.833 | 0.9 | 1.0 | 0.886 | 1.0 | 18.0 | 27.7 | -0.99949 | -1.00398 | 35.5 | 0.0 |
 | CC5 | B0g_gen_random | 30 | 0.3 | 0.633 | 0.867 | 0.967 | 1.0 | 0.886 | 1.0 | 15.5 | 23.0 | -0.99204 | -1.00102 | 28.6 | 0.0 |
 | CC5 | B1_gp | 30 | 0.3 | 0.633 | 0.967 | 0.967 | 1.0 | 0.886 | 1.0 | 18.5 | 21.4 | -1.00516 | -1.00557 | 26.8 | 0.0 |
 | CC5 | B2_ridge | 30 | 0.3 | 0.667 | 0.767 | 0.9 | 0.933 | 0.787 | 0.982 | 18.0 | 25.2 | -0.90279 | -0.97714 | 35.7 | 0.0 |
-| CC5 | B3_llmfals | 4 | 0.0 | 0.5 | 0.75 | 1.0 | 1.0 | 0.51 | 1.0 | 25.0 | 33.2 | -1.0 | -1.0 | 3046.9 | 2.651 |
+| CC5 | B3_llmfals | 6 | 0.167 | 0.5 | 0.833 | 1.0 | 1.0 | 0.61 | 1.0 | 25.0 | 29.2 | -1.0 | -1.0 | 2727.0 | 3.446 |
 | CC5 | O1_gp_hcode | 30 | 0.3 | 0.633 | 0.867 | 0.967 | 1.0 | 0.886 | 1.0 | 16.5 | 24.2 | -0.98042 | -1.00048 | 33.7 | 0.0 |
 | CC5 | O2_ridge_hcode | 30 | 0.3 | 0.6 | 0.833 | 0.967 | 0.967 | 0.833 | 0.994 | 15.5 | 23.3 | -0.46101 | -0.90279 | 33.4 | 0.0 |
 | CC5 | O3_gp_laya | 30 | 0.3 | 0.7 | 0.867 | 0.967 | 0.967 | 0.833 | 0.994 | 17.0 | 21.9 | -0.95268 | -0.9975 | 35.0 | 0.0 |
@@ -167,140 +191,140 @@ CC5 (max|ρ_s| = 0.175, p = 0.079); the Laya score passes on AT6b, AT6c and CC5 
 | AT6b | O3_gp_laya | B1_gp | 30 | -10.17 | -22.53 | 2.5 | 0.4428 | 18 | 3 | 9 | 0.9 | 0.6 | 0.1504 | -0.1395 |
 | AT6b | O4_gp_hcode_laya | B1_gp | 30 | -13.47 | -25.03 | -2.7 | 0.1686 | 15 | 6 | 9 | 0.8 | 0.6 | 0.3281 | 0.0 |
 | AT6b | P1_gp_human | B1_gp | 30 | -15.63 | -26.27 | -5.6 | 0.0581 | 15 | 5 | 10 | 0.833 | 0.6 | 0.2617 | -0.4709 |
-| AT6b | B3_llmfals | B1_gp | 20 | -66.9 | -80.5 | -52.0 | 0.0005 | 18 | 0 | 2 | 1.0 | 0.6 | 0.0625 | -5.4656 |
+| AT6b | B3_llmfals | B1_gp | 24 | -69.46 | -81.33 | -56.21 | 0.0 | 22 | 0 | 2 | 1.0 | 0.583 | 0.0165 | -5.5313 |
 | AT6c | B0g_gen_random | B1_gp | 30 | -1.83 | -12.9 | 9.37 | 1.0 | 15 | 5 | 10 | 0.9 | 0.833 | 1.0 | 0.0 |
 | AT6c | O1_gp_hcode | B1_gp | 30 | -13.53 | -26.17 | -1.17 | 0.282 | 15 | 6 | 9 | 0.933 | 0.833 | 1.0 | 0.0 |
 | AT6c | O2_ridge_hcode | B1_gp | 30 | 5.37 | -6.27 | 16.13 | 1.0 | 10 | 7 | 13 | 0.633 | 0.833 | 0.7656 | 1.3741 |
 | AT6c | O3_gp_laya | B1_gp | 30 | -2.67 | -14.63 | 9.1 | 1.0 | 13 | 5 | 12 | 0.9 | 0.833 | 1.0 | -0.2686 |
 | AT6c | O4_gp_hcode_laya | B1_gp | 30 | -11.47 | -23.6 | 0.5 | 0.4397 | 14 | 4 | 12 | 0.9 | 0.833 | 1.0 | -0.7669 |
 | AT6c | P1_gp_human | B1_gp | 30 | -7.07 | -17.83 | 3.17 | 0.8778 | 12 | 5 | 13 | 0.933 | 0.833 | 1.0 | 0.0 |
-| AT6c | B3_llmfals | B1_gp | 20 | -51.6 | -64.65 | -38.0 | 0.0004 | 18 | 0 | 2 | 1.0 | 0.9 | 1.0 | -12.5509 |
-| CC4 | B0g_gen_random | B1_gp | 24 | 0.0 | 0.0 | 0.0 | 1.0 | 0 | 24 | 0 | 0.0 | 0.0 | 1.0 | -0.0029 |
-| CC4 | O1_gp_hcode | B1_gp | 23 | 0.0 | 0.0 | 0.0 | 1.0 | 0 | 23 | 0 | 0.0 | 0.0 | 1.0 | 0.0401 |
-| CC4 | O2_ridge_hcode | B1_gp | 23 | -0.04 | -0.13 | 0.0 | 1.0 | 1 | 22 | 0 | 0.043 | 0.0 | 1.0 | 0.0404 |
-| CC4 | O3_gp_laya | B1_gp | 21 | -1.1 | -3.29 | 0.0 | 1.0 | 1 | 20 | 0 | 0.048 | 0.0 | 1.0 | 0.0095 |
-| CC4 | O4_gp_hcode_laya | B1_gp | 21 | 0.0 | 0.0 | 0.0 | 1.0 | 0 | 21 | 0 | 0.0 | 0.0 | 1.0 | 0.0237 |
-| CC4 | P1_gp_human | B1_gp | 23 | -1.57 | -4.3 | 0.0 | 1.0 | 2 | 21 | 0 | 0.087 | 0.0 | 1.0 | 0.0457 |
-| CC4 | B3_llmfals | B1_gp | 2 | -28.5 | -39.0 | -18.0 | 1.0 | 2 | 0 | 0 | 1.0 | 0.0 | 1.0 | -1.9203 |
+| AT6c | B3_llmfals | B1_gp | 24 | -55.96 | -68.04 | -43.71 | 0.0 | 22 | 0 | 2 | 1.0 | 0.833 | 0.7656 | -12.5509 |
+| CC4 | B0g_gen_random | B1_gp | 30 | 1.63 | 0.0 | 4.9 | 1.0 | 0 | 29 | 1 | 0.0 | 0.033 | 1.0 | 0.0015 |
+| CC4 | O1_gp_hcode | B1_gp | 30 | 1.63 | 0.0 | 4.9 | 1.0 | 0 | 29 | 1 | 0.0 | 0.033 | 1.0 | 0.0423 |
+| CC4 | O2_ridge_hcode | B1_gp | 30 | 1.6 | -0.1 | 4.9 | 1.0 | 1 | 28 | 1 | 0.033 | 0.033 | 1.0 | 0.0388 |
+| CC4 | O3_gp_laya | B1_gp | 30 | 0.87 | -2.3 | 4.9 | 1.0 | 1 | 28 | 1 | 0.033 | 0.033 | 1.0 | 0.0095 |
+| CC4 | O4_gp_hcode_laya | B1_gp | 30 | 1.63 | 0.0 | 4.9 | 1.0 | 0 | 29 | 1 | 0.0 | 0.033 | 1.0 | 0.0287 |
+| CC4 | P1_gp_human | B1_gp | 30 | -1.03 | -5.6 | 3.43 | 1.0 | 3 | 26 | 1 | 0.1 | 0.033 | 1.0 | 0.0545 |
+| CC4 | B3_llmfals | B1_gp | 3 | -27.0 | -39.0 | -18.0 | 1.0 | 3 | 0 | 0 | 1.0 | 0.0 | 1.0 | -1.7593 |
 | CC5 | B0g_gen_random | B1_gp | 30 | 1.63 | -3.57 | 7.17 | 1.0 | 8 | 11 | 11 | 1.0 | 1.0 | 1.0 | 0.0 |
 | CC5 | O1_gp_hcode | B1_gp | 30 | 2.77 | -2.47 | 8.73 | 1.0 | 8 | 11 | 11 | 1.0 | 1.0 | 1.0 | 0.0 |
 | CC5 | O2_ridge_hcode | B1_gp | 30 | 4.5 | -0.97 | 10.7 | 1.0 | 9 | 10 | 11 | 0.967 | 1.0 | 1.0 | 0.0051 |
 | CC5 | O3_gp_laya | B1_gp | 30 | 3.13 | -0.53 | 7.17 | 1.0 | 7 | 13 | 10 | 0.967 | 1.0 | 1.0 | 0.0019 |
 | CC5 | O4_gp_hcode_laya | B1_gp | 30 | 0.77 | -3.67 | 4.9 | 1.0 | 9 | 13 | 8 | 1.0 | 1.0 | 1.0 | 0.0 |
 | CC5 | P1_gp_human | B1_gp | 30 | 5.63 | -1.87 | 12.87 | 1.0 | 4 | 11 | 15 | 1.0 | 1.0 | 1.0 | 0.0 |
-| CC5 | B3_llmfals | B1_gp | 4 | 11.25 | -6.5 | 35.75 | 1.0 | 2 | 0 | 2 | 1.0 | 1.0 | 1.0 | 0.0067 |
+| CC5 | B3_llmfals | B1_gp | 6 | -2.83 | -42.02 | 27.17 | 1.0 | 3 | 0 | 3 | 1.0 | 1.0 | 1.0 | 0.0038 |
 | AT6b | B1_gp | B0g_gen_random | 30 | 9.7 | -0.8 | 20.5 | 0.465 | 7 | 4 | 19 | 0.6 | 0.8 | 0.8978 | 0.0 |
 | AT6b | O1_gp_hcode | B0g_gen_random | 30 | 8.27 | -4.6 | 21.5 | 0.908 | 10 | 4 | 16 | 0.667 | 0.8 | 1.0 | 0.0 |
 | AT6b | O2_ridge_hcode | B0g_gen_random | 30 | 25.9 | 12.73 | 38.97 | 0.0049 | 3 | 7 | 20 | 0.2 | 0.8 | 0.0004 | 5.4651 |
 | AT6b | O3_gp_laya | B0g_gen_random | 30 | -0.47 | -14.03 | 13.27 | 0.9518 | 15 | 2 | 13 | 0.9 | 0.8 | 1.0 | -0.3901 |
 | AT6b | O4_gp_hcode_laya | B0g_gen_random | 30 | -3.77 | -13.1 | 6.07 | 0.9341 | 16 | 3 | 11 | 0.8 | 0.8 | 1.0 | -0.0301 |
 | AT6b | P1_gp_human | B0g_gen_random | 30 | -5.93 | -16.8 | 4.47 | 0.908 | 13 | 3 | 14 | 0.833 | 0.8 | 1.0 | -0.796 |
-| AT6b | B3_llmfals | B0g_gen_random | 20 | -58.1 | -71.5 | -43.8 | 0.0005 | 18 | 0 | 2 | 1.0 | 0.8 | 0.75 | -5.6349 |
+| AT6b | B3_llmfals | B0g_gen_random | 24 | -62.0 | -73.88 | -49.42 | 0.0 | 22 | 0 | 2 | 1.0 | 0.792 | 0.375 | -5.292 |
 | AT6c | B1_gp | B0g_gen_random | 30 | 1.83 | -9.37 | 12.9 | 1.0 | 10 | 5 | 15 | 0.833 | 0.9 | 1.0 | 0.0 |
 | AT6c | O1_gp_hcode | B0g_gen_random | 30 | -11.7 | -23.97 | 0.77 | 0.4185 | 19 | 4 | 7 | 0.933 | 0.9 | 1.0 | 0.0 |
 | AT6c | O2_ridge_hcode | B0g_gen_random | 30 | 7.2 | -4.57 | 18.37 | 0.9326 | 8 | 6 | 16 | 0.633 | 0.9 | 0.1504 | 2.0033 |
 | AT6c | O3_gp_laya | B0g_gen_random | 30 | -0.83 | -10.17 | 8.07 | 1.0 | 9 | 6 | 15 | 0.9 | 0.9 | 1.0 | 0.0 |
 | AT6c | O4_gp_hcode_laya | B0g_gen_random | 30 | -9.63 | -17.1 | -1.93 | 0.127 | 16 | 5 | 9 | 0.9 | 0.9 | 1.0 | -0.2751 |
 | AT6c | P1_gp_human | B0g_gen_random | 30 | -5.23 | -15.33 | 4.53 | 0.9701 | 15 | 4 | 11 | 0.933 | 0.9 | 1.0 | -0.7597 |
-| AT6c | B3_llmfals | B0g_gen_random | 20 | -50.4 | -63.65 | -36.75 | 0.0004 | 18 | 0 | 2 | 1.0 | 0.9 | 1.0 | -13.1176 |
-| CC4 | B1_gp | B0g_gen_random | 24 | 0.0 | 0.0 | 0.0 | 1.0 | 0 | 24 | 0 | 0.0 | 0.0 | 1.0 | 0.0029 |
-| CC4 | O1_gp_hcode | B0g_gen_random | 23 | 0.0 | 0.0 | 0.0 | 1.0 | 0 | 23 | 0 | 0.0 | 0.0 | 1.0 | 0.0362 |
-| CC4 | O2_ridge_hcode | B0g_gen_random | 23 | -0.04 | -0.13 | 0.0 | 1.0 | 1 | 22 | 0 | 0.043 | 0.0 | 1.0 | 0.0385 |
-| CC4 | O3_gp_laya | B0g_gen_random | 21 | -1.1 | -3.29 | 0.0 | 1.0 | 1 | 20 | 0 | 0.048 | 0.0 | 1.0 | 0.0115 |
-| CC4 | O4_gp_hcode_laya | B0g_gen_random | 21 | 0.0 | 0.0 | 0.0 | 1.0 | 0 | 21 | 0 | 0.0 | 0.0 | 1.0 | 0.0313 |
-| CC4 | P1_gp_human | B0g_gen_random | 23 | -1.57 | -4.3 | 0.0 | 1.0 | 2 | 21 | 0 | 0.087 | 0.0 | 1.0 | 0.0485 |
-| CC4 | B3_llmfals | B0g_gen_random | 2 | -28.5 | -39.0 | -18.0 | 1.0 | 2 | 0 | 0 | 1.0 | 0.0 | 1.0 | -1.9089 |
+| AT6c | B3_llmfals | B0g_gen_random | 24 | -54.79 | -66.58 | -42.75 | 0.0 | 22 | 0 | 2 | 1.0 | 0.875 | 1.0 | -12.4729 |
+| CC4 | B1_gp | B0g_gen_random | 30 | -1.63 | -4.9 | 0.0 | 1.0 | 1 | 29 | 0 | 0.033 | 0.0 | 1.0 | -0.0015 |
+| CC4 | O1_gp_hcode | B0g_gen_random | 30 | 0.0 | 0.0 | 0.0 | 1.0 | 0 | 30 | 0 | 0.0 | 0.0 | 1.0 | 0.0353 |
+| CC4 | O2_ridge_hcode | B0g_gen_random | 30 | -0.03 | -0.1 | 0.0 | 1.0 | 1 | 29 | 0 | 0.033 | 0.0 | 1.0 | 0.0283 |
+| CC4 | O3_gp_laya | B0g_gen_random | 30 | -0.77 | -2.3 | 0.0 | 1.0 | 1 | 29 | 0 | 0.033 | 0.0 | 1.0 | 0.0093 |
+| CC4 | O4_gp_hcode_laya | B0g_gen_random | 30 | 0.0 | 0.0 | 0.0 | 1.0 | 0 | 30 | 0 | 0.0 | 0.0 | 1.0 | 0.0175 |
+| CC4 | P1_gp_human | B0g_gen_random | 30 | -2.67 | -6.5 | 0.0 | 1.0 | 3 | 27 | 0 | 0.1 | 0.0 | 1.0 | 0.0471 |
+| CC4 | B3_llmfals | B0g_gen_random | 3 | -27.0 | -39.0 | -18.0 | 1.0 | 3 | 0 | 0 | 1.0 | 0.0 | 1.0 | -1.7536 |
 | CC5 | B1_gp | B0g_gen_random | 30 | -1.63 | -7.17 | 3.57 | 1.0 | 11 | 11 | 8 | 1.0 | 1.0 | 1.0 | 0.0 |
 | CC5 | O1_gp_hcode | B0g_gen_random | 30 | 1.13 | -4.93 | 8.17 | 1.0 | 8 | 12 | 10 | 1.0 | 1.0 | 1.0 | 0.0 |
 | CC5 | O2_ridge_hcode | B0g_gen_random | 30 | 2.87 | -4.27 | 11.2 | 1.0 | 9 | 12 | 9 | 0.967 | 1.0 | 1.0 | 0.0 |
 | CC5 | O3_gp_laya | B0g_gen_random | 30 | 1.5 | -3.13 | 6.57 | 1.0 | 12 | 11 | 7 | 0.967 | 1.0 | 1.0 | 0.0 |
 | CC5 | O4_gp_hcode_laya | B0g_gen_random | 30 | -0.87 | -5.17 | 3.43 | 1.0 | 12 | 12 | 6 | 1.0 | 1.0 | 1.0 | 0.0 |
 | CC5 | P1_gp_human | B0g_gen_random | 30 | 4.0 | -4.5 | 12.93 | 1.0 | 8 | 10 | 12 | 1.0 | 1.0 | 1.0 | 0.0 |
-| CC5 | B3_llmfals | B0g_gen_random | 4 | 5.75 | -17.5 | 34.75 | 1.0 | 2 | 0 | 2 | 1.0 | 1.0 | 1.0 | 0.1261 |
+| CC5 | B3_llmfals | B0g_gen_random | 6 | 0.0 | -27.0 | 26.0 | 1.0 | 3 | 0 | 3 | 1.0 | 1.0 | 1.0 | -0.0052 |
 | AT6b | B0g_gen_random | P1_gp_human | 30 | 5.93 | -4.47 | 16.8 | 0.877 | 14 | 3 | 13 | 0.8 | 0.833 | 1.0 | 0.796 |
 | AT6b | B1_gp | P1_gp_human | 30 | 15.63 | 5.6 | 26.27 | 0.0415 | 10 | 5 | 15 | 0.6 | 0.833 | 0.3926 | 0.4709 |
-| AT6b | O1_gp_hcode | P1_gp_human | 30 | 14.2 | 1.37 | 26.83 | 0.1704 | 9 | 4 | 17 | 0.667 | 0.833 | 1.0 | 0.7886 |
-| AT6b | O2_ridge_hcode | P1_gp_human | 30 | 31.83 | 18.7 | 44.57 | 0.0005 | 2 | 7 | 21 | 0.2 | 0.833 | 0.0 | 5.55 |
+| AT6b | O1_gp_hcode | P1_gp_human | 30 | 14.2 | 1.37 | 26.83 | 0.1704 | 9 | 4 | 17 | 0.667 | 0.833 | 0.9062 | 0.7886 |
+| AT6b | O2_ridge_hcode | P1_gp_human | 30 | 31.83 | 18.7 | 44.57 | 0.0004 | 2 | 7 | 21 | 0.2 | 0.833 | 0.0 | 5.55 |
 | AT6b | O3_gp_laya | P1_gp_human | 30 | 5.47 | -8.5 | 18.93 | 0.9161 | 12 | 2 | 16 | 0.9 | 0.833 | 1.0 | 0.1959 |
 | AT6b | O4_gp_hcode_laya | P1_gp_human | 30 | 2.17 | -5.13 | 9.9 | 0.9161 | 12 | 7 | 11 | 0.8 | 0.833 | 1.0 | 0.2697 |
-| AT6b | B3_llmfals | P1_gp_human | 20 | -49.75 | -63.7 | -35.9 | 0.0005 | 18 | 0 | 2 | 1.0 | 0.85 | 1.0 | -4.228 |
+| AT6b | B3_llmfals | P1_gp_human | 24 | -53.04 | -65.71 | -40.96 | 0.0 | 22 | 0 | 2 | 1.0 | 0.833 | 0.625 | -3.9744 |
 | AT6c | B0g_gen_random | P1_gp_human | 30 | 5.23 | -4.53 | 15.33 | 0.9701 | 11 | 4 | 15 | 0.9 | 0.933 | 1.0 | 0.7597 |
 | AT6c | B1_gp | P1_gp_human | 30 | 7.07 | -3.17 | 17.83 | 0.9317 | 13 | 5 | 12 | 0.833 | 0.933 | 1.0 | 0.0 |
 | AT6c | O1_gp_hcode | P1_gp_human | 30 | -6.47 | -15.43 | 2.57 | 0.9317 | 16 | 5 | 9 | 0.933 | 0.933 | 1.0 | 0.0 |
 | AT6c | O2_ridge_hcode | P1_gp_human | 30 | 12.43 | -1.03 | 25.5 | 0.5043 | 9 | 5 | 16 | 0.633 | 0.933 | 0.1572 | 1.8442 |
 | AT6c | O3_gp_laya | P1_gp_human | 30 | 4.4 | -5.83 | 14.27 | 0.9701 | 12 | 4 | 14 | 0.9 | 0.933 | 1.0 | 0.0 |
 | AT6c | O4_gp_hcode_laya | P1_gp_human | 30 | -4.4 | -14.7 | 5.77 | 0.9701 | 14 | 4 | 12 | 0.9 | 0.933 | 1.0 | 0.0 |
-| AT6c | B3_llmfals | P1_gp_human | 20 | -45.8 | -57.05 | -34.15 | 0.0004 | 18 | 0 | 2 | 1.0 | 0.95 | 1.0 | -12.327 |
-| CC4 | B0g_gen_random | P1_gp_human | 23 | 1.57 | 0.0 | 4.3 | 1.0 | 0 | 21 | 2 | 0.0 | 0.087 | 1.0 | -0.0485 |
-| CC4 | B1_gp | P1_gp_human | 23 | 1.57 | 0.0 | 4.3 | 1.0 | 0 | 21 | 2 | 0.0 | 0.087 | 1.0 | -0.0457 |
-| CC4 | O1_gp_hcode | P1_gp_human | 23 | 1.57 | 0.0 | 4.3 | 1.0 | 0 | 21 | 2 | 0.0 | 0.087 | 1.0 | -0.0074 |
-| CC4 | O2_ridge_hcode | P1_gp_human | 23 | 1.52 | -0.09 | 4.26 | 1.0 | 1 | 20 | 2 | 0.043 | 0.087 | 1.0 | -0.0011 |
-| CC4 | O3_gp_laya | P1_gp_human | 21 | 0.62 | -2.86 | 4.24 | 1.0 | 1 | 18 | 2 | 0.048 | 0.095 | 1.0 | -0.064 |
-| CC4 | O4_gp_hcode_laya | P1_gp_human | 21 | 1.71 | 0.0 | 4.71 | 1.0 | 0 | 19 | 2 | 0.0 | 0.095 | 1.0 | -0.0449 |
-| CC4 | B3_llmfals | P1_gp_human | 2 | -28.5 | -39.0 | -18.0 | 1.0 | 2 | 0 | 0 | 1.0 | 0.0 | 1.0 | -1.9821 |
+| AT6c | B3_llmfals | P1_gp_human | 24 | -48.83 | -59.58 | -38.17 | 0.0 | 22 | 0 | 2 | 1.0 | 0.917 | 1.0 | -10.6835 |
+| CC4 | B0g_gen_random | P1_gp_human | 30 | 2.67 | 0.0 | 6.5 | 1.0 | 0 | 27 | 3 | 0.0 | 0.1 | 1.0 | -0.0471 |
+| CC4 | B1_gp | P1_gp_human | 30 | 1.03 | -3.43 | 5.6 | 1.0 | 1 | 26 | 3 | 0.033 | 0.1 | 1.0 | -0.0545 |
+| CC4 | O1_gp_hcode | P1_gp_human | 30 | 2.67 | 0.0 | 6.5 | 1.0 | 0 | 27 | 3 | 0.0 | 0.1 | 1.0 | -0.0066 |
+| CC4 | O2_ridge_hcode | P1_gp_human | 30 | 2.63 | -0.03 | 6.43 | 1.0 | 1 | 26 | 3 | 0.033 | 0.1 | 1.0 | -0.0257 |
+| CC4 | O3_gp_laya | P1_gp_human | 30 | 1.9 | -1.4 | 5.9 | 1.0 | 1 | 26 | 3 | 0.033 | 0.1 | 1.0 | -0.0421 |
+| CC4 | O4_gp_hcode_laya | P1_gp_human | 30 | 2.67 | 0.0 | 6.5 | 1.0 | 0 | 27 | 3 | 0.0 | 0.1 | 1.0 | -0.0556 |
+| CC4 | B3_llmfals | P1_gp_human | 3 | -27.0 | -39.0 | -18.0 | 1.0 | 3 | 0 | 0 | 1.0 | 0.0 | 1.0 | -1.8593 |
 | CC5 | B0g_gen_random | P1_gp_human | 30 | -4.0 | -12.93 | 4.5 | 1.0 | 12 | 10 | 8 | 1.0 | 1.0 | 1.0 | 0.0 |
 | CC5 | B1_gp | P1_gp_human | 30 | -5.63 | -12.87 | 1.87 | 1.0 | 15 | 11 | 4 | 1.0 | 1.0 | 1.0 | 0.0 |
 | CC5 | O1_gp_hcode | P1_gp_human | 30 | -2.87 | -9.13 | 3.17 | 1.0 | 10 | 10 | 10 | 1.0 | 1.0 | 1.0 | 0.0 |
 | CC5 | O2_ridge_hcode | P1_gp_human | 30 | -1.13 | -8.53 | 5.73 | 1.0 | 12 | 10 | 8 | 0.967 | 1.0 | 1.0 | 0.0 |
 | CC5 | O3_gp_laya | P1_gp_human | 30 | -2.5 | -11.33 | 6.3 | 1.0 | 10 | 12 | 8 | 0.967 | 1.0 | 1.0 | 0.0 |
 | CC5 | O4_gp_hcode_laya | P1_gp_human | 30 | -4.87 | -11.0 | 0.93 | 1.0 | 15 | 10 | 5 | 1.0 | 1.0 | 1.0 | 0.0 |
-| CC5 | B3_llmfals | P1_gp_human | 4 | -1.5 | -23.0 | 18.0 | 1.0 | 2 | 0 | 2 | 1.0 | 1.0 | 1.0 | 0.0003 |
+| CC5 | B3_llmfals | P1_gp_human | 6 | -0.33 | -18.83 | 17.67 | 1.0 | 3 | 0 | 3 | 1.0 | 1.0 | 1.0 | -0.0072 |
 | AT6b | B0g_gen_random | O1_gp_hcode | 30 | -8.27 | -21.5 | 4.6 | 0.69 | 16 | 4 | 10 | 0.8 | 0.667 | 1.0 | 0.0 |
 | AT6b | B1_gp | O1_gp_hcode | 30 | 1.43 | -9.3 | 11.73 | 0.8015 | 10 | 7 | 13 | 0.6 | 0.667 | 1.0 | 0.014 |
 | AT6b | O2_ridge_hcode | O1_gp_hcode | 30 | 17.63 | 6.5 | 28.6 | 0.04 | 3 | 11 | 16 | 0.2 | 0.667 | 0.0047 | 4.757 |
 | AT6b | O3_gp_laya | O1_gp_hcode | 30 | -8.73 | -22.53 | 5.47 | 0.69 | 18 | 3 | 9 | 0.9 | 0.667 | 0.3271 | -0.0736 |
 | AT6b | O4_gp_hcode_laya | O1_gp_hcode | 30 | -12.03 | -26.27 | 2.2 | 0.69 | 14 | 7 | 9 | 0.8 | 0.667 | 1.0 | 0.0 |
 | AT6b | P1_gp_human | O1_gp_hcode | 30 | -14.2 | -26.83 | -1.37 | 0.2982 | 17 | 4 | 9 | 0.833 | 0.667 | 0.9062 | -0.7886 |
-| AT6b | B3_llmfals | O1_gp_hcode | 20 | -67.65 | -80.1 | -54.0 | 0.0005 | 18 | 0 | 2 | 1.0 | 0.65 | 0.1094 | -4.1095 |
+| AT6b | B3_llmfals | O1_gp_hcode | 24 | -63.21 | -75.04 | -50.17 | 0.0 | 22 | 0 | 2 | 1.0 | 0.708 | 0.1094 | -3.9174 |
 | AT6c | B0g_gen_random | O1_gp_hcode | 30 | 11.7 | -0.77 | 23.97 | 0.3348 | 7 | 4 | 19 | 0.9 | 0.933 | 1.0 | 0.0 |
 | AT6c | B1_gp | O1_gp_hcode | 30 | 13.53 | 1.17 | 26.17 | 0.235 | 9 | 6 | 15 | 0.833 | 0.933 | 1.0 | 0.0 |
 | AT6c | O2_ridge_hcode | O1_gp_hcode | 30 | 18.9 | 4.43 | 32.67 | 0.0963 | 8 | 5 | 17 | 0.633 | 0.933 | 0.1572 | 1.8697 |
 | AT6c | O3_gp_laya | O1_gp_hcode | 30 | 10.87 | -1.7 | 22.87 | 0.3348 | 7 | 4 | 19 | 0.9 | 0.933 | 1.0 | 0.0 |
 | AT6c | O4_gp_hcode_laya | O1_gp_hcode | 30 | 2.07 | -10.1 | 14.2 | 0.7502 | 10 | 5 | 15 | 0.9 | 0.933 | 1.0 | 0.0 |
 | AT6c | P1_gp_human | O1_gp_hcode | 30 | 6.47 | -2.57 | 15.43 | 0.3727 | 9 | 5 | 16 | 0.933 | 0.933 | 1.0 | 0.0 |
-| AT6c | B3_llmfals | O1_gp_hcode | 20 | -40.55 | -51.3 | -29.45 | 0.0004 | 18 | 0 | 2 | 1.0 | 1.0 | 1.0 | -11.8718 |
-| CC4 | B0g_gen_random | O1_gp_hcode | 23 | 0.0 | 0.0 | 0.0 | 1.0 | 0 | 23 | 0 | 0.0 | 0.0 | 1.0 | -0.0362 |
-| CC4 | B1_gp | O1_gp_hcode | 23 | 0.0 | 0.0 | 0.0 | 1.0 | 0 | 23 | 0 | 0.0 | 0.0 | 1.0 | -0.0401 |
-| CC4 | O2_ridge_hcode | O1_gp_hcode | 23 | -0.04 | -0.13 | 0.0 | 1.0 | 1 | 22 | 0 | 0.043 | 0.0 | 1.0 | 0.0063 |
-| CC4 | O3_gp_laya | O1_gp_hcode | 21 | -1.1 | -3.29 | 0.0 | 1.0 | 1 | 20 | 0 | 0.048 | 0.0 | 1.0 | -0.0364 |
-| CC4 | O4_gp_hcode_laya | O1_gp_hcode | 21 | 0.0 | 0.0 | 0.0 | 1.0 | 0 | 21 | 0 | 0.0 | 0.0 | 1.0 | -0.0249 |
-| CC4 | P1_gp_human | O1_gp_hcode | 23 | -1.57 | -4.3 | 0.0 | 1.0 | 2 | 21 | 0 | 0.087 | 0.0 | 1.0 | 0.0074 |
-| CC4 | B3_llmfals | O1_gp_hcode | 2 | -28.5 | -39.0 | -18.0 | 1.0 | 2 | 0 | 0 | 1.0 | 0.0 | 1.0 | -1.9669 |
+| AT6c | B3_llmfals | O1_gp_hcode | 24 | -42.0 | -52.46 | -31.96 | 0.0 | 22 | 0 | 2 | 1.0 | 0.958 | 1.0 | -11.8718 |
+| CC4 | B0g_gen_random | O1_gp_hcode | 30 | 0.0 | 0.0 | 0.0 | 1.0 | 0 | 30 | 0 | 0.0 | 0.0 | 1.0 | -0.0353 |
+| CC4 | B1_gp | O1_gp_hcode | 30 | -1.63 | -4.9 | 0.0 | 1.0 | 1 | 29 | 0 | 0.033 | 0.0 | 1.0 | -0.0423 |
+| CC4 | O2_ridge_hcode | O1_gp_hcode | 30 | -0.03 | -0.1 | 0.0 | 1.0 | 1 | 29 | 0 | 0.033 | 0.0 | 1.0 | 0.006 |
+| CC4 | O3_gp_laya | O1_gp_hcode | 30 | -0.77 | -2.3 | 0.0 | 1.0 | 1 | 29 | 0 | 0.033 | 0.0 | 1.0 | -0.0148 |
+| CC4 | O4_gp_hcode_laya | O1_gp_hcode | 30 | 0.0 | 0.0 | 0.0 | 1.0 | 0 | 30 | 0 | 0.0 | 0.0 | 1.0 | -0.0214 |
+| CC4 | P1_gp_human | O1_gp_hcode | 30 | -2.67 | -6.5 | 0.0 | 1.0 | 3 | 27 | 0 | 0.1 | 0.0 | 1.0 | 0.0066 |
+| CC4 | B3_llmfals | O1_gp_hcode | 3 | -27.0 | -39.0 | -18.0 | 1.0 | 3 | 0 | 0 | 1.0 | 0.0 | 1.0 | -1.8598 |
 | CC5 | B0g_gen_random | O1_gp_hcode | 30 | -1.13 | -8.17 | 4.93 | 1.0 | 10 | 12 | 8 | 1.0 | 1.0 | 1.0 | 0.0 |
 | CC5 | B1_gp | O1_gp_hcode | 30 | -2.77 | -8.73 | 2.47 | 1.0 | 11 | 11 | 8 | 1.0 | 1.0 | 1.0 | 0.0 |
 | CC5 | O2_ridge_hcode | O1_gp_hcode | 30 | 1.73 | -6.7 | 10.27 | 1.0 | 11 | 10 | 9 | 0.967 | 1.0 | 1.0 | 0.0 |
 | CC5 | O3_gp_laya | O1_gp_hcode | 30 | 0.37 | -6.0 | 6.17 | 1.0 | 11 | 11 | 8 | 0.967 | 1.0 | 1.0 | 0.0 |
 | CC5 | O4_gp_hcode_laya | O1_gp_hcode | 30 | -2.0 | -6.8 | 2.6 | 1.0 | 12 | 11 | 7 | 1.0 | 1.0 | 1.0 | 0.0 |
 | CC5 | P1_gp_human | O1_gp_hcode | 30 | 2.87 | -3.17 | 9.13 | 1.0 | 10 | 10 | 10 | 1.0 | 1.0 | 1.0 | 0.0 |
-| CC5 | B3_llmfals | O1_gp_hcode | 4 | 14.0 | -1.5 | 37.0 | 1.0 | 1 | 0 | 3 | 1.0 | 1.0 | 1.0 | 0.0713 |
-| AT6b | B0g_gen_random | B3_llmfals | 20 | 58.1 | 43.8 | 71.5 | 0.0005 | 2 | 0 | 18 | 0.8 | 1.0 | 0.5 | 5.6349 |
-| AT6b | B1_gp | B3_llmfals | 20 | 66.9 | 52.0 | 80.5 | 0.0005 | 2 | 0 | 18 | 0.6 | 1.0 | 0.0469 | 5.4656 |
-| AT6b | O1_gp_hcode | B3_llmfals | 20 | 67.65 | 54.0 | 80.1 | 0.0005 | 2 | 0 | 18 | 0.65 | 1.0 | 0.0781 | 4.1095 |
-| AT6b | O2_ridge_hcode | B3_llmfals | 20 | 79.45 | 63.7 | 92.75 | 0.0005 | 2 | 0 | 18 | 0.25 | 1.0 | 0.0005 | 6.1385 |
-| AT6b | O3_gp_laya | B3_llmfals | 20 | 55.55 | 40.85 | 69.8 | 0.0005 | 2 | 0 | 18 | 0.9 | 1.0 | 0.5 | 3.5456 |
-| AT6b | O4_gp_hcode_laya | B3_llmfals | 20 | 52.85 | 38.6 | 66.85 | 0.0005 | 2 | 0 | 18 | 0.8 | 1.0 | 0.5 | 5.0279 |
-| AT6b | P1_gp_human | B3_llmfals | 20 | 49.75 | 35.9 | 63.7 | 0.0005 | 2 | 0 | 18 | 0.85 | 1.0 | 0.5 | 4.228 |
-| AT6c | B0g_gen_random | B3_llmfals | 20 | 50.4 | 36.75 | 63.65 | 0.0005 | 2 | 0 | 18 | 0.9 | 1.0 | 1.0 | 13.1176 |
-| AT6c | B1_gp | B3_llmfals | 20 | 51.6 | 38.0 | 64.65 | 0.0005 | 2 | 0 | 18 | 0.9 | 1.0 | 1.0 | 12.5509 |
-| AT6c | O1_gp_hcode | B3_llmfals | 20 | 40.55 | 29.45 | 51.3 | 0.0005 | 2 | 0 | 18 | 1.0 | 1.0 | 1.0 | 11.8718 |
-| AT6c | O2_ridge_hcode | B3_llmfals | 20 | 64.6 | 48.25 | 79.95 | 0.0005 | 2 | 0 | 18 | 0.5 | 1.0 | 0.0137 | 14.3203 |
-| AT6c | O3_gp_laya | B3_llmfals | 20 | 48.15 | 34.35 | 61.6 | 0.0005 | 2 | 0 | 18 | 0.9 | 1.0 | 1.0 | 12.6759 |
-| AT6c | O4_gp_hcode_laya | B3_llmfals | 20 | 44.5 | 32.05 | 56.9 | 0.0005 | 2 | 0 | 18 | 0.9 | 1.0 | 1.0 | 10.826 |
-| AT6c | P1_gp_human | B3_llmfals | 20 | 45.8 | 34.15 | 57.05 | 0.0005 | 2 | 0 | 18 | 0.95 | 1.0 | 1.0 | 12.327 |
-| CC4 | B0g_gen_random | B3_llmfals | 2 | 28.5 | 18.0 | 39.0 | 1.0 | 0 | 0 | 2 | 0.0 | 1.0 | 1.0 | 1.9089 |
-| CC4 | B1_gp | B3_llmfals | 2 | 28.5 | 18.0 | 39.0 | 1.0 | 0 | 0 | 2 | 0.0 | 1.0 | 1.0 | 1.9203 |
-| CC4 | O1_gp_hcode | B3_llmfals | 2 | 28.5 | 18.0 | 39.0 | 1.0 | 0 | 0 | 2 | 0.0 | 1.0 | 1.0 | 1.9669 |
-| CC4 | O2_ridge_hcode | B3_llmfals | 2 | 28.5 | 18.0 | 39.0 | 1.0 | 0 | 0 | 2 | 0.0 | 1.0 | 1.0 | 1.4662 |
-| CC4 | O3_gp_laya | B3_llmfals | 2 | 28.5 | 18.0 | 39.0 | 1.0 | 0 | 0 | 2 | 0.0 | 1.0 | 1.0 | 1.9723 |
-| CC4 | O4_gp_hcode_laya | B3_llmfals | 2 | 28.5 | 18.0 | 39.0 | 1.0 | 0 | 0 | 2 | 0.0 | 1.0 | 1.0 | 1.9384 |
-| CC4 | P1_gp_human | B3_llmfals | 2 | 28.5 | 18.0 | 39.0 | 1.0 | 0 | 0 | 2 | 0.0 | 1.0 | 1.0 | 1.9821 |
-| CC5 | B0g_gen_random | B3_llmfals | 4 | -5.75 | -34.75 | 17.5 | 1.0 | 2 | 0 | 2 | 1.0 | 1.0 | 1.0 | -0.1261 |
-| CC5 | B1_gp | B3_llmfals | 4 | -11.25 | -35.75 | 6.5 | 1.0 | 2 | 0 | 2 | 1.0 | 1.0 | 1.0 | -0.0067 |
-| CC5 | O1_gp_hcode | B3_llmfals | 4 | -14.0 | -37.0 | 1.5 | 1.0 | 3 | 0 | 1 | 1.0 | 1.0 | 1.0 | -0.0713 |
-| CC5 | O2_ridge_hcode | B3_llmfals | 4 | 3.0 | -25.0 | 30.0 | 1.0 | 1 | 1 | 2 | 1.0 | 1.0 | 1.0 | -0.0342 |
-| CC5 | O3_gp_laya | B3_llmfals | 4 | -13.75 | -37.25 | 1.5 | 1.0 | 3 | 0 | 1 | 1.0 | 1.0 | 1.0 | 0.3904 |
-| CC5 | O4_gp_hcode_laya | B3_llmfals | 4 | -6.75 | -35.5 | 16.75 | 1.0 | 2 | 0 | 2 | 1.0 | 1.0 | 1.0 | 0.0009 |
-| CC5 | P1_gp_human | B3_llmfals | 4 | 1.5 | -18.0 | 23.0 | 1.0 | 2 | 0 | 2 | 1.0 | 1.0 | 1.0 | -0.0003 |
+| CC5 | B3_llmfals | O1_gp_hcode | 6 | 4.17 | -25.02 | 29.33 | 1.0 | 2 | 0 | 4 | 1.0 | 1.0 | 1.0 | 0.0227 |
+| AT6b | B0g_gen_random | B3_llmfals | 24 | 62.0 | 49.42 | 73.88 | 0.0 | 2 | 0 | 22 | 0.792 | 1.0 | 0.25 | 5.292 |
+| AT6b | B1_gp | B3_llmfals | 24 | 69.46 | 56.21 | 81.33 | 0.0 | 2 | 0 | 22 | 0.583 | 1.0 | 0.0117 | 5.5313 |
+| AT6b | O1_gp_hcode | B3_llmfals | 24 | 63.21 | 50.17 | 75.04 | 0.0 | 2 | 0 | 22 | 0.708 | 1.0 | 0.0781 | 3.9174 |
+| AT6b | O2_ridge_hcode | B3_llmfals | 24 | 80.42 | 66.75 | 92.08 | 0.0 | 2 | 0 | 22 | 0.25 | 1.0 | 0.0001 | 6.1385 |
+| AT6b | O3_gp_laya | B3_llmfals | 24 | 57.5 | 44.75 | 69.71 | 0.0 | 2 | 0 | 22 | 0.917 | 1.0 | 0.5 | 3.295 |
+| AT6b | O4_gp_hcode_laya | B3_llmfals | 24 | 54.5 | 42.42 | 66.71 | 0.0 | 2 | 0 | 22 | 0.833 | 1.0 | 0.375 | 4.4925 |
+| AT6b | P1_gp_human | B3_llmfals | 24 | 53.04 | 40.96 | 65.71 | 0.0 | 2 | 0 | 22 | 0.833 | 1.0 | 0.375 | 3.9744 |
+| AT6c | B0g_gen_random | B3_llmfals | 24 | 54.79 | 42.75 | 66.58 | 0.0 | 2 | 0 | 22 | 0.875 | 1.0 | 1.0 | 12.4729 |
+| AT6c | B1_gp | B3_llmfals | 24 | 55.96 | 43.71 | 68.04 | 0.0 | 2 | 0 | 22 | 0.833 | 1.0 | 0.75 | 12.5509 |
+| AT6c | O1_gp_hcode | B3_llmfals | 24 | 42.0 | 31.96 | 52.46 | 0.0 | 2 | 0 | 22 | 0.958 | 1.0 | 1.0 | 11.8718 |
+| AT6c | O2_ridge_hcode | B3_llmfals | 24 | 61.29 | 47.12 | 74.96 | 0.0 | 2 | 0 | 22 | 0.583 | 1.0 | 0.0137 | 14.3203 |
+| AT6c | O3_gp_laya | B3_llmfals | 24 | 49.96 | 37.75 | 62.25 | 0.0 | 2 | 0 | 22 | 0.875 | 1.0 | 1.0 | 12.6759 |
+| AT6c | O4_gp_hcode_laya | B3_llmfals | 24 | 46.08 | 34.08 | 58.54 | 0.0 | 2 | 0 | 22 | 0.875 | 1.0 | 1.0 | 10.826 |
+| AT6c | P1_gp_human | B3_llmfals | 24 | 48.83 | 38.17 | 59.58 | 0.0 | 2 | 0 | 22 | 0.917 | 1.0 | 1.0 | 10.6835 |
+| CC4 | B0g_gen_random | B3_llmfals | 3 | 27.0 | 18.0 | 39.0 | 1.0 | 0 | 0 | 3 | 0.0 | 1.0 | 1.0 | 1.7536 |
+| CC4 | B1_gp | B3_llmfals | 3 | 27.0 | 18.0 | 39.0 | 1.0 | 0 | 0 | 3 | 0.0 | 1.0 | 1.0 | 1.7593 |
+| CC4 | O1_gp_hcode | B3_llmfals | 3 | 27.0 | 18.0 | 39.0 | 1.0 | 0 | 0 | 3 | 0.0 | 1.0 | 1.0 | 1.8598 |
+| CC4 | O2_ridge_hcode | B3_llmfals | 3 | 27.0 | 18.0 | 39.0 | 1.0 | 0 | 0 | 3 | 0.0 | 1.0 | 1.0 | 1.9176 |
+| CC4 | O3_gp_laya | B3_llmfals | 3 | 27.0 | 18.0 | 39.0 | 1.0 | 0 | 0 | 3 | 0.0 | 1.0 | 1.0 | 1.8019 |
+| CC4 | O4_gp_hcode_laya | B3_llmfals | 3 | 27.0 | 18.0 | 39.0 | 1.0 | 0 | 0 | 3 | 0.0 | 1.0 | 1.0 | 1.7876 |
+| CC4 | P1_gp_human | B3_llmfals | 3 | 27.0 | 18.0 | 39.0 | 1.0 | 0 | 0 | 3 | 0.0 | 1.0 | 1.0 | 1.8593 |
+| CC5 | B0g_gen_random | B3_llmfals | 6 | 0.0 | -26.0 | 27.0 | 1.0 | 3 | 0 | 3 | 1.0 | 1.0 | 1.0 | 0.0052 |
+| CC5 | B1_gp | B3_llmfals | 6 | 2.83 | -27.17 | 42.02 | 1.0 | 3 | 0 | 3 | 1.0 | 1.0 | 1.0 | -0.0038 |
+| CC5 | O1_gp_hcode | B3_llmfals | 6 | -4.17 | -29.33 | 25.02 | 1.0 | 4 | 0 | 2 | 1.0 | 1.0 | 1.0 | -0.0227 |
+| CC5 | O2_ridge_hcode | B3_llmfals | 6 | 7.0 | -19.17 | 34.83 | 1.0 | 2 | 1 | 3 | 1.0 | 1.0 | 1.0 | 0.0231 |
+| CC5 | O3_gp_laya | B3_llmfals | 6 | 2.33 | -28.83 | 44.5 | 1.0 | 4 | 0 | 2 | 0.833 | 1.0 | 1.0 | 0.4795 |
+| CC5 | O4_gp_hcode_laya | B3_llmfals | 6 | -1.67 | -26.5 | 23.33 | 1.0 | 3 | 0 | 3 | 1.0 | 1.0 | 1.0 | 0.0009 |
+| CC5 | P1_gp_human | B3_llmfals | 6 | 0.33 | -17.67 | 18.83 | 1.0 | 3 | 0 | 3 | 1.0 | 1.0 | 1.0 | 0.0072 |
 
 ## Interpretation (fixed rules, protocol §11; applied mechanically by `interpret_v2.py`)
 '>' = Holm-adjusted p < 0.05 with CI excluding 0 (TTFF) or McNemar (FR); otherwise '≈ (no detectable difference)'. Negative ΔTTFF = method faster. B3 rows pair by seed index only (independent RNG streams).
@@ -316,8 +340,8 @@ CC5 (max|ρ_s| = 0.175, p = 0.079); the Laya score passes on AT6b, AT6c and CC5 
 * O1_gp_hcode vs B0g_gen_random: **≈** — n=30, ΔTTFF=8.27 [-4.6, 21.5], p_Holm=0.908; FR 0.667 vs 0.8 (McNemar p_Holm=1.0); W/T/L 10/4/16
 * B1_gp vs B0g_gen_random: **≈** — n=30, ΔTTFF=9.7 [-0.8, 20.5], p_Holm=0.465; FR 0.6 vs 0.8 (McNemar p_Holm=0.8978); W/T/L 7/4/19
 * P1_gp_human vs B0g_gen_random: **≈** — n=30, ΔTTFF=-5.93 [-16.8, 4.47], p_Holm=0.908; FR 0.833 vs 0.8 (McNemar p_Holm=1.0); W/T/L 13/3/14
-* O3_gp_laya vs B3_llmfals: **<** — n=20, ΔTTFF=55.55 [40.85, 69.8], p_Holm=0.0005; FR 0.9 vs 1.0 (McNemar p_Holm=0.5); W/T/L 2/0/18
-* B1_gp vs B3_llmfals: **<** — n=20, ΔTTFF=66.9 [52.0, 80.5], p_Holm=0.0005; FR 0.6 vs 1.0 (McNemar p_Holm=0.0469); W/T/L 2/0/18
+* O3_gp_laya vs B3_llmfals: **<** — n=24, ΔTTFF=57.5 [44.75, 69.71], p_Holm=0.0; FR 0.917 vs 1.0 (McNemar p_Holm=0.5); W/T/L 2/0/22
+* B1_gp vs B3_llmfals: **<** — n=24, ΔTTFF=69.46 [56.21, 81.33], p_Holm=0.0; FR 0.583 vs 1.0 (McNemar p_Holm=0.0117); W/T/L 2/0/22
 
 Rule outcomes:
 * P1 does not beat B1 → **no ranking of hint methods on this spec** (test lacks power to rank hints).
@@ -335,8 +359,8 @@ Rule outcomes:
 * O1_gp_hcode vs B0g_gen_random: **≈** — n=30, ΔTTFF=-11.7 [-23.97, 0.77], p_Holm=0.4185; FR 0.933 vs 0.9 (McNemar p_Holm=1.0); W/T/L 19/4/7
 * B1_gp vs B0g_gen_random: **≈** — n=30, ΔTTFF=1.83 [-9.37, 12.9], p_Holm=1.0; FR 0.833 vs 0.9 (McNemar p_Holm=1.0); W/T/L 10/5/15
 * P1_gp_human vs B0g_gen_random: **≈** — n=30, ΔTTFF=-5.23 [-15.33, 4.53], p_Holm=0.9701; FR 0.933 vs 0.9 (McNemar p_Holm=1.0); W/T/L 15/4/11
-* O3_gp_laya vs B3_llmfals: **<** — n=20, ΔTTFF=48.15 [34.35, 61.6], p_Holm=0.0005; FR 0.9 vs 1.0 (McNemar p_Holm=1.0); W/T/L 2/0/18
-* B1_gp vs B3_llmfals: **<** — n=20, ΔTTFF=51.6 [38.0, 64.65], p_Holm=0.0005; FR 0.9 vs 1.0 (McNemar p_Holm=1.0); W/T/L 2/0/18
+* O3_gp_laya vs B3_llmfals: **<** — n=24, ΔTTFF=49.96 [37.75, 62.25], p_Holm=0.0; FR 0.875 vs 1.0 (McNemar p_Holm=1.0); W/T/L 2/0/22
+* B1_gp vs B3_llmfals: **<** — n=24, ΔTTFF=55.96 [43.71, 68.04], p_Holm=0.0; FR 0.833 vs 1.0 (McNemar p_Holm=0.75); W/T/L 2/0/22
 
 Rule outcomes:
 * P1 does not beat B1 → **no ranking of hint methods on this spec** (test lacks power to rank hints).
@@ -344,18 +368,18 @@ Rule outcomes:
 * Nothing beats B0g → **effect comes from the candidate generator**.
 
 ### CC4
-* P1_gp_human vs B1_gp: **≈** — n=23, ΔTTFF=-1.57 [-4.3, 0.0], p_Holm=1.0; FR 0.087 vs 0.0 (McNemar p_Holm=1.0); W/T/L 2/21/0
-* O3_gp_laya vs O1_gp_hcode: **≈** — n=21, ΔTTFF=-1.1 [-3.29, 0.0], p_Holm=1.0; FR 0.048 vs 0.0 (McNemar p_Holm=1.0); W/T/L 1/20/0
-* O3_gp_laya vs O2_ridge_hcode: **≈** — n=21, ΔTTFF=-1.05 [-3.29, 0.14], p_Holm=1.0; FR 0.048 vs 0.048 (McNemar p_Holm=1.0); W/T/L 1/19/1
-* O3_gp_laya vs B1_gp: **≈** — n=21, ΔTTFF=-1.1 [-3.29, 0.0], p_Holm=1.0; FR 0.048 vs 0.0 (McNemar p_Holm=1.0); W/T/L 1/20/0
-* O3_gp_laya vs B0g_gen_random: **≈** — n=21, ΔTTFF=-1.1 [-3.29, 0.0], p_Holm=1.0; FR 0.048 vs 0.0 (McNemar p_Holm=1.0); W/T/L 1/20/0
-* O4_gp_hcode_laya vs O1_gp_hcode: **≈** — n=21, ΔTTFF=0.0 [0.0, 0.0], p_Holm=1.0; FR 0.0 vs 0.0 (McNemar p_Holm=1.0); W/T/L 0/21/0
-* O1_gp_hcode vs B1_gp: **≈** — n=23, ΔTTFF=0.0 [0.0, 0.0], p_Holm=1.0; FR 0.0 vs 0.0 (McNemar p_Holm=1.0); W/T/L 0/23/0
-* O1_gp_hcode vs B0g_gen_random: **≈** — n=23, ΔTTFF=0.0 [0.0, 0.0], p_Holm=1.0; FR 0.0 vs 0.0 (McNemar p_Holm=1.0); W/T/L 0/23/0
-* B1_gp vs B0g_gen_random: **≈** — n=24, ΔTTFF=0.0 [0.0, 0.0], p_Holm=1.0; FR 0.0 vs 0.0 (McNemar p_Holm=1.0); W/T/L 0/24/0
-* P1_gp_human vs B0g_gen_random: **≈** — n=23, ΔTTFF=-1.57 [-4.3, 0.0], p_Holm=1.0; FR 0.087 vs 0.0 (McNemar p_Holm=1.0); W/T/L 2/21/0
-* O3_gp_laya vs B3_llmfals: **≈** — n=2, ΔTTFF=28.5 [18.0, 39.0], p_Holm=1.0; FR 0.0 vs 1.0 (McNemar p_Holm=1.0); W/T/L 0/0/2
-* B1_gp vs B3_llmfals: **≈** — n=2, ΔTTFF=28.5 [18.0, 39.0], p_Holm=1.0; FR 0.0 vs 1.0 (McNemar p_Holm=1.0); W/T/L 0/0/2
+* P1_gp_human vs B1_gp: **≈** — n=30, ΔTTFF=-1.03 [-5.6, 3.43], p_Holm=1.0; FR 0.1 vs 0.033 (McNemar p_Holm=1.0); W/T/L 3/26/1
+* O3_gp_laya vs O1_gp_hcode: **≈** — n=30, ΔTTFF=-0.77 [-2.3, 0.0], p_Holm=1.0; FR 0.033 vs 0.0 (McNemar p_Holm=1.0); W/T/L 1/29/0
+* O3_gp_laya vs O2_ridge_hcode: **≈** — n=30, ΔTTFF=-0.73 [-2.3, 0.1], p_Holm=1.0; FR 0.033 vs 0.033 (McNemar p_Holm=1.0); W/T/L 1/28/1
+* O3_gp_laya vs B1_gp: **≈** — n=30, ΔTTFF=0.87 [-2.3, 4.9], p_Holm=1.0; FR 0.033 vs 0.033 (McNemar p_Holm=1.0); W/T/L 1/28/1
+* O3_gp_laya vs B0g_gen_random: **≈** — n=30, ΔTTFF=-0.77 [-2.3, 0.0], p_Holm=1.0; FR 0.033 vs 0.0 (McNemar p_Holm=1.0); W/T/L 1/29/0
+* O4_gp_hcode_laya vs O1_gp_hcode: **≈** — n=30, ΔTTFF=0.0 [0.0, 0.0], p_Holm=1.0; FR 0.0 vs 0.0 (McNemar p_Holm=1.0); W/T/L 0/30/0
+* O1_gp_hcode vs B1_gp: **≈** — n=30, ΔTTFF=1.63 [0.0, 4.9], p_Holm=1.0; FR 0.0 vs 0.033 (McNemar p_Holm=1.0); W/T/L 0/29/1
+* O1_gp_hcode vs B0g_gen_random: **≈** — n=30, ΔTTFF=0.0 [0.0, 0.0], p_Holm=1.0; FR 0.0 vs 0.0 (McNemar p_Holm=1.0); W/T/L 0/30/0
+* B1_gp vs B0g_gen_random: **≈** — n=30, ΔTTFF=-1.63 [-4.9, 0.0], p_Holm=1.0; FR 0.033 vs 0.0 (McNemar p_Holm=1.0); W/T/L 1/29/0
+* P1_gp_human vs B0g_gen_random: **≈** — n=30, ΔTTFF=-2.67 [-6.5, 0.0], p_Holm=1.0; FR 0.1 vs 0.0 (McNemar p_Holm=1.0); W/T/L 3/27/0
+* O3_gp_laya vs B3_llmfals: **≈** — n=3, ΔTTFF=27.0 [18.0, 39.0], p_Holm=1.0; FR 0.0 vs 1.0 (McNemar p_Holm=1.0); W/T/L 0/0/3
+* B1_gp vs B3_llmfals: **≈** — n=3, ΔTTFF=27.0 [18.0, 39.0], p_Holm=1.0; FR 0.0 vs 1.0 (McNemar p_Holm=1.0); W/T/L 0/0/3
 
 Rule outcomes:
 * P1 does not beat B1 → **no ranking of hint methods on this spec** (test lacks power to rank hints).
@@ -373,8 +397,8 @@ Rule outcomes:
 * O1_gp_hcode vs B0g_gen_random: **≈** — n=30, ΔTTFF=1.13 [-4.93, 8.17], p_Holm=1.0; FR 1.0 vs 1.0 (McNemar p_Holm=1.0); W/T/L 8/12/10
 * B1_gp vs B0g_gen_random: **≈** — n=30, ΔTTFF=-1.63 [-7.17, 3.57], p_Holm=1.0; FR 1.0 vs 1.0 (McNemar p_Holm=1.0); W/T/L 11/11/8
 * P1_gp_human vs B0g_gen_random: **≈** — n=30, ΔTTFF=4.0 [-4.5, 12.93], p_Holm=1.0; FR 1.0 vs 1.0 (McNemar p_Holm=1.0); W/T/L 8/10/12
-* O3_gp_laya vs B3_llmfals: **≈** — n=4, ΔTTFF=-13.75 [-37.25, 1.5], p_Holm=1.0; FR 1.0 vs 1.0 (McNemar p_Holm=1.0); W/T/L 3/0/1
-* B1_gp vs B3_llmfals: **≈** — n=4, ΔTTFF=-11.25 [-35.75, 6.5], p_Holm=1.0; FR 1.0 vs 1.0 (McNemar p_Holm=1.0); W/T/L 2/0/2
+* O3_gp_laya vs B3_llmfals: **≈** — n=6, ΔTTFF=2.33 [-28.83, 44.5], p_Holm=1.0; FR 0.833 vs 1.0 (McNemar p_Holm=1.0); W/T/L 4/0/2
+* B1_gp vs B3_llmfals: **≈** — n=6, ΔTTFF=2.83 [-27.17, 42.02], p_Holm=1.0; FR 1.0 vs 1.0 (McNemar p_Holm=1.0); W/T/L 3/0/3
 
 Rule outcomes:
 * P1 does not beat B1 → **no ranking of hint methods on this spec** (test lacks power to rank hints).
@@ -387,29 +411,29 @@ Rule outcomes:
 
 | property | method | n | FR@25 | FR@50 | FR@100 | FR@100_lo | FR@100_hi | TTFF_median | best_rho@100_median |
 |---|---|---|---|---|---|---|---|---|---|
-| AT6b | AB_O3_ridge | 8 | 0.125 | 0.375 | 0.625 | 0.306 | 0.863 | 58.5 | -0.14573 |
+| AT6b | AB_O3_ridge | 10 | 0.1 | 0.3 | 0.5 | 0.237 | 0.763 | 82.5 | 0.14261 |
 | AT6b | AB_fillonly_gp | 10 | 0.2 | 0.5 | 0.8 | 0.49 | 0.943 | 54.0 | -0.72076 |
 | AT6b | AB_hrandom_gp | 10 | 0.1 | 0.3 | 0.5 | 0.237 | 0.763 | 90.0 | 0.15573 |
 | AT6b | AB_hshuffle_gp | 10 | 0.3 | 0.5 | 1.0 | 0.722 | 1.0 | 47.0 | -1.42561 |
-| AT6b | AB_hspec_gp | 9 | 0.111 | 0.111 | 0.667 | 0.354 | 0.879 | 92.0 | -0.19701 |
+| AT6b | AB_hspec_gp | 10 | 0.1 | 0.1 | 0.7 | 0.397 | 0.892 | 87.5 | -0.66021 |
 | AT6b | AB_imponly_gp | 10 | 0.2 | 0.3 | 0.9 | 0.596 | 0.982 | 78.0 | -0.90008 |
-| AT6b | AB_menu_flat_gp | 9 | 0.222 | 0.556 | 1.0 | 0.701 | 1.0 | 46.0 | -1.10239 |
+| AT6b | AB_menu_flat_gp | 10 | 0.2 | 0.5 | 0.9 | 0.596 | 0.982 | 57.5 | -1.07011 |
 | AT6b | B1_gp | 30 | 0.133 | 0.233 | 0.6 | 0.423 | 0.754 | 80.0 | -0.33214 |
 | AT6b | O1_gp_hcode | 30 | 0.133 | 0.233 | 0.667 | 0.488 | 0.808 | 76.0 | -1.07508 |
 | AT6b | O3_gp_laya | 30 | 0.133 | 0.367 | 0.9 | 0.744 | 0.965 | 66.0 | -0.96469 |
-| AT6c | AB_O3_ridge | 3 | 0.333 | 0.333 | 0.333 | 0.061 | 0.792 | >100 | 4.03026 |
-| AT6c | AB_fillonly_gp | 4 | 0.25 | 0.5 | 1.0 | 0.51 | 1.0 | 54.5 | -1.51696 |
-| AT6c | AB_hrandom_gp | 4 | 0.25 | 0.5 | 0.5 | 0.15 | 0.85 | 74.5 | -0.41431 |
-| AT6c | AB_hshuffle_gp | 4 | 0.25 | 0.25 | 1.0 | 0.51 | 1.0 | 55.0 | -4.1516 |
-| AT6c | AB_hspec_gp | 3 | 0.333 | 0.333 | 1.0 | 0.438 | 1.0 | 58.0 | -1.29865 |
-| AT6c | AB_imponly_gp | 4 | 0.25 | 0.25 | 1.0 | 0.51 | 1.0 | 65.0 | -4.2193 |
-| AT6c | AB_menu_flat_gp | 3 | 0.333 | 0.667 | 1.0 | 0.438 | 1.0 | 41.0 | -1.29865 |
+| AT6c | AB_O3_ridge | 5 | 0.2 | 0.2 | 0.4 | 0.118 | 0.769 | >100 | 4.03026 |
+| AT6c | AB_fillonly_gp | 5 | 0.2 | 0.4 | 1.0 | 0.566 | 1.0 | 66.0 | -1.73528 |
+| AT6c | AB_hrandom_gp | 5 | 0.2 | 0.4 | 0.4 | 0.118 | 0.769 | >100 | 0.39106 |
+| AT6c | AB_hshuffle_gp | 5 | 0.2 | 0.2 | 0.8 | 0.376 | 0.964 | 57.0 | -3.5936 |
+| AT6c | AB_hspec_gp | 5 | 0.2 | 0.4 | 1.0 | 0.566 | 1.0 | 58.0 | -1.29865 |
+| AT6c | AB_imponly_gp | 5 | 0.2 | 0.2 | 0.8 | 0.376 | 0.964 | 75.0 | -3.5936 |
+| AT6c | AB_menu_flat_gp | 5 | 0.2 | 0.4 | 1.0 | 0.566 | 1.0 | 56.0 | -3.26119 |
 | AT6c | B1_gp | 30 | 0.133 | 0.4 | 0.833 | 0.664 | 0.927 | 52.0 | -1.59169 |
 | AT6c | O1_gp_hcode | 30 | 0.233 | 0.633 | 0.933 | 0.787 | 0.982 | 39.5 | -2.06962 |
 | AT6c | O3_gp_laya | 30 | 0.2 | 0.4 | 0.9 | 0.744 | 0.965 | 62.0 | -1.50619 |
-| CC4 | B1_gp | 24 | 0.0 | 0.0 | 0.0 | 0.0 | 0.138 | >100 | 1.70164 |
-| CC4 | O1_gp_hcode | 23 | 0.0 | 0.0 | 0.0 | 0.0 | 0.143 | >100 | 1.73921 |
-| CC4 | O3_gp_laya | 21 | 0.0 | 0.0 | 0.048 | 0.008 | 0.227 | >100 | 1.72591 |
+| CC4 | B1_gp | 30 | 0.0 | 0.0 | 0.033 | 0.006 | 0.167 | >100 | 1.6982 |
+| CC4 | O1_gp_hcode | 30 | 0.0 | 0.0 | 0.0 | 0.0 | 0.114 | >100 | 1.73899 |
+| CC4 | O3_gp_laya | 30 | 0.0 | 0.0 | 0.033 | 0.006 | 0.167 | >100 | 1.72067 |
 | CC5 | B1_gp | 30 | 0.633 | 0.967 | 1.0 | 0.886 | 1.0 | 18.5 | -1.00557 |
 | CC5 | O1_gp_hcode | 30 | 0.633 | 0.867 | 1.0 | 0.886 | 1.0 | 16.5 | -1.00048 |
 | CC5 | O3_gp_laya | 30 | 0.7 | 0.867 | 0.967 | 0.833 | 0.994 | 17.0 | -0.9975 |
@@ -431,15 +455,15 @@ the paired file `results/summary_v2_ablation_paired.csv` pairs on the ablation s
 
 | hint_generation_gpt5mini | 1 | 17 | 1 | 0.394 |
 
-| B3 AT6b | 21 | 90 | 20 | 1.060 |
+| B3 AT6b | 24 | 107 | 24 | 1.263 |
 
-| B3 AT6c | 20 | 90 | 20 | 0.991 |
+| B3 AT6c | 24 | 111 | 24 | 1.228 |
 
-| B3 CC4 | 3 | 203 | 2 | 3.054 |
+| B3 CC4 | 4 | 233 | 3 | 3.549 |
 
-| B3 CC5 | 5 | 164 | 4 | 3.260 |
+| B3 CC5 | 7 | 193 | 6 | 3.786 |
 
-| **total** | | | | **8.759** |
+| **total** | | | | **10.221** |
 
 Laya runs locally (no API cost): 216 scored calls, ~2.4 M tokens, ~35 min wall on the box CPU.
 
@@ -460,6 +484,12 @@ seeds.
 * **H-numeric ablation**: not defined precisely enough to freeze → not run (protocol §8).
 * **H-piBO, Dual Annealing, CMA-ES, TuRBO in v2**: optional, not run.
 * **CARLA case study**: not tonight's scope.
+* **Contamination variants** (renamed / threshold-changed, protocol §8): not started; awaiting the user's decision.
+* **B3 on CC5/CC4**: below the planned 10 seeds (6 and 3 done) because of about 35–100 s of LLM latency per evaluation.
+  Lanes were still running at report time; rerun or continue with
+  `llmfals_lane.ps1 -Jobs "CC5:…;CC4:…" -Budget 100 -Out results\raw\v2_b3`.
+* **Ablations**: AT6b has 10 seeds and AT6c 5. None ran on CC4/CC5, where there is no signal to decompose.
+* **B3 replay check** (`import_llmfals --replay all`) for the v2 campaigns: not run in this session.
 
 ## Threats to validity
 
