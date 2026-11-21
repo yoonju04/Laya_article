@@ -22,3 +22,19 @@ number only (different budget / harness / parameterisation, never used for a sup
 - Pool-based methods (B0, B1, B2, O1, O2, A*) can only pick rows of the fixed 1024-point Sobol pool; TuRBO and
   CMA-ES search the continuous cube. Whether the pool contains a falsifying row at all is measured post hoc by an
   oracle pass over the pool (never visible to any method) and reported.
+
+## Addendum (v2-final, 2026-11-21): closest neighbours of the v2 design
+
+Sources checked on 2026-11-21 (arXiv/NeurIPS pages). Only claims visible in those sources are stated.
+
+| Work | What the LLM does | Where the knowledge enters BO | Relation to our arms |
+|---|---|---|---|
+| **LLAMBO** — Liu et al., *Large Language Models to Enhance Bayesian Optimization*, ICLR 2024 (arXiv 2402.03921) | LLM acts as zero-shot warm-starter, surrogate and candidate sampler, using natural-language problem descriptions and observed data | proposals and the surrogate itself | Uses observed outcomes in the prompt; our protocol forbids this for hint generation. Closest to B3 (LLM-Falsifier) in spirit, not to O1/O3. |
+| **CAAFE** — Hollmann, Müller, Hutter, *Large Language Models for Automated Data Science: Introducing CAAFE for Context-Aware Automated Feature Engineering*, NeurIPS 2023 (arXiv 2305.03403) | LLM writes Python feature code from a dataset description; features are kept if validation improves | feature space of a downstream model | Our O1/O2 ("H-code") are CAAFE-style but **without** outcome-based keep/reject (no robustness reaches the generator); this is the "generative features" control for O3. |
+| **QA-Emb** — Benara et al., *Crafting Interpretable Embeddings for Language Neuroscience by Asking LLMs Questions*, NeurIPS 2024 | LLM answers a fixed set of yes/no questions per input; each answer is a feature; questions chosen for a downstream ridge regression | feature space (binary answers) | Closest analogue of Laya's role: a judge answering multiple-choice questions. Difference: our questions are about the *model code* (once per spec), and the answers fill blanks of numeric feature templates and set prior variances, rather than being features per sample. |
+| **LLINBO** — Chang et al., *LLINBO: Trustworthy LLM-in-the-Loop Bayesian Optimization*, arXiv 2505.14756 (v3, Oct 2026) | an LLM-based agent proposes designs; GP posterior decides whether to accept them (Transient / Justify / Constrained mechanisms) with no-harm regret guarantees | candidate proposals, gated by a GP | A possible future arm (LLM proposals gated by our GP); not run. Its "no-harm" framing matches our B0g/B1 controls: hints must not lose to the plain generator. |
+
+Positioning: none of these uses a multiple-choice judge reading **simulation-model source code** to (i) fill template
+blanks with code constants/signals and (ii) convert importance ratings into surrogate priors, evaluated with fixed
+ground truth and chance baselines. Novelty is about the combination, not any single ingredient; the experimental
+answer to whether it helps is in `research/final_report.md`.
