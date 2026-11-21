@@ -156,3 +156,6 @@ or stub replaces Laya. Synthetic `--mock` runs are plumbing tests only. Losses a
 5. The v2-final header time "~03:50" is approximate; the freeze commit 787eb54 was made at ~03:24 PT (box clock).
 6. Laya importance came out nearly uniform (e.g. AT6b 0.58–0.61 → v_k ≈ 1 ± 0.03), i.e. the frozen prior is almost
    flat; recorded as an observation, nothing changed.
+7. (04:55–04:59 PT, scheduling only; no design change) Free PC memory allowed extra lanes: second main lanes for CC4
+   (seeds 30→22), AT6c (30→21) and AT6b (30→23, then 1–3) run the same runner/config; campaigns are deterministic per
+   (spec, method, seed) and skipped when their `.done` exists, so the seed set, not the lane, defines the data.
