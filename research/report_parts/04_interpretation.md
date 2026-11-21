@@ -2,18 +2,18 @@
 '>' = Holm-adjusted p < 0.05 with CI excluding 0 (TTFF) or McNemar (FR); otherwise '≈ (no detectable difference)'. Negative ΔTTFF = method faster. B3 rows pair by seed index only (independent RNG streams).
 
 ### AT6b
-* P1_gp_human vs B1_gp: **≈** — n=19, ΔTTFF=-18.37 [-33.16, -4.16], p_Holm=0.226; FR 0.789 vs 0.526 (McNemar p_Holm=0.7188); W/T/L 9/3/7
-* O3_gp_laya vs O1_gp_hcode: **≈** — n=18, ΔTTFF=-15.11 [-30.39, 1.83], p_Holm=0.6377; FR 0.889 vs 0.556 (McNemar p_Holm=0.5625); W/T/L 12/2/4
-* O3_gp_laya vs O2_ridge_hcode: **>** — n=18, ΔTTFF=-28.56 [-41.17, -16.0], p_Holm=0.0023; FR 0.889 vs 0.167 (McNemar p_Holm=0.0022); W/T/L 13/3/2
-* O3_gp_laya vs B1_gp: **≈** — n=18, ΔTTFF=-12.83 [-26.5, 2.0], p_Holm=0.5277; FR 0.889 vs 0.5 (McNemar p_Holm=0.3516); W/T/L 11/2/5
-* O3_gp_laya vs B0g_gen_random: **≈** — n=18, ΔTTFF=0.11 [-13.78, 14.28], p_Holm=1.0; FR 0.889 vs 0.778 (McNemar p_Holm=1.0); W/T/L 8/1/9
-* O4_gp_hcode_laya vs O1_gp_hcode: **≈** — n=18, ΔTTFF=-16.11 [-36.17, 4.67], p_Holm=0.77; FR 0.722 vs 0.556 (McNemar p_Holm=1.0); W/T/L 8/5/5
-* O1_gp_hcode vs B1_gp: **≈** — n=19, ΔTTFF=-0.79 [-13.42, 13.21], p_Holm=1.0; FR 0.579 vs 0.526 (McNemar p_Holm=1.0); W/T/L 8/5/6
-* O1_gp_hcode vs B0g_gen_random: **≈** — n=19, ΔTTFF=10.68 [-6.11, 27.26], p_Holm=1.0; FR 0.579 vs 0.789 (McNemar p_Holm=1.0); W/T/L 7/3/9
-* B1_gp vs B0g_gen_random: **≈** — n=20, ΔTTFF=12.1 [-0.8, 25.1], p_Holm=0.5277; FR 0.5 vs 0.8 (McNemar p_Holm=0.6562); W/T/L 4/3/13
-* P1_gp_human vs B0g_gen_random: **≈** — n=19, ΔTTFF=-6.89 [-21.47, 7.11], p_Holm=1.0; FR 0.789 vs 0.789 (McNemar p_Holm=1.0); W/T/L 8/2/9
-* O3_gp_laya vs B3_llmfals: **<** — n=10, ΔTTFF=57.3 [38.4, 73.8], p_Holm=0.0352; FR 0.9 vs 1.0 (McNemar p_Holm=1.0); W/T/L 1/0/9
-* B1_gp vs B3_llmfals: **<** — n=10, ΔTTFF=74.9 [53.8, 91.8], p_Holm=0.0352; FR 0.5 vs 1.0 (McNemar p_Holm=0.375); W/T/L 1/0/9
+* P1_gp_human vs B1_gp: **≈** — n=28, ΔTTFF=-15.86 [-27.36, -4.89], p_Holm=0.0766; FR 0.857 vs 0.607 (McNemar p_Holm=0.27); W/T/L 14/4/10
+* O3_gp_laya vs O1_gp_hcode: **≈** — n=28, ΔTTFF=-10.39 [-24.47, 4.57], p_Holm=0.742; FR 0.893 vs 0.643 (McNemar p_Holm=0.3271); W/T/L 17/3/8
+* O3_gp_laya vs O2_ridge_hcode: **>** — n=28, ΔTTFF=-26.75 [-38.25, -16.07], p_Holm=0.0005; FR 0.893 vs 0.214 (McNemar p_Holm=0.0); W/T/L 20/5/3
+* O3_gp_laya vs B1_gp: **≈** — n=28, ΔTTFF=-10.25 [-23.39, 3.36], p_Holm=0.4611; FR 0.893 vs 0.607 (McNemar p_Holm=0.27); W/T/L 16/3/9
+* O3_gp_laya vs B0g_gen_random: **≈** — n=28, ΔTTFF=0.75 [-13.25, 15.29], p_Holm=1.0; FR 0.893 vs 0.821 (McNemar p_Holm=1.0); W/T/L 13/2/13
+* O4_gp_hcode_laya vs O1_gp_hcode: **≈** — n=28, ΔTTFF=-13.64 [-28.61, 1.57], p_Holm=0.5646; FR 0.786 vs 0.643 (McNemar p_Holm=0.6875); W/T/L 13/7/8
+* O1_gp_hcode vs B1_gp: **≈** — n=28, ΔTTFF=0.14 [-10.57, 11.25], p_Holm=0.9839; FR 0.643 vs 0.607 (McNemar p_Holm=1.0); W/T/L 11/7/10
+* O1_gp_hcode vs B0g_gen_random: **≈** — n=28, ΔTTFF=11.14 [-1.68, 23.86], p_Holm=0.4304; FR 0.643 vs 0.821 (McNemar p_Holm=1.0); W/T/L 9/4/15
+* B1_gp vs B0g_gen_random: **≈** — n=28, ΔTTFF=11.0 [-0.14, 22.18], p_Holm=0.3375; FR 0.607 vs 0.821 (McNemar p_Holm=0.876); W/T/L 6/4/18
+* P1_gp_human vs B0g_gen_random: **≈** — n=28, ΔTTFF=-4.86 [-15.96, 5.75], p_Holm=1.0; FR 0.857 vs 0.821 (McNemar p_Holm=1.0); W/T/L 12/3/13
+* O3_gp_laya vs B3_llmfals: **<** — n=15, ΔTTFF=61.8 [45.87, 76.07], p_Holm=0.0011; FR 0.933 vs 1.0 (McNemar p_Holm=1.0); W/T/L 1/0/14
+* B1_gp vs B3_llmfals: **<** — n=15, ΔTTFF=73.4 [56.33, 87.67], p_Holm=0.0011; FR 0.533 vs 1.0 (McNemar p_Holm=0.0938); W/T/L 1/0/14
 
 Rule outcomes:
 * P1 does not beat B1 → **no ranking of hint methods on this spec** (test lacks power to rank hints).
@@ -21,18 +21,18 @@ Rule outcomes:
 * Nothing beats B0g → **effect comes from the candidate generator**.
 
 ### AT6c
-* P1_gp_human vs B1_gp: **≈** — n=16, ΔTTFF=-2.19 [-15.25, 8.88], p_Holm=1.0; FR 1.0 vs 0.938 (McNemar p_Holm=1.0); W/T/L 7/1/8
-* O3_gp_laya vs O1_gp_hcode: **≈** — n=15, ΔTTFF=14.93 [-3.27, 31.13], p_Holm=0.6158; FR 0.867 vs 0.933 (McNemar p_Holm=1.0); W/T/L 3/1/11
-* O3_gp_laya vs O2_ridge_hcode: **≈** — n=15, ΔTTFF=-6.73 [-22.6, 9.07], p_Holm=0.4438; FR 0.867 vs 0.6 (McNemar p_Holm=0.625); W/T/L 7/3/5
-* O3_gp_laya vs B1_gp: **≈** — n=15, ΔTTFF=9.8 [-3.73, 22.87], p_Holm=0.9277; FR 0.867 vs 0.933 (McNemar p_Holm=1.0); W/T/L 4/1/10
-* O3_gp_laya vs B0g_gen_random: **≈** — n=15, ΔTTFF=7.4 [-7.47, 20.07], p_Holm=1.0; FR 0.867 vs 0.867 (McNemar p_Holm=1.0); W/T/L 2/2/11
-* O4_gp_hcode_laya vs O1_gp_hcode: **≈** — n=15, ΔTTFF=1.6 [-14.73, 18.27], p_Holm=1.0; FR 0.867 vs 0.933 (McNemar p_Holm=1.0); W/T/L 6/1/8
-* O1_gp_hcode vs B1_gp: **≈** — n=16, ΔTTFF=-4.25 [-21.63, 12.5], p_Holm=1.0; FR 0.938 vs 0.938 (McNemar p_Holm=1.0); W/T/L 7/2/7
-* O1_gp_hcode vs B0g_gen_random: **≈** — n=16, ΔTTFF=-8.06 [-24.88, 10.0], p_Holm=1.0; FR 0.938 vs 0.875 (McNemar p_Holm=1.0); W/T/L 10/1/5
-* B1_gp vs B0g_gen_random: **≈** — n=17, ΔTTFF=-6.53 [-21.24, 8.12], p_Holm=1.0; FR 0.941 vs 0.824 (McNemar p_Holm=1.0); W/T/L 7/2/8
-* P1_gp_human vs B0g_gen_random: **≈** — n=16, ΔTTFF=-6.0 [-20.12, 7.06], p_Holm=1.0; FR 1.0 vs 0.875 (McNemar p_Holm=1.0); W/T/L 8/1/7
-* O3_gp_laya vs B3_llmfals: **≈** — n=7, ΔTTFF=57.57 [33.71, 81.01], p_Holm=0.1406; FR 0.714 vs 1.0 (McNemar p_Holm=1.0); W/T/L 0/0/7
-* B1_gp vs B3_llmfals: **≈** — n=7, ΔTTFF=55.43 [40.71, 71.57], p_Holm=0.1406; FR 1.0 vs 1.0 (McNemar p_Holm=1.0); W/T/L 0/0/7
+* P1_gp_human vs B1_gp: **≈** — n=26, ΔTTFF=-9.0 [-21.88, 2.62], p_Holm=0.6988; FR 0.962 vs 0.808 (McNemar p_Holm=0.875); W/T/L 12/3/11
+* O3_gp_laya vs O1_gp_hcode: **≈** — n=24, ΔTTFF=9.62 [-5.0, 23.33], p_Holm=0.6278; FR 0.875 vs 0.917 (McNemar p_Holm=1.0); W/T/L 6/2/16
+* O3_gp_laya vs O2_ridge_hcode: **≈** — n=24, ΔTTFF=-7.75 [-20.33, 4.75], p_Holm=0.7664; FR 0.875 vs 0.625 (McNemar p_Holm=0.3271); W/T/L 12/4/8
+* O3_gp_laya vs B1_gp: **≈** — n=24, ΔTTFF=-0.33 [-14.88, 13.67], p_Holm=1.0; FR 0.875 vs 0.833 (McNemar p_Holm=1.0); W/T/L 9/3/12
+* O3_gp_laya vs B0g_gen_random: **≈** — n=24, ΔTTFF=-1.54 [-12.33, 8.96], p_Holm=1.0; FR 0.875 vs 0.875 (McNemar p_Holm=1.0); W/T/L 8/4/12
+* O4_gp_hcode_laya vs O1_gp_hcode: **≈** — n=24, ΔTTFF=-1.92 [-15.21, 10.83], p_Holm=0.7903; FR 0.917 vs 0.917 (McNemar p_Holm=1.0); W/T/L 9/3/12
+* O1_gp_hcode vs B1_gp: **≈** — n=26, ΔTTFF=-13.77 [-27.77, -0.23], p_Holm=0.4269; FR 0.923 vs 0.808 (McNemar p_Holm=1.0); W/T/L 14/4/8
+* O1_gp_hcode vs B0g_gen_random: **≈** — n=26, ΔTTFF=-13.35 [-25.96, -0.27], p_Holm=0.3247; FR 0.923 vs 0.885 (McNemar p_Holm=1.0); W/T/L 18/2/6
+* B1_gp vs B0g_gen_random: **≈** — n=26, ΔTTFF=0.42 [-12.0, 13.12], p_Holm=1.0; FR 0.808 vs 0.885 (McNemar p_Holm=1.0); W/T/L 10/3/13
+* P1_gp_human vs B0g_gen_random: **≈** — n=26, ΔTTFF=-8.58 [-18.92, 1.58], p_Holm=0.5086; FR 0.962 vs 0.885 (McNemar p_Holm=1.0); W/T/L 15/2/9
+* O3_gp_laya vs B3_llmfals: **<** — n=13, ΔTTFF=54.62 [37.23, 71.46], p_Holm=0.0022; FR 0.846 vs 1.0 (McNemar p_Holm=1.0); W/T/L 1/0/12
+* B1_gp vs B3_llmfals: **<** — n=14, ΔTTFF=53.07 [38.29, 67.93], p_Holm=0.0022; FR 0.857 vs 1.0 (McNemar p_Holm=1.0); W/T/L 1/0/13
 
 Rule outcomes:
 * P1 does not beat B1 → **no ranking of hint methods on this spec** (test lacks power to rank hints).
@@ -40,16 +40,16 @@ Rule outcomes:
 * Nothing beats B0g → **effect comes from the candidate generator**.
 
 ### CC4
-* P1_gp_human vs B1_gp: **≈** — n=8, ΔTTFF=-3.38 [-10.12, 0.0], p_Holm=1.0; FR 0.125 vs 0.0 (McNemar p_Holm=1.0); W/T/L 1/7/0
-* O3_gp_laya vs O1_gp_hcode: **≈** — n=8, ΔTTFF=0.0 [0.0, 0.0], p_Holm=1.0; FR 0.0 vs 0.0 (McNemar p_Holm=1.0); W/T/L 0/8/0
-* O3_gp_laya vs O2_ridge_hcode: **≈** — n=8, ΔTTFF=0.0 [0.0, 0.0], p_Holm=1.0; FR 0.0 vs 0.0 (McNemar p_Holm=1.0); W/T/L 0/8/0
-* O3_gp_laya vs B1_gp: **≈** — n=8, ΔTTFF=0.0 [0.0, 0.0], p_Holm=1.0; FR 0.0 vs 0.0 (McNemar p_Holm=1.0); W/T/L 0/8/0
-* O3_gp_laya vs B0g_gen_random: **≈** — n=8, ΔTTFF=0.0 [0.0, 0.0], p_Holm=1.0; FR 0.0 vs 0.0 (McNemar p_Holm=1.0); W/T/L 0/8/0
-* O4_gp_hcode_laya vs O1_gp_hcode: **≈** — n=8, ΔTTFF=0.0 [0.0, 0.0], p_Holm=1.0; FR 0.0 vs 0.0 (McNemar p_Holm=1.0); W/T/L 0/8/0
-* O1_gp_hcode vs B1_gp: **≈** — n=8, ΔTTFF=0.0 [0.0, 0.0], p_Holm=1.0; FR 0.0 vs 0.0 (McNemar p_Holm=1.0); W/T/L 0/8/0
-* O1_gp_hcode vs B0g_gen_random: **≈** — n=8, ΔTTFF=0.0 [0.0, 0.0], p_Holm=1.0; FR 0.0 vs 0.0 (McNemar p_Holm=1.0); W/T/L 0/8/0
-* B1_gp vs B0g_gen_random: **≈** — n=8, ΔTTFF=0.0 [0.0, 0.0], p_Holm=1.0; FR 0.0 vs 0.0 (McNemar p_Holm=1.0); W/T/L 0/8/0
-* P1_gp_human vs B0g_gen_random: **≈** — n=8, ΔTTFF=-3.38 [-10.12, 0.0], p_Holm=1.0; FR 0.125 vs 0.0 (McNemar p_Holm=1.0); W/T/L 1/7/0
+* P1_gp_human vs B1_gp: **≈** — n=13, ΔTTFF=-2.77 [-7.62, 0.0], p_Holm=1.0; FR 0.154 vs 0.0 (McNemar p_Holm=1.0); W/T/L 2/11/0
+* O3_gp_laya vs O1_gp_hcode: **≈** — n=12, ΔTTFF=-1.92 [-5.75, 0.0], p_Holm=1.0; FR 0.083 vs 0.0 (McNemar p_Holm=1.0); W/T/L 1/11/0
+* O3_gp_laya vs O2_ridge_hcode: **≈** — n=12, ΔTTFF=-1.92 [-5.75, 0.0], p_Holm=1.0; FR 0.083 vs 0.0 (McNemar p_Holm=1.0); W/T/L 1/11/0
+* O3_gp_laya vs B1_gp: **≈** — n=12, ΔTTFF=-1.92 [-5.75, 0.0], p_Holm=1.0; FR 0.083 vs 0.0 (McNemar p_Holm=1.0); W/T/L 1/11/0
+* O3_gp_laya vs B0g_gen_random: **≈** — n=12, ΔTTFF=-1.92 [-5.75, 0.0], p_Holm=1.0; FR 0.083 vs 0.0 (McNemar p_Holm=1.0); W/T/L 1/11/0
+* O4_gp_hcode_laya vs O1_gp_hcode: **≈** — n=12, ΔTTFF=0.0 [0.0, 0.0], p_Holm=1.0; FR 0.0 vs 0.0 (McNemar p_Holm=1.0); W/T/L 0/12/0
+* O1_gp_hcode vs B1_gp: **≈** — n=12, ΔTTFF=0.0 [0.0, 0.0], p_Holm=1.0; FR 0.0 vs 0.0 (McNemar p_Holm=1.0); W/T/L 0/12/0
+* O1_gp_hcode vs B0g_gen_random: **≈** — n=12, ΔTTFF=0.0 [0.0, 0.0], p_Holm=1.0; FR 0.0 vs 0.0 (McNemar p_Holm=1.0); W/T/L 0/12/0
+* B1_gp vs B0g_gen_random: **≈** — n=13, ΔTTFF=0.0 [0.0, 0.0], p_Holm=1.0; FR 0.0 vs 0.0 (McNemar p_Holm=1.0); W/T/L 0/13/0
+* P1_gp_human vs B0g_gen_random: **≈** — n=13, ΔTTFF=-2.77 [-7.62, 0.0], p_Holm=1.0; FR 0.154 vs 0.0 (McNemar p_Holm=1.0); W/T/L 2/11/0
 * O3_gp_laya vs B3_llmfals: **n/a** — not measured
 * B1_gp vs B3_llmfals: **n/a** — not measured
 
@@ -59,18 +59,18 @@ Rule outcomes:
 * Nothing beats B0g → **effect comes from the candidate generator**.
 
 ### CC5
-* P1_gp_human vs B1_gp: **≈** — n=24, ΔTTFF=4.25 [-4.58, 12.88], p_Holm=1.0; FR 1.0 vs 1.0 (McNemar p_Holm=1.0); W/T/L 4/9/11
-* O3_gp_laya vs O1_gp_hcode: **≈** — n=24, ΔTTFF=0.54 [-7.21, 7.88], p_Holm=1.0; FR 0.958 vs 1.0 (McNemar p_Holm=1.0); W/T/L 9/8/7
-* O3_gp_laya vs O2_ridge_hcode: **≈** — n=24, ΔTTFF=-0.25 [-8.92, 7.71], p_Holm=1.0; FR 0.958 vs 0.958 (McNemar p_Holm=1.0); W/T/L 8/9/7
-* O3_gp_laya vs B1_gp: **≈** — n=24, ΔTTFF=3.08 [-1.33, 8.04], p_Holm=1.0; FR 0.958 vs 1.0 (McNemar p_Holm=1.0); W/T/L 7/9/8
-* O3_gp_laya vs B0g_gen_random: **≈** — n=24, ΔTTFF=2.71 [-2.79, 8.92], p_Holm=1.0; FR 0.958 vs 1.0 (McNemar p_Holm=1.0); W/T/L 9/9/6
-* O4_gp_hcode_laya vs O1_gp_hcode: **≈** — n=24, ΔTTFF=-3.67 [-8.92, 0.71], p_Holm=1.0; FR 1.0 vs 1.0 (McNemar p_Holm=1.0); W/T/L 11/8/5
-* O1_gp_hcode vs B1_gp: **≈** — n=24, ΔTTFF=2.54 [-3.58, 9.54], p_Holm=1.0; FR 1.0 vs 1.0 (McNemar p_Holm=1.0); W/T/L 7/8/9
-* O1_gp_hcode vs B0g_gen_random: **≈** — n=24, ΔTTFF=2.17 [-5.25, 10.88], p_Holm=1.0; FR 1.0 vs 1.0 (McNemar p_Holm=1.0); W/T/L 6/10/8
-* B1_gp vs B0g_gen_random: **≈** — n=24, ΔTTFF=-0.38 [-6.75, 5.83], p_Holm=1.0; FR 1.0 vs 1.0 (McNemar p_Holm=1.0); W/T/L 8/9/7
-* P1_gp_human vs B0g_gen_random: **≈** — n=24, ΔTTFF=3.88 [-6.21, 14.46], p_Holm=1.0; FR 1.0 vs 1.0 (McNemar p_Holm=1.0); W/T/L 7/8/9
-* O3_gp_laya vs B3_llmfals: **n/a** — not measured
-* B1_gp vs B3_llmfals: **n/a** — not measured
+* P1_gp_human vs B1_gp: **≈** — n=30, ΔTTFF=5.63 [-1.87, 12.87], p_Holm=1.0; FR 1.0 vs 1.0 (McNemar p_Holm=1.0); W/T/L 4/11/15
+* O3_gp_laya vs O1_gp_hcode: **≈** — n=30, ΔTTFF=0.37 [-6.0, 6.17], p_Holm=1.0; FR 0.967 vs 1.0 (McNemar p_Holm=1.0); W/T/L 11/11/8
+* O3_gp_laya vs O2_ridge_hcode: **≈** — n=30, ΔTTFF=-1.37 [-8.83, 5.5], p_Holm=1.0; FR 0.967 vs 0.967 (McNemar p_Holm=1.0); W/T/L 11/11/8
+* O3_gp_laya vs B1_gp: **≈** — n=30, ΔTTFF=3.13 [-0.53, 7.17], p_Holm=1.0; FR 0.967 vs 1.0 (McNemar p_Holm=1.0); W/T/L 7/13/10
+* O3_gp_laya vs B0g_gen_random: **≈** — n=30, ΔTTFF=1.5 [-3.13, 6.57], p_Holm=1.0; FR 0.967 vs 1.0 (McNemar p_Holm=1.0); W/T/L 12/11/7
+* O4_gp_hcode_laya vs O1_gp_hcode: **≈** — n=30, ΔTTFF=-2.0 [-6.8, 2.6], p_Holm=1.0; FR 1.0 vs 1.0 (McNemar p_Holm=1.0); W/T/L 12/11/7
+* O1_gp_hcode vs B1_gp: **≈** — n=30, ΔTTFF=2.77 [-2.47, 8.73], p_Holm=1.0; FR 1.0 vs 1.0 (McNemar p_Holm=1.0); W/T/L 8/11/11
+* O1_gp_hcode vs B0g_gen_random: **≈** — n=30, ΔTTFF=1.13 [-4.93, 8.17], p_Holm=1.0; FR 1.0 vs 1.0 (McNemar p_Holm=1.0); W/T/L 8/12/10
+* B1_gp vs B0g_gen_random: **≈** — n=30, ΔTTFF=-1.63 [-7.17, 3.57], p_Holm=1.0; FR 1.0 vs 1.0 (McNemar p_Holm=1.0); W/T/L 11/11/8
+* P1_gp_human vs B0g_gen_random: **≈** — n=30, ΔTTFF=4.0 [-4.5, 12.93], p_Holm=1.0; FR 1.0 vs 1.0 (McNemar p_Holm=1.0); W/T/L 8/10/12
+* O3_gp_laya vs B3_llmfals: **≈** — n=3, ΔTTFF=-17.67 [-49.0, 5.0], p_Holm=1.0; FR 1.0 vs 1.0 (McNemar p_Holm=1.0); W/T/L 2/0/1
+* B1_gp vs B3_llmfals: **≈** — n=3, ΔTTFF=-18.0 [-49.0, 4.0], p_Holm=1.0; FR 1.0 vs 1.0 (McNemar p_Holm=1.0); W/T/L 2/0/1
 
 Rule outcomes:
 * P1 does not beat B1 → **no ranking of hint methods on this spec** (test lacks power to rank hints).
