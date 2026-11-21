@@ -21,6 +21,11 @@ import numpy as np
 
 from . import arch
 
+# Environment compatibility (deviation 4, protocol v2-final §14): numpy >= 2.4 (PC) removed np.trapz, which some stored
+# gpt-5-mini functions call; the box (validation) numpy still has it. Alias to the numerically identical np.trapezoid.
+if not hasattr(np, "trapz") and hasattr(np, "trapezoid"):
+    np.trapz = np.trapezoid
+
 ROOT = Path(__file__).resolve().parents[2]
 SLOT_SEED = 20261121          # option shuffling / distractor seed (protocol v2 §5), fixed before any run
 

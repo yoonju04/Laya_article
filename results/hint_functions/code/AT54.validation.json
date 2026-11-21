@@ -3,55 +3,79 @@
  "variant": "code",
  "static_errors": [],
  "n_defined": 8,
- "n_valid": 0,
+ "n_valid": 6,
  "report": [
   {
-   "name": "throttle_mean",
+   "name": "mean_throttle_0_30",
    "source": "code",
-   "ok": false,
-   "error": "TypeError: dict.get() takes no keyword arguments"
+   "ms_per_call": 0.023,
+   "finite": true,
+   "deterministic": true,
+   "std": 14.676707197512583,
+   "ok": true
   },
   {
-   "name": "throttle_stddev",
+   "name": "max_throttle_0_30",
    "source": "code",
-   "ok": false,
-   "error": "TypeError: dict.get() takes no keyword arguments"
+   "ms_per_call": 0.02,
+   "finite": true,
+   "deterministic": true,
+   "std": 14.807571818023412,
+   "ok": true
   },
   {
-   "name": "throttle_spike_rate",
+   "name": "throttle_mean_abs_derivative",
    "source": "code",
-   "ok": false,
-   "error": "TypeError: dict.get() takes no keyword arguments"
+   "ms_per_call": 0.052,
+   "finite": true,
+   "deterministic": true,
+   "std": 1.5621046732283919,
+   "ok": true
   },
   {
-   "name": "brake_average",
+   "name": "brake_large_pulse_count_0_30",
    "source": "code",
-   "ok": false,
-   "error": "TypeError: dict.get() takes no keyword arguments"
+   "ms_per_call": 0.022,
+   "finite": true,
+   "deterministic": true,
+   "std": 0.37979995883099743,
+   "ok": true
   },
   {
-   "name": "predicted_speed_mean",
+   "name": "throttle_cp_range",
    "source": "code",
-   "ok": false,
-   "error": "TypeError: dict.get() takes no keyword arguments"
+   "ms_per_call": 0.004,
+   "finite": true,
+   "deterministic": true,
+   "std": 14.562046121177904,
+   "ok": true
   },
   {
-   "name": "predicted_num_gear4_entries",
+   "name": "predicted_max_speed_0_30",
    "source": "code",
-   "ok": false,
-   "error": "TypeError: dict.get() takes no keyword arguments"
+   "ms_per_call": 0.029,
+   "finite": true,
+   "deterministic": true,
+   "std": 5.399320678827427,
+   "ok": true
   },
   {
-   "name": "predicted_min_gear4_duration",
+   "name": "predicted_shift_count_to_4_30",
    "source": "code",
-   "ok": false,
-   "error": "TypeError: dict.get() takes no keyword arguments"
+   "ms_per_call": 0.043,
+   "finite": true,
+   "deterministic": true,
+   "std": 0.0,
+   "ok": false
   },
   {
-   "name": "predicted_fraction_short_gear4",
+   "name": "predicted_postshift_max_contig_below_down_th",
    "source": "code",
-   "ok": false,
-   "error": "TypeError: dict.get() takes no keyword arguments"
+   "ms_per_call": 0.043,
+   "finite": true,
+   "deterministic": true,
+   "std": 0.0,
+   "ok": false
   }
  ],
  "validated_on": "1024-row Sobol pool INPUTS (no outputs)"

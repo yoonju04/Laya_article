@@ -1,0 +1,58 @@
+{
+ "spec": "AT54",
+ "variant": "code",
+ "static_errors": [],
+ "n_defined": 8,
+ "n_valid": 0,
+ "report": [
+  {
+   "name": "throttle_mean",
+   "source": "code",
+   "ok": false,
+   "error": "TypeError: dict.get() takes no keyword arguments"
+  },
+  {
+   "name": "throttle_stddev",
+   "source": "code",
+   "ok": false,
+   "error": "TypeError: dict.get() takes no keyword arguments"
+  },
+  {
+   "name": "throttle_spike_rate",
+   "source": "code",
+   "ok": false,
+   "error": "TypeError: dict.get() takes no keyword arguments"
+  },
+  {
+   "name": "brake_average",
+   "source": "code",
+   "ok": false,
+   "error": "TypeError: dict.get() takes no keyword arguments"
+  },
+  {
+   "name": "predicted_speed_mean",
+   "source": "code",
+   "ok": false,
+   "error": "TypeError: dict.get() takes no keyword arguments"
+  },
+  {
+   "name": "predicted_num_gear4_entries",
+   "source": "code",
+   "ok": false,
+   "error": "TypeError: dict.get() takes no keyword arguments"
+  },
+  {
+   "name": "predicted_min_gear4_duration",
+   "source": "code",
+   "ok": false,
+   "error": "TypeError: dict.get() takes no keyword arguments"
+  },
+  {
+   "name": "predicted_fraction_short_gear4",
+   "source": "code",
+   "ok": false,
+   "error": "TypeError: dict.get() takes no keyword arguments"
+  }
+ ],
+ "validated_on": "1024-row Sobol pool INPUTS (no outputs)"
+}

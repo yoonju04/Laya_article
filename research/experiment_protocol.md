@@ -150,3 +150,9 @@ or stub replaces Laya. Synthetic `--mock` runs are plumbing tests only. Losses a
 2. AT54 code-variant module failed validation (all 8 functions: `dict.get() takes no keyword arguments`); per §6.2 one
    regeneration is allowed (observed under the draft, rule fixed here before the retry).
 3. The v2 draft header said "~03:30 PT"; its actual commit time was 03:13 PT (typo).
+4. (03:42 PT, after the pilot started; bug fix, no design change) PC numpy 2.4.6 has no `np.trapz`, used by some
+   stored gpt-5-mini functions (validated on the box numpy); O1 pilot campaigns crashed before any O1 result. Fix:
+   `hint_lib` aliases `np.trapz = np.trapezoid` (identical numerics) when missing. Pilot lanes resumed.
+5. The v2-final header time "~03:50" is approximate; the freeze commit 787eb54 was made at ~03:24 PT (box clock).
+6. Laya importance came out nearly uniform (e.g. AT6b 0.58–0.61 → v_k ≈ 1 ± 0.03), i.e. the frozen prior is almost
+   flat; recorded as an observation, nothing changed.

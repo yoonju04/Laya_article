@@ -1,0 +1,82 @@
+{
+ "spec": "AT6b",
+ "variant": "spec",
+ "static_errors": [],
+ "n_defined": 8,
+ "n_valid": 8,
+ "report": [
+  {
+   "name": "mean_throttle_0_8",
+   "source": "spec",
+   "ms_per_call": 0.015,
+   "finite": true,
+   "deterministic": true,
+   "std": 22.007782560045747,
+   "ok": true
+  },
+  {
+   "name": "max_throttle_0_2",
+   "source": "spec",
+   "ms_per_call": 0.012,
+   "finite": true,
+   "deterministic": true,
+   "std": 24.954594790857744,
+   "ok": true
+  },
+  {
+   "name": "frac_throttle_ge_80_0_8",
+   "source": "spec",
+   "ms_per_call": 0.013,
+   "finite": true,
+   "deterministic": true,
+   "std": 0.2695392682848092,
+   "ok": true
+  },
+  {
+   "name": "frac_brake_gt_10_0_8",
+   "source": "spec",
+   "ms_per_call": 0.014,
+   "finite": true,
+   "deterministic": true,
+   "std": 0.07247342502566984,
+   "ok": true
+  },
+  {
+   "name": "predicted_peak_speed_mph_0_8_est",
+   "source": "spec",
+   "ms_per_call": 0.089,
+   "finite": true,
+   "deterministic": true,
+   "std": 12.726146944881597,
+   "ok": true
+  },
+  {
+   "name": "predicted_max_rpm_lowgear_0_30_est",
+   "source": "spec",
+   "ms_per_call": 0.319,
+   "finite": true,
+   "deterministic": true,
+   "std": 7044.638351885653,
+   "ok": true
+  },
+  {
+   "name": "predicted_max_rpm_highgear_0_30_est",
+   "source": "spec",
+   "ms_per_call": 0.338,
+   "finite": true,
+   "deterministic": true,
+   "std": 1427.4661923557771,
+   "ok": true
+  },
+  {
+   "name": "max_throttle_slope_0_8",
+   "source": "spec",
+   "ms_per_call": 0.016,
+   "finite": true,
+   "deterministic": true,
+   "std": 5.065161291093283,
+   "ok": true
+  }
+ ],
+ "validated_on": "1024-row Sobol pool INPUTS (no outputs)"
+}
