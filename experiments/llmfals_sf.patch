@@ -1,0 +1,58 @@
+diff --git a/src/llm_falsifier/optimizers.py b/src/llm_falsifier/optimizers.py
+index 05b7915..bf8643b 100644
+--- a/src/llm_falsifier/optimizers.py
++++ b/src/llm_falsifier/optimizers.py
+@@ -286,6 +286,8 @@ class LLMOptimizer(Optimizer[float, LLMOptimizerResult]):
+                 self.client = OpenAI(base_url="https://router.huggingface.co/v1", api_key=os.environ["HF_TOKEN"])
+             elif self.model_name == "openai/gpt-oss-20b":
+                 self.client = OpenAI(base_url="http://localhost:1234/v1", api_key="lm-studio")
++            elif os.environ.get("OPENAI_API_KEY"):   # [sf patch] key from the process env, never from a file
++                self.client = OpenAI()
+             else:
+                 with Path("../api_key.txt").open("r") as f:
+                     api_key = f.read().strip()
+@@ -776,6 +778,8 @@ class LLMGrayBoxOpt(Optimizer[float, LLMOptimizerResult]):
+                 self.client = OpenAI(base_url="https://router.huggingface.co/v1", api_key=os.environ["HF_TOKEN"])
+             elif self.model_name == "openai/gpt-oss-20b":
+                 self.client = OpenAI(base_url="http://localhost:1234/v1", api_key="lm-studio")
++            elif os.environ.get("OPENAI_API_KEY"):   # [sf patch] key from the process env, never from a file
++                self.client = OpenAI()
+             else:
+                 with Path("../api_key.txt").open("r") as f:
+                     api_key = f.read().strip()
+@@ -1248,7 +1252,15 @@ Think step by step and generate the new sample point as a comma-separated list o
+                 response_params.pop("reasoning", None)
+                 response_params["temperature"] = self.temperature
+ 
++            _t0 = time.time()
++            self._sf_last = {"llm_fallback_random": False, "input_tokens": None, "output_tokens": None, "reasoning_tokens": None}
+             response = self.client.responses.create(**response_params)
++            try:   # [sf patch] record usage for budget accounting
++                _u = response.usage
++                self._sf_last.update(input_tokens=_u.input_tokens, output_tokens=_u.output_tokens, call_s=round(time.time() - _t0, 2),
++                                     reasoning_tokens=getattr(getattr(_u, "output_tokens_details", None), "reasoning_tokens", None))
++            except Exception:
++                pass
+ 
+             reasoning_texts = []
+             for item in response.output:
+@@ -1297,6 +1309,7 @@ Think step by step and generate the new sample point as a comma-separated list o
+                 print(f"Warning: Could not save LLM error to file: {file_exc}")
+             # If anything goes wrong (e.g.: lost connection to LLM for one iteration), fall back to random sampling
+             print(f"Error generating sample with LLM: {e}")
++            self._sf_last = dict(getattr(self, "_sf_last", {}) or {}, llm_fallback_random=True, error=str(e)[:200])   # [sf patch]
+             rng = default_rng()
+             return list(_sample_uniform(bounds, rng))
+ 
+@@ -1610,6 +1623,11 @@ Think step by step and generate the new sample point as a comma-separated list o
+             # Convert to Sample object and evaluate
+             sample_obj = Sample(new_sample)
+             new_cost = func.eval_sample(sample_obj)
++            if os.environ.get("LLMFALS_EVAL_LOG"):   # [sf patch] one JSON line per simulation for replay / accounting
++                import json as _json
++                with open(os.environ["LLMFALS_EVAL_LOG"], "a", encoding="utf-8") as _f:
++                    _f.write(_json.dumps(dict(eval_idx=nfev + 1, sample=[float(v) for v in new_sample], robustness=float(new_cost),
++                                              duplicate=new_sample_rounded in seen_samples, **(getattr(self, "_sf_last", {}) or {}))) + "\n")
+             if self.exemplars_order is None or new_sample_rounded not in seen_samples:
+                 history.append((new_sample, new_cost))
+             seen_samples.add(new_sample_rounded)
