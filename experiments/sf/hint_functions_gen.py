@@ -81,8 +81,15 @@ def extract_code(text: str) -> str:
     return max(m, key=len) if m else text
 
 
-def one(spec: str, variant: str, out: Path, pool: np.ndarray):
+def one(spec: str, variant: str, out: Path, pool: np.ndarray, attempt: int = 1):
+    """Protocol v2-final §6.2: if a module yields 0 valid functions, exactly ONE regeneration with the identical prompt
+    is allowed; the failed attempt is kept as <spec>.attempt1.* and both usages are logged."""
     d = out / variant
+    if attempt == 2:
+        for ext in (".prompt.txt", ".response.json", ".py", ".validation.json"):
+            q = d / f"{spec}{ext}"
+            if q.exists():
+                q.rename(d / f"{spec}.attempt1{ext}")
     d.mkdir(parents=True, exist_ok=True)
     prompt = build_prompt(spec, variant)
     (d / f"{spec}.prompt.txt").write_text(prompt)
@@ -95,7 +102,7 @@ def one(spec: str, variant: str, out: Path, pool: np.ndarray):
     u = raw.get("usage") or {}
     it, ot = u.get("input_tokens", 0), u.get("output_tokens", 0)
     rt = (u.get("output_tokens_details") or {}).get("reasoning_tokens", 0)
-    usage = dict(spec=spec, variant=variant, model=raw.get("model"), input_tokens=it, output_tokens=ot,
+    usage = dict(spec=spec, variant=variant, attempt=attempt, model=raw.get("model"), input_tokens=it, output_tokens=ot,
                  reasoning_tokens=rt, cost_usd_est=round(it * PRICE_IN / 1e6 + ot * PRICE_OUT / 1e6, 5),
                  wall_s=round(wall, 1), prompt_chars=len(prompt))
     static = H.check_module_source(code)
@@ -112,6 +119,8 @@ def one(spec: str, variant: str, out: Path, pool: np.ndarray):
     usage.update(n_defined=len(rep), n_valid=len(kept))
     with (out / "usage.jsonl").open("a") as f:
         f.write(json.dumps(usage) + "\n")
+    if len(kept) == 0 and attempt == 1:
+        return one(spec, variant, out, pool, attempt=2)
     return usage
 
 
@@ -120,12 +129,17 @@ def main():
     ap.add_argument("--specs", default="AT1,AT51,AT54,CC1,CC4")
     ap.add_argument("--variants", default="code,spec")
     ap.add_argument("--out", type=Path, default=H.HINT_DIR)
+    ap.add_argument("--retry-only", default="", help="spec:variant[,..] whose attempt-1 module had 0 valid functions")
     a = ap.parse_args()
     assert os.environ.get("OPENAI_API_KEY"), "OPENAI_API_KEY not in env"
     jobs = [(s, v) for v in a.variants.split(",") for s in a.specs.split(",")]
+    retry = [tuple(x.split(":")) for x in a.retry_only.split(",") if x]
     pools = {m: np.load(H.ROOT / "results" / "pools" / f"{m}_d{10 if m == 'AT' else 20}_n1024.npy") for m in ("AT", "CC")}
     with cf.ThreadPoolExecutor(5) as ex:
-        futs = {ex.submit(one, s, v, a.out, pools[arch.SPECS[s]["model"]]): (s, v) for s, v in jobs}
+        if retry:
+            futs = {ex.submit(one, s, v, a.out, pools[arch.SPECS[s]["model"]], 2): (s, v) for s, v in retry}
+        else:
+            futs = {ex.submit(one, s, v, a.out, pools[arch.SPECS[s]["model"]]): (s, v) for s, v in jobs}
         for f in cf.as_completed(futs):
             try:
                 print(json.dumps(f.result()))

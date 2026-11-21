@@ -18,22 +18,29 @@ from . import arch, code_features, hint_lib as H, methods as M1, methods_v2 as M
 from .runner import TURBO_REF, source_commit, synthetic_sut
 
 ROOT = Path(__file__).resolve().parents[2]
-# id: (kind, surrogate, feature set, prior)
+# id: (kind, surrogate, feature set, prior)   -- protocol v2-final §7
 METHODS = {
-    "B0_random": ("v2", "random", None, None),
+    "B0_random": ("v2", "random", None, None),          # uniform random in [0,1]^d after the shared initial design
+    "B0g_gen_random": ("v2", "b0g", None, None),        # random choice among the generated candidates
     "B1_gp": ("v2", "gp", "x", None),
     "B2_ridge": ("v2", "ridge", "x", None),
-    "B3a_turbo1": ("turbo", None, None, None),
-    "B3b_cmaes": ("cmaes", None, None, None),
-    "A1_gp_hand": ("v2", "gp", "hand", None),               # AT only (CC has no hand features -> identical to B1)
-    "O3c_gp_gen_code": ("v2", "gp", "gen_code", None),      # CAAFE-style, generative LLM features, code-reading, unweighted
-    "O3s_gp_gen_spec": ("v2", "gp", "gen_spec", None),      # CAAFE-style, spec-only, unweighted
-    "O2_gp_laya": ("v2", "gp", "menu", "laya"),             # ours: Laya fill-in + selection -> ARD prior
-    "O1_ridge_laya": ("v2", "pridge", "menu", "laya"),      # ours (ridge): Laya -> per-feature prior variances
-    "A3_gp_laya_perm": ("v2", "gp", "menu", "perm"),        # control: Laya importances permuted across the menu
-    "A6_gp_menu_random": ("v2", "gp", "menu_rand", None),   # control: random subset of the menu, unweighted
-    "A7_gp_menu_flat": ("v2", "gp", "menu", None),          # control: whole menu, no Laya prior
+    "P1_gp_human": ("v2", "gp", "human", None),         # positive control: H-human
+    "O1_gp_hcode": ("v2", "gp", "hcode", None),         # CAAFE-style generative features (gpt-5-mini, code+spec)
+    "O2_ridge_hcode": ("v2", "ridge", "hcode", None),
+    "O3_gp_laya": ("v2", "gp", "tpl", "laya"),          # PROPOSED: Laya fill-in templates + Laya importance ARD prior
+    "O4_gp_hcode_laya": ("v2", "gp", "menu", "laya"),   # H-code + Laya templates, Laya importance prior
+    # ablations (§8)
+    "AB_O3_ridge": ("v2", "pridge", "tpl", "laya"),     # O3 with Bayesian ridge (prior variances)
+    "AB_fillonly_gp": ("v2", "gp", "tpl", None),        # Laya fill-in only, no importance prior
+    "AB_imponly_gp": ("v2", "gp", "tpl_rand", "laya_rand"),  # random option values in blanks + Laya importance prior
+    "AB_hspec_gp": ("v2", "gp", "hspec", None),         # H-spec: gpt-5-mini spec + signal names only
+    "AB_hshuffle_gp": ("v2", "gp", "menu", "perm"),     # H-shuffle: Laya importances permuted over the menu
+    "AB_hrandom_gp": ("v2", "gp", "hrandom", None),     # H-random: random features, same dims as O3
+    "AB_menu_flat_gp": ("v2", "gp", "menu", None),      # menu without Laya prior
 }
+MAIN_ARMS = ["B0_random", "B0g_gen_random", "B1_gp", "B2_ridge", "P1_gp_human", "O1_gp_hcode", "O2_ridge_hcode",
+             "O3_gp_laya", "O4_gp_hcode_laya"]
+PILOT_ARMS = ["B0_random", "B0g_gen_random", "B1_gp", "P1_gp_human", "O1_gp_hcode", "O3_gp_laya"]
 
 
 def ref_set(spec):
@@ -47,41 +54,56 @@ def norm_importance(imp):
     return np.clip(v, 0.05, 20.0)
 
 
+def _z(Fr):
+    mu, sd = Fr.mean(0), Fr.std(0)
+    sd[sd == 0] = 1
+    return mu, sd
+
+
 def build_arm(spec, fset, prior, seed, d):
-    """-> featurize(U), prior vector (or None), description dict."""
-    feats, imp, info = [], None, {}
-    if fset in ("gen_code", "gen_spec"):
-        feats = H.generated(spec, fset.split("_")[1])
-    elif fset in ("menu", "menu_rand"):
-        feats = H.menu(spec)
-        rows = H.menu_importance(spec)["features"]
-        assert [r["name"] for r in rows] == [f["name"] for f in feats], "menu / importance order mismatch"
-        imp = np.array([r["importance"] for r in rows])
-        if fset == "menu_rand":
-            k = int(np.ceil(len(feats) / 2))
-            sel = np.sort(np.random.default_rng(888000 + seed).choice(len(feats), k, replace=False))
-            feats = [feats[i] for i in sel]; info["random_subset"] = sel.tolist(); imp = None
+    """-> featurize(U), prior strength vector v over hint dims (or None), info."""
+    from . import human_features
     ref = ref_set(spec)
-    if fset == "hand":
-        DFr = code_features.pool_features(spec, ref)
-        mu, sd = DFr.mean(0), DFr.std(0); sd[sd == 0] = 1
-
-        def featurize(U):
-            return np.hstack([U, (code_features.pool_features(spec, U) - mu) / sd])
-        info["n_hint"] = DFr.shape[1]
-        return featurize, None, info
-    if feats:
-        Fr = H.feature_matrix(feats, spec, ref)
-        mu, sd = Fr.mean(0), Fr.std(0); sd[sd == 0] = 1
-
-        def featurize(U):
-            return np.hstack([U, (H.feature_matrix(feats, spec, U) - mu) / sd])
+    info, imp = {}, None
+    if fset == "x":
+        return (lambda U: np.asarray(U)), None, dict(n_hint=0)
+    if fset == "human":
+        mu, sd = _z(human_features.features(spec, ref))
+        return (lambda U: np.hstack([U, (human_features.features(spec, U) - mu) / sd])), None, dict(n_hint=len(mu))
+    if fset == "hrandom":
+        k = len(H.filled_templates(spec))
+        r = np.random.default_rng(555000 + seed)
+        W, b = r.normal(0, 2.0, (d, k)), r.uniform(-1, 1, k)
+        f = lambda U: np.tanh(np.asarray(U) @ W + b)  # noqa: E731
+        mu, sd = _z(f(ref))
+        return (lambda U: np.hstack([U, (f(U) - mu) / sd])), None, dict(n_hint=k)
+    if fset == "hcode":
+        feats = H.generated(spec, "code")
+    elif fset == "hspec":
+        feats = H.generated(spec, "spec")
+    elif fset == "tpl":
+        feats = H.filled_templates(spec)
+    elif fset == "tpl_rand":
+        feats = H.filled_templates(spec, kind="fill_random")
+    elif fset == "menu":
+        feats = H.menu(spec)
     else:
-        def featurize(U):
-            return np.asarray(U)
-    info.update(n_hint=len(feats), hint_names=[f["name"] for f in feats])
-    pv = None
+        raise KeyError(fset)
     if prior in ("laya", "perm"):
+        rows = {r["name"]: r for r in H.menu_importance(spec)["features"]}
+        imp = np.array([rows[f["name"]]["importance"] for f in feats])
+    elif prior == "laya_rand":
+        rows = {r["name"]: r for r in H.menu_importance(spec, kind="importance_randfill")["features"]}
+        imp = np.array([rows[f["name"]]["importance"] for f in feats])
+    info.update(n_hint=len(feats), hint_names=[f["name"] for f in feats])
+    if not feats:
+        return (lambda U: np.asarray(U)), None, info
+    mu, sd = _z(H.feature_matrix(feats, spec, ref))
+
+    def featurize(U):
+        return np.hstack([U, (H.feature_matrix(feats, spec, U) - mu) / sd])
+    pv = None
+    if imp is not None:
         v = norm_importance(imp)
         if prior == "perm":
             v = v[np.random.default_rng(777000 + seed).permutation(len(v))]
@@ -95,11 +117,11 @@ def main(argv=None):
     ap.add_argument("--spec", required=True)
     ap.add_argument("--methods", default="all")
     ap.add_argument("--seeds", default="1,2,3")
-    ap.add_argument("--budget", type=int, default=48)
+    ap.add_argument("--budget", type=int, default=100)
     ap.add_argument("--out", type=Path, required=True)
     ap.add_argument("--mock", action="store_true", help="SYNTHETIC SUT (plumbing tests only)")
     a = ap.parse_args(argv)
-    ms = list(METHODS) if a.methods == "all" else a.methods.split(",")
+    ms = {"all": list(METHODS), "main": MAIN_ARMS, "pilot": PILOT_ARMS}.get(a.methods) or a.methods.split(",")
     seeds = [int(s) for s in a.seeds.split(",")]
     commit = source_commit()
     d = arch.dims(a.spec)
@@ -109,18 +131,18 @@ def main(argv=None):
         sut, benchmark = arch.ArchSUT(a.spec).simulate, "ARCH-COMP-FALS-Instance1"
     outdir = a.out / a.spec
     outdir.mkdir(parents=True, exist_ok=True)
-    for m in ms:
-        kind, model, fset, prior = METHODS[m]
-        if fset == "hand" and arch.SPECS[a.spec]["model"] != "AT":
-            print(f"skip {m}: no hand features for {a.spec} (identical to B1_gp)"); continue
-        for seed in seeds:
+    # seed-major order: every seed runs all requested arms before the next seed (partial results stay seed-matched)
+    for seed in seeds:
+        for m in ms:
+            kind, model, fset, prior = METHODS[m]
             path = outdir / f"{m}_s{seed}.jsonl"
             done_p = path.with_suffix(".done")
             if done_p.exists():
                 continue
             t_start = time.time()
             arm_info = {}
-            if kind == "v2" and model != "random":
+            featurize, prior_arg = None, None
+            if kind == "v2" and model not in ("random", "b0g"):
                 featurize, pv, arm_info = build_arm(a.spec, fset, prior, seed, d)
                 if model == "gp":
                     D = d + arm_info.get("n_hint", 0)
@@ -129,12 +151,12 @@ def main(argv=None):
                         mu[d:] = np.log(1.0 / np.sqrt(pv))
                     prior_arg = mu if pv is not None else None
                 elif model == "pridge":
-                    prior_arg = np.concatenate([np.ones(d), pv])
+                    prior_arg = np.concatenate([np.ones(d), pv if pv is not None else np.ones(arm_info.get("n_hint", 0))])
                 else:
                     prior_arg = None
-            cfg = dict(protocol="v2", method=m, kind=kind, model=model, features=fset, prior=prior, init_n=M.INIT_N,
-                       batch=M.BATCH, beta=M.BETA, budget=a.budget, n_sobol=M.N_SOBOL, n_local=M.N_LOCAL,
-                       local_sd=M.LOCAL_SD, prior_sd=M.PRIOR_SD,
+            cfg = dict(protocol="v2-final", method=m, kind=kind, model=model, features=fset, prior=prior, init_n=M.INIT_N,
+                       batch=M.BATCH, beta=M.BETA, budget=a.budget, n_sobol=M.N_SOBOL, n_extreme=M.N_EXTREME,
+                       n_local=M.N_LOCAL, tr_len=M.TR_LEN, prior_sd=M.PRIOR_SD,
                        arm={k: v for k, v in arm_info.items() if k != "hint_names"},
                        hint_names=arm_info.get("hint_names"))
             rows = []
@@ -152,7 +174,7 @@ def main(argv=None):
             outcome = "budget"
             try:
                 if kind == "v2":
-                    M.run_v2(ev, d, seed, model, featurize if model != "random" else None, prior_arg if model != "random" else None)
+                    M.run_v2(ev, d, seed, model, featurize, prior_arg)
                 elif kind == "turbo":
                     M1.run_turbo(ev, M.init_design(d, seed), d, seed, a.budget, TURBO_REF)
                 elif kind == "cmaes":
@@ -163,7 +185,7 @@ def main(argv=None):
                 outcome = "budget"
             f.close()
             rhos = [r["robustness"] for r in rows if r["status"] == "valid"]
-            camp = dict(benchmark=benchmark, protocol="v2", property=a.spec, method=m, seed=seed, budget=a.budget,
+            camp = dict(benchmark=benchmark, protocol="v2-final", property=a.spec, method=m, seed=seed, budget=a.budget,
                         outcome=outcome, ttff=(rows[-1]["eval_idx"] if outcome == "falsified" else None),
                         best_rho=(min(rhos) if rhos else None), attempted=len(rows),
                         valid=sum(r["status"] == "valid" for r in rows), invalid=sum(r["status"] != "valid" for r in rows),

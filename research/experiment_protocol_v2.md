@@ -1,3 +1,5 @@
+> **SUPERSEDED DRAFT (never used for any v2 run).** Frozen at 87e1cbe before the user brief t423u; superseded by `research/experiment_protocol.md` (v2-final) before any v2 campaign ran. Kept for the record.
+
 # Experiment protocol v2 (FROZEN at the commit that adds this file; written 2026-11-21 ~03:30 PT)
 
 **Status: frozen before any v2 hint generation, Laya call or v2 campaign has run.** Every v2 result must be produced

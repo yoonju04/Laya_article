@@ -30,6 +30,10 @@ SPECS = {
     "AT54": dict(model="AT", stl="G[0,30] ((not g4 and F[0.001,0.1] g4) -> F[0.001,0.1] G[0,2.5] g4), gi := (i-0.5 <= gear <= i+0.5)"),
     "CC1": dict(model="CC", stl="G[0,100] (y5 - y4 <= 40)"),
     "CC4": dict(model="CC", stl="G[0,65] F[0,30] G[0,5] (y5 - y4 >= 8)"),
+    # v2-final main specs (ARCH-COMP 2025 Table 2; identical to llm-falsifier archcomp/*_all_specs.py)
+    "AT6b": dict(model="AT", stl="(G[0,30] (rpm < 3000)) -> (G[0,8] (speed < 50))"),
+    "AT6c": dict(model="AT", stl="(G[0,30] (rpm < 3000)) -> (G[0,20] (speed < 65))"),
+    "CC5": dict(model="CC", stl="G[0,72] F[0,8] ((G[0,5] (y2 - y1 >= 9)) -> (G[5,20] (y5 - y4 >= 9)))"),
 }
 MODELS_I1 = {
     "AT": dict(mdl="Autotrans_shift", T=50.0, signals=[("throttle", 0.0, 100.0, 7), ("brake", 0.0, 325.0, 3)],

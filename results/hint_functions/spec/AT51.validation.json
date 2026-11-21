@@ -1,0 +1,82 @@
+{
+ "spec": "AT51",
+ "variant": "spec",
+ "static_errors": [],
+ "n_defined": 8,
+ "n_valid": 8,
+ "report": [
+  {
+   "name": "max_throttle_slope",
+   "source": "spec",
+   "ms_per_call": 0.014,
+   "finite": true,
+   "deterministic": true,
+   "std": 3.892084403285942,
+   "ok": true
+  },
+  {
+   "name": "mean_abs_throttle_change_0p1s",
+   "source": "spec",
+   "ms_per_call": 0.02,
+   "finite": true,
+   "deterministic": true,
+   "std": 0.15593296666865097,
+   "ok": true
+  },
+  {
+   "name": "mean_abs_brake_change_0p1s",
+   "source": "spec",
+   "ms_per_call": 0.02,
+   "finite": true,
+   "deterministic": true,
+   "std": 0.25355698303453017,
+   "ok": true
+  },
+  {
+   "name": "throttle_derivative_energy",
+   "source": "spec",
+   "ms_per_call": 0.011,
+   "finite": true,
+   "deterministic": true,
+   "std": 19.92834652265562,
+   "ok": true
+  },
+  {
+   "name": "throttle_cp_range",
+   "source": "spec",
+   "ms_per_call": 0.003,
+   "finite": true,
+   "deterministic": true,
+   "std": 14.562046121177904,
+   "ok": true
+  },
+  {
+   "name": "brake_cp_range",
+   "source": "spec",
+   "ms_per_call": 0.003,
+   "finite": true,
+   "deterministic": true,
+   "std": 72.66551828954894,
+   "ok": true
+  },
+  {
+   "name": "predicted_speed_std",
+   "source": "spec",
+   "ms_per_call": 0.525,
+   "finite": true,
+   "deterministic": true,
+   "std": 1.3304655795207179,
+   "ok": true
+  },
+  {
+   "name": "short_low_speed_transient_count",
+   "source": "spec",
+   "ms_per_call": 0.555,
+   "finite": true,
+   "deterministic": true,
+   "std": 0.08804240366863003,
+   "ok": true
+  }
+ ],
+ "validated_on": "1024-row Sobol pool INPUTS (no outputs)"
+}

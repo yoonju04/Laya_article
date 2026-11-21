@@ -29,7 +29,7 @@ SLOT_SEED = 20261121          # option shuffling / distractor seed (protocol v2 
 def signals(spec: str, u) -> dict:
     tab = arch.input_table(spec, u)
     m = arch.MODELS_I1[arch.SPECS[spec]["model"]]
-    sig = {"t": tab[:, 0], "T": float(m["T"]), "cp": {}}
+    sig = {"t": tab[:, 0], "T": float(m["T"]), "cp": {}, "range": {n: (float(lo), float(hi)) for n, lo, hi, _k in m["signals"]}}
     for j, cp in enumerate(arch.control_points(spec, u)):
         sig[cp["name"]] = tab[:, j + 1]
         sig["cp"][cp["name"]] = {"times": np.asarray(cp["times"]), "values": np.asarray(cp["values"])}
@@ -55,6 +55,16 @@ def outer_window(spec: str) -> tuple[float, float]:
     """Ground-truth window = the interval of the FIRST (outermost) temporal operator in the spec formula."""
     m = SPEC_WINDOW_RE.search(arch.SPECS[spec]["stl"])
     return float(m.group(1)), float(m.group(2))
+
+
+def spec_windows(spec: str) -> list[tuple[float, float]]:
+    """GT windows = every temporal-operator interval in the spec formula of length >= 1 s (order of appearance)."""
+    out = []
+    for m in SPEC_WINDOW_RE.finditer(arch.SPECS[spec]["stl"]):
+        w = (float(m.group(1)), float(m.group(2)))
+        if w[1] - w[0] >= 1.0 and w not in out:
+            out.append(w)
+    return out
 
 
 def spec_text(spec: str) -> str:
@@ -122,6 +132,16 @@ def t_longest_above(sig, X, theta, W):
     return float(best * _dt(sig))
 
 
+def t_time_at_max(sig, X, W):
+    lo, hi = sig["range"][X]
+    return float(np.sum(sig[X][_mask(sig, W)] >= hi - 0.02 * (hi - lo)) * _dt(sig))
+
+
+def t_time_at_min(sig, X, W):
+    lo, hi = sig["range"][X]
+    return float(np.sum(sig[X][_mask(sig, W)] <= lo + 0.02 * (hi - lo)) * _dt(sig))
+
+
 TEMPLATES = {
     "first_cross_time": (t_first_cross, ("X", "theta", "W"), "time from the window start until input {X} first reaches {theta} within {W} s"),
     "integral": (t_integral, ("X", "W"), "cumulative amount (time integral) of input {X} over {W} s"),
@@ -131,6 +151,8 @@ TEMPLATES = {
     "n_crossings": (t_n_crossings, ("X", "theta", "W"), "number of times input {X} crosses level {theta} within {W} s"),
     "max_rate": (t_max_rate, ("X", "W"), "largest rate of change |d{X}/dt| within {W} s"),
     "longest_above": (t_longest_above, ("X", "theta", "W"), "longest continuous time input {X} stays above {theta} within {W} s"),
+    "time_at_max": (t_time_at_max, ("X", "W"), "time input {X} stays at its upper saturation limit within {W} s"),
+    "time_at_min": (t_time_at_min, ("X", "W"), "time input {X} stays at its lower saturation limit within {W} s"),
 }
 TEMPLATE_GENERIC_TEXT = {
     "first_cross_time": "time until a signal X first reaches a level theta within a time window W",
@@ -141,6 +163,8 @@ TEMPLATE_GENERIC_TEXT = {
     "n_crossings": "number of times a signal X crosses a level theta within a time window W",
     "max_rate": "largest rate of change of a signal X within a time window W",
     "longest_above": "longest continuous time a signal X stays above a level theta within a time window W",
+    "time_at_max": "time a signal X stays at its upper saturation limit within a time window W",
+    "time_at_min": "time a signal X stays at its lower saturation limit within a time window W",
 }
 
 
@@ -225,15 +249,17 @@ def slot_options(spec: str, ctx: str, template: str, X: str | None = None):
         out["X"] = dict(options=opts, gt=ins, chance=len(ins) / len(opts))
         a, b = outer_window(spec)
         T = arch.MODELS_I1[arch.SPECS[spec]["model"]]["T"]
-        cands = [(a, b), (0.0, T), (0.0, T / 2), (T / 2, T), (a, (a + b) / 2), ((a + b) / 2, b), (0.0, T / 4)]
+        gtw = spec_windows(spec)
+        cands = list(gtw) + [(0.0, T), (0.0, T / 2), (T / 2, T), (a, (a + b) / 2), ((a + b) / 2, b), (0.0, T / 4)]
         ws = []
         for w in cands:
             w = (float(w[0]), float(w[1]))
             if w not in ws:
                 ws.append(w)
-        ws = ws[:5]
+        ws = ws[:max(5, len(gtw) + 2)]
         ws = [ws[i] for i in rng.permutation(len(ws))]
-        out["W"] = dict(options=[list(w) for w in ws], gt=[[a, b]], chance=1 / len(ws))
+        out["W"] = dict(options=[list(w) for w in ws], gt=[list(w) for w in gtw],
+                        chance=sum(list(w) in [list(g) for g in gtw] for w in ws) / len(ws))
     else:
         lo, hi = input_range(spec, X)
         gt_all = [v for v in theta_ground_truth(ctx, X) if lo < v < hi]
@@ -351,8 +377,8 @@ def generated(spec: str, variant: str) -> list[dict]:
     return [f for f in feats if f["name"] in ok]
 
 
-def filled_templates(spec: str) -> list[dict]:
-    d = json.loads((LAYA_DIR / f"{spec}.fill.json").read_text())
+def filled_templates(spec: str, kind: str = "fill") -> list[dict]:
+    d = json.loads((LAYA_DIR / f"{spec}.{kind}.json").read_text())
     out = []
     for inst in d["instances"]:
         if inst.get("computable", True):
@@ -365,5 +391,27 @@ def menu(spec: str) -> list[dict]:
     return generated(spec, "code") + filled_templates(spec)
 
 
-def menu_importance(spec: str) -> dict:
-    return json.loads((LAYA_DIR / f"{spec}.importance.json").read_text())
+def menu_importance(spec: str, kind: str = "importance") -> dict:
+    return json.loads((LAYA_DIR / f"{spec}.{kind}.json").read_text())
+
+
+def make_random_fill(spec: str, ctx: str) -> dict:
+    """Ablation 'importance prior only': every blank filled with a uniformly random option of the SAME option sets
+    Laya sees (rng SLOT_SEED+1); no Laya involved. Non-input X -> not computable (dropped), like Laya's fill."""
+    rng = np.random.default_rng([SLOT_SEED + 1, sum(map(ord, spec))])
+    inst = []
+    for tname, (_fn, slots, _d) in TEMPLATES.items():
+        so = slot_options(spec, ctx, tname)
+        X = so["X"]["options"][rng.integers(len(so["X"]["options"]))]
+        W = so["W"]["options"][rng.integers(len(so["W"]["options"]))]
+        rec = dict(template=tname, X=X, W=W, computable=X in input_names(spec))
+        if "theta" in slots:
+            if rec["computable"]:
+                th = slot_options(spec, ctx, tname, X=X)["theta"]["options"]
+                rec["theta"] = th[rng.integers(len(th))]
+            else:
+                rec["theta"] = None
+        inst.append(rec)
+    d = dict(spec=spec, kind="fill_random", seed=[SLOT_SEED + 1, "sum(ord(spec))"], instances=inst)
+    (LAYA_DIR / f"{spec}.fill_random.json").write_text(json.dumps(d, indent=1))
+    return d

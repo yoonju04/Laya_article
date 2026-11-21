@@ -26,7 +26,9 @@ from scipy.stats import qmc
 
 from .methods import BATCH, BETA, INIT_N, BudgetExhausted, Evaluator, Falsified  # noqa: F401
 
-N_SOBOL, N_LOCAL, N_TOP, LOCAL_SD = 256, 256, 4, 0.1
+# v2-final generator (protocol §6.1): ratios fixed before running
+N_SOBOL, N_EXTREME, N_LOCAL, TR_LEN = 192, 64, 256, 0.2
+N_TOP, LOCAL_SD = 1, None          # (kept for config logging; local = trust region around the incumbent)
 PRIOR_SD = 1.0
 
 
@@ -34,14 +36,53 @@ def init_design(d: int, seed: int) -> np.ndarray:
     return qmc.Sobol(d, scramble=True, seed=9100 + seed).random(16)[:INIT_N]
 
 
-def candidates(d: int, seed: int, rnd: int, X_tr: np.ndarray, y_tr: np.ndarray, seen: set) -> np.ndarray:
+def signal_blocks(d: int):
+    """Index blocks of the per-signal control points (AT: 7+3, CC: 10+10); generic fallback = one block."""
+    return {10: [range(0, 7), range(7, 10)], 20: [range(0, 10), range(10, 20)]}.get(d, [range(0, d)])
+
+
+def extremes(d: int, n: int, rng) -> np.ndarray:
+    """Extreme/corner samples, per signal one of 4 patterns with equal probability:
+    all-min / all-max / random corner (each control point 0 or 1) / hold segment (a contiguous run of control points
+    held at 0 or 1, the rest uniform)."""
+    out = np.empty((n, d))
+    for i in range(n):
+        for blk in signal_blocks(d):
+            idx = np.array(list(blk)); k = len(idx)
+            pat = rng.integers(4)
+            if pat == 0:
+                v = np.zeros(k)
+            elif pat == 1:
+                v = np.ones(k)
+            elif pat == 2:
+                v = rng.integers(0, 2, k).astype(float)
+            else:
+                v = rng.random(k)
+                a = rng.integers(k); b = rng.integers(a, k) + 1
+                v[a:b] = float(rng.integers(2))
+            out[i, idx] = v
+    return out
+
+
+def candidates(d: int, seed: int, rnd: int, X_tr: np.ndarray, y_tr: np.ndarray, seen: set):
+    """-> (C, source labels). 192 scrambled Sobol (seed 9200+1000*seed+rnd) + 64 extremes (rng 9400+1000*seed+rnd)
+    + 256 trust-region samples x_best + U(-L/2, L/2), L = 0.2, clipped (rng 9300+1000*seed+rnd; TuRBO-style box around
+    the incumbent = best valid point so far). Already evaluated points removed."""
     S = qmc.Sobol(d, scramble=True, seed=9200 + 1000 * seed + rnd).random(N_SOBOL)
+    E = extremes(d, N_EXTREME, np.random.default_rng(9400 + 1000 * seed + rnd))
     rng = np.random.default_rng(9300 + 1000 * seed + rnd)
-    order = np.argsort(y_tr)[:N_TOP] if len(y_tr) else []
-    L = [np.clip(X_tr[i] + rng.normal(0, LOCAL_SD, size=(N_LOCAL // max(1, len(order)), d)), 0, 1) for i in order]
-    C = np.vstack([S] + L) if L else S
-    keep = [i for i, c in enumerate(C) if np.round(c, 12).tobytes() not in seen]
-    return C[keep]
+    parts, src = [S, E], ["sobol"] * N_SOBOL + ["extreme"] * N_EXTREME
+    if len(y_tr):
+        xb = X_tr[int(np.argmin(y_tr))]
+        parts.append(np.clip(xb + rng.uniform(-TR_LEN / 2, TR_LEN / 2, size=(N_LOCAL, d)), 0, 1))
+        src += ["local"] * N_LOCAL
+    C = np.vstack(parts)
+    keep, seen_c = [], set()
+    for i, c in enumerate(C):
+        key = np.round(c, 12).tobytes()
+        if key not in seen and key not in seen_c:
+            keep.append(i); seen_c.add(key)
+    return C[keep], [src[i] for i in keep]
 
 
 # ------------------------------------------------------------------ GP with optional ARD prior
@@ -151,7 +192,7 @@ def select_pridge(F_tr, y_tr, F_c, rng, v):
 
 # ------------------------------------------------------------------ campaign
 def run_v2(ev: Evaluator, d: int, seed: int, model: str, featurize, prior=None):
-    """model in {'random','gp','ridge','pridge'}; featurize(U) -> surrogate input matrix (x + z-scored hints);
+    """model in {'random','b0g','gp','ridge','pridge'}; featurize(U) -> surrogate input matrix (x + z-scored hints);
     prior = GP prior means per surrogate dim (NaN = none) for 'gp', or prior variances per dim for 'pridge'."""
     rng = np.random.default_rng(seed + 1000)
     seen = set()
@@ -170,7 +211,12 @@ def run_v2(ev: Evaluator, d: int, seed: int, model: str, featurize, prior=None):
             continue
         Xtr, ytr = ev.train()
         t0 = time.time()
-        C = candidates(d, seed, rnd, Xtr, ytr, seen)
+        C, src = candidates(d, seed, rnd, Xtr, ytr, seen)
+        if model == "b0g":
+            ch = rng.choice(len(C), min(BATCH, len(C)), replace=False)
+            for i in ch:
+                evaluate(C[i], dict(round=rnd, selected_by="b0g", cand_source=src[i], n_candidates=len(C)))
+            continue
         F_all = featurize(np.vstack([Xtr, C]))
         F_tr, F_c = F_all[:len(Xtr)], F_all[len(Xtr):]
         t_feat = time.time() - t0
@@ -182,5 +228,5 @@ def run_v2(ev: Evaluator, d: int, seed: int, model: str, featurize, prior=None):
             ch, sc, pr, desc = select_pridge(F_tr, ytr, F_c, rng, prior)
         acq = time.time() - t0
         for i, s, p in zip(ch, sc, pr):
-            evaluate(C[i], dict(round=rnd, selected_by=model, score=s, pred_mu=p[0], pred_sd=p[1], surrogate=desc,
+            evaluate(C[i], dict(round=rnd, selected_by=model, cand_source=src[i], score=s, pred_mu=p[0], pred_sd=p[1], surrogate=desc,
                                 acq_s=round(acq, 3), feat_s=round(t_feat, 3), n_candidates=len(C)))

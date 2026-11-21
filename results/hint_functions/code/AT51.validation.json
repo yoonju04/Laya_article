@@ -1,0 +1,82 @@
+{
+ "spec": "AT51",
+ "variant": "code",
+ "static_errors": [],
+ "n_defined": 8,
+ "n_valid": 8,
+ "report": [
+  {
+   "name": "avg_throttle_0_30",
+   "source": "code",
+   "ms_per_call": 0.01,
+   "finite": true,
+   "deterministic": true,
+   "std": 14.676707197512583,
+   "ok": true
+  },
+  {
+   "name": "avg_brake_0_30",
+   "source": "code",
+   "ms_per_call": 0.008,
+   "finite": true,
+   "deterministic": true,
+   "std": 73.42631533527864,
+   "ok": true
+  },
+  {
+   "name": "throttle_total_variation_per_s",
+   "source": "code",
+   "ms_per_call": 0.208,
+   "finite": true,
+   "deterministic": true,
+   "std": 1.5607660984194869,
+   "ok": true
+  },
+  {
+   "name": "brake_total_variation_per_s",
+   "source": "code",
+   "ms_per_call": 0.195,
+   "finite": true,
+   "deterministic": true,
+   "std": 2.535725130827233,
+   "ok": true
+  },
+  {
+   "name": "max_throttle_slope",
+   "source": "code",
+   "ms_per_call": 0.204,
+   "finite": true,
+   "deterministic": true,
+   "std": 3.892084403285942,
+   "ok": true
+  },
+  {
+   "name": "max_brake_slope",
+   "source": "code",
+   "ms_per_call": 0.205,
+   "finite": true,
+   "deterministic": true,
+   "std": 5.19137359708355,
+   "ok": true
+  },
+  {
+   "name": "pred_g1_violation_fraction",
+   "source": "code",
+   "ms_per_call": 0.206,
+   "finite": true,
+   "deterministic": true,
+   "std": 0.3987999557724663,
+   "ok": true
+  },
+  {
+   "name": "pred_g1_stability_fraction",
+   "source": "code",
+   "ms_per_call": 0.194,
+   "finite": true,
+   "deterministic": true,
+   "std": 0.09324453064327853,
+   "ok": true
+  }
+ ],
+ "validated_on": "1024-row Sobol pool INPUTS (no outputs)"
+}

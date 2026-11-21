@@ -180,11 +180,15 @@ def phase_fill(spec: str, out: Path):
                           acc={s: [r["correct"] for r in acc if r["slot"] == s] for s in ("X", "theta", "W")})))
 
 
-def phase_importance(spec: str, out: Path):
+def phase_importance(spec: str, out: Path, kind: str = "importance"):
     A = Asker(spec, out / f"{spec}.calls.jsonl")
     req = arch.SPECS[spec]["stl"]
     a, b = H.outer_window(spec)
-    feats = H.menu(spec)
+    if kind == "importance":
+        feats = H.menu(spec)
+    else:                                   # ablation: Laya importance over RANDOMLY filled templates
+        H.make_random_fill(spec, A.ctx)
+        feats = H.filled_templates(spec, kind="fill_random")
     qs = {}
     for k, f in enumerate(feats):
         desc = f["description"][:300]
@@ -213,7 +217,7 @@ def phase_importance(spec: str, out: Path):
                sections=nsec, calls=A.calls, input_tokens=A.tokens, wall_s=round(A.wall, 1), n_features=len(feats),
                features=rows, questions=qs,
                inputs_used="code_context + spec text + feature descriptions only (no candidate, no simulation, no robustness)")
-    (out / f"{spec}.importance.json").write_text(json.dumps(res, indent=1))
+    (out / f"{spec}.{kind}.json").write_text(json.dumps(res, indent=1))
     print(json.dumps(dict(spec=spec, calls=A.calls, wall_s=round(A.wall, 1),
                           importance=[round(r["importance"], 3) for r in rows])))
 
@@ -221,11 +225,14 @@ def phase_importance(spec: str, out: Path):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--spec", required=True)
-    ap.add_argument("--phase", choices=["fill", "importance"], required=True)
+    ap.add_argument("--phase", choices=["fill", "importance", "importance_randfill"], required=True)
     ap.add_argument("--out", type=Path, default=H.LAYA_DIR)
     a = ap.parse_args()
     for s in a.spec.split(","):
-        (phase_fill if a.phase == "fill" else phase_importance)(s, a.out)
+        if a.phase == "fill":
+            phase_fill(s, a.out)
+        else:
+            phase_importance(s, a.out, kind=a.phase)
 
 
 if __name__ == "__main__":

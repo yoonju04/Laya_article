@@ -1,0 +1,971 @@
+{
+ "spec": "AT1",
+ "phase": "fill",
+ "slot_seed": 20261121,
+ "laya_version": "0.4.17",
+ "router_model": "multilingual",
+ "max_len": 1024,
+ "sections_XW": 9,
+ "sections_theta": 9,
+ "calls": 22,
+ "input_tokens": 169323,
+ "wall_s": 81.7,
+ "questions_XW": {
+  "first_cross_time.X": {
+   "type": "choice",
+   "instructions": "Generic hint function: 'time until a signal X first reaches a level theta within a time window W'. Goal: find inputs that violate the requirement G[0,20] (speed < 120) (window [0, 20] s). Which signal of this model should X be? X must be an input the tester controls.",
+   "criteria": {
+    "Tin": "signal Tin",
+    "down_th": "signal down_th",
+    "Tout": "signal Tout",
+    "brake": "signal brake",
+    "throttle": "signal throttle"
+   }
+  },
+  "first_cross_time.W": {
+   "type": "choice",
+   "instructions": "Generic hint function: 'time until a signal X first reaches a level theta within a time window W'. Goal: violate the requirement G[0,20] (speed < 120). Which time window W should it use?",
+   "criteria": {
+    "[25, 50] s": "window [25, 50] s",
+    "[0, 50] s": "window [0, 50] s",
+    "[0, 10] s": "window [0, 10] s",
+    "[0, 20] s": "window [0, 20] s",
+    "[0, 25] s": "window [0, 25] s"
+   }
+  },
+  "integral.X": {
+   "type": "choice",
+   "instructions": "Generic hint function: 'cumulative amount of a signal X over a time window W'. Goal: find inputs that violate the requirement G[0,20] (speed < 120) (window [0, 20] s). Which signal of this model should X be? X must be an input the tester controls.",
+   "criteria": {
+    "OutputTorque": "signal OutputTorque",
+    "throttle": "signal throttle",
+    "Ne": "signal Ne",
+    "Ti": "signal Ti",
+    "brake": "signal brake"
+   }
+  },
+  "integral.W": {
+   "type": "choice",
+   "instructions": "Generic hint function: 'cumulative amount of a signal X over a time window W'. Goal: violate the requirement G[0,20] (speed < 120). Which time window W should it use?",
+   "criteria": {
+    "[0, 10] s": "window [0, 10] s",
+    "[25, 50] s": "window [25, 50] s",
+    "[0, 50] s": "window [0, 50] s",
+    "[0, 20] s": "window [0, 20] s",
+    "[0, 25] s": "window [0, 25] s"
+   }
+  },
+  "time_above.X": {
+   "type": "choice",
+   "instructions": "Generic hint function: 'total time a signal X stays above a level theta within a time window W'. Goal: find inputs that violate the requirement G[0,20] (speed < 120) (window [0, 20] s). Which signal of this model should X be? X must be an input the tester controls.",
+   "criteria": {
+    "Ti": "signal Ti",
+    "RPM": "signal RPM",
+    "brake": "signal brake",
+    "throttle": "signal throttle",
+    "Tout": "signal Tout"
+   }
+  },
+  "time_above.W": {
+   "type": "choice",
+   "instructions": "Generic hint function: 'total time a signal X stays above a level theta within a time window W'. Goal: violate the requirement G[0,20] (speed < 120). Which time window W should it use?",
+   "criteria": {
+    "[0, 10] s": "window [0, 10] s",
+    "[0, 50] s": "window [0, 50] s",
+    "[0, 20] s": "window [0, 20] s",
+    "[25, 50] s": "window [25, 50] s",
+    "[0, 25] s": "window [0, 25] s"
+   }
+  },
+  "max_value.X": {
+   "type": "choice",
+   "instructions": "Generic hint function: 'maximum of a signal X within a time window W'. Goal: find inputs that violate the requirement G[0,20] (speed < 120) (window [0, 20] s). Which signal of this model should X be? X must be an input the tester controls.",
+   "criteria": {
+    "Tin": "signal Tin",
+    "throttle": "signal throttle",
+    "brake": "signal brake",
+    "RPM": "signal RPM",
+    "Nout": "signal Nout"
+   }
+  },
+  "max_value.W": {
+   "type": "choice",
+   "instructions": "Generic hint function: 'maximum of a signal X within a time window W'. Goal: violate the requirement G[0,20] (speed < 120). Which time window W should it use?",
+   "criteria": {
+    "[25, 50] s": "window [25, 50] s",
+    "[0, 50] s": "window [0, 50] s",
+    "[0, 10] s": "window [0, 10] s",
+    "[0, 20] s": "window [0, 20] s",
+    "[0, 25] s": "window [0, 25] s"
+   }
+  },
+  "min_value.X": {
+   "type": "choice",
+   "instructions": "Generic hint function: 'minimum of a signal X within a time window W'. Goal: find inputs that violate the requirement G[0,20] (speed < 120) (window [0, 20] s). Which signal of this model should X be? X must be an input the tester controls.",
+   "criteria": {
+    "Tout": "signal Tout",
+    "throttle": "signal throttle",
+    "CALC_TH()": "signal CALC_TH()",
+    "Nout": "signal Nout",
+    "brake": "signal brake"
+   }
+  },
+  "min_value.W": {
+   "type": "choice",
+   "instructions": "Generic hint function: 'minimum of a signal X within a time window W'. Goal: violate the requirement G[0,20] (speed < 120). Which time window W should it use?",
+   "criteria": {
+    "[0, 50] s": "window [0, 50] s",
+    "[0, 20] s": "window [0, 20] s",
+    "[25, 50] s": "window [25, 50] s",
+    "[0, 25] s": "window [0, 25] s",
+    "[0, 10] s": "window [0, 10] s"
+   }
+  },
+  "n_crossings.X": {
+   "type": "choice",
+   "instructions": "Generic hint function: 'number of times a signal X crosses a level theta within a time window W'. Goal: find inputs that violate the requirement G[0,20] (speed < 120) (window [0, 20] s). Which signal of this model should X be? X must be an input the tester controls.",
+   "criteria": {
+    "BrakeTorque": "signal BrakeTorque",
+    "RPM": "signal RPM",
+    "brake": "signal brake",
+    "Ti": "signal Ti",
+    "throttle": "signal throttle"
+   }
+  },
+  "n_crossings.W": {
+   "type": "choice",
+   "instructions": "Generic hint function: 'number of times a signal X crosses a level theta within a time window W'. Goal: violate the requirement G[0,20] (speed < 120). Which time window W should it use?",
+   "criteria": {
+    "[0, 10] s": "window [0, 10] s",
+    "[0, 25] s": "window [0, 25] s",
+    "[0, 20] s": "window [0, 20] s",
+    "[0, 50] s": "window [0, 50] s",
+    "[25, 50] s": "window [25, 50] s"
+   }
+  },
+  "max_rate.X": {
+   "type": "choice",
+   "instructions": "Generic hint function: 'largest rate of change of a signal X within a time window W'. Goal: find inputs that violate the requirement G[0,20] (speed < 120) (window [0, 20] s). Which signal of this model should X be? X must be an input the tester controls.",
+   "criteria": {
+    "speed": "signal speed",
+    "brake": "signal brake",
+    "up_th": "signal up_th",
+    "throttle": "signal throttle",
+    "Nin": "signal Nin"
+   }
+  },
+  "max_rate.W": {
+   "type": "choice",
+   "instructions": "Generic hint function: 'largest rate of change of a signal X within a time window W'. Goal: violate the requirement G[0,20] (speed < 120). Which time window W should it use?",
+   "criteria": {
+    "[0, 25] s": "window [0, 25] s",
+    "[0, 50] s": "window [0, 50] s",
+    "[0, 10] s": "window [0, 10] s",
+    "[25, 50] s": "window [25, 50] s",
+    "[0, 20] s": "window [0, 20] s"
+   }
+  },
+  "longest_above.X": {
+   "type": "choice",
+   "instructions": "Generic hint function: 'longest continuous time a signal X stays above a level theta within a time window W'. Goal: find inputs that violate the requirement G[0,20] (speed < 120) (window [0, 20] s). Which signal of this model should X be? X must be an input the tester controls.",
+   "criteria": {
+    "Ti": "signal Ti",
+    "throttle": "signal throttle",
+    "Nout": "signal Nout",
+    "Tt": "signal Tt",
+    "brake": "signal brake"
+   }
+  },
+  "longest_above.W": {
+   "type": "choice",
+   "instructions": "Generic hint function: 'longest continuous time a signal X stays above a level theta within a time window W'. Goal: violate the requirement G[0,20] (speed < 120). Which time window W should it use?",
+   "criteria": {
+    "[25, 50] s": "window [25, 50] s",
+    "[0, 20] s": "window [0, 20] s",
+    "[0, 50] s": "window [0, 50] s",
+    "[0, 10] s": "window [0, 10] s",
+    "[0, 25] s": "window [0, 25] s"
+   }
+  }
+ },
+ "questions_theta": {
+  "first_cross_time.theta": {
+   "type": "choice",
+   "instructions": "Generic hint function: 'time until a signal X first reaches a level theta within a time window W' with X = brake. Goal: violate the requirement G[0,20] (speed < 120). Which level theta of brake matters in this model's code?",
+   "criteria": {
+    "288.7": "level 288.7",
+    "249.3": "level 249.3",
+    "1.043": "level 1.043",
+    "175.9": "level 175.9",
+    "245": "level 245",
+    "210.5": "level 210.5"
+   }
+  },
+  "time_above.theta": {
+   "type": "choice",
+   "instructions": "Generic hint function: 'total time a signal X stays above a level theta within a time window W' with X = brake. Goal: violate the requirement G[0,20] (speed < 120). Which level theta of brake matters in this model's code?",
+   "criteria": {
+    "137.4": "level 137.4",
+    "189": "level 189",
+    "23.9": "level 23.9",
+    "2.393": "level 2.393",
+    "45.9": "level 45.9",
+    "244.4": "level 244.4"
+   }
+  },
+  "longest_above.theta": {
+   "type": "choice",
+   "instructions": "Generic hint function: 'longest continuous time a signal X stays above a level theta within a time window W' with X = throttle. Goal: violate the requirement G[0,20] (speed < 120). Which level theta of throttle matters in this model's code?",
+   "criteria": {
+    "20": "level 20",
+    "1.012": "level 1.012",
+    "11.8": "level 11.8",
+    "52.3": "level 52.3",
+    "24.2": "level 24.2",
+    "0.999": "level 0.999"
+   }
+  }
+ },
+ "instances": [
+  {
+   "template": "first_cross_time",
+   "X": "brake",
+   "W": [
+    0.0,
+    25.0
+   ],
+   "computable": true,
+   "p_X": {
+    "Tin": 0.06777777777777778,
+    "down_th": 0.12037777777777776,
+    "Tout": 0.05577777777777778,
+    "brake": 0.3814666666666666,
+    "throttle": 0.37457777777777784
+   },
+   "p_W": {
+    "[25, 50] s": 0.1652,
+    "[0, 50] s": 0.16175555555555554,
+    "[0, 10] s": 0.14787777777777777,
+    "[0, 20] s": 0.25458888888888886,
+    "[0, 25] s": 0.27055555555555555
+   },
+   "options_X": [
+    "Tin",
+    "down_th",
+    "Tout",
+    "brake",
+    "throttle"
+   ],
+   "options_W": [
+    [
+     25.0,
+     50.0
+    ],
+    [
+     0.0,
+     50.0
+    ],
+    [
+     0.0,
+     10.0
+    ],
+    [
+     0.0,
+     20.0
+    ],
+    [
+     0.0,
+     25.0
+    ]
+   ],
+   "theta": 245.0,
+   "p_theta": {
+    "288.7": 0.14085555555555557,
+    "249.3": 0.1651111111111111,
+    "1.043": 0.16255555555555556,
+    "175.9": 0.14526666666666666,
+    "245": 0.2298888888888889,
+    "210.5": 0.15636666666666668
+   },
+   "options_theta": [
+    288.7,
+    249.3,
+    1.043,
+    175.9,
+    245.0,
+    210.5
+   ],
+   "gt_theta": []
+  },
+  {
+   "template": "integral",
+   "X": "OutputTorque",
+   "W": [
+    0.0,
+    20.0
+   ],
+   "computable": false,
+   "p_X": {
+    "OutputTorque": 0.27507777777777775,
+    "throttle": 0.16004444444444446,
+    "Ne": 0.11751111111111112,
+    "Ti": 0.23633333333333337,
+    "brake": 0.211
+   },
+   "p_W": {
+    "[0, 10] s": 0.18205555555555555,
+    "[25, 50] s": 0.18726666666666666,
+    "[0, 50] s": 0.17551111111111112,
+    "[0, 20] s": 0.2632555555555556,
+    "[0, 25] s": 0.19192222222222222
+   },
+   "options_X": [
+    "OutputTorque",
+    "throttle",
+    "Ne",
+    "Ti",
+    "brake"
+   ],
+   "options_W": [
+    [
+     0.0,
+     10.0
+    ],
+    [
+     25.0,
+     50.0
+    ],
+    [
+     0.0,
+     50.0
+    ],
+    [
+     0.0,
+     20.0
+    ],
+    [
+     0.0,
+     25.0
+    ]
+   ]
+  },
+  {
+   "template": "time_above",
+   "X": "brake",
+   "W": [
+    0.0,
+    20.0
+   ],
+   "computable": true,
+   "p_X": {
+    "Ti": 0.18354444444444445,
+    "RPM": 0.06166666666666666,
+    "brake": 0.36527777777777776,
+    "throttle": 0.3483777777777778,
+    "Tout": 0.041133333333333334
+   },
+   "p_W": {
+    "[0, 10] s": 0.16356666666666667,
+    "[0, 50] s": 0.1653111111111111,
+    "[0, 20] s": 0.3164777777777778,
+    "[25, 50] s": 0.1838111111111111,
+    "[0, 25] s": 0.1708222222222222
+   },
+   "options_X": [
+    "Ti",
+    "RPM",
+    "brake",
+    "throttle",
+    "Tout"
+   ],
+   "options_W": [
+    [
+     0.0,
+     10.0
+    ],
+    [
+     0.0,
+     50.0
+    ],
+    [
+     0.0,
+     20.0
+    ],
+    [
+     25.0,
+     50.0
+    ],
+    [
+     0.0,
+     25.0
+    ]
+   ],
+   "theta": 23.9,
+   "p_theta": {
+    "137.4": 0.1531,
+    "189": 0.15568888888888888,
+    "23.9": 0.22616666666666665,
+    "2.393": 0.17652222222222222,
+    "45.9": 0.14814444444444444,
+    "244.4": 0.1403888888888889
+   },
+   "options_theta": [
+    137.4,
+    189.0,
+    23.9,
+    2.393,
+    45.9,
+    244.4
+   ],
+   "gt_theta": []
+  },
+  {
+   "template": "max_value",
+   "X": "throttle",
+   "W": [
+    0.0,
+    20.0
+   ],
+   "computable": true,
+   "p_X": {
+    "Tin": 0.05096666666666667,
+    "throttle": 0.5608111111111111,
+    "brake": 0.21383333333333335,
+    "RPM": 0.08493333333333333,
+    "Nout": 0.08945555555555555
+   },
+   "p_W": {
+    "[25, 50] s": 0.1628777777777778,
+    "[0, 50] s": 0.15962222222222222,
+    "[0, 10] s": 0.14485555555555557,
+    "[0, 20] s": 0.2692111111111111,
+    "[0, 25] s": 0.2634222222222222
+   },
+   "options_X": [
+    "Tin",
+    "throttle",
+    "brake",
+    "RPM",
+    "Nout"
+   ],
+   "options_W": [
+    [
+     25.0,
+     50.0
+    ],
+    [
+     0.0,
+     50.0
+    ],
+    [
+     0.0,
+     10.0
+    ],
+    [
+     0.0,
+     20.0
+    ],
+    [
+     0.0,
+     25.0
+    ]
+   ]
+  },
+  {
+   "template": "min_value",
+   "X": "throttle",
+   "W": [
+    0.0,
+    20.0
+   ],
+   "computable": true,
+   "p_X": {
+    "Tout": 0.044222222222222225,
+    "throttle": 0.37838888888888883,
+    "CALC_TH()": 0.14837777777777778,
+    "Nout": 0.07055555555555555,
+    "brake": 0.3584666666666666
+   },
+   "p_W": {
+    "[0, 50] s": 0.18341111111111108,
+    "[0, 20] s": 0.24468888888888893,
+    "[25, 50] s": 0.1968777777777778,
+    "[0, 25] s": 0.2136222222222222,
+    "[0, 10] s": 0.16140000000000002
+   },
+   "options_X": [
+    "Tout",
+    "throttle",
+    "CALC_TH()",
+    "Nout",
+    "brake"
+   ],
+   "options_W": [
+    [
+     0.0,
+     50.0
+    ],
+    [
+     0.0,
+     20.0
+    ],
+    [
+     25.0,
+     50.0
+    ],
+    [
+     0.0,
+     25.0
+    ],
+    [
+     0.0,
+     10.0
+    ]
+   ]
+  },
+  {
+   "template": "n_crossings",
+   "X": "Ti",
+   "W": [
+    0.0,
+    20.0
+   ],
+   "computable": false,
+   "p_X": {
+    "BrakeTorque": 0.2576222222222222,
+    "RPM": 0.03847777777777777,
+    "brake": 0.24108888888888888,
+    "Ti": 0.26070000000000004,
+    "throttle": 0.20206666666666667
+   },
+   "p_W": {
+    "[0, 10] s": 0.18861111111111112,
+    "[0, 25] s": 0.20296666666666668,
+    "[0, 20] s": 0.24504444444444445,
+    "[0, 50] s": 0.1758,
+    "[25, 50] s": 0.18756666666666666
+   },
+   "options_X": [
+    "BrakeTorque",
+    "RPM",
+    "brake",
+    "Ti",
+    "throttle"
+   ],
+   "options_W": [
+    [
+     0.0,
+     10.0
+    ],
+    [
+     0.0,
+     25.0
+    ],
+    [
+     0.0,
+     20.0
+    ],
+    [
+     0.0,
+     50.0
+    ],
+    [
+     25.0,
+     50.0
+    ]
+   ],
+   "theta": null
+  },
+  {
+   "template": "max_rate",
+   "X": "throttle",
+   "W": [
+    25.0,
+    50.0
+   ],
+   "computable": true,
+   "p_X": {
+    "speed": 0.19721111111111111,
+    "brake": 0.3440666666666667,
+    "up_th": 0.034444444444444444,
+    "throttle": 0.3885777777777778,
+    "Nin": 0.03568888888888889
+   },
+   "p_W": {
+    "[0, 25] s": 0.1882222222222222,
+    "[0, 50] s": 0.15865555555555558,
+    "[0, 10] s": 0.15191111111111114,
+    "[25, 50] s": 0.30823333333333336,
+    "[0, 20] s": 0.1929777777777778
+   },
+   "options_X": [
+    "speed",
+    "brake",
+    "up_th",
+    "throttle",
+    "Nin"
+   ],
+   "options_W": [
+    [
+     0.0,
+     25.0
+    ],
+    [
+     0.0,
+     50.0
+    ],
+    [
+     0.0,
+     10.0
+    ],
+    [
+     25.0,
+     50.0
+    ],
+    [
+     0.0,
+     20.0
+    ]
+   ]
+  },
+  {
+   "template": "longest_above",
+   "X": "throttle",
+   "W": [
+    0.0,
+    25.0
+   ],
+   "computable": true,
+   "p_X": {
+    "Ti": 0.15153333333333333,
+    "throttle": 0.5298444444444443,
+    "Nout": 0.06836666666666666,
+    "Tt": 0.02967777777777778,
+    "brake": 0.22057777777777782
+   },
+   "p_W": {
+    "[25, 50] s": 0.18861111111111112,
+    "[0, 20] s": 0.21380000000000002,
+    "[0, 50] s": 0.1772,
+    "[0, 10] s": 0.16162222222222222,
+    "[0, 25] s": 0.25876666666666664
+   },
+   "options_X": [
+    "Ti",
+    "throttle",
+    "Nout",
+    "Tt",
+    "brake"
+   ],
+   "options_W": [
+    [
+     25.0,
+     50.0
+    ],
+    [
+     0.0,
+     20.0
+    ],
+    [
+     0.0,
+     50.0
+    ],
+    [
+     0.0,
+     10.0
+    ],
+    [
+     0.0,
+     25.0
+    ]
+   ],
+   "theta": 20.0,
+   "p_theta": {
+    "20": 0.20116666666666666,
+    "1.012": 0.1754,
+    "11.8": 0.15365555555555555,
+    "52.3": 0.15916666666666665,
+    "24.2": 0.16085555555555556,
+    "0.999": 0.14981111111111114
+   },
+   "options_theta": [
+    20.0,
+    1.012,
+    11.8,
+    52.3,
+    24.2,
+    0.999
+   ],
+   "gt_theta": [
+    20.0
+   ]
+  }
+ ],
+ "accuracy": [
+  {
+   "template": "first_cross_time",
+   "slot": "X",
+   "picked": "brake",
+   "gt": [
+    "throttle",
+    "brake"
+   ],
+   "correct": true,
+   "chance": 0.4,
+   "n_options": 5
+  },
+  {
+   "template": "first_cross_time",
+   "slot": "W",
+   "picked": [
+    0.0,
+    25.0
+   ],
+   "gt": [
+    [
+     0.0,
+     20.0
+    ]
+   ],
+   "correct": false,
+   "chance": 0.2,
+   "n_options": 5
+  },
+  {
+   "template": "first_cross_time",
+   "slot": "theta",
+   "X": "brake",
+   "picked": 245.0,
+   "gt": [],
+   "correct": null,
+   "chance": null,
+   "n_options": 6
+  },
+  {
+   "template": "integral",
+   "slot": "X",
+   "picked": "OutputTorque",
+   "gt": [
+    "throttle",
+    "brake"
+   ],
+   "correct": false,
+   "chance": 0.4,
+   "n_options": 5
+  },
+  {
+   "template": "integral",
+   "slot": "W",
+   "picked": [
+    0.0,
+    20.0
+   ],
+   "gt": [
+    [
+     0.0,
+     20.0
+    ]
+   ],
+   "correct": true,
+   "chance": 0.2,
+   "n_options": 5
+  },
+  {
+   "template": "time_above",
+   "slot": "X",
+   "picked": "brake",
+   "gt": [
+    "throttle",
+    "brake"
+   ],
+   "correct": true,
+   "chance": 0.4,
+   "n_options": 5
+  },
+  {
+   "template": "time_above",
+   "slot": "W",
+   "picked": [
+    0.0,
+    20.0
+   ],
+   "gt": [
+    [
+     0.0,
+     20.0
+    ]
+   ],
+   "correct": true,
+   "chance": 0.2,
+   "n_options": 5
+  },
+  {
+   "template": "time_above",
+   "slot": "theta",
+   "X": "brake",
+   "picked": 23.9,
+   "gt": [],
+   "correct": null,
+   "chance": null,
+   "n_options": 6
+  },
+  {
+   "template": "max_value",
+   "slot": "X",
+   "picked": "throttle",
+   "gt": [
+    "throttle",
+    "brake"
+   ],
+   "correct": true,
+   "chance": 0.4,
+   "n_options": 5
+  },
+  {
+   "template": "max_value",
+   "slot": "W",
+   "picked": [
+    0.0,
+    20.0
+   ],
+   "gt": [
+    [
+     0.0,
+     20.0
+    ]
+   ],
+   "correct": true,
+   "chance": 0.2,
+   "n_options": 5
+  },
+  {
+   "template": "min_value",
+   "slot": "X",
+   "picked": "throttle",
+   "gt": [
+    "throttle",
+    "brake"
+   ],
+   "correct": true,
+   "chance": 0.4,
+   "n_options": 5
+  },
+  {
+   "template": "min_value",
+   "slot": "W",
+   "picked": [
+    0.0,
+    20.0
+   ],
+   "gt": [
+    [
+     0.0,
+     20.0
+    ]
+   ],
+   "correct": true,
+   "chance": 0.2,
+   "n_options": 5
+  },
+  {
+   "template": "n_crossings",
+   "slot": "X",
+   "picked": "Ti",
+   "gt": [
+    "throttle",
+    "brake"
+   ],
+   "correct": false,
+   "chance": 0.4,
+   "n_options": 5
+  },
+  {
+   "template": "n_crossings",
+   "slot": "W",
+   "picked": [
+    0.0,
+    20.0
+   ],
+   "gt": [
+    [
+     0.0,
+     20.0
+    ]
+   ],
+   "correct": true,
+   "chance": 0.2,
+   "n_options": 5
+  },
+  {
+   "template": "max_rate",
+   "slot": "X",
+   "picked": "throttle",
+   "gt": [
+    "throttle",
+    "brake"
+   ],
+   "correct": true,
+   "chance": 0.4,
+   "n_options": 5
+  },
+  {
+   "template": "max_rate",
+   "slot": "W",
+   "picked": [
+    25.0,
+    50.0
+   ],
+   "gt": [
+    [
+     0.0,
+     20.0
+    ]
+   ],
+   "correct": false,
+   "chance": 0.2,
+   "n_options": 5
+  },
+  {
+   "template": "longest_above",
+   "slot": "X",
+   "picked": "throttle",
+   "gt": [
+    "throttle",
+    "brake"
+   ],
+   "correct": true,
+   "chance": 0.4,
+   "n_options": 5
+  },
+  {
+   "template": "longest_above",
+   "slot": "W",
+   "picked": [
+    0.0,
+    25.0
+   ],
+   "gt": [
+    [
+     0.0,
+     20.0
+    ]
+   ],
+   "correct": false,
+   "chance": 0.2,
+   "n_options": 5
+  },
+  {
+   "template": "longest_above",
+   "slot": "theta",
+   "X": "throttle",
+   "picked": 20.0,
+   "gt": [
+    20.0
+   ],
+   "correct": true,
+   "chance": 0.16666666666666666,
+   "n_options": 6
+  }
+ ],
+ "inputs_used": "code_context + spec text only (no candidate, no simulation, no robustness)"
+}
