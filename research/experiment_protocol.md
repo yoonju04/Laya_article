@@ -162,3 +162,4 @@ or stub replaces Laya. Synthetic `--mock` runs are plumbing tests only. Losses a
 8. (05:45 PT, scheduling only) Extra B3 lane on AT6b/AT6c seeds 11–20 (protocol minimum was 10 seeds per spec);
    same LLM-Falsifier settings; reported n per cell.
 9. (06:27 PT, scheduling only) Third AT6c lane for seeds 1–3 (same config; skip-if-done).
+10. (06:41 PT, scheduling only) CC5 main complete (30 seeds × 9 arms); third CC4 lane for seeds 1,2,3,21,20,19.
