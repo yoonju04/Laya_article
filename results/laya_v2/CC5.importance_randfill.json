@@ -1,0 +1,125 @@
+{
+ "spec": "CC5",
+ "phase": "importance",
+ "laya_version": "0.4.17",
+ "router_model": "multilingual",
+ "max_len": 1024,
+ "sections": 4,
+ "calls": 4,
+ "input_tokens": 19220,
+ "wall_s": 6.8,
+ "n_features": 3,
+ "features": [
+  {
+   "index": 0,
+   "name": "tpl_first_cross_time_throttle_0.76_0_50",
+   "source": "template",
+   "description": "time from the window start until input throttle first reaches 0.76 within [0, 50] s",
+   "p_imp": {
+    "essential": 0.341375,
+    "useful": 0.47237500000000004,
+    "irrelevant": 0.18625000000000003
+   },
+   "p_dir": {
+    "more_likely": 0.12032500000000002,
+    "less_likely": 0.2543,
+    "no_effect": 0.62535
+   },
+   "importance": 0.5775625,
+   "direction": -0.133975
+  },
+  {
+   "index": 1,
+   "name": "tpl_n_crossings_brake_0.71_0_5",
+   "source": "template",
+   "description": "number of times input brake crosses level 0.71 within [0, 5] s",
+   "p_imp": {
+    "essential": 0.3326,
+    "useful": 0.47872500000000007,
+    "irrelevant": 0.18867499999999998
+   },
+   "p_dir": {
+    "more_likely": 0.13,
+    "less_likely": 0.288725,
+    "no_effect": 0.58125
+   },
+   "importance": 0.5719625,
+   "direction": -0.158725
+  },
+  {
+   "index": 2,
+   "name": "tpl_time_at_max_brake_0_5",
+   "source": "template",
+   "description": "time input brake stays at its upper saturation limit within [0, 5] s",
+   "p_imp": {
+    "essential": 0.32865,
+    "useful": 0.484,
+    "irrelevant": 0.187375
+   },
+   "p_dir": {
+    "more_likely": 0.13974999999999999,
+    "less_likely": 0.268575,
+    "no_effect": 0.5917
+   },
+   "importance": 0.57065,
+   "direction": -0.12882500000000002
+  }
+ ],
+ "questions": {
+  "f0.imp": {
+   "type": "choice",
+   "instructions": "Candidate-input feature: 'time from the window start until input throttle first reaches 0.76 within [0, 50] s'. To find inputs that violate the requirement G[0,72] F[0,8] ((G[0,5] (y2 - y1 >= 9)) -> (G[5,20] (y5 - y4 >= 9))) (window [0, 72] s, violated when robustness < 0), how important is this feature?",
+   "criteria": {
+    "essential": "it largely decides whether the requirement is violated",
+    "useful": "it has some influence on violating the requirement",
+    "irrelevant": "it has no influence on violating the requirement"
+   }
+  },
+  "f0.dir": {
+   "type": "choice",
+   "instructions": "Candidate-input feature: 'time from the window start until input throttle first reaches 0.76 within [0, 50] s'. Requirement G[0,72] F[0,8] ((G[0,5] (y2 - y1 >= 9)) -> (G[5,20] (y5 - y4 >= 9))) (window [0, 72] s). Do LARGER values of this feature make a violation more or less likely?",
+   "criteria": {
+    "more_likely": "larger values make a violation more likely",
+    "less_likely": "larger values make a violation less likely",
+    "no_effect": "the value does not change the chance of a violation"
+   }
+  },
+  "f1.imp": {
+   "type": "choice",
+   "instructions": "Candidate-input feature: 'number of times input brake crosses level 0.71 within [0, 5] s'. To find inputs that violate the requirement G[0,72] F[0,8] ((G[0,5] (y2 - y1 >= 9)) -> (G[5,20] (y5 - y4 >= 9))) (window [0, 72] s, violated when robustness < 0), how important is this feature?",
+   "criteria": {
+    "essential": "it largely decides whether the requirement is violated",
+    "useful": "it has some influence on violating the requirement",
+    "irrelevant": "it has no influence on violating the requirement"
+   }
+  },
+  "f1.dir": {
+   "type": "choice",
+   "instructions": "Candidate-input feature: 'number of times input brake crosses level 0.71 within [0, 5] s'. Requirement G[0,72] F[0,8] ((G[0,5] (y2 - y1 >= 9)) -> (G[5,20] (y5 - y4 >= 9))) (window [0, 72] s). Do LARGER values of this feature make a violation more or less likely?",
+   "criteria": {
+    "more_likely": "larger values make a violation more likely",
+    "less_likely": "larger values make a violation less likely",
+    "no_effect": "the value does not change the chance of a violation"
+   }
+  },
+  "f2.imp": {
+   "type": "choice",
+   "instructions": "Candidate-input feature: 'time input brake stays at its upper saturation limit within [0, 5] s'. To find inputs that violate the requirement G[0,72] F[0,8] ((G[0,5] (y2 - y1 >= 9)) -> (G[5,20] (y5 - y4 >= 9))) (window [0, 72] s, violated when robustness < 0), how important is this feature?",
+   "criteria": {
+    "essential": "it largely decides whether the requirement is violated",
+    "useful": "it has some influence on violating the requirement",
+    "irrelevant": "it has no influence on violating the requirement"
+   }
+  },
+  "f2.dir": {
+   "type": "choice",
+   "instructions": "Candidate-input feature: 'time input brake stays at its upper saturation limit within [0, 5] s'. Requirement G[0,72] F[0,8] ((G[0,5] (y2 - y1 >= 9)) -> (G[5,20] (y5 - y4 >= 9))) (window [0, 72] s). Do LARGER values of this feature make a violation more or less likely?",
+   "criteria": {
+    "more_likely": "larger values make a violation more likely",
+    "less_likely": "larger values make a violation less likely",
+    "no_effect": "the value does not change the chance of a violation"
+   }
+  }
+ },
+ "inputs_used": "code_context + spec text + feature descriptions only (no candidate, no simulation, no robustness)"
+}

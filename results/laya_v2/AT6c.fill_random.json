@@ -1,0 +1,104 @@
+{
+ "spec": "AT6c",
+ "kind": "fill_random",
+ "seed": [
+  20261122,
+  "sum(ord(spec))"
+ ],
+ "instances": [
+  {
+   "template": "first_cross_time",
+   "X": "Ne",
+   "W": [
+    0.0,
+    25.0
+   ],
+   "computable": false,
+   "theta": null
+  },
+  {
+   "template": "integral",
+   "X": "brake",
+   "W": [
+    0.0,
+    30.0
+   ],
+   "computable": true
+  },
+  {
+   "template": "time_above",
+   "X": "Tin",
+   "W": [
+    0.0,
+    50.0
+   ],
+   "computable": false,
+   "theta": null
+  },
+  {
+   "template": "max_value",
+   "X": "speed",
+   "W": [
+    0.0,
+    30.0
+   ],
+   "computable": false
+  },
+  {
+   "template": "min_value",
+   "X": "Nout",
+   "W": [
+    0.0,
+    30.0
+   ],
+   "computable": false
+  },
+  {
+   "template": "n_crossings",
+   "X": "Nout",
+   "W": [
+    0.0,
+    50.0
+   ],
+   "computable": false,
+   "theta": null
+  },
+  {
+   "template": "max_rate",
+   "X": "TransmissionRPM",
+   "W": [
+    0.0,
+    20.0
+   ],
+   "computable": false
+  },
+  {
+   "template": "longest_above",
+   "X": "OutputTorque",
+   "W": [
+    0.0,
+    50.0
+   ],
+   "computable": false,
+   "theta": null
+  },
+  {
+   "template": "time_at_max",
+   "X": "OutputTorque",
+   "W": [
+    0.0,
+    50.0
+   ],
+   "computable": false
+  },
+  {
+   "template": "time_at_min",
+   "X": "brake",
+   "W": [
+    0.0,
+    50.0
+   ],
+   "computable": true
+  }
+ ]
+}

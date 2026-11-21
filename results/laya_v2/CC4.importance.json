@@ -1,0 +1,665 @@
+{
+ "spec": "CC4",
+ "phase": "importance",
+ "laya_version": "0.4.17",
+ "router_model": "multilingual",
+ "max_len": 1024,
+ "sections": 4,
+ "calls": 4,
+ "input_tokens": 109968,
+ "wall_s": 85.5,
+ "n_features": 18,
+ "features": [
+  {
+   "index": 0,
+   "name": "mean_throttle_first_30s",
+   "source": "code",
+   "description": "Average throttle over the first 30s; influences leader motion which propagates to followers and affects y5-y4 spacing.",
+   "p_imp": {
+    "essential": 0.3398,
+    "useful": 0.48505,
+    "irrelevant": 0.17515
+   },
+   "p_dir": {
+    "more_likely": 0.16485,
+    "less_likely": 0.299075,
+    "no_effect": 0.53605
+   },
+   "importance": 0.582325,
+   "direction": -0.13422499999999998
+  },
+  {
+   "index": 1,
+   "name": "mean_brake_first_30s",
+   "source": "code",
+   "description": "Average brake over the first 30s; sustained braking tends to shrink inter-vehicle gaps and can lead to y5-y4 < 8.",
+   "p_imp": {
+    "essential": 0.332025,
+    "useful": 0.48067499999999996,
+    "irrelevant": 0.18730000000000002
+   },
+   "p_dir": {
+    "more_likely": 0.17942500000000003,
+    "less_likely": 0.319275,
+    "no_effect": 0.5013000000000001
+   },
+   "importance": 0.5723625,
+   "direction": -0.13984999999999995
+  },
+  {
+   "index": 2,
+   "name": "max_brake",
+   "source": "code",
+   "description": "Peak brake command; sharp/brutal braking events are likely to make followers close gaps quickly.",
+   "p_imp": {
+    "essential": 0.32070000000000004,
+    "useful": 0.49627499999999997,
+    "irrelevant": 0.183025
+   },
+   "p_dir": {
+    "more_likely": 0.18375,
+    "less_likely": 0.317125,
+    "no_effect": 0.49915
+   },
+   "importance": 0.5688375,
+   "direction": -0.133375
+  },
+  {
+   "index": 3,
+   "name": "max_throttle_slope",
+   "source": "code",
+   "description": "Maximum absolute throttle slope; abrupt leader changes (high slope) can induce follower reactions that reduce y5-y4 stability.",
+   "p_imp": {
+    "essential": 0.325075,
+    "useful": 0.4941,
+    "irrelevant": 0.18080000000000002
+   },
+   "p_dir": {
+    "more_likely": 0.170325,
+    "less_likely": 0.3393,
+    "no_effect": 0.4904
+   },
+   "importance": 0.572125,
+   "direction": -0.168975
+  },
+  {
+   "index": 4,
+   "name": "throttle_second_diff_energy",
+   "source": "code",
+   "description": "Energy of second differences of throttle as a proxy for high-frequency command oscillations that can destabilize spacing.",
+   "p_imp": {
+    "essential": 0.31535,
+    "useful": 0.508075,
+    "irrelevant": 0.1766
+   },
+   "p_dir": {
+    "more_likely": 0.18322499999999997,
+    "less_likely": 0.36519999999999997,
+    "no_effect": 0.451575
+   },
+   "importance": 0.5693875,
+   "direction": -0.181975
+  },
+  {
+   "index": 5,
+   "name": "brake_pulse_count",
+   "source": "code",
+   "description": "Count of rising brake pulses above 0.5; multiple braking events increase the chance that inter-car gaps temporarily shrink below the threshold.",
+   "p_imp": {
+    "essential": 0.31877500000000003,
+    "useful": 0.51025,
+    "irrelevant": 0.171
+   },
+   "p_dir": {
+    "more_likely": 0.17252499999999998,
+    "less_likely": 0.30462500000000003,
+    "no_effect": 0.52285
+   },
+   "importance": 0.5739000000000001,
+   "direction": -0.13210000000000005
+  },
+  {
+   "index": 6,
+   "name": "throttle_cp_range",
+   "source": "code",
+   "description": "Range of throttle control-point values; large commanded amplitude changes imply stronger long-term leader speed shifts that affect follower gaps.",
+   "p_imp": {
+    "essential": 0.31035,
+    "useful": 0.513125,
+    "irrelevant": 0.176525
+   },
+   "p_dir": {
+    "more_likely": 0.1784,
+    "less_likely": 0.358375,
+    "no_effect": 0.46325000000000005
+   },
+   "importance": 0.5669125,
+   "direction": -0.179975
+  },
+  {
+   "index": 7,
+   "name": "approx_min_gap_45",
+   "source": "code",
+   "description": "Crude fast forward simulation estimating the minimum (y5 - y4) seen; directly predictive of potential violation when it falls below 8.",
+   "p_imp": {
+    "essential": 0.34865,
+    "useful": 0.46030000000000004,
+    "irrelevant": 0.19102499999999997
+   },
+   "p_dir": {
+    "more_likely": 0.16035,
+    "less_likely": 0.300025,
+    "no_effect": 0.539625
+   },
+   "importance": 0.5788,
+   "direction": -0.139675
+  },
+  {
+   "index": 8,
+   "name": "tpl_first_cross_time_throttle_0.38_0_65",
+   "source": "template",
+   "description": "time from the window start until input throttle first reaches 0.38 within [0, 65] s",
+   "p_imp": {
+    "essential": 0.36855000000000004,
+    "useful": 0.45342499999999997,
+    "irrelevant": 0.178025
+   },
+   "p_dir": {
+    "more_likely": 0.1603,
+    "less_likely": 0.33342499999999997,
+    "no_effect": 0.506275
+   },
+   "importance": 0.5952625,
+   "direction": -0.17312499999999997
+  },
+  {
+   "index": 9,
+   "name": "tpl_integral_throttle_0_65",
+   "source": "template",
+   "description": "cumulative amount (time integral) of input throttle over [0, 65] s",
+   "p_imp": {
+    "essential": 0.34419999999999995,
+    "useful": 0.466325,
+    "irrelevant": 0.18945
+   },
+   "p_dir": {
+    "more_likely": 0.1655,
+    "less_likely": 0.3388,
+    "no_effect": 0.495675
+   },
+   "importance": 0.5773625,
+   "direction": -0.17329999999999998
+  },
+  {
+   "index": 10,
+   "name": "tpl_time_above_throttle_0.77_0_65",
+   "source": "template",
+   "description": "total time input throttle stays above 0.77 within [0, 65] s",
+   "p_imp": {
+    "essential": 0.35032499999999994,
+    "useful": 0.470125,
+    "irrelevant": 0.179525
+   },
+   "p_dir": {
+    "more_likely": 0.16425,
+    "less_likely": 0.377125,
+    "no_effect": 0.458675
+   },
+   "importance": 0.5853875,
+   "direction": -0.21287499999999998
+  },
+  {
+   "index": 11,
+   "name": "tpl_max_value_throttle_0_65",
+   "source": "template",
+   "description": "maximum of input throttle within [0, 65] s",
+   "p_imp": {
+    "essential": 0.3585,
+    "useful": 0.4631,
+    "irrelevant": 0.17837500000000003
+   },
+   "p_dir": {
+    "more_likely": 0.16442500000000002,
+    "less_likely": 0.34367499999999995,
+    "no_effect": 0.4919
+   },
+   "importance": 0.59005,
+   "direction": -0.17924999999999994
+  },
+  {
+   "index": 12,
+   "name": "tpl_min_value_throttle_0_65",
+   "source": "template",
+   "description": "minimum of input throttle within [0, 65] s",
+   "p_imp": {
+    "essential": 0.35640000000000005,
+    "useful": 0.45762500000000006,
+    "irrelevant": 0.185975
+   },
+   "p_dir": {
+    "more_likely": 0.16285,
+    "less_likely": 0.344125,
+    "no_effect": 0.493
+   },
+   "importance": 0.5852125000000001,
+   "direction": -0.18127500000000002
+  },
+  {
+   "index": 13,
+   "name": "tpl_n_crossings_throttle_0.66_0_65",
+   "source": "template",
+   "description": "number of times input throttle crosses level 0.66 within [0, 65] s",
+   "p_imp": {
+    "essential": 0.36507500000000004,
+    "useful": 0.45065,
+    "irrelevant": 0.18427500000000002
+   },
+   "p_dir": {
+    "more_likely": 0.16995,
+    "less_likely": 0.35075,
+    "no_effect": 0.47929999999999995
+   },
+   "importance": 0.5904,
+   "direction": -0.18080000000000002
+  },
+  {
+   "index": 14,
+   "name": "tpl_max_rate_throttle_0_65",
+   "source": "template",
+   "description": "largest rate of change |dthrottle/dt| within [0, 65] s",
+   "p_imp": {
+    "essential": 0.3459,
+    "useful": 0.46285,
+    "irrelevant": 0.191275
+   },
+   "p_dir": {
+    "more_likely": 0.169725,
+    "less_likely": 0.32565,
+    "no_effect": 0.5045999999999999
+   },
+   "importance": 0.577325,
+   "direction": -0.155925
+  },
+  {
+   "index": 15,
+   "name": "tpl_longest_above_throttle_0.82_0_65",
+   "source": "template",
+   "description": "longest continuous time input throttle stays above 0.82 within [0, 65] s",
+   "p_imp": {
+    "essential": 0.34495,
+    "useful": 0.47347500000000003,
+    "irrelevant": 0.18155000000000002
+   },
+   "p_dir": {
+    "more_likely": 0.16540000000000002,
+    "less_likely": 0.36745,
+    "no_effect": 0.467175
+   },
+   "importance": 0.5816875,
+   "direction": -0.20204999999999998
+  },
+  {
+   "index": 16,
+   "name": "tpl_time_at_max_throttle_0_65",
+   "source": "template",
+   "description": "time input throttle stays at its upper saturation limit within [0, 65] s",
+   "p_imp": {
+    "essential": 0.33935,
+    "useful": 0.474475,
+    "irrelevant": 0.186175
+   },
+   "p_dir": {
+    "more_likely": 0.166475,
+    "less_likely": 0.34975,
+    "no_effect": 0.48375
+   },
+   "importance": 0.5765875,
+   "direction": -0.183275
+  },
+  {
+   "index": 17,
+   "name": "tpl_time_at_min_throttle_0_5",
+   "source": "template",
+   "description": "time input throttle stays at its lower saturation limit within [0, 5] s",
+   "p_imp": {
+    "essential": 0.344625,
+    "useful": 0.46892500000000004,
+    "irrelevant": 0.186475
+   },
+   "p_dir": {
+    "more_likely": 0.166725,
+    "less_likely": 0.34802500000000003,
+    "no_effect": 0.485275
+   },
+   "importance": 0.5790875,
+   "direction": -0.18130000000000002
+  }
+ ],
+ "questions": {
+  "f0.imp": {
+   "type": "choice",
+   "instructions": "Candidate-input feature: 'Average throttle over the first 30s; influences leader motion which propagates to followers and affects y5-y4 spacing.'. To find inputs that violate the requirement G[0,65] F[0,30] G[0,5] (y5 - y4 >= 8) (window [0, 65] s, violated when robustness < 0), how important is this feature?",
+   "criteria": {
+    "essential": "it largely decides whether the requirement is violated",
+    "useful": "it has some influence on violating the requirement",
+    "irrelevant": "it has no influence on violating the requirement"
+   }
+  },
+  "f0.dir": {
+   "type": "choice",
+   "instructions": "Candidate-input feature: 'Average throttle over the first 30s; influences leader motion which propagates to followers and affects y5-y4 spacing.'. Requirement G[0,65] F[0,30] G[0,5] (y5 - y4 >= 8) (window [0, 65] s). Do LARGER values of this feature make a violation more or less likely?",
+   "criteria": {
+    "more_likely": "larger values make a violation more likely",
+    "less_likely": "larger values make a violation less likely",
+    "no_effect": "the value does not change the chance of a violation"
+   }
+  },
+  "f1.imp": {
+   "type": "choice",
+   "instructions": "Candidate-input feature: 'Average brake over the first 30s; sustained braking tends to shrink inter-vehicle gaps and can lead to y5-y4 < 8.'. To find inputs that violate the requirement G[0,65] F[0,30] G[0,5] (y5 - y4 >= 8) (window [0, 65] s, violated when robustness < 0), how important is this feature?",
+   "criteria": {
+    "essential": "it largely decides whether the requirement is violated",
+    "useful": "it has some influence on violating the requirement",
+    "irrelevant": "it has no influence on violating the requirement"
+   }
+  },
+  "f1.dir": {
+   "type": "choice",
+   "instructions": "Candidate-input feature: 'Average brake over the first 30s; sustained braking tends to shrink inter-vehicle gaps and can lead to y5-y4 < 8.'. Requirement G[0,65] F[0,30] G[0,5] (y5 - y4 >= 8) (window [0, 65] s). Do LARGER values of this feature make a violation more or less likely?",
+   "criteria": {
+    "more_likely": "larger values make a violation more likely",
+    "less_likely": "larger values make a violation less likely",
+    "no_effect": "the value does not change the chance of a violation"
+   }
+  },
+  "f2.imp": {
+   "type": "choice",
+   "instructions": "Candidate-input feature: 'Peak brake command; sharp/brutal braking events are likely to make followers close gaps quickly.'. To find inputs that violate the requirement G[0,65] F[0,30] G[0,5] (y5 - y4 >= 8) (window [0, 65] s, violated when robustness < 0), how important is this feature?",
+   "criteria": {
+    "essential": "it largely decides whether the requirement is violated",
+    "useful": "it has some influence on violating the requirement",
+    "irrelevant": "it has no influence on violating the requirement"
+   }
+  },
+  "f2.dir": {
+   "type": "choice",
+   "instructions": "Candidate-input feature: 'Peak brake command; sharp/brutal braking events are likely to make followers close gaps quickly.'. Requirement G[0,65] F[0,30] G[0,5] (y5 - y4 >= 8) (window [0, 65] s). Do LARGER values of this feature make a violation more or less likely?",
+   "criteria": {
+    "more_likely": "larger values make a violation more likely",
+    "less_likely": "larger values make a violation less likely",
+    "no_effect": "the value does not change the chance of a violation"
+   }
+  },
+  "f3.imp": {
+   "type": "choice",
+   "instructions": "Candidate-input feature: 'Maximum absolute throttle slope; abrupt leader changes (high slope) can induce follower reactions that reduce y5-y4 stability.'. To find inputs that violate the requirement G[0,65] F[0,30] G[0,5] (y5 - y4 >= 8) (window [0, 65] s, violated when robustness < 0), how important is this feature?",
+   "criteria": {
+    "essential": "it largely decides whether the requirement is violated",
+    "useful": "it has some influence on violating the requirement",
+    "irrelevant": "it has no influence on violating the requirement"
+   }
+  },
+  "f3.dir": {
+   "type": "choice",
+   "instructions": "Candidate-input feature: 'Maximum absolute throttle slope; abrupt leader changes (high slope) can induce follower reactions that reduce y5-y4 stability.'. Requirement G[0,65] F[0,30] G[0,5] (y5 - y4 >= 8) (window [0, 65] s). Do LARGER values of this feature make a violation more or less likely?",
+   "criteria": {
+    "more_likely": "larger values make a violation more likely",
+    "less_likely": "larger values make a violation less likely",
+    "no_effect": "the value does not change the chance of a violation"
+   }
+  },
+  "f4.imp": {
+   "type": "choice",
+   "instructions": "Candidate-input feature: 'Energy of second differences of throttle as a proxy for high-frequency command oscillations that can destabilize spacing.'. To find inputs that violate the requirement G[0,65] F[0,30] G[0,5] (y5 - y4 >= 8) (window [0, 65] s, violated when robustness < 0), how important is this feature?",
+   "criteria": {
+    "essential": "it largely decides whether the requirement is violated",
+    "useful": "it has some influence on violating the requirement",
+    "irrelevant": "it has no influence on violating the requirement"
+   }
+  },
+  "f4.dir": {
+   "type": "choice",
+   "instructions": "Candidate-input feature: 'Energy of second differences of throttle as a proxy for high-frequency command oscillations that can destabilize spacing.'. Requirement G[0,65] F[0,30] G[0,5] (y5 - y4 >= 8) (window [0, 65] s). Do LARGER values of this feature make a violation more or less likely?",
+   "criteria": {
+    "more_likely": "larger values make a violation more likely",
+    "less_likely": "larger values make a violation less likely",
+    "no_effect": "the value does not change the chance of a violation"
+   }
+  },
+  "f5.imp": {
+   "type": "choice",
+   "instructions": "Candidate-input feature: 'Count of rising brake pulses above 0.5; multiple braking events increase the chance that inter-car gaps temporarily shrink below the threshold.'. To find inputs that violate the requirement G[0,65] F[0,30] G[0,5] (y5 - y4 >= 8) (window [0, 65] s, violated when robustness < 0), how important is this feature?",
+   "criteria": {
+    "essential": "it largely decides whether the requirement is violated",
+    "useful": "it has some influence on violating the requirement",
+    "irrelevant": "it has no influence on violating the requirement"
+   }
+  },
+  "f5.dir": {
+   "type": "choice",
+   "instructions": "Candidate-input feature: 'Count of rising brake pulses above 0.5; multiple braking events increase the chance that inter-car gaps temporarily shrink below the threshold.'. Requirement G[0,65] F[0,30] G[0,5] (y5 - y4 >= 8) (window [0, 65] s). Do LARGER values of this feature make a violation more or less likely?",
+   "criteria": {
+    "more_likely": "larger values make a violation more likely",
+    "less_likely": "larger values make a violation less likely",
+    "no_effect": "the value does not change the chance of a violation"
+   }
+  },
+  "f6.imp": {
+   "type": "choice",
+   "instructions": "Candidate-input feature: 'Range of throttle control-point values; large commanded amplitude changes imply stronger long-term leader speed shifts that affect follower gaps.'. To find inputs that violate the requirement G[0,65] F[0,30] G[0,5] (y5 - y4 >= 8) (window [0, 65] s, violated when robustness < 0), how important is this feature?",
+   "criteria": {
+    "essential": "it largely decides whether the requirement is violated",
+    "useful": "it has some influence on violating the requirement",
+    "irrelevant": "it has no influence on violating the requirement"
+   }
+  },
+  "f6.dir": {
+   "type": "choice",
+   "instructions": "Candidate-input feature: 'Range of throttle control-point values; large commanded amplitude changes imply stronger long-term leader speed shifts that affect follower gaps.'. Requirement G[0,65] F[0,30] G[0,5] (y5 - y4 >= 8) (window [0, 65] s). Do LARGER values of this feature make a violation more or less likely?",
+   "criteria": {
+    "more_likely": "larger values make a violation more likely",
+    "less_likely": "larger values make a violation less likely",
+    "no_effect": "the value does not change the chance of a violation"
+   }
+  },
+  "f7.imp": {
+   "type": "choice",
+   "instructions": "Candidate-input feature: 'Crude fast forward simulation estimating the minimum (y5 - y4) seen; directly predictive of potential violation when it falls below 8.'. To find inputs that violate the requirement G[0,65] F[0,30] G[0,5] (y5 - y4 >= 8) (window [0, 65] s, violated when robustness < 0), how important is this feature?",
+   "criteria": {
+    "essential": "it largely decides whether the requirement is violated",
+    "useful": "it has some influence on violating the requirement",
+    "irrelevant": "it has no influence on violating the requirement"
+   }
+  },
+  "f7.dir": {
+   "type": "choice",
+   "instructions": "Candidate-input feature: 'Crude fast forward simulation estimating the minimum (y5 - y4) seen; directly predictive of potential violation when it falls below 8.'. Requirement G[0,65] F[0,30] G[0,5] (y5 - y4 >= 8) (window [0, 65] s). Do LARGER values of this feature make a violation more or less likely?",
+   "criteria": {
+    "more_likely": "larger values make a violation more likely",
+    "less_likely": "larger values make a violation less likely",
+    "no_effect": "the value does not change the chance of a violation"
+   }
+  },
+  "f8.imp": {
+   "type": "choice",
+   "instructions": "Candidate-input feature: 'time from the window start until input throttle first reaches 0.38 within [0, 65] s'. To find inputs that violate the requirement G[0,65] F[0,30] G[0,5] (y5 - y4 >= 8) (window [0, 65] s, violated when robustness < 0), how important is this feature?",
+   "criteria": {
+    "essential": "it largely decides whether the requirement is violated",
+    "useful": "it has some influence on violating the requirement",
+    "irrelevant": "it has no influence on violating the requirement"
+   }
+  },
+  "f8.dir": {
+   "type": "choice",
+   "instructions": "Candidate-input feature: 'time from the window start until input throttle first reaches 0.38 within [0, 65] s'. Requirement G[0,65] F[0,30] G[0,5] (y5 - y4 >= 8) (window [0, 65] s). Do LARGER values of this feature make a violation more or less likely?",
+   "criteria": {
+    "more_likely": "larger values make a violation more likely",
+    "less_likely": "larger values make a violation less likely",
+    "no_effect": "the value does not change the chance of a violation"
+   }
+  },
+  "f9.imp": {
+   "type": "choice",
+   "instructions": "Candidate-input feature: 'cumulative amount (time integral) of input throttle over [0, 65] s'. To find inputs that violate the requirement G[0,65] F[0,30] G[0,5] (y5 - y4 >= 8) (window [0, 65] s, violated when robustness < 0), how important is this feature?",
+   "criteria": {
+    "essential": "it largely decides whether the requirement is violated",
+    "useful": "it has some influence on violating the requirement",
+    "irrelevant": "it has no influence on violating the requirement"
+   }
+  },
+  "f9.dir": {
+   "type": "choice",
+   "instructions": "Candidate-input feature: 'cumulative amount (time integral) of input throttle over [0, 65] s'. Requirement G[0,65] F[0,30] G[0,5] (y5 - y4 >= 8) (window [0, 65] s). Do LARGER values of this feature make a violation more or less likely?",
+   "criteria": {
+    "more_likely": "larger values make a violation more likely",
+    "less_likely": "larger values make a violation less likely",
+    "no_effect": "the value does not change the chance of a violation"
+   }
+  },
+  "f10.imp": {
+   "type": "choice",
+   "instructions": "Candidate-input feature: 'total time input throttle stays above 0.77 within [0, 65] s'. To find inputs that violate the requirement G[0,65] F[0,30] G[0,5] (y5 - y4 >= 8) (window [0, 65] s, violated when robustness < 0), how important is this feature?",
+   "criteria": {
+    "essential": "it largely decides whether the requirement is violated",
+    "useful": "it has some influence on violating the requirement",
+    "irrelevant": "it has no influence on violating the requirement"
+   }
+  },
+  "f10.dir": {
+   "type": "choice",
+   "instructions": "Candidate-input feature: 'total time input throttle stays above 0.77 within [0, 65] s'. Requirement G[0,65] F[0,30] G[0,5] (y5 - y4 >= 8) (window [0, 65] s). Do LARGER values of this feature make a violation more or less likely?",
+   "criteria": {
+    "more_likely": "larger values make a violation more likely",
+    "less_likely": "larger values make a violation less likely",
+    "no_effect": "the value does not change the chance of a violation"
+   }
+  },
+  "f11.imp": {
+   "type": "choice",
+   "instructions": "Candidate-input feature: 'maximum of input throttle within [0, 65] s'. To find inputs that violate the requirement G[0,65] F[0,30] G[0,5] (y5 - y4 >= 8) (window [0, 65] s, violated when robustness < 0), how important is this feature?",
+   "criteria": {
+    "essential": "it largely decides whether the requirement is violated",
+    "useful": "it has some influence on violating the requirement",
+    "irrelevant": "it has no influence on violating the requirement"
+   }
+  },
+  "f11.dir": {
+   "type": "choice",
+   "instructions": "Candidate-input feature: 'maximum of input throttle within [0, 65] s'. Requirement G[0,65] F[0,30] G[0,5] (y5 - y4 >= 8) (window [0, 65] s). Do LARGER values of this feature make a violation more or less likely?",
+   "criteria": {
+    "more_likely": "larger values make a violation more likely",
+    "less_likely": "larger values make a violation less likely",
+    "no_effect": "the value does not change the chance of a violation"
+   }
+  },
+  "f12.imp": {
+   "type": "choice",
+   "instructions": "Candidate-input feature: 'minimum of input throttle within [0, 65] s'. To find inputs that violate the requirement G[0,65] F[0,30] G[0,5] (y5 - y4 >= 8) (window [0, 65] s, violated when robustness < 0), how important is this feature?",
+   "criteria": {
+    "essential": "it largely decides whether the requirement is violated",
+    "useful": "it has some influence on violating the requirement",
+    "irrelevant": "it has no influence on violating the requirement"
+   }
+  },
+  "f12.dir": {
+   "type": "choice",
+   "instructions": "Candidate-input feature: 'minimum of input throttle within [0, 65] s'. Requirement G[0,65] F[0,30] G[0,5] (y5 - y4 >= 8) (window [0, 65] s). Do LARGER values of this feature make a violation more or less likely?",
+   "criteria": {
+    "more_likely": "larger values make a violation more likely",
+    "less_likely": "larger values make a violation less likely",
+    "no_effect": "the value does not change the chance of a violation"
+   }
+  },
+  "f13.imp": {
+   "type": "choice",
+   "instructions": "Candidate-input feature: 'number of times input throttle crosses level 0.66 within [0, 65] s'. To find inputs that violate the requirement G[0,65] F[0,30] G[0,5] (y5 - y4 >= 8) (window [0, 65] s, violated when robustness < 0), how important is this feature?",
+   "criteria": {
+    "essential": "it largely decides whether the requirement is violated",
+    "useful": "it has some influence on violating the requirement",
+    "irrelevant": "it has no influence on violating the requirement"
+   }
+  },
+  "f13.dir": {
+   "type": "choice",
+   "instructions": "Candidate-input feature: 'number of times input throttle crosses level 0.66 within [0, 65] s'. Requirement G[0,65] F[0,30] G[0,5] (y5 - y4 >= 8) (window [0, 65] s). Do LARGER values of this feature make a violation more or less likely?",
+   "criteria": {
+    "more_likely": "larger values make a violation more likely",
+    "less_likely": "larger values make a violation less likely",
+    "no_effect": "the value does not change the chance of a violation"
+   }
+  },
+  "f14.imp": {
+   "type": "choice",
+   "instructions": "Candidate-input feature: 'largest rate of change |dthrottle/dt| within [0, 65] s'. To find inputs that violate the requirement G[0,65] F[0,30] G[0,5] (y5 - y4 >= 8) (window [0, 65] s, violated when robustness < 0), how important is this feature?",
+   "criteria": {
+    "essential": "it largely decides whether the requirement is violated",
+    "useful": "it has some influence on violating the requirement",
+    "irrelevant": "it has no influence on violating the requirement"
+   }
+  },
+  "f14.dir": {
+   "type": "choice",
+   "instructions": "Candidate-input feature: 'largest rate of change |dthrottle/dt| within [0, 65] s'. Requirement G[0,65] F[0,30] G[0,5] (y5 - y4 >= 8) (window [0, 65] s). Do LARGER values of this feature make a violation more or less likely?",
+   "criteria": {
+    "more_likely": "larger values make a violation more likely",
+    "less_likely": "larger values make a violation less likely",
+    "no_effect": "the value does not change the chance of a violation"
+   }
+  },
+  "f15.imp": {
+   "type": "choice",
+   "instructions": "Candidate-input feature: 'longest continuous time input throttle stays above 0.82 within [0, 65] s'. To find inputs that violate the requirement G[0,65] F[0,30] G[0,5] (y5 - y4 >= 8) (window [0, 65] s, violated when robustness < 0), how important is this feature?",
+   "criteria": {
+    "essential": "it largely decides whether the requirement is violated",
+    "useful": "it has some influence on violating the requirement",
+    "irrelevant": "it has no influence on violating the requirement"
+   }
+  },
+  "f15.dir": {
+   "type": "choice",
+   "instructions": "Candidate-input feature: 'longest continuous time input throttle stays above 0.82 within [0, 65] s'. Requirement G[0,65] F[0,30] G[0,5] (y5 - y4 >= 8) (window [0, 65] s). Do LARGER values of this feature make a violation more or less likely?",
+   "criteria": {
+    "more_likely": "larger values make a violation more likely",
+    "less_likely": "larger values make a violation less likely",
+    "no_effect": "the value does not change the chance of a violation"
+   }
+  },
+  "f16.imp": {
+   "type": "choice",
+   "instructions": "Candidate-input feature: 'time input throttle stays at its upper saturation limit within [0, 65] s'. To find inputs that violate the requirement G[0,65] F[0,30] G[0,5] (y5 - y4 >= 8) (window [0, 65] s, violated when robustness < 0), how important is this feature?",
+   "criteria": {
+    "essential": "it largely decides whether the requirement is violated",
+    "useful": "it has some influence on violating the requirement",
+    "irrelevant": "it has no influence on violating the requirement"
+   }
+  },
+  "f16.dir": {
+   "type": "choice",
+   "instructions": "Candidate-input feature: 'time input throttle stays at its upper saturation limit within [0, 65] s'. Requirement G[0,65] F[0,30] G[0,5] (y5 - y4 >= 8) (window [0, 65] s). Do LARGER values of this feature make a violation more or less likely?",
+   "criteria": {
+    "more_likely": "larger values make a violation more likely",
+    "less_likely": "larger values make a violation less likely",
+    "no_effect": "the value does not change the chance of a violation"
+   }
+  },
+  "f17.imp": {
+   "type": "choice",
+   "instructions": "Candidate-input feature: 'time input throttle stays at its lower saturation limit within [0, 5] s'. To find inputs that violate the requirement G[0,65] F[0,30] G[0,5] (y5 - y4 >= 8) (window [0, 65] s, violated when robustness < 0), how important is this feature?",
+   "criteria": {
+    "essential": "it largely decides whether the requirement is violated",
+    "useful": "it has some influence on violating the requirement",
+    "irrelevant": "it has no influence on violating the requirement"
+   }
+  },
+  "f17.dir": {
+   "type": "choice",
+   "instructions": "Candidate-input feature: 'time input throttle stays at its lower saturation limit within [0, 5] s'. Requirement G[0,65] F[0,30] G[0,5] (y5 - y4 >= 8) (window [0, 65] s). Do LARGER values of this feature make a violation more or less likely?",
+   "criteria": {
+    "more_likely": "larger values make a violation more likely",
+    "less_likely": "larger values make a violation less likely",
+    "no_effect": "the value does not change the chance of a violation"
+   }
+  }
+ },
+ "inputs_used": "code_context + spec text + feature descriptions only (no candidate, no simulation, no robustness)"
+}
