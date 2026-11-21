@@ -164,3 +164,4 @@ or stub replaces Laya. Synthetic `--mock` runs are plumbing tests only. Losses a
 9. (06:27 PT, scheduling only) Third AT6c lane for seeds 1–3 (same config; skip-if-done).
 10. (06:41 PT, scheduling only) CC5 main complete (30 seeds × 9 arms); third CC4 lane for seeds 1,2,3,21,20,19.
 11. (07:00 PT, scheduling only) Fourth CC4 lane for seeds 18,17.
+12. (07:20 PT) Interpretation-rule wording 'O3 > O1/O2' was ambiguous when O3 beats only one of them (AT6b: O3 > O2 ridge, O3 ≈ O1 GP). Reported as mixed; decomposition ablations (AB_*) launched on AT6b seeds 1–10 in results/raw/v2_ablation (scheduling, no design change).

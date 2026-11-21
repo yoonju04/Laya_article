@@ -1,6 +1,6 @@
 # Final report — LLM/Laya code hints for surrogate-based CPS falsification (v2-final)
 
-_Generated 2026-11-21 07:17 PST by `experiments/sf/report_v2.py`; observed results only. Sections marked IN PROGRESS had not finished when this file was generated._
+_Generated 2026-11-21 07:20 PST by `experiments/sf/report_v2.py`; observed results only. Sections marked IN PROGRESS had not finished when this file was generated._
 
 ## Summary (IN PROGRESS — updated as campaigns finish)
 
@@ -318,7 +318,7 @@ CC5 (max|ρ_s| = 0.175, p = 0.079); the Laya score passes on AT6b, AT6c and CC5 
 
 Rule outcomes:
 * P1 does not beat B1 → **no ranking of hint methods on this spec** (test lacks power to rank hints).
-* O3 > O1/O2 → Laya contribution; see decomposition ablations.
+* O3 > O2 (ridge) only, O3 ≈ the other. Literal rule ('O3 > O1/O2') is met, so the decomposition ablations were run; but under the matched GP surrogate (O1) no Laya contribution is detected when O1 is the ≈ side — reported as **mixed / ambiguous** (rule wording 'O1/O2' did not fix this case).
 * Nothing beats B0g → **effect comes from the candidate generator**.
 
 ### AT6c
@@ -377,6 +377,12 @@ Rule outcomes:
 * P1 does not beat B1 → **no ranking of hint methods on this spec** (test lacks power to rank hints).
 * O3 ≈ O1/O2 (or worse) → **no additional Laya contribution detected** beyond generative features.
 * Nothing beats B0g → **effect comes from the candidate generator**.
+
+
+## Ablations / controls (AT6b; seeds as listed; same seeds as main)
+
+
+_IN PROGRESS: `results/summary_v2_ablation.csv` not produced yet._
 
 _IN PROGRESS (05_ablations.md)_
 

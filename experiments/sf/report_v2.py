@@ -58,6 +58,9 @@ def main():
                    and r["method"] in ("O3_gp_laya", "O4_gp_hcode_laya", "O1_gp_hcode", "O2_ridge_hcode", "P1_gp_human",
                                        "B3_llmfals", "B1_gp", "B0g_gen_random")))
     s.append(part("04_interpretation.md"))
+    s.append("\n## Ablations / controls (AT6b; seeds as listed; same seeds as main)\n\n")
+    s.append(table(R / "summary_v2_ablation.csv", ["property", "method", "n", "FR@25", "FR@50", "FR@100", "FR@100_lo",
+                                                   "FR@100_hi", "TTFF_median", "best_rho@100_median"]))
     s.append(part("05_ablations.md"))
     s.append("\n## LLM cost (gpt-5-mini; $0.25/1M in, $2/1M out; cap $60)\n\n")
     led = R / "cost_ledger_v2.csv"

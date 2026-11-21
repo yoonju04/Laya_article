@@ -49,9 +49,14 @@ def main():
         if not rank_ok:
             s.append("* P1 does not beat B1 → **no ranking of hint methods on this spec** (test lacks power to rank hints).\n")
         o3 = [res.get(("O3_gp_laya", "O1_gp_hcode")), res.get(("O3_gp_laya", "O2_ridge_hcode"))]
-        if ">" in o3:
-            s.append("* O3 > O1/O2 → Laya contribution; see decomposition ablations.\n")
-        elif None in o3 and all(x in (None, "≈") for x in o3) and o3.count(None) == 2:
+        if o3[0] == ">" and o3[1] == ">":
+            s.append("* O3 > O1 and O3 > O2 → Laya contribution; see decomposition ablations.\n")
+        elif ">" in o3:
+            which = "O2 (ridge)" if o3[1] == ">" else "O1 (GP)"
+            s.append(f"* O3 > {which} only, O3 ≈ the other. Literal rule ('O3 > O1/O2') is met, so the decomposition "
+                     "ablations were run; but under the matched GP surrogate (O1) no Laya contribution is detected "
+                     "when O1 is the ≈ side — reported as **mixed / ambiguous** (rule wording 'O1/O2' did not fix this case).\n")
+        elif o3.count(None) == 2:
             s.append("* O3 vs O1/O2 not measured.\n")
         else:
             s.append("* O3 ≈ O1/O2 (or worse) → **no additional Laya contribution detected** beyond generative features.\n")

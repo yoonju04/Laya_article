@@ -17,7 +17,7 @@
 
 Rule outcomes:
 * P1 does not beat B1 → **no ranking of hint methods on this spec** (test lacks power to rank hints).
-* O3 > O1/O2 → Laya contribution; see decomposition ablations.
+* O3 > O2 (ridge) only, O3 ≈ the other. Literal rule ('O3 > O1/O2') is met, so the decomposition ablations were run; but under the matched GP surrogate (O1) no Laya contribution is detected when O1 is the ≈ side — reported as **mixed / ambiguous** (rule wording 'O1/O2' did not fix this case).
 * Nothing beats B0g → **effect comes from the candidate generator**.
 
 ### AT6c
