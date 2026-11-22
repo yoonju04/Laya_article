@@ -19,7 +19,7 @@ from pathlib import Path
 
 import numpy as np
 
-from . import arch
+from . import arch, contam
 
 # Environment compatibility (deviation 4, protocol v2-final §14): numpy >= 2.4 (PC) removed np.trapz, which some stored
 # gpt-5-mini functions call; the box (validation) numpy still has it. Alias to the numerically identical np.trapezoid.
@@ -31,22 +31,29 @@ SLOT_SEED = 20261121          # option shuffling / distractor seed (protocol v2 
 
 
 # ------------------------------------------------------------------ signals
+def _sig_list(spec: str) -> list:
+    """Root-input list (name, lo, hi, k); names neutralised for renamed contamination variants (protocol §15)."""
+    sl = arch.MODELS_I1[arch.SPECS[spec]["model"]]["signals"]
+    return [(contam.io_name(n), lo, hi, k) for n, lo, hi, k in sl] if contam.is_renamed(spec) else list(sl)
+
+
 def signals(spec: str, u) -> dict:
     tab = arch.input_table(spec, u)
     m = arch.MODELS_I1[arch.SPECS[spec]["model"]]
-    sig = {"t": tab[:, 0], "T": float(m["T"]), "cp": {}, "range": {n: (float(lo), float(hi)) for n, lo, hi, _k in m["signals"]}}
+    ren = contam.io_name if contam.is_renamed(spec) else (lambda n: n)
+    sig = {"t": tab[:, 0], "T": float(m["T"]), "cp": {}, "range": {n: (float(lo), float(hi)) for n, lo, hi, _k in _sig_list(spec)}}
     for j, cp in enumerate(arch.control_points(spec, u)):
-        sig[cp["name"]] = tab[:, j + 1]
-        sig["cp"][cp["name"]] = {"times": np.asarray(cp["times"]), "values": np.asarray(cp["values"])}
+        sig[ren(cp["name"])] = tab[:, j + 1]
+        sig["cp"][ren(cp["name"])] = {"times": np.asarray(cp["times"]), "values": np.asarray(cp["values"])}
     return sig
 
 
 def input_names(spec: str) -> list[str]:
-    return [s[0] for s in arch.MODELS_I1[arch.SPECS[spec]["model"]]["signals"]]
+    return [s[0] for s in _sig_list(spec)]
 
 
 def input_range(spec: str, name: str) -> tuple[float, float]:
-    for n, lo, hi, _k in arch.MODELS_I1[arch.SPECS[spec]["model"]]["signals"]:
+    for n, lo, hi, _k in _sig_list(spec):
         if n == name:
             return float(lo), float(hi)
     raise KeyError(name)
@@ -77,10 +84,11 @@ def spec_text(spec: str) -> str:
     m = arch.MODELS_I1[s["model"]]
     a, b = outer_window(spec)
     ins = "; ".join(f"{n} in [{lo:g}, {hi:g}] given by {k} control points equally spaced on [0, {m['T']:g}] s, "
-                    f"pchip-interpolated" for n, lo, hi, k in m["signals"])
+                    f"pchip-interpolated" for n, lo, hi, k in _sig_list(spec))
+    outs = contam.OUTPUTS_TEXT if contam.is_renamed(spec) else m["outputs"]
     return (f"Requirement (STL, discrete time 0.01 s): {s['stl']}. Outer time window [{a:g}, {b:g}] s. "
             f"The requirement is VIOLATED (falsified) when its robustness is negative. "
-            f"Model outputs: {m['outputs']}. Inputs: {ins}. Simulation horizon {m['T']:g} s.")
+            f"Model outputs: {outs}. Inputs: {ins}. Simulation horizon {m['T']:g} s.")
 
 
 # ------------------------------------------------------------------ generic templates (protocol v2 §5.1)

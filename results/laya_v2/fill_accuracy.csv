@@ -90,6 +90,48 @@ AT6b,time_at_max,X,BrakeTorque,"[""throttle"", ""brake""]",False,0.4,5
 AT6b,time_at_max,W,"[25.0, 50.0]","[[0.0, 30.0], [0.0, 8.0]]",False,0.4,5
 AT6b,time_at_min,X,throttle,"[""throttle"", ""brake""]",True,0.4,5
 AT6b,time_at_min,W,"[0.0, 25.0]","[[0.0, 30.0], [0.0, 8.0]]",False,0.4,5
+AT6b_ren,first_cross_time,X,blk33,"[""sig01"", ""sig02""]",False,0.4,5
+AT6b_ren,first_cross_time,W,"[0.0, 25.0]","[[0.0, 30.0], [0.0, 8.0]]",False,0.4,5
+AT6b_ren,integral,X,blk02,"[""sig01"", ""sig02""]",False,0.4,5
+AT6b_ren,integral,W,"[25.0, 50.0]","[[0.0, 30.0], [0.0, 8.0]]",False,0.4,5
+AT6b_ren,time_above,X,blk23,"[""sig01"", ""sig02""]",False,0.4,5
+AT6b_ren,time_above,W,"[0.0, 25.0]","[[0.0, 30.0], [0.0, 8.0]]",False,0.4,5
+AT6b_ren,max_value,X,blk31,"[""sig01"", ""sig02""]",False,0.4,5
+AT6b_ren,max_value,W,"[25.0, 50.0]","[[0.0, 30.0], [0.0, 8.0]]",False,0.4,5
+AT6b_ren,min_value,X,blk51,"[""sig01"", ""sig02""]",False,0.4,5
+AT6b_ren,min_value,W,"[25.0, 50.0]","[[0.0, 30.0], [0.0, 8.0]]",False,0.4,5
+AT6b_ren,n_crossings,X,blk23,"[""sig01"", ""sig02""]",False,0.4,5
+AT6b_ren,n_crossings,W,"[25.0, 50.0]","[[0.0, 30.0], [0.0, 8.0]]",False,0.4,5
+AT6b_ren,max_rate,X,blk31,"[""sig01"", ""sig02""]",False,0.4,5
+AT6b_ren,max_rate,W,"[0.0, 25.0]","[[0.0, 30.0], [0.0, 8.0]]",False,0.4,5
+AT6b_ren,longest_above,X,blk23,"[""sig01"", ""sig02""]",False,0.4,5
+AT6b_ren,longest_above,W,"[0.0, 25.0]","[[0.0, 30.0], [0.0, 8.0]]",False,0.4,5
+AT6b_ren,time_at_max,X,blk31,"[""sig01"", ""sig02""]",False,0.4,5
+AT6b_ren,time_at_max,W,"[25.0, 50.0]","[[0.0, 30.0], [0.0, 8.0]]",False,0.4,5
+AT6b_ren,time_at_min,X,blk72,"[""sig01"", ""sig02""]",False,0.4,5
+AT6b_ren,time_at_min,W,"[0.0, 25.0]","[[0.0, 30.0], [0.0, 8.0]]",False,0.4,5
+AT6b_thr,first_cross_time,X,throttle,"[""throttle"", ""brake""]",True,0.4,5
+AT6b_thr,first_cross_time,W,"[0.0, 25.0]","[[0.0, 30.0], [0.0, 8.0]]",False,0.4,5
+AT6b_thr,first_cross_time,theta,6.0,[80.0],False,0.16666666666666666,6
+AT6b_thr,integral,X,throttle,"[""throttle"", ""brake""]",True,0.4,5
+AT6b_thr,integral,W,"[0.0, 25.0]","[[0.0, 30.0], [0.0, 8.0]]",False,0.4,5
+AT6b_thr,time_above,X,throttle,"[""throttle"", ""brake""]",True,0.4,5
+AT6b_thr,time_above,W,"[25.0, 50.0]","[[0.0, 30.0], [0.0, 8.0]]",False,0.4,5
+AT6b_thr,time_above,theta,1.043,[40.0],False,0.16666666666666666,6
+AT6b_thr,max_value,X,throttle,"[""throttle"", ""brake""]",True,0.4,5
+AT6b_thr,max_value,W,"[0.0, 25.0]","[[0.0, 30.0], [0.0, 8.0]]",False,0.4,5
+AT6b_thr,min_value,X,brake,"[""throttle"", ""brake""]",True,0.4,5
+AT6b_thr,min_value,W,"[0.0, 25.0]","[[0.0, 30.0], [0.0, 8.0]]",False,0.4,5
+AT6b_thr,n_crossings,X,OutputTorque,"[""throttle"", ""brake""]",False,0.4,5
+AT6b_thr,n_crossings,W,"[0.0, 25.0]","[[0.0, 30.0], [0.0, 8.0]]",False,0.4,5
+AT6b_thr,max_rate,X,OutputTorque,"[""throttle"", ""brake""]",False,0.4,5
+AT6b_thr,max_rate,W,"[0.0, 25.0]","[[0.0, 30.0], [0.0, 8.0]]",False,0.4,5
+AT6b_thr,longest_above,X,BrakeTorque,"[""throttle"", ""brake""]",False,0.4,5
+AT6b_thr,longest_above,W,"[0.0, 25.0]","[[0.0, 30.0], [0.0, 8.0]]",False,0.4,5
+AT6b_thr,time_at_max,X,throttle,"[""throttle"", ""brake""]",True,0.4,5
+AT6b_thr,time_at_max,W,"[25.0, 50.0]","[[0.0, 30.0], [0.0, 8.0]]",False,0.4,5
+AT6b_thr,time_at_min,X,throttle,"[""throttle"", ""brake""]",True,0.4,5
+AT6b_thr,time_at_min,W,"[25.0, 50.0]","[[0.0, 30.0], [0.0, 8.0]]",False,0.4,5
 AT6c,first_cross_time,X,throttle,"[""throttle"", ""brake""]",True,0.4,5
 AT6c,first_cross_time,W,"[0.0, 30.0]","[[0.0, 30.0], [0.0, 20.0]]",True,0.4,5
 AT6c,first_cross_time,theta,33.3,[90.0],False,0.16666666666666666,6
@@ -113,6 +155,50 @@ AT6c,time_at_max,X,throttle,"[""throttle"", ""brake""]",True,0.4,5
 AT6c,time_at_max,W,"[0.0, 30.0]","[[0.0, 30.0], [0.0, 20.0]]",True,0.4,5
 AT6c,time_at_min,X,throttle,"[""throttle"", ""brake""]",True,0.4,5
 AT6c,time_at_min,W,"[0.0, 30.0]","[[0.0, 30.0], [0.0, 20.0]]",True,0.4,5
+AT6c_ren,first_cross_time,X,blk63,"[""sig01"", ""sig02""]",False,0.4,5
+AT6c_ren,first_cross_time,W,"[25.0, 50.0]","[[0.0, 30.0], [0.0, 20.0]]",False,0.4,5
+AT6c_ren,integral,X,blk72,"[""sig01"", ""sig02""]",False,0.4,5
+AT6c_ren,integral,W,"[25.0, 50.0]","[[0.0, 30.0], [0.0, 20.0]]",False,0.4,5
+AT6c_ren,time_above,X,blk02,"[""sig01"", ""sig02""]",False,0.4,5
+AT6c_ren,time_above,W,"[25.0, 50.0]","[[0.0, 30.0], [0.0, 20.0]]",False,0.4,5
+AT6c_ren,max_value,X,blk32,"[""sig01"", ""sig02""]",False,0.4,5
+AT6c_ren,max_value,W,"[0.0, 20.0]","[[0.0, 30.0], [0.0, 20.0]]",True,0.4,5
+AT6c_ren,min_value,X,blk32,"[""sig01"", ""sig02""]",False,0.4,5
+AT6c_ren,min_value,W,"[25.0, 50.0]","[[0.0, 30.0], [0.0, 20.0]]",False,0.4,5
+AT6c_ren,n_crossings,X,blk02,"[""sig01"", ""sig02""]",False,0.4,5
+AT6c_ren,n_crossings,W,"[25.0, 50.0]","[[0.0, 30.0], [0.0, 20.0]]",False,0.4,5
+AT6c_ren,max_rate,X,blk23,"[""sig01"", ""sig02""]",False,0.4,5
+AT6c_ren,max_rate,W,"[25.0, 50.0]","[[0.0, 30.0], [0.0, 20.0]]",False,0.4,5
+AT6c_ren,longest_above,X,blk59,"[""sig01"", ""sig02""]",False,0.4,5
+AT6c_ren,longest_above,W,"[25.0, 50.0]","[[0.0, 30.0], [0.0, 20.0]]",False,0.4,5
+AT6c_ren,time_at_max,X,blk63,"[""sig01"", ""sig02""]",False,0.4,5
+AT6c_ren,time_at_max,W,"[25.0, 50.0]","[[0.0, 30.0], [0.0, 20.0]]",False,0.4,5
+AT6c_ren,time_at_min,X,blk31,"[""sig01"", ""sig02""]",False,0.4,5
+AT6c_ren,time_at_min,W,"[0.0, 20.0]","[[0.0, 30.0], [0.0, 20.0]]",True,0.4,5
+AT6c_thr,first_cross_time,X,throttle,"[""throttle"", ""brake""]",True,0.4,5
+AT6c_thr,first_cross_time,W,"[0.0, 30.0]","[[0.0, 30.0], [0.0, 20.0]]",True,0.4,5
+AT6c_thr,first_cross_time,theta,3.23,[80.0],False,0.16666666666666666,6
+AT6c_thr,integral,X,throttle,"[""throttle"", ""brake""]",True,0.4,5
+AT6c_thr,integral,W,"[25.0, 50.0]","[[0.0, 30.0], [0.0, 20.0]]",False,0.4,5
+AT6c_thr,time_above,X,throttle,"[""throttle"", ""brake""]",True,0.4,5
+AT6c_thr,time_above,W,"[0.0, 30.0]","[[0.0, 30.0], [0.0, 20.0]]",True,0.4,5
+AT6c_thr,time_above,theta,2.0,[20.0],False,0.16666666666666666,6
+AT6c_thr,max_value,X,OutputTorque,"[""throttle"", ""brake""]",False,0.4,5
+AT6c_thr,max_value,W,"[25.0, 50.0]","[[0.0, 30.0], [0.0, 20.0]]",False,0.4,5
+AT6c_thr,min_value,X,throttle,"[""throttle"", ""brake""]",True,0.4,5
+AT6c_thr,min_value,W,"[25.0, 50.0]","[[0.0, 30.0], [0.0, 20.0]]",False,0.4,5
+AT6c_thr,n_crossings,X,throttle,"[""throttle"", ""brake""]",True,0.4,5
+AT6c_thr,n_crossings,W,"[0.0, 30.0]","[[0.0, 30.0], [0.0, 20.0]]",True,0.4,5
+AT6c_thr,n_crossings,theta,0.3,[50.0],False,0.16666666666666666,6
+AT6c_thr,max_rate,X,throttle,"[""throttle"", ""brake""]",True,0.4,5
+AT6c_thr,max_rate,W,"[0.0, 30.0]","[[0.0, 30.0], [0.0, 20.0]]",True,0.4,5
+AT6c_thr,longest_above,X,brake,"[""throttle"", ""brake""]",True,0.4,5
+AT6c_thr,longest_above,W,"[25.0, 50.0]","[[0.0, 30.0], [0.0, 20.0]]",False,0.4,5
+AT6c_thr,longest_above,theta,290.0,[],,,6
+AT6c_thr,time_at_max,X,throttle,"[""throttle"", ""brake""]",True,0.4,5
+AT6c_thr,time_at_max,W,"[25.0, 50.0]","[[0.0, 30.0], [0.0, 20.0]]",False,0.4,5
+AT6c_thr,time_at_min,X,throttle,"[""throttle"", ""brake""]",True,0.4,5
+AT6c_thr,time_at_min,W,"[0.0, 30.0]","[[0.0, 30.0], [0.0, 20.0]]",True,0.4,5
 CC1,first_cross_time,X,throttle,"[""throttle"", ""brake""]",True,0.4,5
 CC1,first_cross_time,W,"[50.0, 100.0]","[[0.0, 100.0]]",False,0.25,4
 CC1,first_cross_time,theta,0.86,[],,,6

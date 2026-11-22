@@ -81,8 +81,8 @@ def _at5(g, i):
     return _at0(G(IMP(AND(NOT(gi), nxt(gi)), nxt(G(gi, 0, 2.5))), 0, 30))
 
 
-def _at6(v, w, tv, vmax):
-    return _at0(IMP(G(3000 - w, 0, 30), G(vmax - v, 0, tv)))
+def _at6(v, w, tv, vmax, wmax=3000):
+    return _at0(IMP(G(wmax - w, 0, 30), G(vmax - v, 0, tv)))
 
 
 AT_REQS = {
@@ -96,6 +96,11 @@ AT_REQS = {
     "AT6b": lambda v, w, g: _at6(v, w, 8, 50),
     "AT6c": lambda v, w, g: _at6(v, w, 20, 65),
 }
+# contamination controls (protocol §15): renamed = identical requirement; threshold-changed = new thresholds
+AT_REQS["AT6b_ren"] = AT_REQS["AT6b"]
+AT_REQS["AT6c_ren"] = AT_REQS["AT6c"]
+AT_REQS["AT6b_thr"] = lambda v, w, g: _at6(v, w, 8, 48, 2900)
+AT_REQS["AT6c_thr"] = lambda v, w, g: _at6(v, w, 20, 62, 2900)
 AT_REQS["AT6abc"] = lambda v, w, g: min(AT_REQS["AT6a"](v, w, g), AT_REQS["AT6b"](v, w, g), AT_REQS["AT6c"](v, w, g))
 
 # ---------------------------------------------------------------- CC

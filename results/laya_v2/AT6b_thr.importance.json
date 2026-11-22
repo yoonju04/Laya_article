@@ -1,0 +1,557 @@
+{
+ "spec": "AT6b_thr",
+ "phase": "importance",
+ "laya_version": "0.4.17",
+ "router_model": "multilingual",
+ "max_len": 1024,
+ "sections": 9,
+ "calls": 11,
+ "input_tokens": 273926,
+ "wall_s": 175.5,
+ "n_features": 15,
+ "features": [
+  {
+   "index": 0,
+   "name": "mean_throttle_0_to_8",
+   "source": "code",
+   "description": "Mean throttle over [0,8] s; higher early throttle predicts stronger short-term acceleration (speed growth by 8s).",
+   "p_imp": {
+    "essential": 0.3626,
+    "useful": 0.4809333333333334,
+    "irrelevant": 0.15646666666666667
+   },
+   "p_dir": {
+    "more_likely": 0.15983333333333336,
+    "less_likely": 0.3051666666666667,
+    "no_effect": 0.5350111111111111
+   },
+   "importance": 0.6030666666666666,
+   "direction": -0.14533333333333334
+  },
+  {
+   "index": 1,
+   "name": "throttle_peak_to_mean_0_to_8",
+   "source": "code",
+   "description": "Peak-to-mean ratio of throttle in [0,8] s; detects early spikes that can cause early speed while later reducing engine load.",
+   "p_imp": {
+    "essential": 0.3632,
+    "useful": 0.4686333333333333,
+    "irrelevant": 0.16820000000000002
+   },
+   "p_dir": {
+    "more_likely": 0.16013333333333335,
+    "less_likely": 0.2827777777777778,
+    "no_effect": 0.5571
+   },
+   "importance": 0.5975166666666667,
+   "direction": -0.12264444444444444
+  },
+  {
+   "index": 2,
+   "name": "throttle_early_drop_0_8_vs_8_30",
+   "source": "code",
+   "description": "Relative drop between mean throttle in [0,8] and [8,30], capturing 'push then back off' profiles that favor high early speed but lower sustained rpm.",
+   "p_imp": {
+    "essential": 0.3710333333333333,
+    "useful": 0.4598333333333333,
+    "irrelevant": 0.1691555555555556
+   },
+   "p_dir": {
+    "more_likely": 0.15482222222222222,
+    "less_likely": 0.30190000000000006,
+    "no_effect": 0.5433
+   },
+   "importance": 0.60095,
+   "direction": -0.14707777777777784
+  },
+  {
+   "index": 3,
+   "name": "mean_brake_0_to_8",
+   "source": "code",
+   "description": "Mean brake in [0,8] s; low early braking makes it easier to reach high speeds by 8s.",
+   "p_imp": {
+    "essential": 0.33347777777777776,
+    "useful": 0.48778888888888894,
+    "irrelevant": 0.1787111111111111
+   },
+   "p_dir": {
+    "more_likely": 0.1655,
+    "less_likely": 0.30116666666666664,
+    "no_effect": 0.5333555555555555
+   },
+   "importance": 0.5773722222222222,
+   "direction": -0.13566666666666663
+  },
+  {
+   "index": 4,
+   "name": "mean_upshift_threshold_gear1_0_to_8",
+   "source": "code",
+   "description": "Mean up-shift threshold for gear=1 evaluated on throttle in [0,8]; low thresholds imply the controller may upshift early, reducing engine rpm for a given speed.",
+   "p_imp": {
+    "essential": 0.35581111111111113,
+    "useful": 0.47308888888888884,
+    "irrelevant": 0.17112222222222223
+   },
+   "p_dir": {
+    "more_likely": 0.18159999999999998,
+    "less_likely": 0.3183111111111111,
+    "no_effect": 0.5000777777777778
+   },
+   "importance": 0.5923555555555555,
+   "direction": -0.13671111111111112
+  },
+  {
+   "index": 5,
+   "name": "estimated_speed_at_8s",
+   "source": "code",
+   "description": "A cheap physics-inspired estimate of vehicle speed at 8s (mph) from early throttle/brake averages; indicates whether speed>=48 is plausible.",
+   "p_imp": {
+    "essential": 0.39736666666666665,
+    "useful": 0.4451444444444445,
+    "irrelevant": 0.1575111111111111
+   },
+   "p_dir": {
+    "more_likely": 0.18432222222222222,
+    "less_likely": 0.33120000000000005,
+    "no_effect": 0.4844555555555556
+   },
+   "importance": 0.6199388888888889,
+   "direction": -0.14687777777777783
+  },
+  {
+   "index": 6,
+   "name": "estimated_engine_rpm_at_8s",
+   "source": "code",
+   "description": "Crude estimate of engine rpm at 8s by inferring gear from up-thresholds and converting wheel rpm to engine rpm; used to assess the antecedent (rpm < 2900).",
+   "p_imp": {
+    "essential": 0.3838111111111111,
+    "useful": 0.44298888888888893,
+    "irrelevant": 0.1732111111111111
+   },
+   "p_dir": {
+    "more_likely": 0.17063333333333333,
+    "less_likely": 0.3371222222222222,
+    "no_effect": 0.49222222222222217
+   },
+   "importance": 0.6053055555555555,
+   "direction": -0.16648888888888888
+  },
+  {
+   "index": 7,
+   "name": "falsify_margin_estimate",
+   "source": "code",
+   "description": "Combined margin = min(2900 - est_rpm, est_speed - 48); positive values indicate inputs likely satisfy rpm<2900 while speed>=48 (i.e., likely falsifying profiles).",
+   "p_imp": {
+    "essential": 0.43143333333333334,
+    "useful": 0.40561111111111114,
+    "irrelevant": 0.16294444444444445
+   },
+   "p_dir": {
+    "more_likely": 0.19404444444444444,
+    "less_likely": 0.2922555555555555,
+    "no_effect": 0.5136666666666666
+   },
+   "importance": 0.6342388888888889,
+   "direction": -0.09821111111111105
+  },
+  {
+   "index": 8,
+   "name": "tpl_first_cross_time_throttle_6_0_25",
+   "source": "template",
+   "description": "time from the window start until input throttle first reaches 6 within [0, 25] s",
+   "p_imp": {
+    "essential": 0.40159999999999996,
+    "useful": 0.4325777777777778,
+    "irrelevant": 0.16583333333333336
+   },
+   "p_dir": {
+    "more_likely": 0.1474111111111111,
+    "less_likely": 0.27532222222222225,
+    "no_effect": 0.5772777777777777
+   },
+   "importance": 0.6178888888888888,
+   "direction": -0.12791111111111114
+  },
+  {
+   "index": 9,
+   "name": "tpl_integral_throttle_0_25",
+   "source": "template",
+   "description": "cumulative amount (time integral) of input throttle over [0, 25] s",
+   "p_imp": {
+    "essential": 0.37075555555555556,
+    "useful": 0.4519444444444444,
+    "irrelevant": 0.17731111111111109
+   },
+   "p_dir": {
+    "more_likely": 0.1616111111111111,
+    "less_likely": 0.2767555555555556,
+    "no_effect": 0.5616333333333333
+   },
+   "importance": 0.5967277777777777,
+   "direction": -0.1151444444444445
+  },
+  {
+   "index": 10,
+   "name": "tpl_time_above_throttle_1.043_25_50",
+   "source": "template",
+   "description": "total time input throttle stays above 1.043 within [25, 50] s",
+   "p_imp": {
+    "essential": 0.3861444444444444,
+    "useful": 0.44833333333333336,
+    "irrelevant": 0.1655333333333333
+   },
+   "p_dir": {
+    "more_likely": 0.14055555555555557,
+    "less_likely": 0.2836444444444445,
+    "no_effect": 0.5757888888888889
+   },
+   "importance": 0.610311111111111,
+   "direction": -0.1430888888888889
+  },
+  {
+   "index": 11,
+   "name": "tpl_max_value_throttle_0_25",
+   "source": "template",
+   "description": "maximum of input throttle within [0, 25] s",
+   "p_imp": {
+    "essential": 0.3827555555555555,
+    "useful": 0.44746666666666673,
+    "irrelevant": 0.16976666666666668
+   },
+   "p_dir": {
+    "more_likely": 0.1597111111111111,
+    "less_likely": 0.27303333333333335,
+    "no_effect": 0.5672666666666666
+   },
+   "importance": 0.6064888888888889,
+   "direction": -0.11332222222222224
+  },
+  {
+   "index": 12,
+   "name": "tpl_min_value_brake_0_25",
+   "source": "template",
+   "description": "minimum of input brake within [0, 25] s",
+   "p_imp": {
+    "essential": 0.37646666666666667,
+    "useful": 0.45146666666666657,
+    "irrelevant": 0.1721
+   },
+   "p_dir": {
+    "more_likely": 0.1542,
+    "less_likely": 0.2700555555555556,
+    "no_effect": 0.5757555555555556
+   },
+   "importance": 0.6022,
+   "direction": -0.1158555555555556
+  },
+  {
+   "index": 13,
+   "name": "tpl_time_at_max_throttle_25_50",
+   "source": "template",
+   "description": "time input throttle stays at its upper saturation limit within [25, 50] s",
+   "p_imp": {
+    "essential": 0.3871,
+    "useful": 0.4461333333333333,
+    "irrelevant": 0.16676666666666667
+   },
+   "p_dir": {
+    "more_likely": 0.15063333333333334,
+    "less_likely": 0.2730777777777778,
+    "no_effect": 0.5762777777777778
+   },
+   "importance": 0.6101666666666666,
+   "direction": -0.12244444444444447
+  },
+  {
+   "index": 14,
+   "name": "tpl_time_at_min_throttle_25_50",
+   "source": "template",
+   "description": "time input throttle stays at its lower saturation limit within [25, 50] s",
+   "p_imp": {
+    "essential": 0.38632222222222223,
+    "useful": 0.4477222222222222,
+    "irrelevant": 0.16594444444444448
+   },
+   "p_dir": {
+    "more_likely": 0.1528888888888889,
+    "less_likely": 0.27311111111111114,
+    "no_effect": 0.574
+   },
+   "importance": 0.6101833333333333,
+   "direction": -0.12022222222222223
+  }
+ ],
+ "questions": {
+  "f0.imp": {
+   "type": "choice",
+   "instructions": "Candidate-input feature: 'Mean throttle over [0,8] s; higher early throttle predicts stronger short-term acceleration (speed growth by 8s).'. To find inputs that violate the requirement (G[0,30] (rpm < 2900)) -> (G[0,8] (speed < 48)) (window [0, 30] s, violated when robustness < 0), how important is this feature?",
+   "criteria": {
+    "essential": "it largely decides whether the requirement is violated",
+    "useful": "it has some influence on violating the requirement",
+    "irrelevant": "it has no influence on violating the requirement"
+   }
+  },
+  "f0.dir": {
+   "type": "choice",
+   "instructions": "Candidate-input feature: 'Mean throttle over [0,8] s; higher early throttle predicts stronger short-term acceleration (speed growth by 8s).'. Requirement (G[0,30] (rpm < 2900)) -> (G[0,8] (speed < 48)) (window [0, 30] s). Do LARGER values of this feature make a violation more or less likely?",
+   "criteria": {
+    "more_likely": "larger values make a violation more likely",
+    "less_likely": "larger values make a violation less likely",
+    "no_effect": "the value does not change the chance of a violation"
+   }
+  },
+  "f1.imp": {
+   "type": "choice",
+   "instructions": "Candidate-input feature: 'Peak-to-mean ratio of throttle in [0,8] s; detects early spikes that can cause early speed while later reducing engine load.'. To find inputs that violate the requirement (G[0,30] (rpm < 2900)) -> (G[0,8] (speed < 48)) (window [0, 30] s, violated when robustness < 0), how important is this feature?",
+   "criteria": {
+    "essential": "it largely decides whether the requirement is violated",
+    "useful": "it has some influence on violating the requirement",
+    "irrelevant": "it has no influence on violating the requirement"
+   }
+  },
+  "f1.dir": {
+   "type": "choice",
+   "instructions": "Candidate-input feature: 'Peak-to-mean ratio of throttle in [0,8] s; detects early spikes that can cause early speed while later reducing engine load.'. Requirement (G[0,30] (rpm < 2900)) -> (G[0,8] (speed < 48)) (window [0, 30] s). Do LARGER values of this feature make a violation more or less likely?",
+   "criteria": {
+    "more_likely": "larger values make a violation more likely",
+    "less_likely": "larger values make a violation less likely",
+    "no_effect": "the value does not change the chance of a violation"
+   }
+  },
+  "f2.imp": {
+   "type": "choice",
+   "instructions": "Candidate-input feature: 'Relative drop between mean throttle in [0,8] and [8,30], capturing 'push then back off' profiles that favor high early speed but lower sustained rpm.'. To find inputs that violate the requirement (G[0,30] (rpm < 2900)) -> (G[0,8] (speed < 48)) (window [0, 30] s, violated when robustness < 0), how important is this feature?",
+   "criteria": {
+    "essential": "it largely decides whether the requirement is violated",
+    "useful": "it has some influence on violating the requirement",
+    "irrelevant": "it has no influence on violating the requirement"
+   }
+  },
+  "f2.dir": {
+   "type": "choice",
+   "instructions": "Candidate-input feature: 'Relative drop between mean throttle in [0,8] and [8,30], capturing 'push then back off' profiles that favor high early speed but lower sustained rpm.'. Requirement (G[0,30] (rpm < 2900)) -> (G[0,8] (speed < 48)) (window [0, 30] s). Do LARGER values of this feature make a violation more or less likely?",
+   "criteria": {
+    "more_likely": "larger values make a violation more likely",
+    "less_likely": "larger values make a violation less likely",
+    "no_effect": "the value does not change the chance of a violation"
+   }
+  },
+  "f3.imp": {
+   "type": "choice",
+   "instructions": "Candidate-input feature: 'Mean brake in [0,8] s; low early braking makes it easier to reach high speeds by 8s.'. To find inputs that violate the requirement (G[0,30] (rpm < 2900)) -> (G[0,8] (speed < 48)) (window [0, 30] s, violated when robustness < 0), how important is this feature?",
+   "criteria": {
+    "essential": "it largely decides whether the requirement is violated",
+    "useful": "it has some influence on violating the requirement",
+    "irrelevant": "it has no influence on violating the requirement"
+   }
+  },
+  "f3.dir": {
+   "type": "choice",
+   "instructions": "Candidate-input feature: 'Mean brake in [0,8] s; low early braking makes it easier to reach high speeds by 8s.'. Requirement (G[0,30] (rpm < 2900)) -> (G[0,8] (speed < 48)) (window [0, 30] s). Do LARGER values of this feature make a violation more or less likely?",
+   "criteria": {
+    "more_likely": "larger values make a violation more likely",
+    "less_likely": "larger values make a violation less likely",
+    "no_effect": "the value does not change the chance of a violation"
+   }
+  },
+  "f4.imp": {
+   "type": "choice",
+   "instructions": "Candidate-input feature: 'Mean up-shift threshold for gear=1 evaluated on throttle in [0,8]; low thresholds imply the controller may upshift early, reducing engine rpm for a given speed.'. To find inputs that violate the requirement (G[0,30] (rpm < 2900)) -> (G[0,8] (speed < 48)) (window [0, 30] s, violated when robustness < 0), how important is this feature?",
+   "criteria": {
+    "essential": "it largely decides whether the requirement is violated",
+    "useful": "it has some influence on violating the requirement",
+    "irrelevant": "it has no influence on violating the requirement"
+   }
+  },
+  "f4.dir": {
+   "type": "choice",
+   "instructions": "Candidate-input feature: 'Mean up-shift threshold for gear=1 evaluated on throttle in [0,8]; low thresholds imply the controller may upshift early, reducing engine rpm for a given speed.'. Requirement (G[0,30] (rpm < 2900)) -> (G[0,8] (speed < 48)) (window [0, 30] s). Do LARGER values of this feature make a violation more or less likely?",
+   "criteria": {
+    "more_likely": "larger values make a violation more likely",
+    "less_likely": "larger values make a violation less likely",
+    "no_effect": "the value does not change the chance of a violation"
+   }
+  },
+  "f5.imp": {
+   "type": "choice",
+   "instructions": "Candidate-input feature: 'A cheap physics-inspired estimate of vehicle speed at 8s (mph) from early throttle/brake averages; indicates whether speed>=48 is plausible.'. To find inputs that violate the requirement (G[0,30] (rpm < 2900)) -> (G[0,8] (speed < 48)) (window [0, 30] s, violated when robustness < 0), how important is this feature?",
+   "criteria": {
+    "essential": "it largely decides whether the requirement is violated",
+    "useful": "it has some influence on violating the requirement",
+    "irrelevant": "it has no influence on violating the requirement"
+   }
+  },
+  "f5.dir": {
+   "type": "choice",
+   "instructions": "Candidate-input feature: 'A cheap physics-inspired estimate of vehicle speed at 8s (mph) from early throttle/brake averages; indicates whether speed>=48 is plausible.'. Requirement (G[0,30] (rpm < 2900)) -> (G[0,8] (speed < 48)) (window [0, 30] s). Do LARGER values of this feature make a violation more or less likely?",
+   "criteria": {
+    "more_likely": "larger values make a violation more likely",
+    "less_likely": "larger values make a violation less likely",
+    "no_effect": "the value does not change the chance of a violation"
+   }
+  },
+  "f6.imp": {
+   "type": "choice",
+   "instructions": "Candidate-input feature: 'Crude estimate of engine rpm at 8s by inferring gear from up-thresholds and converting wheel rpm to engine rpm; used to assess the antecedent (rpm < 2900).'. To find inputs that violate the requirement (G[0,30] (rpm < 2900)) -> (G[0,8] (speed < 48)) (window [0, 30] s, violated when robustness < 0), how important is this feature?",
+   "criteria": {
+    "essential": "it largely decides whether the requirement is violated",
+    "useful": "it has some influence on violating the requirement",
+    "irrelevant": "it has no influence on violating the requirement"
+   }
+  },
+  "f6.dir": {
+   "type": "choice",
+   "instructions": "Candidate-input feature: 'Crude estimate of engine rpm at 8s by inferring gear from up-thresholds and converting wheel rpm to engine rpm; used to assess the antecedent (rpm < 2900).'. Requirement (G[0,30] (rpm < 2900)) -> (G[0,8] (speed < 48)) (window [0, 30] s). Do LARGER values of this feature make a violation more or less likely?",
+   "criteria": {
+    "more_likely": "larger values make a violation more likely",
+    "less_likely": "larger values make a violation less likely",
+    "no_effect": "the value does not change the chance of a violation"
+   }
+  },
+  "f7.imp": {
+   "type": "choice",
+   "instructions": "Candidate-input feature: 'Combined margin = min(2900 - est_rpm, est_speed - 48); positive values indicate inputs likely satisfy rpm<2900 while speed>=48 (i.e., likely falsifying profiles).'. To find inputs that violate the requirement (G[0,30] (rpm < 2900)) -> (G[0,8] (speed < 48)) (window [0, 30] s, violated when robustness < 0), how important is this feature?",
+   "criteria": {
+    "essential": "it largely decides whether the requirement is violated",
+    "useful": "it has some influence on violating the requirement",
+    "irrelevant": "it has no influence on violating the requirement"
+   }
+  },
+  "f7.dir": {
+   "type": "choice",
+   "instructions": "Candidate-input feature: 'Combined margin = min(2900 - est_rpm, est_speed - 48); positive values indicate inputs likely satisfy rpm<2900 while speed>=48 (i.e., likely falsifying profiles).'. Requirement (G[0,30] (rpm < 2900)) -> (G[0,8] (speed < 48)) (window [0, 30] s). Do LARGER values of this feature make a violation more or less likely?",
+   "criteria": {
+    "more_likely": "larger values make a violation more likely",
+    "less_likely": "larger values make a violation less likely",
+    "no_effect": "the value does not change the chance of a violation"
+   }
+  },
+  "f8.imp": {
+   "type": "choice",
+   "instructions": "Candidate-input feature: 'time from the window start until input throttle first reaches 6 within [0, 25] s'. To find inputs that violate the requirement (G[0,30] (rpm < 2900)) -> (G[0,8] (speed < 48)) (window [0, 30] s, violated when robustness < 0), how important is this feature?",
+   "criteria": {
+    "essential": "it largely decides whether the requirement is violated",
+    "useful": "it has some influence on violating the requirement",
+    "irrelevant": "it has no influence on violating the requirement"
+   }
+  },
+  "f8.dir": {
+   "type": "choice",
+   "instructions": "Candidate-input feature: 'time from the window start until input throttle first reaches 6 within [0, 25] s'. Requirement (G[0,30] (rpm < 2900)) -> (G[0,8] (speed < 48)) (window [0, 30] s). Do LARGER values of this feature make a violation more or less likely?",
+   "criteria": {
+    "more_likely": "larger values make a violation more likely",
+    "less_likely": "larger values make a violation less likely",
+    "no_effect": "the value does not change the chance of a violation"
+   }
+  },
+  "f9.imp": {
+   "type": "choice",
+   "instructions": "Candidate-input feature: 'cumulative amount (time integral) of input throttle over [0, 25] s'. To find inputs that violate the requirement (G[0,30] (rpm < 2900)) -> (G[0,8] (speed < 48)) (window [0, 30] s, violated when robustness < 0), how important is this feature?",
+   "criteria": {
+    "essential": "it largely decides whether the requirement is violated",
+    "useful": "it has some influence on violating the requirement",
+    "irrelevant": "it has no influence on violating the requirement"
+   }
+  },
+  "f9.dir": {
+   "type": "choice",
+   "instructions": "Candidate-input feature: 'cumulative amount (time integral) of input throttle over [0, 25] s'. Requirement (G[0,30] (rpm < 2900)) -> (G[0,8] (speed < 48)) (window [0, 30] s). Do LARGER values of this feature make a violation more or less likely?",
+   "criteria": {
+    "more_likely": "larger values make a violation more likely",
+    "less_likely": "larger values make a violation less likely",
+    "no_effect": "the value does not change the chance of a violation"
+   }
+  },
+  "f10.imp": {
+   "type": "choice",
+   "instructions": "Candidate-input feature: 'total time input throttle stays above 1.043 within [25, 50] s'. To find inputs that violate the requirement (G[0,30] (rpm < 2900)) -> (G[0,8] (speed < 48)) (window [0, 30] s, violated when robustness < 0), how important is this feature?",
+   "criteria": {
+    "essential": "it largely decides whether the requirement is violated",
+    "useful": "it has some influence on violating the requirement",
+    "irrelevant": "it has no influence on violating the requirement"
+   }
+  },
+  "f10.dir": {
+   "type": "choice",
+   "instructions": "Candidate-input feature: 'total time input throttle stays above 1.043 within [25, 50] s'. Requirement (G[0,30] (rpm < 2900)) -> (G[0,8] (speed < 48)) (window [0, 30] s). Do LARGER values of this feature make a violation more or less likely?",
+   "criteria": {
+    "more_likely": "larger values make a violation more likely",
+    "less_likely": "larger values make a violation less likely",
+    "no_effect": "the value does not change the chance of a violation"
+   }
+  },
+  "f11.imp": {
+   "type": "choice",
+   "instructions": "Candidate-input feature: 'maximum of input throttle within [0, 25] s'. To find inputs that violate the requirement (G[0,30] (rpm < 2900)) -> (G[0,8] (speed < 48)) (window [0, 30] s, violated when robustness < 0), how important is this feature?",
+   "criteria": {
+    "essential": "it largely decides whether the requirement is violated",
+    "useful": "it has some influence on violating the requirement",
+    "irrelevant": "it has no influence on violating the requirement"
+   }
+  },
+  "f11.dir": {
+   "type": "choice",
+   "instructions": "Candidate-input feature: 'maximum of input throttle within [0, 25] s'. Requirement (G[0,30] (rpm < 2900)) -> (G[0,8] (speed < 48)) (window [0, 30] s). Do LARGER values of this feature make a violation more or less likely?",
+   "criteria": {
+    "more_likely": "larger values make a violation more likely",
+    "less_likely": "larger values make a violation less likely",
+    "no_effect": "the value does not change the chance of a violation"
+   }
+  },
+  "f12.imp": {
+   "type": "choice",
+   "instructions": "Candidate-input feature: 'minimum of input brake within [0, 25] s'. To find inputs that violate the requirement (G[0,30] (rpm < 2900)) -> (G[0,8] (speed < 48)) (window [0, 30] s, violated when robustness < 0), how important is this feature?",
+   "criteria": {
+    "essential": "it largely decides whether the requirement is violated",
+    "useful": "it has some influence on violating the requirement",
+    "irrelevant": "it has no influence on violating the requirement"
+   }
+  },
+  "f12.dir": {
+   "type": "choice",
+   "instructions": "Candidate-input feature: 'minimum of input brake within [0, 25] s'. Requirement (G[0,30] (rpm < 2900)) -> (G[0,8] (speed < 48)) (window [0, 30] s). Do LARGER values of this feature make a violation more or less likely?",
+   "criteria": {
+    "more_likely": "larger values make a violation more likely",
+    "less_likely": "larger values make a violation less likely",
+    "no_effect": "the value does not change the chance of a violation"
+   }
+  },
+  "f13.imp": {
+   "type": "choice",
+   "instructions": "Candidate-input feature: 'time input throttle stays at its upper saturation limit within [25, 50] s'. To find inputs that violate the requirement (G[0,30] (rpm < 2900)) -> (G[0,8] (speed < 48)) (window [0, 30] s, violated when robustness < 0), how important is this feature?",
+   "criteria": {
+    "essential": "it largely decides whether the requirement is violated",
+    "useful": "it has some influence on violating the requirement",
+    "irrelevant": "it has no influence on violating the requirement"
+   }
+  },
+  "f13.dir": {
+   "type": "choice",
+   "instructions": "Candidate-input feature: 'time input throttle stays at its upper saturation limit within [25, 50] s'. Requirement (G[0,30] (rpm < 2900)) -> (G[0,8] (speed < 48)) (window [0, 30] s). Do LARGER values of this feature make a violation more or less likely?",
+   "criteria": {
+    "more_likely": "larger values make a violation more likely",
+    "less_likely": "larger values make a violation less likely",
+    "no_effect": "the value does not change the chance of a violation"
+   }
+  },
+  "f14.imp": {
+   "type": "choice",
+   "instructions": "Candidate-input feature: 'time input throttle stays at its lower saturation limit within [25, 50] s'. To find inputs that violate the requirement (G[0,30] (rpm < 2900)) -> (G[0,8] (speed < 48)) (window [0, 30] s, violated when robustness < 0), how important is this feature?",
+   "criteria": {
+    "essential": "it largely decides whether the requirement is violated",
+    "useful": "it has some influence on violating the requirement",
+    "irrelevant": "it has no influence on violating the requirement"
+   }
+  },
+  "f14.dir": {
+   "type": "choice",
+   "instructions": "Candidate-input feature: 'time input throttle stays at its lower saturation limit within [25, 50] s'. Requirement (G[0,30] (rpm < 2900)) -> (G[0,8] (speed < 48)) (window [0, 30] s). Do LARGER values of this feature make a violation more or less likely?",
+   "criteria": {
+    "more_likely": "larger values make a violation more likely",
+    "less_likely": "larger values make a violation less likely",
+    "no_effect": "the value does not change the chance of a violation"
+   }
+  }
+ },
+ "inputs_used": "code_context + spec text + feature descriptions only (no candidate, no simulation, no robustness)"
+}

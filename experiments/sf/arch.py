@@ -34,6 +34,11 @@ SPECS = {
     "AT6b": dict(model="AT", stl="(G[0,30] (rpm < 3000)) -> (G[0,8] (speed < 50))"),
     "AT6c": dict(model="AT", stl="(G[0,30] (rpm < 3000)) -> (G[0,20] (speed < 65))"),
     "CC5": dict(model="CC", stl="G[0,72] F[0,8] ((G[0,5] (y2 - y1 >= 9)) -> (G[5,20] (y5 - y4 >= 9)))"),
+    # contamination controls (protocol v2-final §15, defined before any variant run)
+    "AT6b_ren": dict(model="AT", rename=True, base="AT6b", stl="(G[0,30] (sig04 < 3000)) -> (G[0,8] (sig03 < 50))"),
+    "AT6c_ren": dict(model="AT", rename=True, base="AT6c", stl="(G[0,30] (sig04 < 3000)) -> (G[0,20] (sig03 < 65))"),
+    "AT6b_thr": dict(model="AT", base="AT6b", stl="(G[0,30] (rpm < 2900)) -> (G[0,8] (speed < 48))"),
+    "AT6c_thr": dict(model="AT", base="AT6c", stl="(G[0,30] (rpm < 2900)) -> (G[0,20] (speed < 62))"),
 }
 MODELS_I1 = {
     "AT": dict(mdl="Autotrans_shift", T=50.0, signals=[("throttle", 0.0, 100.0, 7), ("brake", 0.0, 325.0, 3)],

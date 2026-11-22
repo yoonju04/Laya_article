@@ -29,9 +29,9 @@ CHUNK_CHARS = 1400                # initial section size; re-split on truncation
 
 
 def _ctx(spec):
-    m = arch.MODELS_I1[arch.SPECS[spec]["model"]]
-    mdl, mat = m["src"]
-    return code_context.code_context(arch.MODELS / mdl, arch.MODELS / mat if mat else None)
+    # contamination variants (protocol §15): renamed specs get the neutrally renamed context; others unchanged
+    from . import contam
+    return contam.context(spec)
 
 
 def sections(ctx: str, max_chars: int) -> list[str]:
@@ -222,15 +222,78 @@ def phase_importance(spec: str, out: Path, kind: str = "importance"):
                           importance=[round(r["importance"], 3) for r in rows])))
 
 
+# ------------------------------------------------------------------ O5 direction question (protocol §17; exploratory)
+SIGN_T = {"integral": 1, "time_above": 1, "max_value": 1, "min_value": 1, "longest_above": 1, "time_at_max": 1,
+          "first_cross_time": -1, "time_at_min": -1, "n_crossings": None, "max_rate": None}
+
+
+def direction_gt(spec, template, X, W):
+    """Protocol §17 ground truth from code semantics (AT6-type specs only). -> 'decreases'/'increases'/'unrelated'/None."""
+    from . import contam
+    st = SIGN_T[template]
+    if st is None:
+        return None
+    base = arch.SPECS[spec].get("base", spec)
+    tv = {"AT6b": 8.0, "AT6c": 20.0}[base]
+    rev = {v: k for k, v in contam.IO_MAP.items()}
+    name = rev.get(X, X)
+    sgn = {"throttle": -1, "brake": 1}.get(name)
+    if sgn is None:
+        return None
+    if W[0] < tv:
+        sxw = sgn
+    elif W[1] <= 30.0:
+        sxw = -sgn
+    else:
+        return "unrelated"
+    return "decreases" if st * sxw < 0 else "increases"
+
+
+def phase_direction(spec: str, out: Path):
+    fill = json.loads((out / f"{spec}.fill.json").read_text())
+    insts = [i for i in fill["instances"] if i.get("computable")]
+    res = dict(spec=spec, phase="direction", features=[], calls=0,
+               inputs_used="code_context + spec text + feature description only (no candidate, no simulation, no robustness)")
+    if insts:
+        A = Asker(spec, out / f"{spec}.calls.jsonl")
+        req = arch.SPECS[spec]["stl"]
+        crit = {"decreases": "as this feature grows, the robustness decreases (a violation becomes more likely)",
+                "increases": "as this feature grows, the robustness increases (a violation becomes less likely)",
+                "unrelated": "this feature is unrelated to the robustness"}
+        qs = {}
+        for k, i in enumerate(insts):
+            f = H.template_instance(i["template"], i["X"], i.get("theta"), i["W"])
+            rng = np.random.default_rng([H.SLOT_SEED + 2, sum(map(ord, spec + i["template"]))])
+            keys = [list(crit)[j] for j in rng.permutation(3)]
+            qs[f"d{k}"] = {"type": "choice",
+                           "instructions": (f"Candidate-input feature: '{f['description']}'. Requirement {req} (violated "
+                                            f"when its robustness is negative). As this feature grows, what happens to "
+                                            f"the robustness of the requirement?"),
+                           "criteria": {kk: crit[kk] for kk in keys}}
+        ans, nsec = A.ask(qs, "direction")
+        for k, i in enumerate(insts):
+            f = H.template_instance(i["template"], i["X"], i.get("theta"), i["W"])
+            p = ans[f"d{k}"]; pick = max(p, key=p.get); gt = direction_gt(spec, i["template"], i["X"], i["W"])
+            res["features"].append(dict(name=f["name"], template=i["template"], X=i["X"], W=i["W"], theta=i.get("theta"),
+                                        p_dir=p, picked=pick, gt=gt, correct=(pick == gt) if gt else None,
+                                        option_order=list(qs[f"d{k}"]["criteria"])))
+        res.update(calls=A.calls, input_tokens=A.tokens, wall_s=round(A.wall, 1), sections=nsec, questions=qs)
+    (out / f"{spec}.direction.json").write_text(json.dumps(res, indent=1))
+    print(json.dumps(dict(spec=spec, n=len(res["features"]),
+                          picks=[(r["picked"], r["gt"]) for r in res["features"]])))
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--spec", required=True)
-    ap.add_argument("--phase", choices=["fill", "importance", "importance_randfill"], required=True)
+    ap.add_argument("--phase", choices=["fill", "importance", "importance_randfill", "direction"], required=True)
     ap.add_argument("--out", type=Path, default=H.LAYA_DIR)
     a = ap.parse_args()
     for s in a.spec.split(","):
         if a.phase == "fill":
             phase_fill(s, a.out)
+        elif a.phase == "direction":
+            phase_direction(s, a.out)
         else:
             phase_importance(s, a.out, kind=a.phase)
 

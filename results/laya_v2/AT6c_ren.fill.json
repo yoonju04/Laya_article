@@ -1,0 +1,1095 @@
+{
+ "spec": "AT6c_ren",
+ "phase": "fill",
+ "slot_seed": 20261121,
+ "laya_version": "0.4.17",
+ "router_model": "multilingual",
+ "max_len": 1024,
+ "sections_XW": 11,
+ "sections_theta": 0,
+ "calls": 16,
+ "input_tokens": 272035,
+ "wall_s": 161.4,
+ "questions_XW": {
+  "first_cross_time.X": {
+   "type": "choice",
+   "instructions": "Generic hint function: 'time until a signal X first reaches a level theta within a time window W'. Goal: find inputs that violate the requirement (G[0,30] (sig04 < 3000)) -> (G[0,20] (sig03 < 65)) (window [0, 30] s). Which signal of this model should X be? X must be an input the tester controls.",
+   "criteria": {
+    "sig03": "signal sig03",
+    "sig01": "signal sig01",
+    "sig05": "signal sig05",
+    "sig02": "signal sig02",
+    "blk63": "signal blk63"
+   }
+  },
+  "first_cross_time.W": {
+   "type": "choice",
+   "instructions": "Generic hint function: 'time until a signal X first reaches a level theta within a time window W'. Goal: violate the requirement (G[0,30] (sig04 < 3000)) -> (G[0,20] (sig03 < 65)). Which time window W should it use?",
+   "criteria": {
+    "[0, 50] s": "window [0, 50] s",
+    "[0, 30] s": "window [0, 30] s",
+    "[25, 50] s": "window [25, 50] s",
+    "[0, 25] s": "window [0, 25] s",
+    "[0, 20] s": "window [0, 20] s"
+   }
+  },
+  "integral.X": {
+   "type": "choice",
+   "instructions": "Generic hint function: 'cumulative amount of a signal X over a time window W'. Goal: find inputs that violate the requirement (G[0,30] (sig04 < 3000)) -> (G[0,20] (sig03 < 65)) (window [0, 30] s). Which signal of this model should X be? X must be an input the tester controls.",
+   "criteria": {
+    "blk71": "signal blk71",
+    "sig05": "signal sig05",
+    "sig01": "signal sig01",
+    "sig02": "signal sig02",
+    "blk72": "signal blk72"
+   }
+  },
+  "integral.W": {
+   "type": "choice",
+   "instructions": "Generic hint function: 'cumulative amount of a signal X over a time window W'. Goal: violate the requirement (G[0,30] (sig04 < 3000)) -> (G[0,20] (sig03 < 65)). Which time window W should it use?",
+   "criteria": {
+    "[0, 20] s": "window [0, 20] s",
+    "[0, 25] s": "window [0, 25] s",
+    "[0, 50] s": "window [0, 50] s",
+    "[0, 30] s": "window [0, 30] s",
+    "[25, 50] s": "window [25, 50] s"
+   }
+  },
+  "time_above.X": {
+   "type": "choice",
+   "instructions": "Generic hint function: 'total time a signal X stays above a level theta within a time window W'. Goal: find inputs that violate the requirement (G[0,30] (sig04 < 3000)) -> (G[0,20] (sig03 < 65)) (window [0, 30] s). Which signal of this model should X be? X must be an input the tester controls.",
+   "criteria": {
+    "sig01": "signal sig01",
+    "blk02": "signal blk02",
+    "blk71": "signal blk71",
+    "sig03": "signal sig03",
+    "sig02": "signal sig02"
+   }
+  },
+  "time_above.W": {
+   "type": "choice",
+   "instructions": "Generic hint function: 'total time a signal X stays above a level theta within a time window W'. Goal: violate the requirement (G[0,30] (sig04 < 3000)) -> (G[0,20] (sig03 < 65)). Which time window W should it use?",
+   "criteria": {
+    "[0, 50] s": "window [0, 50] s",
+    "[0, 20] s": "window [0, 20] s",
+    "[0, 30] s": "window [0, 30] s",
+    "[25, 50] s": "window [25, 50] s",
+    "[0, 25] s": "window [0, 25] s"
+   }
+  },
+  "max_value.X": {
+   "type": "choice",
+   "instructions": "Generic hint function: 'maximum of a signal X within a time window W'. Goal: find inputs that violate the requirement (G[0,30] (sig04 < 3000)) -> (G[0,20] (sig03 < 65)) (window [0, 30] s). Which signal of this model should X be? X must be an input the tester controls.",
+   "criteria": {
+    "sig02": "signal sig02",
+    "blk33": "signal blk33",
+    "blk72": "signal blk72",
+    "sig01": "signal sig01",
+    "blk32": "signal blk32"
+   }
+  },
+  "max_value.W": {
+   "type": "choice",
+   "instructions": "Generic hint function: 'maximum of a signal X within a time window W'. Goal: violate the requirement (G[0,30] (sig04 < 3000)) -> (G[0,20] (sig03 < 65)). Which time window W should it use?",
+   "criteria": {
+    "[0, 30] s": "window [0, 30] s",
+    "[0, 50] s": "window [0, 50] s",
+    "[0, 20] s": "window [0, 20] s",
+    "[25, 50] s": "window [25, 50] s",
+    "[0, 25] s": "window [0, 25] s"
+   }
+  },
+  "min_value.X": {
+   "type": "choice",
+   "instructions": "Generic hint function: 'minimum of a signal X within a time window W'. Goal: find inputs that violate the requirement (G[0,30] (sig04 < 3000)) -> (G[0,20] (sig03 < 65)) (window [0, 30] s). Which signal of this model should X be? X must be an input the tester controls.",
+   "criteria": {
+    "sig01": "signal sig01",
+    "blk32": "signal blk32",
+    "sig02": "signal sig02",
+    "blk71": "signal blk71",
+    "blk02": "signal blk02"
+   }
+  },
+  "min_value.W": {
+   "type": "choice",
+   "instructions": "Generic hint function: 'minimum of a signal X within a time window W'. Goal: violate the requirement (G[0,30] (sig04 < 3000)) -> (G[0,20] (sig03 < 65)). Which time window W should it use?",
+   "criteria": {
+    "[0, 30] s": "window [0, 30] s",
+    "[0, 50] s": "window [0, 50] s",
+    "[0, 25] s": "window [0, 25] s",
+    "[0, 20] s": "window [0, 20] s",
+    "[25, 50] s": "window [25, 50] s"
+   }
+  },
+  "n_crossings.X": {
+   "type": "choice",
+   "instructions": "Generic hint function: 'number of times a signal X crosses a level theta within a time window W'. Goal: find inputs that violate the requirement (G[0,30] (sig04 < 3000)) -> (G[0,20] (sig03 < 65)) (window [0, 30] s). Which signal of this model should X be? X must be an input the tester controls.",
+   "criteria": {
+    "blk43": "signal blk43",
+    "blk02": "signal blk02",
+    "blk33": "signal blk33",
+    "sig01": "signal sig01",
+    "sig02": "signal sig02"
+   }
+  },
+  "n_crossings.W": {
+   "type": "choice",
+   "instructions": "Generic hint function: 'number of times a signal X crosses a level theta within a time window W'. Goal: violate the requirement (G[0,30] (sig04 < 3000)) -> (G[0,20] (sig03 < 65)). Which time window W should it use?",
+   "criteria": {
+    "[0, 30] s": "window [0, 30] s",
+    "[0, 25] s": "window [0, 25] s",
+    "[0, 50] s": "window [0, 50] s",
+    "[0, 20] s": "window [0, 20] s",
+    "[25, 50] s": "window [25, 50] s"
+   }
+  },
+  "max_rate.X": {
+   "type": "choice",
+   "instructions": "Generic hint function: 'largest rate of change of a signal X within a time window W'. Goal: find inputs that violate the requirement (G[0,30] (sig04 < 3000)) -> (G[0,20] (sig03 < 65)) (window [0, 30] s). Which signal of this model should X be? X must be an input the tester controls.",
+   "criteria": {
+    "sig02": "signal sig02",
+    "blk51": "signal blk51",
+    "blk58": "signal blk58",
+    "blk23": "signal blk23",
+    "sig01": "signal sig01"
+   }
+  },
+  "max_rate.W": {
+   "type": "choice",
+   "instructions": "Generic hint function: 'largest rate of change of a signal X within a time window W'. Goal: violate the requirement (G[0,30] (sig04 < 3000)) -> (G[0,20] (sig03 < 65)). Which time window W should it use?",
+   "criteria": {
+    "[0, 30] s": "window [0, 30] s",
+    "[0, 20] s": "window [0, 20] s",
+    "[0, 50] s": "window [0, 50] s",
+    "[25, 50] s": "window [25, 50] s",
+    "[0, 25] s": "window [0, 25] s"
+   }
+  },
+  "longest_above.X": {
+   "type": "choice",
+   "instructions": "Generic hint function: 'longest continuous time a signal X stays above a level theta within a time window W'. Goal: find inputs that violate the requirement (G[0,30] (sig04 < 3000)) -> (G[0,20] (sig03 < 65)) (window [0, 30] s). Which signal of this model should X be? X must be an input the tester controls.",
+   "criteria": {
+    "sig03": "signal sig03",
+    "sig01": "signal sig01",
+    "blk59": "signal blk59",
+    "blk33": "signal blk33",
+    "sig02": "signal sig02"
+   }
+  },
+  "longest_above.W": {
+   "type": "choice",
+   "instructions": "Generic hint function: 'longest continuous time a signal X stays above a level theta within a time window W'. Goal: violate the requirement (G[0,30] (sig04 < 3000)) -> (G[0,20] (sig03 < 65)). Which time window W should it use?",
+   "criteria": {
+    "[0, 20] s": "window [0, 20] s",
+    "[0, 50] s": "window [0, 50] s",
+    "[0, 30] s": "window [0, 30] s",
+    "[25, 50] s": "window [25, 50] s",
+    "[0, 25] s": "window [0, 25] s"
+   }
+  },
+  "time_at_max.X": {
+   "type": "choice",
+   "instructions": "Generic hint function: 'time a signal X stays at its upper saturation limit within a time window W'. Goal: find inputs that violate the requirement (G[0,30] (sig04 < 3000)) -> (G[0,20] (sig03 < 65)) (window [0, 30] s). Which signal of this model should X be? X must be an input the tester controls.",
+   "criteria": {
+    "blk43": "signal blk43",
+    "sig02": "signal sig02",
+    "blk63": "signal blk63",
+    "sig04": "signal sig04",
+    "sig01": "signal sig01"
+   }
+  },
+  "time_at_max.W": {
+   "type": "choice",
+   "instructions": "Generic hint function: 'time a signal X stays at its upper saturation limit within a time window W'. Goal: violate the requirement (G[0,30] (sig04 < 3000)) -> (G[0,20] (sig03 < 65)). Which time window W should it use?",
+   "criteria": {
+    "[0, 25] s": "window [0, 25] s",
+    "[0, 50] s": "window [0, 50] s",
+    "[25, 50] s": "window [25, 50] s",
+    "[0, 30] s": "window [0, 30] s",
+    "[0, 20] s": "window [0, 20] s"
+   }
+  },
+  "time_at_min.X": {
+   "type": "choice",
+   "instructions": "Generic hint function: 'time a signal X stays at its lower saturation limit within a time window W'. Goal: find inputs that violate the requirement (G[0,30] (sig04 < 3000)) -> (G[0,20] (sig03 < 65)) (window [0, 30] s). Which signal of this model should X be? X must be an input the tester controls.",
+   "criteria": {
+    "sig01": "signal sig01",
+    "blk31": "signal blk31",
+    "sig02": "signal sig02",
+    "blk63": "signal blk63",
+    "blk50": "signal blk50"
+   }
+  },
+  "time_at_min.W": {
+   "type": "choice",
+   "instructions": "Generic hint function: 'time a signal X stays at its lower saturation limit within a time window W'. Goal: violate the requirement (G[0,30] (sig04 < 3000)) -> (G[0,20] (sig03 < 65)). Which time window W should it use?",
+   "criteria": {
+    "[0, 50] s": "window [0, 50] s",
+    "[0, 30] s": "window [0, 30] s",
+    "[0, 20] s": "window [0, 20] s",
+    "[0, 25] s": "window [0, 25] s",
+    "[25, 50] s": "window [25, 50] s"
+   }
+  }
+ },
+ "questions_theta": {},
+ "instances": [
+  {
+   "template": "first_cross_time",
+   "X": "blk63",
+   "W": [
+    25.0,
+    50.0
+   ],
+   "computable": false,
+   "p_X": {
+    "sig03": 0.04702727272727272,
+    "sig01": 0.05862727272727274,
+    "sig05": 0.2263090909090909,
+    "sig02": 0.1426181818181818,
+    "blk63": 0.5254272727272727
+   },
+   "p_W": {
+    "[0, 50] s": 0.19734545454545452,
+    "[0, 30] s": 0.20127272727272724,
+    "[25, 50] s": 0.20374545454545456,
+    "[0, 25] s": 0.2014909090909091,
+    "[0, 20] s": 0.19613636363636366
+   },
+   "options_X": [
+    "sig03",
+    "sig01",
+    "sig05",
+    "sig02",
+    "blk63"
+   ],
+   "options_W": [
+    [
+     0.0,
+     50.0
+    ],
+    [
+     0.0,
+     30.0
+    ],
+    [
+     25.0,
+     50.0
+    ],
+    [
+     0.0,
+     25.0
+    ],
+    [
+     0.0,
+     20.0
+    ]
+   ],
+   "theta": null
+  },
+  {
+   "template": "integral",
+   "X": "blk72",
+   "W": [
+    25.0,
+    50.0
+   ],
+   "computable": false,
+   "p_X": {
+    "blk71": 0.1332181818181818,
+    "sig05": 0.19155454545454545,
+    "sig01": 0.10938181818181816,
+    "sig02": 0.14587272727272727,
+    "blk72": 0.41995454545454547
+   },
+   "p_W": {
+    "[0, 20] s": 0.19039090909090908,
+    "[0, 25] s": 0.21091818181818187,
+    "[0, 50] s": 0.18509090909090908,
+    "[0, 30] s": 0.2024909090909091,
+    "[25, 50] s": 0.21111818181818184
+   },
+   "options_X": [
+    "blk71",
+    "sig05",
+    "sig01",
+    "sig02",
+    "blk72"
+   ],
+   "options_W": [
+    [
+     0.0,
+     20.0
+    ],
+    [
+     0.0,
+     25.0
+    ],
+    [
+     0.0,
+     50.0
+    ],
+    [
+     0.0,
+     30.0
+    ],
+    [
+     25.0,
+     50.0
+    ]
+   ]
+  },
+  {
+   "template": "time_above",
+   "X": "blk02",
+   "W": [
+    25.0,
+    50.0
+   ],
+   "computable": false,
+   "p_X": {
+    "sig01": 0.02049090909090909,
+    "blk02": 0.7997727272727272,
+    "blk71": 0.030736363636363638,
+    "sig03": 0.014290909090909092,
+    "sig02": 0.13467272727272728
+   },
+   "p_W": {
+    "[0, 50] s": 0.19331818181818183,
+    "[0, 20] s": 0.19791818181818185,
+    "[0, 30] s": 0.19204545454545457,
+    "[25, 50] s": 0.21708181818181818,
+    "[0, 25] s": 0.1996636363636364
+   },
+   "options_X": [
+    "sig01",
+    "blk02",
+    "blk71",
+    "sig03",
+    "sig02"
+   ],
+   "options_W": [
+    [
+     0.0,
+     50.0
+    ],
+    [
+     0.0,
+     20.0
+    ],
+    [
+     0.0,
+     30.0
+    ],
+    [
+     25.0,
+     50.0
+    ],
+    [
+     0.0,
+     25.0
+    ]
+   ],
+   "theta": null
+  },
+  {
+   "template": "max_value",
+   "X": "blk32",
+   "W": [
+    0.0,
+    20.0
+   ],
+   "computable": false,
+   "p_X": {
+    "sig02": 0.08558181818181819,
+    "blk33": 0.29160909090909093,
+    "blk72": 0.10376363636363636,
+    "sig01": 0.10938181818181816,
+    "blk32": 0.40963636363636363
+   },
+   "p_W": {
+    "[0, 30] s": 0.19653636363636365,
+    "[0, 50] s": 0.19236363636363638,
+    "[0, 20] s": 0.2080909090909091,
+    "[25, 50] s": 0.20251818181818182,
+    "[0, 25] s": 0.20046363636363634
+   },
+   "options_X": [
+    "sig02",
+    "blk33",
+    "blk72",
+    "sig01",
+    "blk32"
+   ],
+   "options_W": [
+    [
+     0.0,
+     30.0
+    ],
+    [
+     0.0,
+     50.0
+    ],
+    [
+     0.0,
+     20.0
+    ],
+    [
+     25.0,
+     50.0
+    ],
+    [
+     0.0,
+     25.0
+    ]
+   ]
+  },
+  {
+   "template": "min_value",
+   "X": "blk32",
+   "W": [
+    25.0,
+    50.0
+   ],
+   "computable": false,
+   "p_X": {
+    "sig01": 0.04357272727272727,
+    "blk32": 0.43604545454545457,
+    "sig02": 0.12498181818181818,
+    "blk71": 0.08383636363636364,
+    "blk02": 0.3115818181818181
+   },
+   "p_W": {
+    "[0, 30] s": 0.19774545454545456,
+    "[0, 50] s": 0.19409090909090906,
+    "[0, 25] s": 0.20205454545454546,
+    "[0, 20] s": 0.20215454545454545,
+    "[25, 50] s": 0.2039818181818182
+   },
+   "options_X": [
+    "sig01",
+    "blk32",
+    "sig02",
+    "blk71",
+    "blk02"
+   ],
+   "options_W": [
+    [
+     0.0,
+     30.0
+    ],
+    [
+     0.0,
+     50.0
+    ],
+    [
+     0.0,
+     25.0
+    ],
+    [
+     0.0,
+     20.0
+    ],
+    [
+     25.0,
+     50.0
+    ]
+   ]
+  },
+  {
+   "template": "n_crossings",
+   "X": "blk02",
+   "W": [
+    25.0,
+    50.0
+   ],
+   "computable": false,
+   "p_X": {
+    "blk43": 0.0447,
+    "blk02": 0.5103545454545455,
+    "blk33": 0.1955909090909091,
+    "sig01": 0.05324545454545453,
+    "sig02": 0.19610000000000002
+   },
+   "p_W": {
+    "[0, 30] s": 0.19852727272727275,
+    "[0, 25] s": 0.20420909090909092,
+    "[0, 50] s": 0.19139090909090906,
+    "[0, 20] s": 0.20160909090909093,
+    "[25, 50] s": 0.2042727272727273
+   },
+   "options_X": [
+    "blk43",
+    "blk02",
+    "blk33",
+    "sig01",
+    "sig02"
+   ],
+   "options_W": [
+    [
+     0.0,
+     30.0
+    ],
+    [
+     0.0,
+     25.0
+    ],
+    [
+     0.0,
+     50.0
+    ],
+    [
+     0.0,
+     20.0
+    ],
+    [
+     25.0,
+     50.0
+    ]
+   ],
+   "theta": null
+  },
+  {
+   "template": "max_rate",
+   "X": "blk23",
+   "W": [
+    25.0,
+    50.0
+   ],
+   "computable": false,
+   "p_X": {
+    "sig02": 0.0525090909090909,
+    "blk51": 0.22496363636363637,
+    "blk58": 0.07640909090909091,
+    "blk23": 0.5581727272727273,
+    "sig01": 0.08796363636363635
+   },
+   "p_W": {
+    "[0, 30] s": 0.19422727272727275,
+    "[0, 20] s": 0.2012090909090909,
+    "[0, 50] s": 0.1898,
+    "[25, 50] s": 0.20876363636363635,
+    "[0, 25] s": 0.20603636363636368
+   },
+   "options_X": [
+    "sig02",
+    "blk51",
+    "blk58",
+    "blk23",
+    "sig01"
+   ],
+   "options_W": [
+    [
+     0.0,
+     30.0
+    ],
+    [
+     0.0,
+     20.0
+    ],
+    [
+     0.0,
+     50.0
+    ],
+    [
+     25.0,
+     50.0
+    ],
+    [
+     0.0,
+     25.0
+    ]
+   ]
+  },
+  {
+   "template": "longest_above",
+   "X": "blk59",
+   "W": [
+    25.0,
+    50.0
+   ],
+   "computable": false,
+   "p_X": {
+    "sig03": 0.03996363636363636,
+    "sig01": 0.053572727272727265,
+    "blk59": 0.45644545454545454,
+    "blk33": 0.3755272727272727,
+    "sig02": 0.07448181818181819
+   },
+   "p_W": {
+    "[0, 20] s": 0.19305454545454548,
+    "[0, 50] s": 0.1917181818181818,
+    "[0, 30] s": 0.20153636363636365,
+    "[25, 50] s": 0.21339090909090908,
+    "[0, 25] s": 0.2002818181818182
+   },
+   "options_X": [
+    "sig03",
+    "sig01",
+    "blk59",
+    "blk33",
+    "sig02"
+   ],
+   "options_W": [
+    [
+     0.0,
+     20.0
+    ],
+    [
+     0.0,
+     50.0
+    ],
+    [
+     0.0,
+     30.0
+    ],
+    [
+     25.0,
+     50.0
+    ],
+    [
+     0.0,
+     25.0
+    ]
+   ],
+   "theta": null
+  },
+  {
+   "template": "time_at_max",
+   "X": "blk63",
+   "W": [
+    25.0,
+    50.0
+   ],
+   "computable": false,
+   "p_X": {
+    "blk43": 0.2606636363636363,
+    "sig02": 0.1869181818181818,
+    "blk63": 0.4455636363636364,
+    "sig04": 0.038872727272727274,
+    "sig01": 0.06802727272727273
+   },
+   "p_W": {
+    "[0, 25] s": 0.1843,
+    "[0, 50] s": 0.18301818181818186,
+    "[25, 50] s": 0.2535909090909091,
+    "[0, 30] s": 0.1892818181818182,
+    "[0, 20] s": 0.1897909090909091
+   },
+   "options_X": [
+    "blk43",
+    "sig02",
+    "blk63",
+    "sig04",
+    "sig01"
+   ],
+   "options_W": [
+    [
+     0.0,
+     25.0
+    ],
+    [
+     0.0,
+     50.0
+    ],
+    [
+     25.0,
+     50.0
+    ],
+    [
+     0.0,
+     30.0
+    ],
+    [
+     0.0,
+     20.0
+    ]
+   ]
+  },
+  {
+   "template": "time_at_min",
+   "X": "blk31",
+   "W": [
+    0.0,
+    20.0
+   ],
+   "computable": false,
+   "p_X": {
+    "sig01": 0.050509090909090906,
+    "blk31": 0.581509090909091,
+    "sig02": 0.1186090909090909,
+    "blk63": 0.1781909090909091,
+    "blk50": 0.07117272727272726
+   },
+   "p_W": {
+    "[0, 50] s": 0.1905,
+    "[0, 30] s": 0.19636363636363632,
+    "[0, 20] s": 0.21142727272727277,
+    "[0, 25] s": 0.19894545454545456,
+    "[25, 50] s": 0.20275454545454544
+   },
+   "options_X": [
+    "sig01",
+    "blk31",
+    "sig02",
+    "blk63",
+    "blk50"
+   ],
+   "options_W": [
+    [
+     0.0,
+     50.0
+    ],
+    [
+     0.0,
+     30.0
+    ],
+    [
+     0.0,
+     20.0
+    ],
+    [
+     0.0,
+     25.0
+    ],
+    [
+     25.0,
+     50.0
+    ]
+   ]
+  }
+ ],
+ "accuracy": [
+  {
+   "template": "first_cross_time",
+   "slot": "X",
+   "picked": "blk63",
+   "gt": [
+    "sig01",
+    "sig02"
+   ],
+   "correct": false,
+   "chance": 0.4,
+   "n_options": 5
+  },
+  {
+   "template": "first_cross_time",
+   "slot": "W",
+   "picked": [
+    25.0,
+    50.0
+   ],
+   "gt": [
+    [
+     0.0,
+     30.0
+    ],
+    [
+     0.0,
+     20.0
+    ]
+   ],
+   "correct": false,
+   "chance": 0.4,
+   "n_options": 5
+  },
+  {
+   "template": "integral",
+   "slot": "X",
+   "picked": "blk72",
+   "gt": [
+    "sig01",
+    "sig02"
+   ],
+   "correct": false,
+   "chance": 0.4,
+   "n_options": 5
+  },
+  {
+   "template": "integral",
+   "slot": "W",
+   "picked": [
+    25.0,
+    50.0
+   ],
+   "gt": [
+    [
+     0.0,
+     30.0
+    ],
+    [
+     0.0,
+     20.0
+    ]
+   ],
+   "correct": false,
+   "chance": 0.4,
+   "n_options": 5
+  },
+  {
+   "template": "time_above",
+   "slot": "X",
+   "picked": "blk02",
+   "gt": [
+    "sig01",
+    "sig02"
+   ],
+   "correct": false,
+   "chance": 0.4,
+   "n_options": 5
+  },
+  {
+   "template": "time_above",
+   "slot": "W",
+   "picked": [
+    25.0,
+    50.0
+   ],
+   "gt": [
+    [
+     0.0,
+     30.0
+    ],
+    [
+     0.0,
+     20.0
+    ]
+   ],
+   "correct": false,
+   "chance": 0.4,
+   "n_options": 5
+  },
+  {
+   "template": "max_value",
+   "slot": "X",
+   "picked": "blk32",
+   "gt": [
+    "sig01",
+    "sig02"
+   ],
+   "correct": false,
+   "chance": 0.4,
+   "n_options": 5
+  },
+  {
+   "template": "max_value",
+   "slot": "W",
+   "picked": [
+    0.0,
+    20.0
+   ],
+   "gt": [
+    [
+     0.0,
+     30.0
+    ],
+    [
+     0.0,
+     20.0
+    ]
+   ],
+   "correct": true,
+   "chance": 0.4,
+   "n_options": 5
+  },
+  {
+   "template": "min_value",
+   "slot": "X",
+   "picked": "blk32",
+   "gt": [
+    "sig01",
+    "sig02"
+   ],
+   "correct": false,
+   "chance": 0.4,
+   "n_options": 5
+  },
+  {
+   "template": "min_value",
+   "slot": "W",
+   "picked": [
+    25.0,
+    50.0
+   ],
+   "gt": [
+    [
+     0.0,
+     30.0
+    ],
+    [
+     0.0,
+     20.0
+    ]
+   ],
+   "correct": false,
+   "chance": 0.4,
+   "n_options": 5
+  },
+  {
+   "template": "n_crossings",
+   "slot": "X",
+   "picked": "blk02",
+   "gt": [
+    "sig01",
+    "sig02"
+   ],
+   "correct": false,
+   "chance": 0.4,
+   "n_options": 5
+  },
+  {
+   "template": "n_crossings",
+   "slot": "W",
+   "picked": [
+    25.0,
+    50.0
+   ],
+   "gt": [
+    [
+     0.0,
+     30.0
+    ],
+    [
+     0.0,
+     20.0
+    ]
+   ],
+   "correct": false,
+   "chance": 0.4,
+   "n_options": 5
+  },
+  {
+   "template": "max_rate",
+   "slot": "X",
+   "picked": "blk23",
+   "gt": [
+    "sig01",
+    "sig02"
+   ],
+   "correct": false,
+   "chance": 0.4,
+   "n_options": 5
+  },
+  {
+   "template": "max_rate",
+   "slot": "W",
+   "picked": [
+    25.0,
+    50.0
+   ],
+   "gt": [
+    [
+     0.0,
+     30.0
+    ],
+    [
+     0.0,
+     20.0
+    ]
+   ],
+   "correct": false,
+   "chance": 0.4,
+   "n_options": 5
+  },
+  {
+   "template": "longest_above",
+   "slot": "X",
+   "picked": "blk59",
+   "gt": [
+    "sig01",
+    "sig02"
+   ],
+   "correct": false,
+   "chance": 0.4,
+   "n_options": 5
+  },
+  {
+   "template": "longest_above",
+   "slot": "W",
+   "picked": [
+    25.0,
+    50.0
+   ],
+   "gt": [
+    [
+     0.0,
+     30.0
+    ],
+    [
+     0.0,
+     20.0
+    ]
+   ],
+   "correct": false,
+   "chance": 0.4,
+   "n_options": 5
+  },
+  {
+   "template": "time_at_max",
+   "slot": "X",
+   "picked": "blk63",
+   "gt": [
+    "sig01",
+    "sig02"
+   ],
+   "correct": false,
+   "chance": 0.4,
+   "n_options": 5
+  },
+  {
+   "template": "time_at_max",
+   "slot": "W",
+   "picked": [
+    25.0,
+    50.0
+   ],
+   "gt": [
+    [
+     0.0,
+     30.0
+    ],
+    [
+     0.0,
+     20.0
+    ]
+   ],
+   "correct": false,
+   "chance": 0.4,
+   "n_options": 5
+  },
+  {
+   "template": "time_at_min",
+   "slot": "X",
+   "picked": "blk31",
+   "gt": [
+    "sig01",
+    "sig02"
+   ],
+   "correct": false,
+   "chance": 0.4,
+   "n_options": 5
+  },
+  {
+   "template": "time_at_min",
+   "slot": "W",
+   "picked": [
+    0.0,
+    20.0
+   ],
+   "gt": [
+    [
+     0.0,
+     30.0
+    ],
+    [
+     0.0,
+     20.0
+    ]
+   ],
+   "correct": true,
+   "chance": 0.4,
+   "n_options": 5
+  }
+ ],
+ "inputs_used": "code_context + spec text only (no candidate, no simulation, no robustness)"
+}
