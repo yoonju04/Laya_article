@@ -1,5 +1,5 @@
 import numpy as np
-from experiments.laya_ft.generator import generate, test_inputs
+from experiments.laya_ft.generator import generate, test_inputs as mk_inputs
 
 
 def test_deterministic_and_parses(tmp_path):
@@ -8,5 +8,5 @@ def test_deterministic_and_parses(tmp_path):
     assert a.graph.to_mdl() == b.graph.to_mdl()
     p = tmp_path / "m.mdl"; p.write_text(a.graph.to_mdl())
     assert "SYSTEM syn_00003" in code_context(p)
-    U = test_inputs(a.graph, 2, np.random.default_rng(0))
+    U = mk_inputs(a.graph, 2, np.random.default_rng(0))
     assert np.allclose(a.graph.simulate(U), b.graph.simulate(U))
