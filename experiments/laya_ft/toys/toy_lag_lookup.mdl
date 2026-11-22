@@ -1,0 +1,77 @@
+Model {
+  Name "toy_lag_lookup"
+  System {
+    Name "toy_lag_lookup"
+    Block {
+      BlockType "Inport"
+      Name "throttle"
+    }
+    Block {
+      BlockType "TransferFcn"
+      Name "Lag"
+      Numerator "[1]"
+      Denominator "[0.5 1]"
+    }
+    Block {
+      BlockType "Delay"
+      Name "Dly"
+      DelayLength "5"
+    }
+    Block {
+      BlockType "Lookup"
+      Name "Map"
+      InputValues "[0 25 50 100]"
+      Table "[0 10 40 90]"
+    }
+    Block {
+      BlockType "Integrator"
+      Name "Acc"
+      InitialCondition "0"
+    }
+    Block {
+      BlockType "Outport"
+      Name "rpm"
+    }
+    Block {
+      BlockType "Outport"
+      Name "speed"
+      Port "2"
+    }
+    Line {
+      SrcBlock "throttle"
+      SrcPort 1
+      DstBlock "Lag"
+      DstPort 1
+    }
+    Line {
+      SrcBlock "Lag"
+      SrcPort 1
+      DstBlock "Dly"
+      DstPort 1
+    }
+    Line {
+      SrcBlock "Dly"
+      SrcPort 1
+      DstBlock "Map"
+      DstPort 1
+    }
+    Line {
+      SrcBlock "Map"
+      SrcPort 1
+      DstBlock "Acc"
+      DstPort 1
+    }
+    Line {
+      SrcBlock "Map"
+      SrcPort 1
+      DstBlock "rpm"
+      DstPort 1
+    }
+    Line {
+      SrcBlock "Acc"
+      SrcPort 1
+      DstBlock "speed"
+      DstPort 1
+    }
+  }
+}
