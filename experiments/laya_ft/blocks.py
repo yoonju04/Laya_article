@@ -291,3 +291,44 @@ class Switch(Block):
 
     def params_mdl(self):
         return [("Criteria", '"u2 >= Threshold"'), ("Threshold", f'"{fnum(self.p.get("thr", 0.5))}"')]
+
+
+class Signum(Block):
+    type = "Signum"
+
+    def out(self, st, ins):
+        return np.sign(ins[0])
+
+
+class Fcn(Block):
+    """polynomial c0 + c1*u + c2*u^2 of a scalar input (Simulink Fcn block, Expr uses u[1])."""
+    type = "Fcn"
+
+    def out(self, st, ins):
+        c0, c1, c2 = self.p.get("c0", 0.0), self.p.get("c1", 0.0), self.p.get("c2", 0.0)
+        u = ins[0]
+        return c0 + c1 * u + c2 * u * u
+
+    def params_mdl(self):
+        c0, c1, c2 = self.p.get("c0", 0.0), self.p.get("c1", 0.0), self.p.get("c2", 0.0)
+        return [("Expr", f'"{c0!r}+{c1!r}*u[1]+{c2!r}*u[1]*u[1]"')]
+
+
+class TransferFcn2(Block):
+    """wn^2/(s^2+2 z wn s+wn^2); controllable canonical form, Euler (Simulink TransferFcn realization)."""
+    type = "TransferFcn"; feedthrough = False
+
+    def init_state(self, B, h):
+        return np.zeros((2, B))
+
+    def out(self, st, ins):
+        return self.p["wn"] ** 2 * st[1]
+
+    def update(self, st, ins, h):
+        a1, a2 = 2 * self.p["zeta"] * self.p["wn"], self.p["wn"] ** 2
+        x1, x2 = st
+        return np.vstack([x1 + h * (-a1 * x1 - a2 * x2 + ins[0]), x2 + h * x1])
+
+    def params_mdl(self):
+        wn, z = self.p["wn"], self.p["zeta"]
+        return [("Numerator", f'"[{wn ** 2!r}]"'), ("Denominator", f'"[1 {2 * z * wn!r} {wn ** 2!r}]"')]

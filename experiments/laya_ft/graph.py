@@ -28,6 +28,15 @@ class Graph:
             assert i in self.nodes, (name, i)
         self.nodes[name] = blk; self.src[name] = list(inputs); return name
 
+    def declare(self, name, blk):
+        """Create a block whose inputs are wired later with connect() (needed for feedback through states)."""
+        assert name not in self.nodes, name
+        self.nodes[name] = blk; self.src[name] = []; return name
+
+    def connect(self, name, *inputs):
+        assert len(inputs) == self.nodes[name].nin, (name, len(inputs))
+        self.src[name] = list(inputs)
+
     def outport(self, name, src):
         self.add(name, B.Outport(), src); self.outports.append(name); return name
 
