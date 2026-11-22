@@ -107,7 +107,7 @@ before R2–R5 are read as conclusions.** Pending that, R2–R5 are recorded as 
 
 ## 5. Diagnostics (`diag_arm.csv`, `diag.csv`, figures)
 
-| spec | arm | acq-opt s / round | picks improved over pool | boundary frac | fallbacks | L-BFGS-B at maxiter | origin: refined / fallback / pool |
+| spec | arm | acq-opt s / round | picks improved over pool | boundary frac | fallbacks | L-BFGS-B warnflag≠0 | origin: refined / fallback / pool |
 |---|---|---|---|---|---|---|---|
 | AT6b | B1-cont | 1.7 | 0.993 | 0.69 | 0 | 707/2126 | 2126 / 0 / 0 |
 | AT6b | O1-cont | 18.0 | 0.975 | 0.49 | 21 | 689/1765 | 1744 / 21 / 0 |
@@ -135,7 +135,7 @@ before R2–R5 are read as conclusions.** Pending that, R2–R5 are recorded as 
   0. Cause: the 20 starts are refined as one joint L-BFGS-B problem (the sum of LCBs, BoTorch style). The joint
   objective can improve while the best single point gets slightly worse. The pre-registered fallback handled each case
   and every one was counted.
-- **L-BFGS-B iteration limit:** reached on 25–41 % of picks (maxiter 200). Recorded, not changed.
+- **L-BFGS-B warnings:** 30–45 % of picks ended with a nonzero warnflag, mostly the 200-iteration limit (a few line-search stops). Recorded, not changed.
 - **Dedup skips:** 15 (P1-cont AT6b); 0 elsewhere.
 - **Falsified during the shared initial design:** 2 seeds (AT6b) and 4 seeds (AT6c), identical in every arm.
 - **Lanes:** two lanes were stopped at launch for PC memory (see `research/v3_acqopt_runlog.md`). Their partial seed-21
