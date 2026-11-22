@@ -1,0 +1,19 @@
+SYSTEM PM
+  [Inport] brake cmd
+  [TransferFcn] hyd lag
+  [Gain] bg
+  [Saturation] bsat
+  [Sum] net
+  [Integrator] vel
+  [Gain] im
+  [Constant] grade
+  [Outport] v
+ lines:
+  brake cmd:1 -> hyd lag:1
+  hyd lag:1 -> bg:1
+  bg:1 -> bsat:1
+  bsat:1 -> net:1
+  grade:1 -> net:1
+  net:1 -> im:1
+  im:1 -> vel:1
+  vel:1 -> v:1

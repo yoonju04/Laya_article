@@ -1,0 +1,142 @@
+{
+ "negative/ev_drive": {
+  "type_cos": 0.5934,
+  "wl_cos": 0.3488,
+  "struct": 0.4711,
+  "name": 0.0,
+  "n_nodes": 16,
+  "exclude": false,
+  "tau_struct": 0.8,
+  "tau_name": 0.3
+ },
+ "negative/manual_clutch": {
+  "type_cos": 0.904,
+  "wl_cos": 0.5909,
+  "struct": 0.7475,
+  "name": 0.0,
+  "n_nodes": 32,
+  "exclude": false,
+  "tau_struct": 0.8,
+  "tau_name": 0.3
+ },
+ "negative/cruise_pi": {
+  "type_cos": 0.6354,
+  "wl_cos": 0.336,
+  "struct": 0.4857,
+  "name": 0.0,
+  "n_nodes": 14,
+  "exclude": false,
+  "tau_struct": 0.8,
+  "tau_name": 0.3
+ },
+ "negative/cvt": {
+  "type_cos": 0.7385,
+  "wl_cos": 0.3569,
+  "struct": 0.5477,
+  "name": 0.0,
+  "n_nodes": 13,
+  "exclude": false,
+  "tau_struct": 0.8,
+  "tau_name": 0.3
+ },
+ "negative/pointmass_brake": {
+  "type_cos": 0.5282,
+  "wl_cos": 0.2565,
+  "struct": 0.3924,
+  "name": 0.0,
+  "n_nodes": 10,
+  "exclude": false,
+  "tau_struct": 0.8,
+  "tau_name": 0.3
+ },
+ "negative/hybrid_power_split": {
+  "type_cos": 0.8628,
+  "wl_cos": 0.5514,
+  "struct": 0.7071,
+  "name": 0.0,
+  "n_nodes": 34,
+  "exclude": false,
+  "tau_struct": 0.8,
+  "tau_name": 0.3
+ },
+ "negative/atlike_composition": {
+  "type_cos": 0.9697,
+  "wl_cos": 0.7399,
+  "struct": 0.8548,
+  "name": 0.0,
+  "n_nodes": 73,
+  "exclude": true,
+  "tau_struct": 0.8,
+  "tau_name": 0.3
+ },
+ "negative/cars_cc_export": {
+  "type_cos": 0.5686,
+  "wl_cos": 0.3571,
+  "struct": 0.4628,
+  "name": 0.1111,
+  "n_nodes": 88,
+  "exclude": false,
+  "tau_struct": 0.8,
+  "tau_name": 0.3
+ },
+ "at_positive/AT_self": {
+  "type_cos": 1.0,
+  "wl_cos": 1.0,
+  "struct": 1.0,
+  "name": 1.0,
+  "n_nodes": 107,
+  "exclude": true,
+  "tau_struct": 0.8,
+  "tau_name": 0.3
+ },
+ "at_positive/AT_renamed": {
+  "type_cos": 0.9598,
+  "wl_cos": 0.9199,
+  "struct": 0.9398,
+  "name": 0.0,
+  "n_nodes": 107,
+  "exclude": true,
+  "tau_struct": 0.8,
+  "tau_name": 0.3
+ },
+ "at_positive/AT_params_changed": {
+  "type_cos": 1.0,
+  "wl_cos": 1.0,
+  "struct": 1.0,
+  "name": 1.0,
+  "n_nodes": 107,
+  "exclude": true,
+  "tau_struct": 0.8,
+  "tau_name": 0.3
+ },
+ "at_positive/AT_minus_torque_converter": {
+  "type_cos": 0.9906,
+  "wl_cos": 0.9453,
+  "struct": 0.968,
+  "name": 0.7778,
+  "n_nodes": 96,
+  "exclude": true,
+  "tau_struct": 0.8,
+  "tau_name": 0.3
+ },
+ "at_positive/AT_minus_statemachine": {
+  "type_cos": 0.9445,
+  "wl_cos": 0.9126,
+  "struct": 0.9286,
+  "name": 0.7778,
+  "n_nodes": 82,
+  "exclude": true,
+  "tau_struct": 0.8,
+  "tau_name": 0.3
+ },
+ "at_positive/AT_renamed_params_changed": {
+  "type_cos": 0.9598,
+  "wl_cos": 0.9199,
+  "struct": 0.9398,
+  "name": 0.0,
+  "n_nodes": 107,
+  "exclude": true,
+  "tau_struct": 0.8,
+  "tau_name": 0.3
+ }
+}

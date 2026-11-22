@@ -1,0 +1,32 @@
+SYSTEM EV
+  [Inport] pedal
+  [Inport] brk
+  [Gain] cmd | Gain=1.0
+  [TransferFcn] current loop | Numerator=[1], Denominator=[0.03 1]
+  [Lookup] envelope
+  [MinMax] limit
+  [Gain] reduction
+  [Gain] to force
+  [Sum] net | Inputs=+--
+  [Fcn] drag | Expr=a+b*u^2
+  [Gain] inv mass
+  [Integrator] v state
+  [Integrator] soc | UpperLimit=1
+  [Gain] ptoc
+  [Outport] v
+  [Outport] soc
+ lines:
+  pedal:1 -> cmd:1
+  cmd:1 -> current loop:1
+  current loop:1 -> limit:1
+  v state:1 -> envelope:1, drag:1, v:1
+  envelope:1 -> limit:1
+  limit:1 -> reduction:1, ptoc:1
+  reduction:1 -> to force:1
+  to force:1 -> net:1
+  brk:1 -> net:1
+  drag:1 -> net:1
+  net:1 -> inv mass:1
+  inv mass:1 -> v state:1
+  ptoc:1 -> soc:1
+  soc:1 -> soc:1
