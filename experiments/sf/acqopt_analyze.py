@@ -212,11 +212,13 @@ def main(argv=None):
             tot = lambda k: sum(x[k] for x in L)  # noqa: E731
             n_p = tot("n_picks")
             arm_rows.append(dict(spec=spec, method=m, n=len(L), picks=n_p,
-                                 acq_s_per_round=round(float(np.mean([x["acq_s_per_round_mean"] for x in L])), 2),
-                                 frac_picks_improved_over_pool=round(sum(x["frac_picks_improved_over_pool"] * x["n_picks"] for x in L) / max(1, n_p), 3),
-                                 frac_rounds_first_pick_improved=round(float(np.mean([x["frac_rounds_first_pick_improved"] for x in L])), 3),
-                                 boundary_frac=round(sum(x["boundary_frac_mean"] * x["n_picks"] for x in L) / max(1, n_p), 3),
+                                 acq_s_per_round=round(float(np.mean([x["acq_s_per_round_mean"] for x in L if x["n_picks"]])), 2),
+                                 frac_picks_improved_over_pool=round(sum(x["frac_picks_improved_over_pool"] * x["n_picks"] for x in L if x["n_picks"]) / max(1, n_p), 3),
+                                 frac_rounds_first_pick_improved=round(float(np.mean([x["frac_rounds_first_pick_improved"] for x in L if x["n_picks"]])), 3),
+                                 n_falsified_in_init=sum(1 for x in L if not x["n_picks"]),
+                                 boundary_frac=round(sum(x["boundary_frac_mean"] * x["n_picks"] for x in L if x["n_picks"]) / max(1, n_p), 3),
                                  fallbacks=tot("fallbacks"), dedup_skips=tot("dedup_skips"), lbfgs_warn=tot("lbfgs_warn_nonzero"),
+                                 lbfgs_nit_mean=round(float(np.mean([x["lbfgs_nit_mean"] for x in L if x["n_picks"]])), 1),
                                  refined=tot("origin_refined"), fallback_origin=tot("origin_fallback"),
                                  pool_start=tot("origin_pool_start"), sobol_start=tot("origin_sobol_start"),
                                  from_sobol_start=tot("src_sobol_start"), from_pool_sobol=tot("src_pool_sobol"),

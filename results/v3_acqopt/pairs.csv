@@ -1,0 +1,11 @@
+spec,pair,a,b,n_a,n_b,FR_a,FR_b,TTFF_mean_a,TTFF_mean_b,A12,p_mwu,p_holm,verdict
+AT6b,B1-cont vs B1-pool,B1_cont,B1_gp,30,30,0.467,0.6,82.7,71.9,0.405,0.18487,0.92435,~ (n.s.)
+AT6b,O3-cont vs B1-cont,O3_cont,B1_cont,30,30,0.867,0.467,54.0,82.7,0.76,0.00043,0.00387,a better
+AT6b,O3-cont vs O3-shuffle-cont,O3_cont,O3shuf_cont,30,30,0.867,0.3,54.0,90.2,0.828,1e-05,0.0001,a better
+AT6b,O3-cont vs B0g,O3_cont,B0g_gen_random,30,30,0.867,0.8,54.0,62.2,0.578,0.30296,0.92435,~ (n.s.)
+AT6b,O3-cont vs P1-cont,O3_cont,P1_cont,30,30,0.867,0.733,54.0,54.0,0.497,0.97039,1.0,~ (n.s.)
+AT6c,B1-cont vs B1-pool,B1_cont,B1_gp,30,30,0.9,0.833,62.1,59.1,0.465,0.64626,1.0,~ (n.s.)
+AT6c,O3-cont vs B1-cont,O3_cont,B1_cont,30,30,0.967,0.9,41.5,62.1,0.701,0.00759,0.06072,~ (n.s.)
+AT6c,O3-cont vs O3-shuffle-cont,O3_cont,O3shuf_cont,30,30,0.967,0.8,41.5,60.0,0.679,0.01754,0.12278,~ (n.s.)
+AT6c,O3-cont vs B0g,O3_cont,B0g_gen_random,30,30,0.967,0.9,41.5,57.3,0.654,0.04125,0.2475,~ (n.s.)
+AT6c,O3-cont vs P1-cont,O3_cont,P1_cont,30,30,0.967,0.9,41.5,53.3,0.596,0.206,0.92435,~ (n.s.)
