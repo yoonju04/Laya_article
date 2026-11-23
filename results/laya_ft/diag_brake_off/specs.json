@@ -1,0 +1,1802 @@
+[
+ {
+  "system": "syn_00177",
+  "spec": "S0",
+  "template": "T5",
+  "stl": "(G[0,6.25] (speed < 20.3)) -> (F[0,12.5] (speed > 21.6))",
+  "violation_rate_batch1": 0.12,
+  "violation_rate_brake_off": 0.0,
+  "in_range_5_50": false
+ },
+ {
+  "system": "syn_00177",
+  "spec": "S1",
+  "template": "T4",
+  "stl": "(G[25,50] (ratio_idx < 3)) -> (G[0,6.25] (rpm < 1300))",
+  "violation_rate_batch1": 0.15666666666666668,
+  "violation_rate_brake_off": 0.0,
+  "in_range_5_50": false
+ },
+ {
+  "system": "syn_00177",
+  "spec": "S2",
+  "template": "T3",
+  "stl": "F[37.5,43.75] (speed > 29.5)",
+  "violation_rate_batch1": 0.12666666666666668,
+  "violation_rate_brake_off": 0.0,
+  "in_range_5_50": false
+ },
+ {
+  "system": "syn_00177",
+  "spec": "S3",
+  "template": "T5",
+  "stl": "(G[0,6.25] (ratio_idx < 2)) -> (F[25,50] (speed > 33.6))",
+  "violation_rate_batch1": 0.12,
+  "violation_rate_brake_off": 0.0,
+  "in_range_5_50": false
+ },
+ {
+  "system": "syn_00126",
+  "spec": "S0",
+  "template": "T4",
+  "stl": "(G[31.25,37.5] (veh_speed < 20.8)) -> (G[6.25,12.5] (rpm < 906))",
+  "violation_rate_batch1": 0.21333333333333335,
+  "violation_rate_brake_off": 0.02,
+  "in_range_5_50": false
+ },
+ {
+  "system": "syn_00126",
+  "spec": "S1",
+  "template": "T1",
+  "stl": "G[25,31.25] (veh_speed < 17.5)",
+  "violation_rate_batch1": 0.28,
+  "violation_rate_brake_off": 0.8633333333333333,
+  "in_range_5_50": false
+ },
+ {
+  "system": "syn_00126",
+  "spec": "S2",
+  "template": "T5",
+  "stl": "(G[0,12.5] (rpm < 906)) -> (F[18.75,25] (veh_speed > 2.72))",
+  "violation_rate_batch1": 0.17,
+  "violation_rate_brake_off": 0.0,
+  "in_range_5_50": false
+ },
+ {
+  "system": "syn_00126",
+  "spec": "S3",
+  "template": "T3",
+  "stl": "F[25,50] (rpm > 1070)",
+  "violation_rate_batch1": 0.2633333333333333,
+  "violation_rate_brake_off": 0.016666666666666666,
+  "in_range_5_50": false
+ },
+ {
+  "system": "syn_00204",
+  "spec": "S0",
+  "template": "T3",
+  "stl": "F[0,50] (engine_rpm > 1870)",
+  "violation_rate_batch1": 0.36,
+  "violation_rate_brake_off": 1.0,
+  "in_range_5_50": false
+ },
+ {
+  "system": "syn_00204",
+  "spec": "S1",
+  "template": "T5",
+  "stl": "(G[37.5,43.75] (engine_rpm < 1780)) -> (F[37.5,50] (engine_rpm > 1240))",
+  "violation_rate_batch1": 0.18,
+  "violation_rate_brake_off": 0.43333333333333335,
+  "in_range_5_50": true
+ },
+ {
+  "system": "syn_00204",
+  "spec": "S2",
+  "template": "T5",
+  "stl": "(G[0,50] (engine_rpm < 1900)) -> (F[0,25] (engine_rpm > 1850))",
+  "violation_rate_batch1": 0.14666666666666667,
+  "violation_rate_brake_off": 0.9933333333333333,
+  "in_range_5_50": false
+ },
+ {
+  "system": "syn_00204",
+  "spec": "S3",
+  "template": "T3",
+  "stl": "F[25,37.5] (velocity > 34.8)",
+  "violation_rate_batch1": 0.37333333333333335,
+  "violation_rate_brake_off": 0.0,
+  "in_range_5_50": false
+ },
+ {
+  "system": "syn_00094",
+  "spec": "S0",
+  "template": "T1",
+  "stl": "G[43.75,50] (velocity < 49.2)",
+  "violation_rate_batch1": 0.2,
+  "violation_rate_brake_off": 1.0,
+  "in_range_5_50": false
+ },
+ {
+  "system": "syn_00094",
+  "spec": "S1",
+  "template": "T5",
+  "stl": "(G[0,25] (n_eng < 403)) -> (F[25,31.25] (velocity > 0.66))",
+  "violation_rate_batch1": 0.13333333333333333,
+  "violation_rate_brake_off": 0.0,
+  "in_range_5_50": false
+ },
+ {
+  "system": "syn_00094",
+  "spec": "S2",
+  "template": "T4",
+  "stl": "(G[25,37.5] (velocity < 5.94)) -> (G[12.5,18.75] (velocity < 0.668))",
+  "violation_rate_batch1": 0.38,
+  "violation_rate_brake_off": 0.0,
+  "in_range_5_50": false
+ },
+ {
+  "system": "syn_00094",
+  "spec": "S3",
+  "template": "T1",
+  "stl": "G[37.5,50] (n_eng < 1170)",
+  "violation_rate_batch1": 0.3466666666666667,
+  "violation_rate_brake_off": 1.0,
+  "in_range_5_50": false
+ },
+ {
+  "system": "syn_00221",
+  "spec": "S0",
+  "template": "T4",
+  "stl": "(G[25,31.25] (step < 2)) -> (G[25,31.25] (velocity < 47.7))",
+  "violation_rate_batch1": 0.14666666666666667,
+  "violation_rate_brake_off": 0.03,
+  "in_range_5_50": false
+ },
+ {
+  "system": "syn_00221",
+  "spec": "S1",
+  "template": "T5",
+  "stl": "(G[25,50] (step < 2)) -> (F[25,50] (rpm > 2360))",
+  "violation_rate_batch1": 0.07333333333333333,
+  "violation_rate_brake_off": 0.0033333333333333335,
+  "in_range_5_50": false
+ },
+ {
+  "system": "syn_00221",
+  "spec": "S2",
+  "template": "T4",
+  "stl": "(G[25,37.5] (velocity < 66.4)) -> (G[18.75,25] (velocity < 38.1))",
+  "violation_rate_batch1": 0.39666666666666667,
+  "violation_rate_brake_off": 0.16666666666666666,
+  "in_range_5_50": true
+ },
+ {
+  "system": "syn_00221",
+  "spec": "S3",
+  "template": "T3",
+  "stl": "F[0,25] (velocity > 42.7)",
+  "violation_rate_batch1": 0.15666666666666668,
+  "violation_rate_brake_off": 0.023333333333333334,
+  "in_range_5_50": false
+ },
+ {
+  "system": "syn_00209",
+  "spec": "S0",
+  "template": "T2",
+  "stl": "G[6.25,12.5] (n_eng > 546)",
+  "violation_rate_batch1": 0.16666666666666666,
+  "violation_rate_brake_off": 0.0,
+  "in_range_5_50": false
+ },
+ {
+  "system": "syn_00209",
+  "spec": "S1",
+  "template": "T2",
+  "stl": "G[25,50] (veh_speed > 32.8)",
+  "violation_rate_batch1": 0.15333333333333332,
+  "violation_rate_brake_off": 0.0,
+  "in_range_5_50": false
+ },
+ {
+  "system": "syn_00209",
+  "spec": "S2",
+  "template": "T2",
+  "stl": "G[12.5,18.75] (veh_speed > 15.1)",
+  "violation_rate_batch1": 0.2733333333333333,
+  "violation_rate_brake_off": 0.0,
+  "in_range_5_50": false
+ },
+ {
+  "system": "syn_00209",
+  "spec": "S3",
+  "template": "T2",
+  "stl": "G[12.5,25] (n_eng > 1480)",
+  "violation_rate_batch1": 0.3466666666666667,
+  "violation_rate_brake_off": 0.0,
+  "in_range_5_50": false
+ },
+ {
+  "system": "syn_00168",
+  "spec": "S0",
+  "template": "T2",
+  "stl": "G[37.5,50] (n_eng > 3270)",
+  "violation_rate_batch1": 0.20333333333333334,
+  "violation_rate_brake_off": 0.0,
+  "in_range_5_50": false
+ },
+ {
+  "system": "syn_00168",
+  "spec": "S1",
+  "template": "T4",
+  "stl": "(G[6.25,12.5] (n_eng < 4290)) -> (G[6.25,12.5] (speed < 39))",
+  "violation_rate_batch1": 0.2633333333333333,
+  "violation_rate_brake_off": 0.0,
+  "in_range_5_50": false
+ },
+ {
+  "system": "syn_00168",
+  "spec": "S2",
+  "template": "T2",
+  "stl": "G[43.75,50] (n_eng > 3560)",
+  "violation_rate_batch1": 0.23,
+  "violation_rate_brake_off": 0.0,
+  "in_range_5_50": false
+ },
+ {
+  "system": "syn_00168",
+  "spec": "S3",
+  "template": "T5",
+  "stl": "(G[0,6.25] (n_eng < 2040)) -> (F[31.25,37.5] (n_eng > 4450))",
+  "violation_rate_batch1": 0.31333333333333335,
+  "violation_rate_brake_off": 0.0,
+  "in_range_5_50": false
+ },
+ {
+  "system": "syn_00395",
+  "spec": "S0",
+  "template": "T4",
+  "stl": "(G[25,50] (rpm < 2770)) -> (G[25,50] (rpm < 2510))",
+  "violation_rate_batch1": 0.4033333333333333,
+  "violation_rate_brake_off": 0.18333333333333332,
+  "in_range_5_50": true
+ },
+ {
+  "system": "syn_00395",
+  "spec": "S1",
+  "template": "T1",
+  "stl": "G[25,50] (rpm < 2890)",
+  "violation_rate_batch1": 0.2633333333333333,
+  "violation_rate_brake_off": 0.57,
+  "in_range_5_50": false
+ },
+ {
+  "system": "syn_00395",
+  "spec": "S2",
+  "template": "T1",
+  "stl": "G[37.5,50] (speed < 81.5)",
+  "violation_rate_batch1": 0.17333333333333334,
+  "violation_rate_brake_off": 0.7733333333333333,
+  "in_range_5_50": false
+ },
+ {
+  "system": "syn_00395",
+  "spec": "S3",
+  "template": "T5",
+  "stl": "(G[25,37.5] (gear < 3)) -> (F[25,50] (speed > 61.6))",
+  "violation_rate_batch1": 0.2733333333333333,
+  "violation_rate_brake_off": 0.0033333333333333335,
+  "in_range_5_50": false
+ },
+ {
+  "system": "syn_00079",
+  "spec": "S0",
+  "template": "T2",
+  "stl": "G[43.75,50] (veh_speed > 0.476)",
+  "violation_rate_batch1": 0.28,
+  "violation_rate_brake_off": 0.0,
+  "in_range_5_50": false
+ },
+ {
+  "system": "syn_00079",
+  "spec": "S1",
+  "template": "T3",
+  "stl": "F[25,50] (n_eng > 434)",
+  "violation_rate_batch1": 0.3466666666666667,
+  "violation_rate_brake_off": 0.0,
+  "in_range_5_50": false
+ },
+ {
+  "system": "syn_00079",
+  "spec": "S2",
+  "template": "T4",
+  "stl": "(G[12.5,25] (ratio_idx < 2)) -> (G[18.75,25] (n_eng < 429))",
+  "violation_rate_batch1": 0.14666666666666667,
+  "violation_rate_brake_off": 0.0,
+  "in_range_5_50": false
+ },
+ {
+  "system": "syn_00079",
+  "spec": "S3",
+  "template": "T1",
+  "stl": "G[31.25,37.5] (ratio_idx < 2)",
+  "violation_rate_batch1": 0.06333333333333334,
+  "violation_rate_brake_off": 1.0,
+  "in_range_5_50": false
+ },
+ {
+  "system": "syn_00228",
+  "spec": "S0",
+  "template": "T3",
+  "stl": "F[31.25,37.5] (speed > 24.3)",
+  "violation_rate_batch1": 0.12333333333333334,
+  "violation_rate_brake_off": 0.0,
+  "in_range_5_50": false
+ },
+ {
+  "system": "syn_00228",
+  "spec": "S1",
+  "template": "T3",
+  "stl": "F[18.75,25] (n_eng > 2220)",
+  "violation_rate_batch1": 0.12333333333333334,
+  "violation_rate_brake_off": 0.0,
+  "in_range_5_50": false
+ },
+ {
+  "system": "syn_00228",
+  "spec": "S2",
+  "template": "T5",
+  "stl": "(G[18.75,25] (speed < 68.6)) -> (F[0,25] (n_eng > 3200))",
+  "violation_rate_batch1": 0.36,
+  "violation_rate_brake_off": 0.0,
+  "in_range_5_50": false
+ },
+ {
+  "system": "syn_00228",
+  "spec": "S3",
+  "template": "T3",
+  "stl": "F[0,6.25] (n_eng > 2440)",
+  "violation_rate_batch1": 0.17,
+  "violation_rate_brake_off": 0.0,
+  "in_range_5_50": false
+ },
+ {
+  "system": "syn_00498",
+  "spec": "S0",
+  "template": "T2",
+  "stl": "G[25,31.25] (engine_rpm > 1330)",
+  "violation_rate_batch1": 0.24666666666666667,
+  "violation_rate_brake_off": 0.0,
+  "in_range_5_50": false
+ },
+ {
+  "system": "syn_00498",
+  "spec": "S1",
+  "template": "T5",
+  "stl": "(G[6.25,12.5] (engine_rpm < 1330)) -> (F[25,31.25] (engine_rpm > 1330))",
+  "violation_rate_batch1": 0.07,
+  "violation_rate_brake_off": 0.0,
+  "in_range_5_50": false
+ },
+ {
+  "system": "syn_00498",
+  "spec": "S2",
+  "template": "T2",
+  "stl": "G[31.25,37.5] (engine_rpm > 1330)",
+  "violation_rate_batch1": 0.23,
+  "violation_rate_brake_off": 0.0,
+  "in_range_5_50": false
+ },
+ {
+  "system": "syn_00498",
+  "spec": "S3",
+  "template": "T3",
+  "stl": "F[0,50] (speed > 0.387)",
+  "violation_rate_batch1": 0.3933333333333333,
+  "violation_rate_brake_off": 0.0,
+  "in_range_5_50": false
+ },
+ {
+  "system": "syn_00260",
+  "spec": "S0",
+  "template": "T4",
+  "stl": "(G[37.5,43.75] (speed < 0.674)) -> (G[25,37.5] (speed < 0.675))",
+  "violation_rate_batch1": 0.15333333333333332,
+  "violation_rate_brake_off": 0.03666666666666667,
+  "in_range_5_50": false
+ },
+ {
+  "system": "syn_00260",
+  "spec": "S1",
+  "template": "T4",
+  "stl": "(G[0,6.25] (speed < 0.646)) -> (G[25,37.5] (speed < 0.485))",
+  "violation_rate_batch1": 0.38333333333333336,
+  "violation_rate_brake_off": 0.28,
+  "in_range_5_50": true
+ },
+ {
+  "system": "syn_00260",
+  "spec": "S2",
+  "template": "T1",
+  "stl": "G[43.75,50] (rpm < 204)",
+  "violation_rate_batch1": 0.11333333333333333,
+  "violation_rate_brake_off": 0.8866666666666667,
+  "in_range_5_50": false
+ },
+ {
+  "system": "syn_00260",
+  "spec": "S3",
+  "template": "T3",
+  "stl": "F[0,12.5] (speed > 0.305)",
+  "violation_rate_batch1": 0.38,
+  "violation_rate_brake_off": 0.17666666666666667,
+  "in_range_5_50": true
+ },
+ {
+  "system": "syn_00430",
+  "spec": "S0",
+  "template": "T4",
+  "stl": "(G[18.75,25] (n_eng < 3250)) -> (G[0,12.5] (speed < 43.7))",
+  "violation_rate_batch1": 0.49,
+  "violation_rate_brake_off": 0.8966666666666666,
+  "in_range_5_50": false
+ },
+ {
+  "system": "syn_00430",
+  "spec": "S1",
+  "template": "T2",
+  "stl": "G[12.5,25] (n_eng > 1690)",
+  "violation_rate_batch1": 0.15333333333333332,
+  "violation_rate_brake_off": 0.78,
+  "in_range_5_50": false
+ },
+ {
+  "system": "syn_00430",
+  "spec": "S2",
+  "template": "T5",
+  "stl": "(G[18.75,25] (n_eng < 2840)) -> (F[25,37.5] (n_eng > 2320))",
+  "violation_rate_batch1": 0.11333333333333333,
+  "violation_rate_brake_off": 0.4033333333333333,
+  "in_range_5_50": true
+ },
+ {
+  "system": "syn_00430",
+  "spec": "S3",
+  "template": "T1",
+  "stl": "G[18.75,25] (n_eng < 3130)",
+  "violation_rate_batch1": 0.26,
+  "violation_rate_brake_off": 0.0,
+  "in_range_5_50": false
+ },
+ {
+  "system": "syn_00396",
+  "spec": "S0",
+  "template": "T2",
+  "stl": "G[25,37.5] (speed > 0.302)",
+  "violation_rate_batch1": 0.12,
+  "violation_rate_brake_off": 0.0,
+  "in_range_5_50": false
+ },
+ {
+  "system": "syn_00396",
+  "spec": "S1",
+  "template": "T2",
+  "stl": "G[6.25,12.5] (speed > 0.427)",
+  "violation_rate_batch1": 0.12,
+  "violation_rate_brake_off": 0.0033333333333333335,
+  "in_range_5_50": false
+ },
+ {
+  "system": "syn_00396",
+  "spec": "S2",
+  "template": "T4",
+  "stl": "(G[12.5,18.75] (engine_rpm < 1760)) -> (G[0,6.25] (engine_rpm < 684))",
+  "violation_rate_batch1": 0.33666666666666667,
+  "violation_rate_brake_off": 0.2,
+  "in_range_5_50": true
+ },
+ {
+  "system": "syn_00396",
+  "spec": "S3",
+  "template": "T4",
+  "stl": "(G[0,50] (engine_rpm < 2390)) -> (G[25,50] (engine_rpm < 1800))",
+  "violation_rate_batch1": 0.18666666666666668,
+  "violation_rate_brake_off": 0.05333333333333334,
+  "in_range_5_50": true
+ },
+ {
+  "system": "syn_00000",
+  "spec": "S0",
+  "template": "T4",
+  "stl": "(G[0,50] (rpm < 2270)) -> (G[12.5,25] (velocity < 12.1))",
+  "violation_rate_batch1": 0.21,
+  "violation_rate_brake_off": 0.0,
+  "in_range_5_50": false
+ },
+ {
+  "system": "syn_00000",
+  "spec": "S1",
+  "template": "T4",
+  "stl": "(G[31.25,37.5] (velocity < 11.3)) -> (G[12.5,18.75] (rpm < 655))",
+  "violation_rate_batch1": 0.32,
+  "violation_rate_brake_off": 0.0,
+  "in_range_5_50": false
+ },
+ {
+  "system": "syn_00000",
+  "spec": "S2",
+  "template": "T1",
+  "stl": "G[25,50] (velocity < 41.6)",
+  "violation_rate_batch1": 0.12,
+  "violation_rate_brake_off": 1.0,
+  "in_range_5_50": false
+ },
+ {
+  "system": "syn_00000",
+  "spec": "S3",
+  "template": "T3",
+  "stl": "F[0,25] (rpm > 839)",
+  "violation_rate_batch1": 0.37666666666666665,
+  "violation_rate_brake_off": 0.0,
+  "in_range_5_50": false
+ },
+ {
+  "system": "syn_00362",
+  "spec": "S0",
+  "template": "T2",
+  "stl": "G[37.5,50] (revs > 23.4)",
+  "violation_rate_batch1": 0.14666666666666667,
+  "violation_rate_brake_off": 0.0,
+  "in_range_5_50": false
+ },
+ {
+  "system": "syn_00362",
+  "spec": "S1",
+  "template": "T5",
+  "stl": "(G[0,6.25] (speed < 2.08)) -> (F[0,12.5] (speed > 1.36))",
+  "violation_rate_batch1": 0.14,
+  "violation_rate_brake_off": 0.0,
+  "in_range_5_50": false
+ },
+ {
+  "system": "syn_00362",
+  "spec": "S2",
+  "template": "T2",
+  "stl": "G[37.5,50] (speed > 0.731)",
+  "violation_rate_batch1": 0.19666666666666666,
+  "violation_rate_brake_off": 0.0,
+  "in_range_5_50": false
+ },
+ {
+  "system": "syn_00362",
+  "spec": "S3",
+  "template": "T5",
+  "stl": "(G[25,37.5] (speed < 2.24)) -> (F[0,50] (revs > 56.4))",
+  "violation_rate_batch1": 0.13666666666666666,
+  "violation_rate_brake_off": 0.0,
+  "in_range_5_50": false
+ },
+ {
+  "system": "syn_00489",
+  "spec": "S0",
+  "template": "T5",
+  "stl": "(G[37.5,50] (v_mph < 77.6)) -> (F[6.25,12.5] (engine_rpm > 1040))",
+  "violation_rate_batch1": 0.22,
+  "violation_rate_brake_off": 0.0,
+  "in_range_5_50": false
+ },
+ {
+  "system": "syn_00489",
+  "spec": "S1",
+  "template": "T5",
+  "stl": "(G[31.25,37.5] (engine_rpm < 3790)) -> (F[0,50] (engine_rpm > 1620))",
+  "violation_rate_batch1": 0.21666666666666667,
+  "violation_rate_brake_off": 0.0,
+  "in_range_5_50": false
+ },
+ {
+  "system": "syn_00489",
+  "spec": "S2",
+  "template": "T4",
+  "stl": "(G[37.5,43.75] (v_mph < 58.3)) -> (G[31.25,37.5] (engine_rpm < 3320))",
+  "violation_rate_batch1": 0.14666666666666667,
+  "violation_rate_brake_off": 0.0,
+  "in_range_5_50": false
+ },
+ {
+  "system": "syn_00489",
+  "spec": "S3",
+  "template": "T3",
+  "stl": "F[31.25,37.5] (engine_rpm > 952)",
+  "violation_rate_batch1": 0.12,
+  "violation_rate_brake_off": 0.0,
+  "in_range_5_50": false
+ },
+ {
+  "system": "syn_00205",
+  "spec": "S0",
+  "template": "T3",
+  "stl": "F[0,6.25] (rpm > 1770)",
+  "violation_rate_batch1": 0.11333333333333333,
+  "violation_rate_brake_off": 0.0,
+  "in_range_5_50": false
+ },
+ {
+  "system": "syn_00205",
+  "spec": "S1",
+  "template": "T4",
+  "stl": "(G[0,12.5] (v_mph < 24.2)) -> (G[43.75,50] (v_mph < 83.2))",
+  "violation_rate_batch1": 0.23,
+  "violation_rate_brake_off": 0.0,
+  "in_range_5_50": false
+ },
+ {
+  "system": "syn_00205",
+  "spec": "S2",
+  "template": "T1",
+  "stl": "G[18.75,25] (v_mph < 85.1)",
+  "violation_rate_batch1": 0.18,
+  "violation_rate_brake_off": 0.8566666666666667,
+  "in_range_5_50": false
+ },
+ {
+  "system": "syn_00205",
+  "spec": "S3",
+  "template": "T4",
+  "stl": "(G[18.75,25] (rpm < 4340)) -> (G[25,37.5] (gear < 2))",
+  "violation_rate_batch1": 0.11666666666666667,
+  "violation_rate_brake_off": 0.5766666666666667,
+  "in_range_5_50": false
+ },
+ {
+  "system": "syn_00373",
+  "spec": "S0",
+  "template": "T1",
+  "stl": "G[37.5,50] (rpm < 1300)",
+  "violation_rate_batch1": 0.18,
+  "violation_rate_brake_off": 0.0,
+  "in_range_5_50": false
+ },
+ {
+  "system": "syn_00373",
+  "spec": "S1",
+  "template": "T4",
+  "stl": "(G[31.25,37.5] (speed < 36.8)) -> (G[0,50] (step < 1))",
+  "violation_rate_batch1": 0.18666666666666668,
+  "violation_rate_brake_off": 0.0,
+  "in_range_5_50": false
+ },
+ {
+  "system": "syn_00373",
+  "spec": "S2",
+  "template": "T5",
+  "stl": "(G[12.5,18.75] (speed < 21.6)) -> (F[6.25,12.5] (speed > 4.18))",
+  "violation_rate_batch1": 0.22333333333333333,
+  "violation_rate_brake_off": 0.0,
+  "in_range_5_50": false
+ },
+ {
+  "system": "syn_00373",
+  "spec": "S3",
+  "template": "T2",
+  "stl": "G[31.25,37.5] (rpm > 459)",
+  "violation_rate_batch1": 0.31,
+  "violation_rate_brake_off": 0.0,
+  "in_range_5_50": false
+ },
+ {
+  "system": "syn_00336",
+  "spec": "S0",
+  "template": "T2",
+  "stl": "G[25,31.25] (v_mph > 15.7)",
+  "violation_rate_batch1": 0.25666666666666665,
+  "violation_rate_brake_off": 0.0,
+  "in_range_5_50": false
+ },
+ {
+  "system": "syn_00336",
+  "spec": "S1",
+  "template": "T1",
+  "stl": "G[12.5,18.75] (engine_rpm < 1710)",
+  "violation_rate_batch1": 0.36,
+  "violation_rate_brake_off": 0.0,
+  "in_range_5_50": false
+ },
+ {
+  "system": "syn_00336",
+  "spec": "S2",
+  "template": "T4",
+  "stl": "(G[37.5,50] (gear < 2)) -> (G[12.5,18.75] (v_mph < 21.6))",
+  "violation_rate_batch1": 0.09666666666666666,
+  "violation_rate_brake_off": 0.0,
+  "in_range_5_50": false
+ },
+ {
+  "system": "syn_00336",
+  "spec": "S3",
+  "template": "T4",
+  "stl": "(G[0,12.5] (v_mph < 20.6)) -> (G[12.5,25] (engine_rpm < 1710))",
+  "violation_rate_batch1": 0.37,
+  "violation_rate_brake_off": 0.0,
+  "in_range_5_50": false
+ },
+ {
+  "system": "syn_00285",
+  "spec": "S0",
+  "template": "T2",
+  "stl": "G[25,31.25] (v_mph > 33.4)",
+  "violation_rate_batch1": 0.3466666666666667,
+  "violation_rate_brake_off": 0.0,
+  "in_range_5_50": false
+ },
+ {
+  "system": "syn_00285",
+  "spec": "S1",
+  "template": "T3",
+  "stl": "F[31.25,37.5] (rpm > 3140)",
+  "violation_rate_batch1": 0.12666666666666668,
+  "violation_rate_brake_off": 0.38333333333333336,
+  "in_range_5_50": true
+ },
+ {
+  "system": "syn_00285",
+  "spec": "S2",
+  "template": "T3",
+  "stl": "F[25,50] (v_mph > 37.5)",
+  "violation_rate_batch1": 0.14,
+  "violation_rate_brake_off": 0.0,
+  "in_range_5_50": false
+ },
+ {
+  "system": "syn_00285",
+  "spec": "S3",
+  "template": "T3",
+  "stl": "F[0,6.25] (rpm > 2450)",
+  "violation_rate_batch1": 0.10666666666666667,
+  "violation_rate_brake_off": 0.0,
+  "in_range_5_50": false
+ },
+ {
+  "system": "syn_00173",
+  "spec": "S0",
+  "template": "T3",
+  "stl": "F[12.5,18.75] (rpm > 226)",
+  "violation_rate_batch1": 0.22333333333333333,
+  "violation_rate_brake_off": 0.0,
+  "in_range_5_50": false
+ },
+ {
+  "system": "syn_00173",
+  "spec": "S1",
+  "template": "T4",
+  "stl": "(G[25,31.25] (v_mph < 0.593)) -> (G[25,37.5] (v_mph < 0.39))",
+  "violation_rate_batch1": 0.3,
+  "violation_rate_brake_off": 0.0,
+  "in_range_5_50": false
+ },
+ {
+  "system": "syn_00173",
+  "spec": "S2",
+  "template": "T2",
+  "stl": "G[6.25,12.5] (rpm > 226)",
+  "violation_rate_batch1": 0.27666666666666667,
+  "violation_rate_brake_off": 0.0,
+  "in_range_5_50": false
+ },
+ {
+  "system": "syn_00173",
+  "spec": "S3",
+  "template": "T5",
+  "stl": "(G[18.75,25] (v_mph < 4.54)) -> (F[0,25] (v_mph > 0.444))",
+  "violation_rate_batch1": 0.16666666666666666,
+  "violation_rate_brake_off": 0.0,
+  "in_range_5_50": false
+ },
+ {
+  "system": "syn_00499",
+  "spec": "S0",
+  "template": "T2",
+  "stl": "G[12.5,25] (speed > 0.564)",
+  "violation_rate_batch1": 0.17,
+  "violation_rate_brake_off": 0.0,
+  "in_range_5_50": false
+ },
+ {
+  "system": "syn_00499",
+  "spec": "S1",
+  "template": "T2",
+  "stl": "G[6.25,12.5] (rpm > 40.9)",
+  "violation_rate_batch1": 0.29333333333333333,
+  "violation_rate_brake_off": 0.0,
+  "in_range_5_50": false
+ },
+ {
+  "system": "syn_00499",
+  "spec": "S2",
+  "template": "T2",
+  "stl": "G[25,37.5] (speed > 0.753)",
+  "violation_rate_batch1": 0.38333333333333336,
+  "violation_rate_brake_off": 0.0,
+  "in_range_5_50": false
+ },
+ {
+  "system": "syn_00499",
+  "spec": "S3",
+  "template": "T5",
+  "stl": "(G[0,6.25] (speed < 1.16)) -> (F[0,12.5] (rpm > 47))",
+  "violation_rate_batch1": 0.18,
+  "violation_rate_brake_off": 0.0,
+  "in_range_5_50": false
+ },
+ {
+  "system": "syn_00069",
+  "spec": "S0",
+  "template": "T2",
+  "stl": "G[25,31.25] (revs > 60)",
+  "violation_rate_batch1": 0.14,
+  "violation_rate_brake_off": 0.0,
+  "in_range_5_50": false
+ },
+ {
+  "system": "syn_00069",
+  "spec": "S1",
+  "template": "T2",
+  "stl": "G[25,37.5] (revs > 61.2)",
+  "violation_rate_batch1": 0.18333333333333332,
+  "violation_rate_brake_off": 0.0,
+  "in_range_5_50": false
+ },
+ {
+  "system": "syn_00069",
+  "spec": "S2",
+  "template": "T2",
+  "stl": "G[12.5,25] (revs > 64.9)",
+  "violation_rate_batch1": 0.27666666666666667,
+  "violation_rate_brake_off": 0.0,
+  "in_range_5_50": false
+ },
+ {
+  "system": "syn_00069",
+  "spec": "S3",
+  "template": "T2",
+  "stl": "G[43.75,50] (velocity > 1.03)",
+  "violation_rate_batch1": 0.21333333333333335,
+  "violation_rate_brake_off": 0.0,
+  "in_range_5_50": false
+ },
+ {
+  "system": "syn_00257",
+  "spec": "S0",
+  "template": "T4",
+  "stl": "(G[31.25,37.5] (revs < 3520)) -> (G[12.5,18.75] (revs < 1840))",
+  "violation_rate_batch1": 0.29,
+  "violation_rate_brake_off": 0.0,
+  "in_range_5_50": false
+ },
+ {
+  "system": "syn_00257",
+  "spec": "S1",
+  "template": "T5",
+  "stl": "(G[0,25] (revs < 3920)) -> (F[25,31.25] (veh_speed > 1.09))",
+  "violation_rate_batch1": 0.22666666666666666,
+  "violation_rate_brake_off": 0.0,
+  "in_range_5_50": false
+ },
+ {
+  "system": "syn_00257",
+  "spec": "S2",
+  "template": "T3",
+  "stl": "F[0,12.5] (veh_speed > 1.09)",
+  "violation_rate_batch1": 0.15666666666666668,
+  "violation_rate_brake_off": 0.0,
+  "in_range_5_50": false
+ },
+ {
+  "system": "syn_00257",
+  "spec": "S3",
+  "template": "T5",
+  "stl": "(G[0,25] (veh_speed < 50.4)) -> (F[0,25] (revs > 2110))",
+  "violation_rate_batch1": 0.27,
+  "violation_rate_brake_off": 0.0,
+  "in_range_5_50": false
+ },
+ {
+  "system": "syn_00480",
+  "spec": "S0",
+  "template": "T1",
+  "stl": "G[25,31.25] (v_mph < 0.000172)",
+  "violation_rate_batch1": 0.12,
+  "violation_rate_brake_off": 1.0,
+  "in_range_5_50": false
+ },
+ {
+  "system": "syn_00480",
+  "spec": "S1",
+  "template": "T1",
+  "stl": "G[37.5,50] (n_eng < 0)",
+  "violation_rate_batch1": 0.25666666666666665,
+  "violation_rate_brake_off": 1.0,
+  "in_range_5_50": false
+ },
+ {
+  "system": "syn_00480",
+  "spec": "S2",
+  "template": "T1",
+  "stl": "G[18.75,25] (v_mph < 0.712)",
+  "violation_rate_batch1": 0.11333333333333333,
+  "violation_rate_brake_off": 1.0,
+  "in_range_5_50": false
+ },
+ {
+  "system": "syn_00480",
+  "spec": "S3",
+  "template": "T1",
+  "stl": "G[25,37.5] (v_mph < 0)",
+  "violation_rate_batch1": 0.19333333333333333,
+  "violation_rate_brake_off": 1.0,
+  "in_range_5_50": false
+ },
+ {
+  "system": "syn_00048",
+  "spec": "S0",
+  "template": "T1",
+  "stl": "G[37.5,50] (veh_speed < 41.4)",
+  "violation_rate_batch1": 0.22333333333333333,
+  "violation_rate_brake_off": 1.0,
+  "in_range_5_50": false
+ },
+ {
+  "system": "syn_00048",
+  "spec": "S1",
+  "template": "T2",
+  "stl": "G[18.75,25] (veh_speed > 27.9)",
+  "violation_rate_batch1": 0.3933333333333333,
+  "violation_rate_brake_off": 0.0,
+  "in_range_5_50": false
+ },
+ {
+  "system": "syn_00048",
+  "spec": "S2",
+  "template": "T3",
+  "stl": "F[31.25,37.5] (veh_speed > 39.6)",
+  "violation_rate_batch1": 0.23666666666666666,
+  "violation_rate_brake_off": 0.0,
+  "in_range_5_50": false
+ },
+ {
+  "system": "syn_00048",
+  "spec": "S3",
+  "template": "T3",
+  "stl": "F[6.25,12.5] (veh_speed > 21)",
+  "violation_rate_batch1": 0.14666666666666667,
+  "violation_rate_brake_off": 0.0,
+  "in_range_5_50": false
+ },
+ {
+  "system": "syn_00045",
+  "spec": "S0",
+  "template": "T3",
+  "stl": "F[12.5,25] (speed > 47.2)",
+  "violation_rate_batch1": 0.33,
+  "violation_rate_brake_off": 0.0,
+  "in_range_5_50": false
+ },
+ {
+  "system": "syn_00045",
+  "spec": "S1",
+  "template": "T3",
+  "stl": "F[25,50] (speed > 51.8)",
+  "violation_rate_batch1": 0.11666666666666667,
+  "violation_rate_brake_off": 0.0,
+  "in_range_5_50": false
+ },
+ {
+  "system": "syn_00045",
+  "spec": "S2",
+  "template": "T3",
+  "stl": "F[37.5,43.75] (speed > 45.3)",
+  "violation_rate_batch1": 0.11,
+  "violation_rate_brake_off": 0.0,
+  "in_range_5_50": false
+ },
+ {
+  "system": "syn_00045",
+  "spec": "S3",
+  "template": "T4",
+  "stl": "(G[25,50] (n_eng < 3210)) -> (G[25,50] (speed < 66.4))",
+  "violation_rate_batch1": 0.31333333333333335,
+  "violation_rate_brake_off": 1.0,
+  "in_range_5_50": false
+ },
+ {
+  "system": "syn_00414",
+  "spec": "S0",
+  "template": "T1",
+  "stl": "G[31.25,37.5] (velocity < 0.515)",
+  "violation_rate_batch1": 0.20666666666666667,
+  "violation_rate_brake_off": 0.99,
+  "in_range_5_50": false
+ },
+ {
+  "system": "syn_00414",
+  "spec": "S1",
+  "template": "T3",
+  "stl": "F[12.5,25] (velocity > 0.208)",
+  "violation_rate_batch1": 0.3333333333333333,
+  "violation_rate_brake_off": 0.023333333333333334,
+  "in_range_5_50": false
+ },
+ {
+  "system": "syn_00414",
+  "spec": "S2",
+  "template": "T3",
+  "stl": "F[37.5,50] (velocity > 0.169)",
+  "violation_rate_batch1": 0.13,
+  "violation_rate_brake_off": 0.0033333333333333335,
+  "in_range_5_50": false
+ },
+ {
+  "system": "syn_00414",
+  "spec": "S3",
+  "template": "T1",
+  "stl": "G[6.25,12.5] (n_eng < 3200)",
+  "violation_rate_batch1": 0.31333333333333335,
+  "violation_rate_brake_off": 0.47333333333333333,
+  "in_range_5_50": true
+ },
+ {
+  "system": "syn_00486",
+  "spec": "S0",
+  "template": "T5",
+  "stl": "(G[0,50] (velocity < 5.88)) -> (F[0,6.25] (engine_rpm > 925))",
+  "violation_rate_batch1": 0.14666666666666667,
+  "violation_rate_brake_off": 0.0033333333333333335,
+  "in_range_5_50": false
+ },
+ {
+  "system": "syn_00486",
+  "spec": "S1",
+  "template": "T4",
+  "stl": "(G[43.75,50] (engine_rpm < 2320)) -> (G[0,12.5] (engine_rpm < 2270))",
+  "violation_rate_batch1": 0.13,
+  "violation_rate_brake_off": 0.16666666666666666,
+  "in_range_5_50": true
+ },
+ {
+  "system": "syn_00486",
+  "spec": "S2",
+  "template": "T3",
+  "stl": "F[25,50] (velocity > 0.453)",
+  "violation_rate_batch1": 0.3933333333333333,
+  "violation_rate_brake_off": 0.0,
+  "in_range_5_50": false
+ },
+ {
+  "system": "syn_00486",
+  "spec": "S3",
+  "template": "T3",
+  "stl": "F[6.25,12.5] (velocity > 0.181)",
+  "violation_rate_batch1": 0.36666666666666664,
+  "violation_rate_brake_off": 0.12666666666666668,
+  "in_range_5_50": true
+ },
+ {
+  "system": "syn_00178",
+  "spec": "S0",
+  "template": "T5",
+  "stl": "(G[0,12.5] (rpm < 31.7)) -> (F[12.5,25] (speed > 0.326))",
+  "violation_rate_batch1": 0.21666666666666667,
+  "violation_rate_brake_off": 0.0,
+  "in_range_5_50": false
+ },
+ {
+  "system": "syn_00178",
+  "spec": "S1",
+  "template": "T1",
+  "stl": "G[18.75,25] (rpm < 77.3)",
+  "violation_rate_batch1": 0.17333333333333334,
+  "violation_rate_brake_off": 1.0,
+  "in_range_5_50": false
+ },
+ {
+  "system": "syn_00178",
+  "spec": "S2",
+  "template": "T1",
+  "stl": "G[18.75,25] (rpm < 17.8)",
+  "violation_rate_batch1": 0.37333333333333335,
+  "violation_rate_brake_off": 1.0,
+  "in_range_5_50": false
+ },
+ {
+  "system": "syn_00178",
+  "spec": "S3",
+  "template": "T3",
+  "stl": "F[0,6.25] (rpm > 8.36)",
+  "violation_rate_batch1": 0.11666666666666667,
+  "violation_rate_brake_off": 0.0,
+  "in_range_5_50": false
+ },
+ {
+  "system": "syn_00464",
+  "spec": "S0",
+  "template": "T1",
+  "stl": "G[25,31.25] (rpm < 4600)",
+  "violation_rate_batch1": 0.22333333333333333,
+  "violation_rate_brake_off": 1.0,
+  "in_range_5_50": false
+ },
+ {
+  "system": "syn_00464",
+  "spec": "S1",
+  "template": "T3",
+  "stl": "F[25,50] (rpm > 4220)",
+  "violation_rate_batch1": 0.29333333333333333,
+  "violation_rate_brake_off": 0.0,
+  "in_range_5_50": false
+ },
+ {
+  "system": "syn_00464",
+  "spec": "S2",
+  "template": "T5",
+  "stl": "(G[0,25] (rpm < 4050)) -> (F[25,37.5] (rpm > 3410))",
+  "violation_rate_batch1": 0.14666666666666667,
+  "violation_rate_brake_off": 0.0,
+  "in_range_5_50": false
+ },
+ {
+  "system": "syn_00464",
+  "spec": "S3",
+  "template": "T4",
+  "stl": "(G[25,31.25] (rpm < 4440)) -> (G[18.75,25] (rpm < 3440))",
+  "violation_rate_batch1": 0.33666666666666667,
+  "violation_rate_brake_off": 0.0,
+  "in_range_5_50": false
+ },
+ {
+  "system": "syn_00434",
+  "spec": "S0",
+  "template": "T3",
+  "stl": "F[25,50] (rpm > 2790)",
+  "violation_rate_batch1": 0.35333333333333333,
+  "violation_rate_brake_off": 0.0,
+  "in_range_5_50": false
+ },
+ {
+  "system": "syn_00434",
+  "spec": "S1",
+  "template": "T5",
+  "stl": "(G[6.25,12.5] (speed < 36.9)) -> (F[25,31.25] (speed > 17.2))",
+  "violation_rate_batch1": 0.24,
+  "violation_rate_brake_off": 0.0,
+  "in_range_5_50": false
+ },
+ {
+  "system": "syn_00434",
+  "spec": "S2",
+  "template": "T4",
+  "stl": "(G[0,6.25] (speed < 13.4)) -> (G[0,12.5] (speed < 24.9))",
+  "violation_rate_batch1": 0.13333333333333333,
+  "violation_rate_brake_off": 0.0,
+  "in_range_5_50": false
+ },
+ {
+  "system": "syn_00434",
+  "spec": "S3",
+  "template": "T4",
+  "stl": "(G[6.25,12.5] (speed < 35.9)) -> (G[37.5,43.75] (speed < 36.7))",
+  "violation_rate_batch1": 0.16,
+  "violation_rate_brake_off": 0.0,
+  "in_range_5_50": false
+ },
+ {
+  "system": "syn_00351",
+  "spec": "S0",
+  "template": "T4",
+  "stl": "(G[0,6.25] (veh_speed < 8.73)) -> (G[12.5,18.75] (veh_speed < 6.48))",
+  "violation_rate_batch1": 0.38,
+  "violation_rate_brake_off": 0.0,
+  "in_range_5_50": false
+ },
+ {
+  "system": "syn_00351",
+  "spec": "S1",
+  "template": "T4",
+  "stl": "(G[0,25] (rpm < 2670)) -> (G[31.25,37.5] (rpm < 2370))",
+  "violation_rate_batch1": 0.14,
+  "violation_rate_brake_off": 0.0,
+  "in_range_5_50": false
+ },
+ {
+  "system": "syn_00351",
+  "spec": "S2",
+  "template": "T3",
+  "stl": "F[0,12.5] (rpm > 1240)",
+  "violation_rate_batch1": 0.2733333333333333,
+  "violation_rate_brake_off": 0.0,
+  "in_range_5_50": false
+ },
+ {
+  "system": "syn_00351",
+  "spec": "S3",
+  "template": "T4",
+  "stl": "(G[43.75,50] (rpm < 4240)) -> (G[0,50] (rpm < 2720))",
+  "violation_rate_batch1": 0.25666666666666665,
+  "violation_rate_brake_off": 0.0,
+  "in_range_5_50": false
+ },
+ {
+  "system": "syn_00364",
+  "spec": "S0",
+  "template": "T4",
+  "stl": "(G[0,12.5] (rpm < 674)) -> (G[12.5,18.75] (velocity < 15.6))",
+  "violation_rate_batch1": 0.09333333333333334,
+  "violation_rate_brake_off": 0.0,
+  "in_range_5_50": false
+ },
+ {
+  "system": "syn_00364",
+  "spec": "S1",
+  "template": "T1",
+  "stl": "G[43.75,50] (velocity < 15.6)",
+  "violation_rate_batch1": 0.23666666666666666,
+  "violation_rate_brake_off": 1.0,
+  "in_range_5_50": false
+ },
+ {
+  "system": "syn_00364",
+  "spec": "S2",
+  "template": "T1",
+  "stl": "G[12.5,25] (rpm < 672)",
+  "violation_rate_batch1": 0.32,
+  "violation_rate_brake_off": 0.0,
+  "in_range_5_50": false
+ },
+ {
+  "system": "syn_00364",
+  "spec": "S3",
+  "template": "T1",
+  "stl": "G[37.5,50] (rpm < 672)",
+  "violation_rate_batch1": 0.4,
+  "violation_rate_brake_off": 0.0,
+  "in_range_5_50": false
+ },
+ {
+  "system": "syn_00380",
+  "spec": "S0",
+  "template": "T4",
+  "stl": "(G[25,50] (rpm < 5060)) -> (G[25,37.5] (v_mph < 49.9))",
+  "violation_rate_batch1": 0.07,
+  "violation_rate_brake_off": 0.0,
+  "in_range_5_50": false
+ },
+ {
+  "system": "syn_00380",
+  "spec": "S1",
+  "template": "T5",
+  "stl": "(G[31.25,37.5] (rpm < 5060)) -> (F[18.75,25] (rpm > 4510))",
+  "violation_rate_batch1": 0.07,
+  "violation_rate_brake_off": 0.0,
+  "in_range_5_50": false
+ },
+ {
+  "system": "syn_00380",
+  "spec": "S2",
+  "template": "T3",
+  "stl": "F[0,6.25] (v_mph > 22.7)",
+  "violation_rate_batch1": 0.17666666666666667,
+  "violation_rate_brake_off": 0.0,
+  "in_range_5_50": false
+ },
+ {
+  "system": "syn_00380",
+  "spec": "S3",
+  "template": "T5",
+  "stl": "(G[0,6.25] (rpm < 3770)) -> (F[37.5,43.75] (v_mph > 57))",
+  "violation_rate_batch1": 0.16,
+  "violation_rate_brake_off": 0.0,
+  "in_range_5_50": false
+ },
+ {
+  "system": "syn_00117",
+  "spec": "S0",
+  "template": "T5",
+  "stl": "(G[0,25] (rpm < 1120)) -> (F[37.5,50] (v_mph > 0.474))",
+  "violation_rate_batch1": 0.29333333333333333,
+  "violation_rate_brake_off": 0.0,
+  "in_range_5_50": false
+ },
+ {
+  "system": "syn_00117",
+  "spec": "S1",
+  "template": "T1",
+  "stl": "G[31.25,37.5] (rpm < 903)",
+  "violation_rate_batch1": 0.38666666666666666,
+  "violation_rate_brake_off": 1.0,
+  "in_range_5_50": false
+ },
+ {
+  "system": "syn_00117",
+  "spec": "S2",
+  "template": "T1",
+  "stl": "G[25,50] (v_mph < 5.44)",
+  "violation_rate_batch1": 0.21,
+  "violation_rate_brake_off": 1.0,
+  "in_range_5_50": false
+ },
+ {
+  "system": "syn_00117",
+  "spec": "S3",
+  "template": "T3",
+  "stl": "F[0,50] (v_mph > 0.601)",
+  "violation_rate_batch1": 0.27,
+  "violation_rate_brake_off": 0.0,
+  "in_range_5_50": false
+ },
+ {
+  "system": "syn_00077",
+  "spec": "S0",
+  "template": "T4",
+  "stl": "(G[31.25,37.5] (rpm < 2820)) -> (G[25,50] (speed < 35.2))",
+  "violation_rate_batch1": 0.42333333333333334,
+  "violation_rate_brake_off": 0.6366666666666667,
+  "in_range_5_50": false
+ },
+ {
+  "system": "syn_00077",
+  "spec": "S1",
+  "template": "T2",
+  "stl": "G[37.5,50] (speed > 34.8)",
+  "violation_rate_batch1": 0.29333333333333333,
+  "violation_rate_brake_off": 0.0,
+  "in_range_5_50": false
+ },
+ {
+  "system": "syn_00077",
+  "spec": "S2",
+  "template": "T3",
+  "stl": "F[6.25,12.5] (rpm > 2420)",
+  "violation_rate_batch1": 0.11333333333333333,
+  "violation_rate_brake_off": 0.0,
+  "in_range_5_50": false
+ },
+ {
+  "system": "syn_00077",
+  "spec": "S3",
+  "template": "T1",
+  "stl": "G[31.25,37.5] (speed < 35.2)",
+  "violation_rate_batch1": 0.23333333333333334,
+  "violation_rate_brake_off": 1.0,
+  "in_range_5_50": false
+ },
+ {
+  "system": "syn_00494",
+  "spec": "S0",
+  "template": "T4",
+  "stl": "(G[0,50] (gear < 4)) -> (G[6.25,12.5] (speed < 21.3))",
+  "violation_rate_batch1": 0.12,
+  "violation_rate_brake_off": 0.0,
+  "in_range_5_50": false
+ },
+ {
+  "system": "syn_00494",
+  "spec": "S1",
+  "template": "T1",
+  "stl": "G[12.5,18.75] (speed < 29.7)",
+  "violation_rate_batch1": 0.3433333333333333,
+  "violation_rate_brake_off": 1.0,
+  "in_range_5_50": false
+ },
+ {
+  "system": "syn_00494",
+  "spec": "S2",
+  "template": "T4",
+  "stl": "(G[43.75,50] (engine_rpm < 2740)) -> (G[6.25,12.5] (speed < 22.5))",
+  "violation_rate_batch1": 0.5,
+  "violation_rate_brake_off": 1.0,
+  "in_range_5_50": false
+ },
+ {
+  "system": "syn_00494",
+  "spec": "S3",
+  "template": "T2",
+  "stl": "G[37.5,43.75] (engine_rpm > 2690)",
+  "violation_rate_batch1": 0.31666666666666665,
+  "violation_rate_brake_off": 0.0,
+  "in_range_5_50": false
+ },
+ {
+  "system": "syn_00288",
+  "spec": "S0",
+  "template": "T4",
+  "stl": "(G[25,50] (revs < 39.9)) -> (G[37.5,50] (speed < 0.349))",
+  "violation_rate_batch1": 0.39,
+  "violation_rate_brake_off": 0.0,
+  "in_range_5_50": false
+ },
+ {
+  "system": "syn_00288",
+  "spec": "S1",
+  "template": "T2",
+  "stl": "G[25,50] (revs > 3.44)",
+  "violation_rate_batch1": 0.35333333333333333,
+  "violation_rate_brake_off": 0.0,
+  "in_range_5_50": false
+ },
+ {
+  "system": "syn_00288",
+  "spec": "S2",
+  "template": "T4",
+  "stl": "(G[12.5,25] (speed < 0.369)) -> (G[25,50] (speed < 0.279))",
+  "violation_rate_batch1": 0.36666666666666664,
+  "violation_rate_brake_off": 0.0,
+  "in_range_5_50": false
+ },
+ {
+  "system": "syn_00288",
+  "spec": "S3",
+  "template": "T4",
+  "stl": "(G[25,50] (revs < 28.5)) -> (G[43.75,50] (speed < 0.463))",
+  "violation_rate_batch1": 0.11666666666666667,
+  "violation_rate_brake_off": 0.0,
+  "in_range_5_50": false
+ },
+ {
+  "system": "syn_00112",
+  "spec": "S0",
+  "template": "T2",
+  "stl": "G[43.75,50] (rpm > 888)",
+  "violation_rate_batch1": 0.33,
+  "violation_rate_brake_off": 0.0,
+  "in_range_5_50": false
+ },
+ {
+  "system": "syn_00112",
+  "spec": "S1",
+  "template": "T1",
+  "stl": "G[12.5,25] (rpm < 3730)",
+  "violation_rate_batch1": 0.17333333333333334,
+  "violation_rate_brake_off": 1.0,
+  "in_range_5_50": false
+ },
+ {
+  "system": "syn_00112",
+  "spec": "S2",
+  "template": "T3",
+  "stl": "F[37.5,43.75] (rpm > 888)",
+  "violation_rate_batch1": 0.2966666666666667,
+  "violation_rate_brake_off": 0.0,
+  "in_range_5_50": false
+ },
+ {
+  "system": "syn_00112",
+  "spec": "S3",
+  "template": "T1",
+  "stl": "G[43.75,50] (rpm < 3440)",
+  "violation_rate_batch1": 0.37,
+  "violation_rate_brake_off": 1.0,
+  "in_range_5_50": false
+ },
+ {
+  "system": "syn_00462",
+  "spec": "S0",
+  "template": "T1",
+  "stl": "G[25,50] (veh_speed < 54.8)",
+  "violation_rate_batch1": 0.17,
+  "violation_rate_brake_off": 0.9033333333333333,
+  "in_range_5_50": false
+ },
+ {
+  "system": "syn_00462",
+  "spec": "S1",
+  "template": "T3",
+  "stl": "F[37.5,50] (rpm > 3160)",
+  "violation_rate_batch1": 0.21333333333333335,
+  "violation_rate_brake_off": 0.7133333333333334,
+  "in_range_5_50": false
+ },
+ {
+  "system": "syn_00462",
+  "spec": "S2",
+  "template": "T1",
+  "stl": "G[6.25,12.5] (veh_speed < 48.4)",
+  "violation_rate_batch1": 0.38,
+  "violation_rate_brake_off": 1.0,
+  "in_range_5_50": false
+ },
+ {
+  "system": "syn_00462",
+  "spec": "S3",
+  "template": "T3",
+  "stl": "F[31.25,37.5] (rpm > 2470)",
+  "violation_rate_batch1": 0.20666666666666667,
+  "violation_rate_brake_off": 0.6966666666666667,
+  "in_range_5_50": false
+ },
+ {
+  "system": "syn_00016",
+  "spec": "S0",
+  "template": "T2",
+  "stl": "G[6.25,12.5] (rpm > 631)",
+  "violation_rate_batch1": 0.33,
+  "violation_rate_brake_off": 0.15666666666666668,
+  "in_range_5_50": true
+ },
+ {
+  "system": "syn_00016",
+  "spec": "S1",
+  "template": "T4",
+  "stl": "(G[25,37.5] (velocity < 16.6)) -> (G[6.25,12.5] (rpm < 1300))",
+  "violation_rate_batch1": 0.38333333333333336,
+  "violation_rate_brake_off": 0.0,
+  "in_range_5_50": false
+ },
+ {
+  "system": "syn_00016",
+  "spec": "S2",
+  "template": "T3",
+  "stl": "F[37.5,43.75] (velocity > 0.274)",
+  "violation_rate_batch1": 0.12,
+  "violation_rate_brake_off": 0.0,
+  "in_range_5_50": false
+ },
+ {
+  "system": "syn_00016",
+  "spec": "S3",
+  "template": "T1",
+  "stl": "G[31.25,37.5] (rpm < 2320)",
+  "violation_rate_batch1": 0.16333333333333333,
+  "violation_rate_brake_off": 0.8766666666666667,
+  "in_range_5_50": false
+ },
+ {
+  "system": "syn_00023",
+  "spec": "S0",
+  "template": "T4",
+  "stl": "(G[43.75,50] (v_mph < 71.1)) -> (G[37.5,43.75] (n_eng < 1040))",
+  "violation_rate_batch1": 0.39,
+  "violation_rate_brake_off": 0.0,
+  "in_range_5_50": false
+ },
+ {
+  "system": "syn_00023",
+  "spec": "S1",
+  "template": "T4",
+  "stl": "(G[25,31.25] (v_mph < 64.8)) -> (G[0,50] (v_mph < 67.7))",
+  "violation_rate_batch1": 0.26,
+  "violation_rate_brake_off": 0.0,
+  "in_range_5_50": false
+ },
+ {
+  "system": "syn_00023",
+  "spec": "S2",
+  "template": "T2",
+  "stl": "G[25,31.25] (v_mph > 32.2)",
+  "violation_rate_batch1": 0.22666666666666666,
+  "violation_rate_brake_off": 0.0,
+  "in_range_5_50": false
+ },
+ {
+  "system": "syn_00023",
+  "spec": "S3",
+  "template": "T1",
+  "stl": "G[31.25,37.5] (n_eng < 1710)",
+  "violation_rate_batch1": 0.14666666666666667,
+  "violation_rate_brake_off": 1.0,
+  "in_range_5_50": false
+ },
+ {
+  "system": "syn_00360",
+  "spec": "S0",
+  "template": "T3",
+  "stl": "F[37.5,50] (speed > 0.317)",
+  "violation_rate_batch1": 0.38666666666666666,
+  "violation_rate_brake_off": 0.0,
+  "in_range_5_50": false
+ },
+ {
+  "system": "syn_00360",
+  "spec": "S1",
+  "template": "T2",
+  "stl": "G[25,37.5] (n_eng > 6.42)",
+  "violation_rate_batch1": 0.2966666666666667,
+  "violation_rate_brake_off": 0.0,
+  "in_range_5_50": false
+ },
+ {
+  "system": "syn_00360",
+  "spec": "S2",
+  "template": "T4",
+  "stl": "(G[25,50] (n_eng < 22.3)) -> (G[6.25,12.5] (speed < 0.314))",
+  "violation_rate_batch1": 0.2633333333333333,
+  "violation_rate_brake_off": 0.0,
+  "in_range_5_50": false
+ },
+ {
+  "system": "syn_00360",
+  "spec": "S3",
+  "template": "T1",
+  "stl": "G[12.5,25] (n_eng < 28.4)",
+  "violation_rate_batch1": 0.18,
+  "violation_rate_brake_off": 1.0,
+  "in_range_5_50": false
+ },
+ {
+  "system": "syn_00223",
+  "spec": "S0",
+  "template": "T2",
+  "stl": "G[25,37.5] (v_mph > 36.3)",
+  "violation_rate_batch1": 0.2633333333333333,
+  "violation_rate_brake_off": 0.0,
+  "in_range_5_50": false
+ },
+ {
+  "system": "syn_00223",
+  "spec": "S1",
+  "template": "T3",
+  "stl": "F[0,25] (v_mph > 27.5)",
+  "violation_rate_batch1": 0.12,
+  "violation_rate_brake_off": 0.0,
+  "in_range_5_50": false
+ },
+ {
+  "system": "syn_00223",
+  "spec": "S2",
+  "template": "T5",
+  "stl": "(G[37.5,50] (rpm < 4790)) -> (F[12.5,25] (rpm > 1970))",
+  "violation_rate_batch1": 0.27666666666666667,
+  "violation_rate_brake_off": 0.0,
+  "in_range_5_50": false
+ },
+ {
+  "system": "syn_00223",
+  "spec": "S3",
+  "template": "T5",
+  "stl": "(G[25,37.5] (v_mph < 90.3)) -> (F[25,31.25] (rpm > 2090))",
+  "violation_rate_batch1": 0.20333333333333334,
+  "violation_rate_brake_off": 0.0,
+  "in_range_5_50": false
+ },
+ {
+  "system": "syn_00440",
+  "spec": "S0",
+  "template": "T1",
+  "stl": "G[43.75,50] (speed < 45.1)",
+  "violation_rate_batch1": 0.14333333333333334,
+  "violation_rate_brake_off": 1.0,
+  "in_range_5_50": false
+ },
+ {
+  "system": "syn_00440",
+  "spec": "S1",
+  "template": "T5",
+  "stl": "(G[37.5,50] (rpm < 4900)) -> (F[43.75,50] (rpm > 3980))",
+  "violation_rate_batch1": 0.13333333333333333,
+  "violation_rate_brake_off": 0.0,
+  "in_range_5_50": false
+ },
+ {
+  "system": "syn_00440",
+  "spec": "S2",
+  "template": "T1",
+  "stl": "G[18.75,25] (rpm < 4670)",
+  "violation_rate_batch1": 0.14666666666666667,
+  "violation_rate_brake_off": 1.0,
+  "in_range_5_50": false
+ },
+ {
+  "system": "syn_00440",
+  "spec": "S3",
+  "template": "T5",
+  "stl": "(G[0,50] (rpm < 4770)) -> (F[25,50] (rpm > 4160))",
+  "violation_rate_batch1": 0.15,
+  "violation_rate_brake_off": 0.0,
+  "in_range_5_50": false
+ },
+ {
+  "system": "syn_00432",
+  "spec": "S0",
+  "template": "T5",
+  "stl": "(G[0,25] (rpm < 5100)) -> (F[43.75,50] (speed > 56.1))",
+  "violation_rate_batch1": 0.20333333333333334,
+  "violation_rate_brake_off": 0.006666666666666667,
+  "in_range_5_50": false
+ },
+ {
+  "system": "syn_00432",
+  "spec": "S1",
+  "template": "T4",
+  "stl": "(G[31.25,37.5] (rpm < 6310)) -> (G[31.25,37.5] (speed < 64.1))",
+  "violation_rate_batch1": 0.18666666666666668,
+  "violation_rate_brake_off": 0.37333333333333335,
+  "in_range_5_50": true
+ },
+ {
+  "system": "syn_00432",
+  "spec": "S2",
+  "template": "T4",
+  "stl": "(G[0,25] (rpm < 5240)) -> (G[25,50] (speed < 74.4))",
+  "violation_rate_batch1": 0.21666666666666667,
+  "violation_rate_brake_off": 0.35333333333333333,
+  "in_range_5_50": true
+ },
+ {
+  "system": "syn_00432",
+  "spec": "S3",
+  "template": "T4",
+  "stl": "(G[0,25] (speed < 48.2)) -> (G[18.75,25] (speed < 39.8))",
+  "violation_rate_batch1": 0.36666666666666664,
+  "violation_rate_brake_off": 0.07666666666666666,
+  "in_range_5_50": true
+ },
+ {
+  "system": "syn_00266",
+  "spec": "S0",
+  "template": "T5",
+  "stl": "(G[0,12.5] (veh_speed < 14.2)) -> (F[18.75,25] (engine_rpm > 796))",
+  "violation_rate_batch1": 0.42,
+  "violation_rate_brake_off": 0.0,
+  "in_range_5_50": false
+ },
+ {
+  "system": "syn_00266",
+  "spec": "S1",
+  "template": "T1",
+  "stl": "G[18.75,25] (engine_rpm < 2430)",
+  "violation_rate_batch1": 0.11666666666666667,
+  "violation_rate_brake_off": 1.0,
+  "in_range_5_50": false
+ },
+ {
+  "system": "syn_00266",
+  "spec": "S2",
+  "template": "T3",
+  "stl": "F[0,6.25] (veh_speed > 0.892)",
+  "violation_rate_batch1": 0.22,
+  "violation_rate_brake_off": 0.0,
+  "in_range_5_50": false
+ },
+ {
+  "system": "syn_00266",
+  "spec": "S3",
+  "template": "T3",
+  "stl": "F[31.25,37.5] (engine_rpm > 796)",
+  "violation_rate_batch1": 0.4166666666666667,
+  "violation_rate_brake_off": 0.0,
+  "in_range_5_50": false
+ },
+ {
+  "system": "syn_00034",
+  "spec": "S0",
+  "template": "T2",
+  "stl": "G[12.5,25] (velocity > 0.172)",
+  "violation_rate_batch1": 0.2833333333333333,
+  "violation_rate_brake_off": 0.0033333333333333335,
+  "in_range_5_50": false
+ },
+ {
+  "system": "syn_00034",
+  "spec": "S1",
+  "template": "T2",
+  "stl": "G[6.25,12.5] (rpm > 20.4)",
+  "violation_rate_batch1": 0.39,
+  "violation_rate_brake_off": 0.016666666666666666,
+  "in_range_5_50": false
+ },
+ {
+  "system": "syn_00034",
+  "spec": "S2",
+  "template": "T1",
+  "stl": "G[12.5,25] (rpm < 400)",
+  "violation_rate_batch1": 0.31666666666666665,
+  "violation_rate_brake_off": 0.9833333333333333,
+  "in_range_5_50": false
+ },
+ {
+  "system": "syn_00034",
+  "spec": "S3",
+  "template": "T5",
+  "stl": "(G[18.75,25] (rpm < 181)) -> (F[18.75,25] (velocity > 0.945))",
+  "violation_rate_batch1": 0.39666666666666667,
+  "violation_rate_brake_off": 0.0,
+  "in_range_5_50": false
+ }
+]

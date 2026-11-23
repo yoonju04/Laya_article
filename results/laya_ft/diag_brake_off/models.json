@@ -1,0 +1,2894 @@
+[
+ {
+  "system": "syn_00177",
+  "families": [
+   "battery_power_limit",
+   "brake_system",
+   "cruise_bangbang",
+   "derived_signal_filters",
+   "driver_input_shaping",
+   "electric_motor_drive",
+   "multi_ratio_gearbox",
+   "shift_logic_statemachine",
+   "torque_converter",
+   "unit_delay_sampling",
+   "vehicle_longitudinal",
+   "wheel_slip_traction_limit"
+  ],
+  "input_slot": "driver_input_shaping",
+  "brake_slot": "brake_system",
+  "throttle_reaches_outputs": [
+   "speed",
+   "rpm",
+   "ratio_idx"
+  ],
+  "structurally_inert": false,
+  "practically_inert": false,
+  "meaningful_throttle_effect": true,
+  "spread_brake_off": {
+   "speed": {
+    "range_of_mean": 5.629437244799064,
+    "range_of_max": 11.370199245739244,
+    "mean_std": 1.5900171771041005
+   },
+   "rpm": {
+    "range_of_mean": 341.2978983615899,
+    "range_of_max": 1.3239430422913756,
+    "mean_std": 150.22850965876307
+   },
+   "gear": {
+    "range_of_mean": 0.5384923015396921,
+    "range_of_max": 2.0,
+    "mean_std": 0.19424973366682455
+   }
+  },
+  "spread_batch1": {
+   "speed": {
+    "range_of_mean": 38.95503119498323,
+    "range_of_max": 58.27213948772267,
+    "mean_std": 11.272591274847018
+   },
+   "rpm": {
+    "range_of_mean": 1202.7374585698067,
+    "range_of_max": 1308.5486033049688,
+    "mean_std": 377.01824823330736
+   },
+   "gear": {
+    "range_of_mean": 1.2247550489902022,
+    "range_of_max": 2.0,
+    "mean_std": 0.35451516465645977
+   }
+  }
+ },
+ {
+  "system": "syn_00126",
+  "families": [
+   "derived_signal_filters",
+   "driveline_compliance",
+   "driver_input_shaping",
+   "engine_first_order",
+   "engine_start_stop_fsm",
+   "multi_ratio_gearbox",
+   "shift_logic_lookup_thresholds",
+   "vehicle_longitudinal",
+   "wheel_slip_traction_limit"
+  ],
+  "input_slot": "driver_input_shaping",
+  "brake_slot": "none",
+  "throttle_reaches_outputs": [
+   "veh_speed",
+   "rpm",
+   "step"
+  ],
+  "structurally_inert": false,
+  "practically_inert": false,
+  "meaningful_throttle_effect": true,
+  "spread_brake_off": {
+   "speed": {
+    "range_of_mean": 31.248763956802215,
+    "range_of_max": 52.0167152230169,
+    "mean_std": 7.182341817002284
+   },
+   "rpm": {
+    "range_of_mean": 1255.3286442034687,
+    "range_of_max": 2421.329319596487,
+    "mean_std": 370.12992681851256
+   },
+   "gear": {
+    "range_of_mean": 0.060587882423515316,
+    "range_of_max": 1.0,
+    "mean_std": 0.014968688433016734
+   }
+  },
+  "spread_batch1": {
+   "speed": {
+    "range_of_mean": 28.79546034696414,
+    "range_of_max": 50.08361889040686,
+    "mean_std": 7.669682299161957
+   },
+   "rpm": {
+    "range_of_mean": 1003.9359239749812,
+    "range_of_max": 1985.9352903911831,
+    "mean_std": 274.800999178038
+   },
+   "gear": {
+    "range_of_mean": 0.0,
+    "range_of_max": 0.0,
+    "mean_std": 0.0
+   }
+  }
+ },
+ {
+  "system": "syn_00204",
+  "families": [
+   "cruise_pi_controller",
+   "cvt_ratio_control",
+   "derived_signal_filters",
+   "engine_start_stop_fsm",
+   "engine_torque_map",
+   "first_order_lag_sensor",
+   "throttle_brake_interlock",
+   "torque_converter",
+   "vehicle_longitudinal",
+   "wheel_slip_traction_limit"
+  ],
+  "input_slot": "throttle_brake_interlock",
+  "brake_slot": "none",
+  "throttle_reaches_outputs": [
+   "velocity",
+   "engine_rpm"
+  ],
+  "structurally_inert": false,
+  "practically_inert": false,
+  "meaningful_throttle_effect": true,
+  "spread_brake_off": {
+   "speed": {
+    "range_of_mean": 7.410562056221735,
+    "range_of_max": 16.164125860826346,
+    "mean_std": 1.7715011029588752
+   },
+   "rpm": {
+    "range_of_mean": 378.5538660594748,
+    "range_of_max": 124.2735750705067,
+    "mean_std": 105.96418794495004
+   },
+   "gear": {
+    "range_of_mean": 0.0,
+    "range_of_max": 0.0,
+    "mean_std": 0.0
+   }
+  },
+  "spread_batch1": {
+   "speed": {
+    "range_of_mean": 24.213682080905905,
+    "range_of_max": 33.24754308131,
+    "mean_std": 6.377020366041528
+   },
+   "rpm": {
+    "range_of_mean": 777.6894769385924,
+    "range_of_max": 143.42655163070185,
+    "mean_std": 187.09961173864224
+   },
+   "gear": {
+    "range_of_mean": 0.0,
+    "range_of_max": 0.0,
+    "mean_std": 0.0
+   }
+  }
+ },
+ {
+  "system": "syn_00094",
+  "families": [
+   "battery_power_limit",
+   "brake_system",
+   "cruise_bangbang",
+   "derived_signal_filters",
+   "electric_motor_drive",
+   "first_order_lag_sensor",
+   "fixed_ratio_gearbox",
+   "road_load",
+   "vehicle_longitudinal"
+  ],
+  "input_slot": "none",
+  "brake_slot": "brake_system",
+  "throttle_reaches_outputs": [
+   "velocity",
+   "n_eng"
+  ],
+  "structurally_inert": false,
+  "practically_inert": false,
+  "meaningful_throttle_effect": true,
+  "spread_brake_off": {
+   "speed": {
+    "range_of_mean": 17.86755265279109,
+    "range_of_max": 21.13841869032406,
+    "mean_std": 4.262807035968334
+   },
+   "rpm": {
+    "range_of_mean": 742.9740200295896,
+    "range_of_max": 878.9841684874145,
+    "mean_std": 177.25734137568466
+   },
+   "gear": {
+    "range_of_mean": 0.0,
+    "range_of_max": 0.0,
+    "mean_std": 0.0
+   }
+  },
+  "spread_batch1": {
+   "speed": {
+    "range_of_mean": 54.70980787307052,
+    "range_of_max": 84.63347147391734,
+    "mean_std": 15.505802689792453
+   },
+   "rpm": {
+    "range_of_mean": 2274.9599052756703,
+    "range_of_max": 3519.2548051740796,
+    "mean_std": 644.7670132608292
+   },
+   "gear": {
+    "range_of_mean": 0.0,
+    "range_of_max": 0.0,
+    "mean_std": 0.0
+   }
+  }
+ },
+ {
+  "system": "syn_00221",
+  "families": [
+   "battery_power_limit",
+   "brake_system",
+   "cruise_pi_controller",
+   "driveline_compliance",
+   "electric_motor_drive",
+   "multi_ratio_gearbox",
+   "road_load",
+   "shift_logic_lookup_thresholds",
+   "unit_delay_sampling",
+   "vehicle_longitudinal"
+  ],
+  "input_slot": "none",
+  "brake_slot": "brake_system",
+  "throttle_reaches_outputs": [
+   "velocity",
+   "rpm",
+   "step"
+  ],
+  "structurally_inert": false,
+  "practically_inert": false,
+  "meaningful_throttle_effect": true,
+  "spread_brake_off": {
+   "speed": {
+    "range_of_mean": 37.890512221559256,
+    "range_of_max": 53.80575580482341,
+    "mean_std": 9.138775532120809
+   },
+   "rpm": {
+    "range_of_mean": 566.2548050674611,
+    "range_of_max": 1908.2521578823166,
+    "mean_std": 600.1314827658513
+   },
+   "gear": {
+    "range_of_mean": 0.7670465906818635,
+    "range_of_max": 2.0,
+    "mean_std": 0.3366619866701996
+   }
+  },
+  "spread_batch1": {
+   "speed": {
+    "range_of_mean": 34.134185030295505,
+    "range_of_max": 46.5476697349385,
+    "mean_std": 11.215225162175544
+   },
+   "rpm": {
+    "range_of_mean": 984.770250244301,
+    "range_of_max": 2175.110584640959,
+    "mean_std": 600.508851424401
+   },
+   "gear": {
+    "range_of_mean": 0.6060787842431514,
+    "range_of_max": 1.0,
+    "mean_std": 0.3321066644838205
+   }
+  }
+ },
+ {
+  "system": "syn_00209",
+  "families": [
+   "brake_system",
+   "cruise_pi_controller",
+   "engine_start_stop_fsm",
+   "engine_torque_map",
+   "first_order_lag_sensor",
+   "multi_ratio_gearbox",
+   "shift_logic_lookup_thresholds",
+   "throttle_brake_interlock",
+   "unit_delay_sampling",
+   "vehicle_longitudinal",
+   "wheel_slip_traction_limit"
+  ],
+  "input_slot": "throttle_brake_interlock",
+  "brake_slot": "brake_system",
+  "throttle_reaches_outputs": [
+   "veh_speed",
+   "n_eng",
+   "gear"
+  ],
+  "structurally_inert": false,
+  "practically_inert": true,
+  "meaningful_throttle_effect": false,
+  "spread_brake_off": {
+   "speed": {
+    "range_of_mean": 0.0,
+    "range_of_max": 0.0,
+    "mean_std": 2.7674281776852804e-13
+   },
+   "rpm": {
+    "range_of_mean": 0.0,
+    "range_of_max": 0.0,
+    "mean_std": 1.8295283393522435e-11
+   },
+   "gear": {
+    "range_of_mean": 0.0,
+    "range_of_max": 0.0,
+    "mean_std": 0.0
+   }
+  },
+  "spread_batch1": {
+   "speed": {
+    "range_of_mean": 67.9523848508807,
+    "range_of_max": 96.27249976653002,
+    "mean_std": 13.761098052103033
+   },
+   "rpm": {
+    "range_of_mean": 4191.969558087027,
+    "range_of_max": 5695.3888292314905,
+    "mean_std": 834.1550929969189
+   },
+   "gear": {
+    "range_of_mean": 0.0,
+    "range_of_max": 0.0,
+    "mean_std": 0.0
+   }
+  }
+ },
+ {
+  "system": "syn_00168",
+  "families": [
+   "brake_system",
+   "cruise_bangbang",
+   "derived_signal_filters",
+   "driver_input_shaping",
+   "engine_first_order",
+   "engine_start_stop_fsm",
+   "first_order_lag_sensor",
+   "fixed_ratio_gearbox",
+   "road_load",
+   "vehicle_longitudinal"
+  ],
+  "input_slot": "driver_input_shaping",
+  "brake_slot": "brake_system",
+  "throttle_reaches_outputs": [
+   "speed",
+   "n_eng"
+  ],
+  "structurally_inert": false,
+  "practically_inert": false,
+  "meaningful_throttle_effect": true,
+  "spread_brake_off": {
+   "speed": {
+    "range_of_mean": 17.775542802320878,
+    "range_of_max": 31.02831759941374,
+    "mean_std": 4.699564508350047
+   },
+   "rpm": {
+    "range_of_mean": 204.58401533043798,
+    "range_of_max": 0.0,
+    "mean_std": 69.94024323271013
+   },
+   "gear": {
+    "range_of_mean": 0.0,
+    "range_of_max": 0.0,
+    "mean_std": 0.0
+   }
+  },
+  "spread_batch1": {
+   "speed": {
+    "range_of_mean": 66.36767693895422,
+    "range_of_max": 92.93469943063512,
+    "mean_std": 13.318673238612492
+   },
+   "rpm": {
+    "range_of_mean": 3650.517014333097,
+    "range_of_max": 3992.824919788349,
+    "mean_std": 847.0991780956042
+   },
+   "gear": {
+    "range_of_mean": 0.0,
+    "range_of_max": 0.0,
+    "mean_std": 0.0
+   }
+  }
+ },
+ {
+  "system": "syn_00395",
+  "families": [
+   "battery_power_limit",
+   "cruise_pi_controller",
+   "derived_signal_filters",
+   "driver_input_shaping",
+   "electric_motor_drive",
+   "first_order_lag_sensor",
+   "multi_ratio_gearbox",
+   "road_load",
+   "shift_logic_lookup_thresholds",
+   "torque_converter",
+   "vehicle_longitudinal"
+  ],
+  "input_slot": "driver_input_shaping",
+  "brake_slot": "none",
+  "throttle_reaches_outputs": [
+   "speed",
+   "rpm",
+   "gear"
+  ],
+  "structurally_inert": false,
+  "practically_inert": false,
+  "meaningful_throttle_effect": true,
+  "spread_brake_off": {
+   "speed": {
+    "range_of_mean": 35.41254480858675,
+    "range_of_max": 52.20714345781286,
+    "mean_std": 9.144440622873134
+   },
+   "rpm": {
+    "range_of_mean": 535.9411297981217,
+    "range_of_max": 719.9154147140225,
+    "mean_std": 279.96140573171965
+   },
+   "gear": {
+    "range_of_mean": 1.146370725854829,
+    "range_of_max": 2.0,
+    "mean_std": 0.44623684947015235
+   }
+  },
+  "spread_batch1": {
+   "speed": {
+    "range_of_mean": 31.74309331306565,
+    "range_of_max": 53.24269265432687,
+    "mean_std": 9.42639047516513
+   },
+   "rpm": {
+    "range_of_mean": 550.8482570992994,
+    "range_of_max": 711.7829469248732,
+    "mean_std": 309.63275123946255
+   },
+   "gear": {
+    "range_of_mean": 1.1329734053189364,
+    "range_of_max": 2.0,
+    "mean_std": 0.450471079405038
+   }
+  }
+ },
+ {
+  "system": "syn_00079",
+  "families": [
+   "cruise_bangbang",
+   "driveline_compliance",
+   "engine_torque_map",
+   "first_order_lag_sensor",
+   "multi_ratio_gearbox",
+   "road_load",
+   "shift_logic_simple_comparator",
+   "unit_delay_sampling",
+   "vehicle_longitudinal"
+  ],
+  "input_slot": "none",
+  "brake_slot": "none",
+  "throttle_reaches_outputs": [
+   "veh_speed",
+   "n_eng",
+   "ratio_idx"
+  ],
+  "structurally_inert": false,
+  "practically_inert": false,
+  "meaningful_throttle_effect": true,
+  "spread_brake_off": {
+   "speed": {
+    "range_of_mean": 20.706670305661135,
+    "range_of_max": 27.041808129389082,
+    "mean_std": 5.832604834365897
+   },
+   "rpm": {
+    "range_of_mean": 516.7237885919119,
+    "range_of_max": 418.1699632086088,
+    "mean_std": 274.7314048269137
+   },
+   "gear": {
+    "range_of_mean": 0.862627474505099,
+    "range_of_max": 1.0,
+    "mean_std": 0.3352962515214782
+   }
+  },
+  "spread_batch1": {
+   "speed": {
+    "range_of_mean": 61.64513039757158,
+    "range_of_max": 87.41319795360351,
+    "mean_std": 15.69825598646428
+   },
+   "rpm": {
+    "range_of_mean": 2273.005511422296,
+    "range_of_max": 2759.6415606701667,
+    "mean_std": 716.1667032976279
+   },
+   "gear": {
+    "range_of_mean": 1.892021595680864,
+    "range_of_max": 3.0,
+    "mean_std": 0.4377439478703946
+   }
+  }
+ },
+ {
+  "system": "syn_00228",
+  "families": [
+   "brake_system",
+   "cruise_pi_controller",
+   "derived_signal_filters",
+   "driver_input_shaping",
+   "engine_with_delay",
+   "multi_ratio_gearbox",
+   "road_load",
+   "shift_logic_statemachine",
+   "torque_converter",
+   "unit_delay_sampling",
+   "vehicle_longitudinal"
+  ],
+  "input_slot": "driver_input_shaping",
+  "brake_slot": "brake_system",
+  "throttle_reaches_outputs": [
+   "speed",
+   "n_eng",
+   "gear"
+  ],
+  "structurally_inert": false,
+  "practically_inert": false,
+  "meaningful_throttle_effect": true,
+  "spread_brake_off": {
+   "speed": {
+    "range_of_mean": 13.131233376939164,
+    "range_of_max": 10.885286414382051,
+    "mean_std": 3.181176582657248
+   },
+   "rpm": {
+    "range_of_mean": 695.6737787784682,
+    "range_of_max": 0.0,
+    "mean_std": 201.04634577087188
+   },
+   "gear": {
+    "range_of_mean": 0.0,
+    "range_of_max": 0.0,
+    "mean_std": 0.0
+   }
+  },
+  "spread_batch1": {
+   "speed": {
+    "range_of_mean": 58.768428599041165,
+    "range_of_max": 88.48237112831896,
+    "mean_std": 14.992797712516671
+   },
+   "rpm": {
+    "range_of_mean": 996.0842280668603,
+    "range_of_max": 763.5114475782607,
+    "mean_std": 337.8191414356021
+   },
+   "gear": {
+    "range_of_mean": 1.9472105578884225,
+    "range_of_max": 2.0,
+    "mean_std": 0.7933696038280547
+   }
+  }
+ },
+ {
+  "system": "syn_00498",
+  "families": [
+   "brake_system",
+   "cruise_pi_controller",
+   "cvt_ratio_control",
+   "engine_first_order",
+   "engine_start_stop_fsm",
+   "first_order_lag_sensor",
+   "lockup_clutch",
+   "throttle_brake_interlock",
+   "vehicle_longitudinal",
+   "wheel_slip_traction_limit"
+  ],
+  "input_slot": "throttle_brake_interlock",
+  "brake_slot": "brake_system",
+  "throttle_reaches_outputs": [
+   "speed",
+   "engine_rpm"
+  ],
+  "structurally_inert": false,
+  "practically_inert": true,
+  "meaningful_throttle_effect": false,
+  "spread_brake_off": {
+   "speed": {
+    "range_of_mean": 0.0,
+    "range_of_max": 0.0,
+    "mean_std": 6.847716483763467e-14
+   },
+   "rpm": {
+    "range_of_mean": 0.0,
+    "range_of_max": 0.0,
+    "mean_std": 6.56160144770391e-12
+   },
+   "gear": {
+    "range_of_mean": 0.0,
+    "range_of_max": 0.0,
+    "mean_std": 0.0
+   }
+  },
+  "spread_batch1": {
+   "speed": {
+    "range_of_mean": 8.305710973893,
+    "range_of_max": 17.662907326282884,
+    "mean_std": 1.4412138641181211
+   },
+   "rpm": {
+    "range_of_mean": 263.78646589630193,
+    "range_of_max": 552.1854495753007,
+    "mean_std": 46.22199201255749
+   },
+   "gear": {
+    "range_of_mean": 0.0,
+    "range_of_max": 0.0,
+    "mean_std": 0.0
+   }
+  }
+ },
+ {
+  "system": "syn_00260",
+  "families": [
+   "battery_power_limit",
+   "brake_system",
+   "driver_input_shaping",
+   "electric_motor_drive",
+   "fixed_ratio_gearbox",
+   "lockup_clutch",
+   "road_load",
+   "vehicle_longitudinal"
+  ],
+  "input_slot": "driver_input_shaping",
+  "brake_slot": "brake_system",
+  "throttle_reaches_outputs": [
+   "speed",
+   "rpm"
+  ],
+  "structurally_inert": false,
+  "practically_inert": false,
+  "meaningful_throttle_effect": true,
+  "spread_brake_off": {
+   "speed": {
+    "range_of_mean": 45.23364589803034,
+    "range_of_max": 77.89210755922447,
+    "mean_std": 10.50330336735097
+   },
+   "rpm": {
+    "range_of_mean": 2426.226613548964,
+    "range_of_max": 4177.949855548521,
+    "mean_std": 563.3725439132693
+   },
+   "gear": {
+    "range_of_mean": 0.0,
+    "range_of_max": 0.0,
+    "mean_std": 0.0
+   }
+  },
+  "spread_batch1": {
+   "speed": {
+    "range_of_mean": 14.419027042499001,
+    "range_of_max": 34.56296443761918,
+    "mean_std": 2.827339518170773
+   },
+   "rpm": {
+    "range_of_mean": 773.4027725922623,
+    "range_of_max": 1853.8763015198278,
+    "mean_std": 151.65185667298454
+   },
+   "gear": {
+    "range_of_mean": 0.0,
+    "range_of_max": 0.0,
+    "mean_std": 0.0
+   }
+  }
+ },
+ {
+  "system": "syn_00430",
+  "families": [
+   "brake_system",
+   "cruise_bangbang",
+   "derived_signal_filters",
+   "driveline_compliance",
+   "engine_start_stop_fsm",
+   "engine_torque_map",
+   "first_order_lag_sensor",
+   "multi_ratio_gearbox",
+   "shift_logic_simple_comparator",
+   "vehicle_longitudinal",
+   "wheel_slip_traction_limit"
+  ],
+  "input_slot": "none",
+  "brake_slot": "brake_system",
+  "throttle_reaches_outputs": [
+   "speed",
+   "n_eng",
+   "ratio_idx"
+  ],
+  "structurally_inert": false,
+  "practically_inert": false,
+  "meaningful_throttle_effect": true,
+  "spread_brake_off": {
+   "speed": {
+    "range_of_mean": 23.149002028970905,
+    "range_of_max": 38.271335922682454,
+    "mean_std": 5.762288651927539
+   },
+   "rpm": {
+    "range_of_mean": 1421.7475294744793,
+    "range_of_max": 205.60192079434364,
+    "mean_std": 557.2729924301564
+   },
+   "gear": {
+    "range_of_mean": 0.40891821635672865,
+    "range_of_max": 0.0,
+    "mean_std": 0.13810977740867986
+   }
+  },
+  "spread_batch1": {
+   "speed": {
+    "range_of_mean": 14.095109789439874,
+    "range_of_max": 27.226269669280782,
+    "mean_std": 2.9937196988661876
+   },
+   "rpm": {
+    "range_of_mean": 1336.865672509249,
+    "range_of_max": 239.87774680553048,
+    "mean_std": 431.907216638689
+   },
+   "gear": {
+    "range_of_mean": 0.8770245950809838,
+    "range_of_max": 0.0,
+    "mean_std": 0.4445151949357349
+   }
+  }
+ },
+ {
+  "system": "syn_00396",
+  "families": [
+   "derived_signal_filters",
+   "engine_first_order",
+   "engine_start_stop_fsm",
+   "multi_ratio_gearbox",
+   "shift_logic_statemachine",
+   "torque_converter",
+   "unit_delay_sampling",
+   "vehicle_longitudinal",
+   "wheel_slip_traction_limit"
+  ],
+  "input_slot": "none",
+  "brake_slot": "none",
+  "throttle_reaches_outputs": [
+   "speed",
+   "engine_rpm",
+   "gear"
+  ],
+  "structurally_inert": false,
+  "practically_inert": false,
+  "meaningful_throttle_effect": true,
+  "spread_brake_off": {
+   "speed": {
+    "range_of_mean": 38.31829090940964,
+    "range_of_max": 40.31243732755928,
+    "mean_std": 8.753424311548097
+   },
+   "rpm": {
+    "range_of_mean": 1061.0713337880907,
+    "range_of_max": 1128.2619997010238,
+    "mean_std": 376.33251857655273
+   },
+   "gear": {
+    "range_of_mean": 0.7806438712257548,
+    "range_of_max": 1.0,
+    "mean_std": 0.31709253437471846
+   }
+  },
+  "spread_batch1": {
+   "speed": {
+    "range_of_mean": 41.35567501510961,
+    "range_of_max": 58.85531326044777,
+    "mean_std": 12.348150819002532
+   },
+   "rpm": {
+    "range_of_mean": 1280.3881923819679,
+    "range_of_max": 2240.5356600414834,
+    "mean_std": 477.8543509786906
+   },
+   "gear": {
+    "range_of_mean": 0.5456908618276344,
+    "range_of_max": 1.0,
+    "mean_std": 0.12183958653632715
+   }
+  }
+ },
+ {
+  "system": "syn_00000",
+  "families": [
+   "cruise_bangbang",
+   "derived_signal_filters",
+   "engine_with_delay",
+   "first_order_lag_sensor",
+   "multi_ratio_gearbox",
+   "road_load",
+   "shift_logic_lookup_thresholds",
+   "throttle_brake_interlock",
+   "unit_delay_sampling",
+   "vehicle_longitudinal"
+  ],
+  "input_slot": "throttle_brake_interlock",
+  "brake_slot": "none",
+  "throttle_reaches_outputs": [
+   "velocity",
+   "rpm",
+   "gear"
+  ],
+  "structurally_inert": false,
+  "practically_inert": false,
+  "meaningful_throttle_effect": true,
+  "spread_brake_off": {
+   "speed": {
+    "range_of_mean": 32.16913491130536,
+    "range_of_max": 42.073086308786664,
+    "mean_std": 6.949594416619254
+   },
+   "rpm": {
+    "range_of_mean": 2135.6119272986584,
+    "range_of_max": 2509.0174440564842,
+    "mean_std": 493.89186582292336
+   },
+   "gear": {
+    "range_of_mean": 0.0,
+    "range_of_max": 0.0,
+    "mean_std": 0.0
+   }
+  },
+  "spread_batch1": {
+   "speed": {
+    "range_of_mean": 53.94594259549195,
+    "range_of_max": 83.69756668669667,
+    "mean_std": 10.830187169555662
+   },
+   "rpm": {
+    "range_of_mean": 2813.167733831082,
+    "range_of_max": 4358.111388629001,
+    "mean_std": 529.0066676201216
+   },
+   "gear": {
+    "range_of_mean": 0.0,
+    "range_of_max": 0.0,
+    "mean_std": 0.0
+   }
+  }
+ },
+ {
+  "system": "syn_00362",
+  "families": [
+   "battery_power_limit",
+   "brake_system",
+   "cruise_pi_controller",
+   "cvt_ratio_control",
+   "electric_motor_drive",
+   "road_load",
+   "throttle_brake_interlock",
+   "torque_converter",
+   "vehicle_longitudinal"
+  ],
+  "input_slot": "throttle_brake_interlock",
+  "brake_slot": "brake_system",
+  "throttle_reaches_outputs": [
+   "speed",
+   "revs"
+  ],
+  "structurally_inert": false,
+  "practically_inert": false,
+  "meaningful_throttle_effect": false,
+  "spread_brake_off": {
+   "speed": {
+    "range_of_mean": 0.4354185062965712,
+    "range_of_max": 1.3175801026862928,
+    "mean_std": 0.10774959511038096
+   },
+   "rpm": {
+    "range_of_mean": 17.974274593931113,
+    "range_of_max": 258.1505249127631,
+    "mean_std": 5.246694102118095
+   },
+   "gear": {
+    "range_of_mean": 0.0,
+    "range_of_max": 0.0,
+    "mean_std": 0.0
+   }
+  },
+  "spread_batch1": {
+   "speed": {
+    "range_of_mean": 50.43172546275401,
+    "range_of_max": 73.28199421486006,
+    "mean_std": 11.897220179927755
+   },
+   "rpm": {
+    "range_of_mean": 1360.7773116758176,
+    "range_of_max": 1871.8672385684958,
+    "mean_std": 339.43533388225876
+   },
+   "gear": {
+    "range_of_mean": 0.0,
+    "range_of_max": 0.0,
+    "mean_std": 0.0
+   }
+  }
+ },
+ {
+  "system": "syn_00489",
+  "families": [
+   "brake_system",
+   "cruise_pi_controller",
+   "derived_signal_filters",
+   "driveline_compliance",
+   "engine_start_stop_fsm",
+   "engine_with_delay",
+   "fixed_ratio_gearbox",
+   "road_load",
+   "throttle_brake_interlock",
+   "vehicle_longitudinal"
+  ],
+  "input_slot": "throttle_brake_interlock",
+  "brake_slot": "brake_system",
+  "throttle_reaches_outputs": [
+   "v_mph",
+   "engine_rpm"
+  ],
+  "structurally_inert": false,
+  "practically_inert": false,
+  "meaningful_throttle_effect": false,
+  "spread_brake_off": {
+   "speed": {
+    "range_of_mean": 2.8646176937438526,
+    "range_of_max": 20.87085266155141,
+    "mean_std": 0.7448803481762004
+   },
+   "rpm": {
+    "range_of_mean": 0.0,
+    "range_of_max": 0.0,
+    "mean_std": 1.6405913176222103e-11
+   },
+   "gear": {
+    "range_of_mean": 0.0,
+    "range_of_max": 0.0,
+    "mean_std": 0.0
+   }
+  },
+  "spread_batch1": {
+   "speed": {
+    "range_of_mean": 57.52372667387858,
+    "range_of_max": 102.23847514696305,
+    "mean_std": 17.034379398507973
+   },
+   "rpm": {
+    "range_of_mean": 3119.9460338230037,
+    "range_of_max": 4286.623531264618,
+    "mean_std": 1043.7403971186973
+   },
+   "gear": {
+    "range_of_mean": 0.0,
+    "range_of_max": 0.0,
+    "mean_std": 0.0
+   }
+  }
+ },
+ {
+  "system": "syn_00205",
+  "families": [
+   "cruise_pi_controller",
+   "derived_signal_filters",
+   "driver_input_shaping",
+   "engine_first_order",
+   "engine_start_stop_fsm",
+   "first_order_lag_sensor",
+   "lockup_clutch",
+   "multi_ratio_gearbox",
+   "road_load",
+   "shift_logic_statemachine",
+   "vehicle_longitudinal"
+  ],
+  "input_slot": "driver_input_shaping",
+  "brake_slot": "none",
+  "throttle_reaches_outputs": [
+   "v_mph",
+   "rpm",
+   "gear"
+  ],
+  "structurally_inert": false,
+  "practically_inert": false,
+  "meaningful_throttle_effect": true,
+  "spread_brake_off": {
+   "speed": {
+    "range_of_mean": 21.538212677256567,
+    "range_of_max": 37.80159583973304,
+    "mean_std": 4.893978065891226
+   },
+   "rpm": {
+    "range_of_mean": 874.266995412414,
+    "range_of_max": 1172.2712134684198,
+    "mean_std": 371.43531766439816
+   },
+   "gear": {
+    "range_of_mean": 1.9378124375124974,
+    "range_of_max": 1.0,
+    "mean_std": 0.4882789953329329
+   }
+  },
+  "spread_batch1": {
+   "speed": {
+    "range_of_mean": 72.3805148110826,
+    "range_of_max": 105.60693487745506,
+    "mean_std": 21.772852382609933
+   },
+   "rpm": {
+    "range_of_mean": 1959.7707109088826,
+    "range_of_max": 3161.61892634929,
+    "mean_std": 748.3871917033556
+   },
+   "gear": {
+    "range_of_mean": 2.729054189162168,
+    "range_of_max": 4.0,
+    "mean_std": 0.8328489329320743
+   }
+  }
+ },
+ {
+  "system": "syn_00373",
+  "families": [
+   "battery_power_limit",
+   "brake_system",
+   "cruise_pi_controller",
+   "derived_signal_filters",
+   "driver_input_shaping",
+   "electric_motor_drive",
+   "first_order_lag_sensor",
+   "multi_ratio_gearbox",
+   "shift_logic_simple_comparator",
+   "vehicle_longitudinal",
+   "wheel_slip_traction_limit"
+  ],
+  "input_slot": "driver_input_shaping",
+  "brake_slot": "brake_system",
+  "throttle_reaches_outputs": [
+   "speed",
+   "rpm",
+   "step"
+  ],
+  "structurally_inert": false,
+  "practically_inert": true,
+  "meaningful_throttle_effect": false,
+  "spread_brake_off": {
+   "speed": {
+    "range_of_mean": 0.0,
+    "range_of_max": 0.0,
+    "mean_std": 1.753879179905612e-13
+   },
+   "rpm": {
+    "range_of_mean": 0.0,
+    "range_of_max": 0.0,
+    "mean_std": 3.0599329864130548e-12
+   },
+   "gear": {
+    "range_of_mean": 0.0,
+    "range_of_max": 0.0,
+    "mean_std": 0.0
+   }
+  },
+  "spread_batch1": {
+   "speed": {
+    "range_of_mean": 46.69755657838377,
+    "range_of_max": 70.01130955572084,
+    "mean_std": 14.819682995241163
+   },
+   "rpm": {
+    "range_of_mean": 1051.129697898001,
+    "range_of_max": 1361.9712237467616,
+    "mean_std": 379.5464442387945
+   },
+   "gear": {
+    "range_of_mean": 2.1049790041991603,
+    "range_of_max": 4.0,
+    "mean_std": 0.7370134738761436
+   }
+  }
+ },
+ {
+  "system": "syn_00336",
+  "families": [
+   "cruise_pi_controller",
+   "derived_signal_filters",
+   "engine_torque_map",
+   "multi_ratio_gearbox",
+   "shift_logic_lookup_thresholds",
+   "throttle_brake_interlock",
+   "torque_converter",
+   "unit_delay_sampling",
+   "vehicle_longitudinal",
+   "wheel_slip_traction_limit"
+  ],
+  "input_slot": "throttle_brake_interlock",
+  "brake_slot": "none",
+  "throttle_reaches_outputs": [
+   "v_mph",
+   "engine_rpm",
+   "gear"
+  ],
+  "structurally_inert": false,
+  "practically_inert": true,
+  "meaningful_throttle_effect": false,
+  "spread_brake_off": {
+   "speed": {
+    "range_of_mean": 0.0,
+    "range_of_max": 0.0,
+    "mean_std": 1.4696490691051838e-13
+   },
+   "rpm": {
+    "range_of_mean": 0.0,
+    "range_of_max": 0.0,
+    "mean_std": 6.158253005053513e-12
+   },
+   "gear": {
+    "range_of_mean": 0.0,
+    "range_of_max": 0.0,
+    "mean_std": 0.0
+   }
+  },
+  "spread_batch1": {
+   "speed": {
+    "range_of_mean": 38.90935070001872,
+    "range_of_max": 59.395241205890855,
+    "mean_std": 9.321723100082698
+   },
+   "rpm": {
+    "range_of_mean": 339.820830649998,
+    "range_of_max": 4.558386416162648,
+    "mean_std": 97.28534269773958
+   },
+   "gear": {
+    "range_of_mean": 0.49870025994801037,
+    "range_of_max": 1.0,
+    "mean_std": 0.24086601073070474
+   }
+  }
+ },
+ {
+  "system": "syn_00285",
+  "families": [
+   "brake_system",
+   "cruise_bangbang",
+   "driveline_compliance",
+   "engine_with_delay",
+   "multi_ratio_gearbox",
+   "shift_logic_statemachine",
+   "throttle_brake_interlock",
+   "unit_delay_sampling",
+   "vehicle_longitudinal",
+   "wheel_slip_traction_limit"
+  ],
+  "input_slot": "throttle_brake_interlock",
+  "brake_slot": "brake_system",
+  "throttle_reaches_outputs": [
+   "v_mph",
+   "rpm",
+   "gear"
+  ],
+  "structurally_inert": false,
+  "practically_inert": false,
+  "meaningful_throttle_effect": true,
+  "spread_brake_off": {
+   "speed": {
+    "range_of_mean": 33.025062295450994,
+    "range_of_max": 53.00591939322903,
+    "mean_std": 7.885102932940013
+   },
+   "rpm": {
+    "range_of_mean": 2018.2679563475049,
+    "range_of_max": 1010.772049860685,
+    "mean_std": 708.9209648975062
+   },
+   "gear": {
+    "range_of_mean": 0.32493501299740046,
+    "range_of_max": 1.0,
+    "mean_std": 0.0797961799717452
+   }
+  },
+  "spread_batch1": {
+   "speed": {
+    "range_of_mean": 56.74048298415784,
+    "range_of_max": 83.37861625735698,
+    "mean_std": 8.403950355094095
+   },
+   "rpm": {
+    "range_of_mean": 1737.000107485187,
+    "range_of_max": 2411.7463615716533,
+    "mean_std": 878.7206060150115
+   },
+   "gear": {
+    "range_of_mean": 0.8404319136172766,
+    "range_of_max": 1.0,
+    "mean_std": 0.3234592472465634
+   }
+  }
+ },
+ {
+  "system": "syn_00173",
+  "families": [
+   "brake_system",
+   "cruise_bangbang",
+   "cvt_ratio_control",
+   "derived_signal_filters",
+   "engine_start_stop_fsm",
+   "engine_torque_map",
+   "lockup_clutch",
+   "road_load",
+   "throttle_brake_interlock",
+   "vehicle_longitudinal"
+  ],
+  "input_slot": "throttle_brake_interlock",
+  "brake_slot": "brake_system",
+  "throttle_reaches_outputs": [
+   "v_mph",
+   "rpm"
+  ],
+  "structurally_inert": false,
+  "practically_inert": false,
+  "meaningful_throttle_effect": false,
+  "spread_brake_off": {
+   "speed": {
+    "range_of_mean": 3.5684905894633516,
+    "range_of_max": 7.370265501803999,
+    "mean_std": 0.9373426269835125
+   },
+   "rpm": {
+    "range_of_mean": 124.13326610594913,
+    "range_of_max": 230.22105887667794,
+    "mean_std": 41.191509138838725
+   },
+   "gear": {
+    "range_of_mean": 0.0,
+    "range_of_max": 0.0,
+    "mean_std": 0.0
+   }
+  },
+  "spread_batch1": {
+   "speed": {
+    "range_of_mean": 29.064823763056506,
+    "range_of_max": 51.22338355258949,
+    "mean_std": 5.854015565120295
+   },
+   "rpm": {
+    "range_of_mean": 1008.2459844309839,
+    "range_of_max": 1007.8543499938379,
+    "mean_std": 215.45926768349835
+   },
+   "gear": {
+    "range_of_mean": 0.0,
+    "range_of_max": 0.0,
+    "mean_std": 0.0
+   }
+  }
+ },
+ {
+  "system": "syn_00499",
+  "families": [
+   "battery_power_limit",
+   "cruise_bangbang",
+   "derived_signal_filters",
+   "driveline_compliance",
+   "electric_motor_drive",
+   "fixed_ratio_gearbox",
+   "road_load",
+   "vehicle_longitudinal"
+  ],
+  "input_slot": "none",
+  "brake_slot": "none",
+  "throttle_reaches_outputs": [
+   "speed",
+   "rpm"
+  ],
+  "structurally_inert": false,
+  "practically_inert": false,
+  "meaningful_throttle_effect": true,
+  "spread_brake_off": {
+   "speed": {
+    "range_of_mean": 15.984603747820628,
+    "range_of_max": 41.97613786369605,
+    "mean_std": 4.2628321211785405
+   },
+   "rpm": {
+    "range_of_mean": 940.7903970868751,
+    "range_of_max": 2470.5490378104782,
+    "mean_std": 250.89339637493572
+   },
+   "gear": {
+    "range_of_mean": 0.0,
+    "range_of_max": 0.0,
+    "mean_std": 0.0
+   }
+  },
+  "spread_batch1": {
+   "speed": {
+    "range_of_mean": 42.77100950383198,
+    "range_of_max": 79.39703002160786,
+    "mean_std": 11.336175327144202
+   },
+   "rpm": {
+    "range_of_mean": 2517.3320308551774,
+    "range_of_max": 4672.994375086162,
+    "mean_std": 667.2023314262332
+   },
+   "gear": {
+    "range_of_mean": 0.0,
+    "range_of_max": 0.0,
+    "mean_std": 0.0
+   }
+  }
+ },
+ {
+  "system": "syn_00069",
+  "families": [
+   "battery_power_limit",
+   "brake_system",
+   "cruise_pi_controller",
+   "driver_input_shaping",
+   "electric_motor_drive",
+   "first_order_lag_sensor",
+   "multi_ratio_gearbox",
+   "road_load",
+   "shift_logic_statemachine",
+   "torque_converter",
+   "vehicle_longitudinal"
+  ],
+  "input_slot": "driver_input_shaping",
+  "brake_slot": "brake_system",
+  "throttle_reaches_outputs": [
+   "velocity",
+   "revs",
+   "step"
+  ],
+  "structurally_inert": false,
+  "practically_inert": false,
+  "meaningful_throttle_effect": true,
+  "spread_brake_off": {
+   "speed": {
+    "range_of_mean": 47.973690899141566,
+    "range_of_max": 60.19095653159828,
+    "mean_std": 10.069451784961137
+   },
+   "rpm": {
+    "range_of_mean": 653.9862004340864,
+    "range_of_max": 758.6908528498052,
+    "mean_std": 422.33842242447764
+   },
+   "gear": {
+    "range_of_mean": 1.3187362527494502,
+    "range_of_max": 2.0,
+    "mean_std": 0.3578632670658723
+   }
+  },
+  "spread_batch1": {
+   "speed": {
+    "range_of_mean": 52.64810169959653,
+    "range_of_max": 87.2555861454347,
+    "mean_std": 16.142261061025405
+   },
+   "rpm": {
+    "range_of_mean": 2327.0903282478116,
+    "range_of_max": 3506.580198763101,
+    "mean_std": 824.4496673406214
+   },
+   "gear": {
+    "range_of_mean": 0.6014797040591882,
+    "range_of_max": 1.0,
+    "mean_std": 0.15324950364273027
+   }
+  }
+ },
+ {
+  "system": "syn_00257",
+  "families": [
+   "brake_system",
+   "cruise_bangbang",
+   "derived_signal_filters",
+   "driver_input_shaping",
+   "engine_first_order",
+   "engine_start_stop_fsm",
+   "lockup_clutch",
+   "multi_ratio_gearbox",
+   "shift_logic_lookup_thresholds",
+   "vehicle_longitudinal",
+   "wheel_slip_traction_limit"
+  ],
+  "input_slot": "driver_input_shaping",
+  "brake_slot": "brake_system",
+  "throttle_reaches_outputs": [
+   "veh_speed",
+   "revs",
+   "gear"
+  ],
+  "structurally_inert": false,
+  "practically_inert": false,
+  "meaningful_throttle_effect": false,
+  "spread_brake_off": {
+   "speed": {
+    "range_of_mean": 3.975939884296281,
+    "range_of_max": 9.081584011447731,
+    "mean_std": 1.0982292649075687
+   },
+   "rpm": {
+    "range_of_mean": 453.58753022573865,
+    "range_of_max": 654.3474835112111,
+    "mean_std": 286.8648745398468
+   },
+   "gear": {
+    "range_of_mean": 0.34833033393321333,
+    "range_of_max": 1.0,
+    "mean_std": 0.2615312739297125
+   }
+  },
+  "spread_batch1": {
+   "speed": {
+    "range_of_mean": 62.4467375810241,
+    "range_of_max": 84.1785618042807,
+    "mean_std": 19.18888732352325
+   },
+   "rpm": {
+    "range_of_mean": 2052.2037541028594,
+    "range_of_max": 3544.063400134954,
+    "mean_std": 761.7542649168175
+   },
+   "gear": {
+    "range_of_mean": 1.2535492901419718,
+    "range_of_max": 2.0,
+    "mean_std": 0.5292338366552317
+   }
+  }
+ },
+ {
+  "system": "syn_00480",
+  "families": [
+   "derived_signal_filters",
+   "driveline_compliance",
+   "electric_motor_drive",
+   "first_order_lag_sensor",
+   "multi_ratio_gearbox",
+   "shift_logic_statemachine",
+   "throttle_brake_interlock",
+   "unit_delay_sampling",
+   "vehicle_longitudinal",
+   "wheel_slip_traction_limit"
+  ],
+  "input_slot": "throttle_brake_interlock",
+  "brake_slot": "none",
+  "throttle_reaches_outputs": [
+   "v_mph",
+   "n_eng",
+   "gear"
+  ],
+  "structurally_inert": false,
+  "practically_inert": false,
+  "meaningful_throttle_effect": true,
+  "spread_brake_off": {
+   "speed": {
+    "range_of_mean": 27.61618115019819,
+    "range_of_max": 36.77337685050769,
+    "mean_std": 6.284147833188018
+   },
+   "rpm": {
+    "range_of_mean": 609.7902051413663,
+    "range_of_max": 645.1092349670552,
+    "mean_std": 159.66931953998363
+   },
+   "gear": {
+    "range_of_mean": 1.13877224555089,
+    "range_of_max": 1.0,
+    "mean_std": 0.358539066412693
+   }
+  },
+  "spread_batch1": {
+   "speed": {
+    "range_of_mean": 28.8829066955526,
+    "range_of_max": 45.01321873674553,
+    "mean_std": 4.279081770087305
+   },
+   "rpm": {
+    "range_of_mean": 981.2386829408928,
+    "range_of_max": 1327.6437222480633,
+    "mean_std": 144.8561539916162
+   },
+   "gear": {
+    "range_of_mean": 1.1631673665266948,
+    "range_of_max": 2.0,
+    "mean_std": 0.19993540248377112
+   }
+  }
+ },
+ {
+  "system": "syn_00048",
+  "families": [
+   "cruise_pi_controller",
+   "driver_input_shaping",
+   "engine_start_stop_fsm",
+   "engine_with_delay",
+   "multi_ratio_gearbox",
+   "road_load",
+   "shift_logic_simple_comparator",
+   "unit_delay_sampling",
+   "vehicle_longitudinal"
+  ],
+  "input_slot": "driver_input_shaping",
+  "brake_slot": "none",
+  "throttle_reaches_outputs": [
+   "veh_speed",
+   "revs",
+   "gear"
+  ],
+  "structurally_inert": false,
+  "practically_inert": true,
+  "meaningful_throttle_effect": false,
+  "spread_brake_off": {
+   "speed": {
+    "range_of_mean": 0.0,
+    "range_of_max": 0.0,
+    "mean_std": 1.2557265931604428e-13
+   },
+   "rpm": {
+    "range_of_mean": 0.0,
+    "range_of_max": 0.0,
+    "mean_std": 6.080529490122458e-12
+   },
+   "gear": {
+    "range_of_mean": 0.0,
+    "range_of_max": 0.0,
+    "mean_std": 0.0
+   }
+  },
+  "spread_batch1": {
+   "speed": {
+    "range_of_mean": 7.288957140691078,
+    "range_of_max": 3.8230350222248646,
+    "mean_std": 1.8265599787932312
+   },
+   "rpm": {
+    "range_of_mean": 99.84504822559097,
+    "range_of_max": 16.368445888748738,
+    "mean_std": 92.59695333887754
+   },
+   "gear": {
+    "range_of_mean": 0.5294941011797643,
+    "range_of_max": 1.0,
+    "mean_std": 0.24061076641110984
+   }
+  }
+ },
+ {
+  "system": "syn_00045",
+  "families": [
+   "brake_system",
+   "cruise_bangbang",
+   "cvt_ratio_control",
+   "driver_input_shaping",
+   "engine_start_stop_fsm",
+   "engine_torque_map",
+   "first_order_lag_sensor",
+   "torque_converter",
+   "vehicle_longitudinal",
+   "wheel_slip_traction_limit"
+  ],
+  "input_slot": "driver_input_shaping",
+  "brake_slot": "brake_system",
+  "throttle_reaches_outputs": [
+   "speed",
+   "n_eng"
+  ],
+  "structurally_inert": false,
+  "practically_inert": false,
+  "meaningful_throttle_effect": true,
+  "spread_brake_off": {
+   "speed": {
+    "range_of_mean": 17.42586398646955,
+    "range_of_max": 39.13540565562958,
+    "mean_std": 4.5436799240376295
+   },
+   "rpm": {
+    "range_of_mean": 892.3817928972737,
+    "range_of_max": 233.41473445195697,
+    "mean_std": 346.61412204996856
+   },
+   "gear": {
+    "range_of_mean": 0.0,
+    "range_of_max": 0.0,
+    "mean_std": 0.0
+   }
+  },
+  "spread_batch1": {
+   "speed": {
+    "range_of_mean": 39.57236441411153,
+    "range_of_max": 53.48370673581795,
+    "mean_std": 9.779654038364727
+   },
+   "rpm": {
+    "range_of_mean": 1097.1705575446967,
+    "range_of_max": 244.82932919678433,
+    "mean_std": 326.11456315965876
+   },
+   "gear": {
+    "range_of_mean": 0.0,
+    "range_of_max": 0.0,
+    "mean_std": 0.0
+   }
+  }
+ },
+ {
+  "system": "syn_00414",
+  "families": [
+   "derived_signal_filters",
+   "driver_input_shaping",
+   "engine_start_stop_fsm",
+   "engine_torque_map",
+   "fixed_ratio_gearbox",
+   "lockup_clutch",
+   "road_load",
+   "vehicle_longitudinal"
+  ],
+  "input_slot": "driver_input_shaping",
+  "brake_slot": "none",
+  "throttle_reaches_outputs": [
+   "velocity",
+   "n_eng"
+  ],
+  "structurally_inert": false,
+  "practically_inert": false,
+  "meaningful_throttle_effect": true,
+  "spread_brake_off": {
+   "speed": {
+    "range_of_mean": 39.65740711601186,
+    "range_of_max": 68.72622155924434,
+    "mean_std": 10.67674784545024
+   },
+   "rpm": {
+    "range_of_mean": 3468.6802042644576,
+    "range_of_max": 2822.4346722721457,
+    "mean_std": 1076.0636976107342
+   },
+   "gear": {
+    "range_of_mean": 0.0,
+    "range_of_max": 0.0,
+    "mean_std": 0.0
+   }
+  },
+  "spread_batch1": {
+   "speed": {
+    "range_of_mean": 20.273741218255587,
+    "range_of_max": 40.851047832459166,
+    "mean_std": 2.776195732878762
+   },
+   "rpm": {
+    "range_of_mean": 2879.8902880187547,
+    "range_of_max": 2680.295105623811,
+    "mean_std": 1071.6863623354618
+   },
+   "gear": {
+    "range_of_mean": 0.0,
+    "range_of_max": 0.0,
+    "mean_std": 0.0
+   }
+  }
+ },
+ {
+  "system": "syn_00486",
+  "families": [
+   "brake_system",
+   "derived_signal_filters",
+   "engine_first_order",
+   "engine_start_stop_fsm",
+   "multi_ratio_gearbox",
+   "road_load",
+   "shift_logic_simple_comparator",
+   "unit_delay_sampling",
+   "vehicle_longitudinal"
+  ],
+  "input_slot": "none",
+  "brake_slot": "brake_system",
+  "throttle_reaches_outputs": [
+   "velocity",
+   "engine_rpm",
+   "gear"
+  ],
+  "structurally_inert": false,
+  "practically_inert": false,
+  "meaningful_throttle_effect": true,
+  "spread_brake_off": {
+   "speed": {
+    "range_of_mean": 33.0492698537932,
+    "range_of_max": 42.709397098822926,
+    "mean_std": 9.70674872784154
+   },
+   "rpm": {
+    "range_of_mean": 1845.2224187925049,
+    "range_of_max": 1974.4215037916204,
+    "mean_std": 695.2619767302742
+   },
+   "gear": {
+    "range_of_mean": 1.4983003399320136,
+    "range_of_max": 2.0,
+    "mean_std": 0.5434823666173028
+   }
+  },
+  "spread_batch1": {
+   "speed": {
+    "range_of_mean": 19.451933064034268,
+    "range_of_max": 35.40805071905872,
+    "mean_std": 3.4282531655802653
+   },
+   "rpm": {
+    "range_of_mean": 1671.7049514199432,
+    "range_of_max": 2160.9849026209004,
+    "mean_std": 586.523390334737
+   },
+   "gear": {
+    "range_of_mean": 0.5636872625474905,
+    "range_of_max": 2.0,
+    "mean_std": 0.05902310732401878
+   }
+  }
+ },
+ {
+  "system": "syn_00178",
+  "families": [
+   "battery_power_limit",
+   "cruise_bangbang",
+   "cvt_ratio_control",
+   "electric_motor_drive",
+   "first_order_lag_sensor",
+   "lockup_clutch",
+   "vehicle_longitudinal",
+   "wheel_slip_traction_limit"
+  ],
+  "input_slot": "none",
+  "brake_slot": "none",
+  "throttle_reaches_outputs": [
+   "speed",
+   "rpm"
+  ],
+  "structurally_inert": false,
+  "practically_inert": false,
+  "meaningful_throttle_effect": true,
+  "spread_brake_off": {
+   "speed": {
+    "range_of_mean": 7.3712988414585965,
+    "range_of_max": 19.587652596929445,
+    "mean_std": 2.139125569114318
+   },
+   "rpm": {
+    "range_of_mean": 133.52426793419352,
+    "range_of_max": 367.7912473693932,
+    "mean_std": 41.60096326566242
+   },
+   "gear": {
+    "range_of_mean": 0.0,
+    "range_of_max": 0.0,
+    "mean_std": 0.0
+   }
+  },
+  "spread_batch1": {
+   "speed": {
+    "range_of_mean": 22.23980229975506,
+    "range_of_max": 39.42267602272308,
+    "mean_std": 4.783525427770183
+   },
+   "rpm": {
+    "range_of_mean": 581.1807873409299,
+    "range_of_max": 1086.7488833659868,
+    "mean_std": 128.60207110703413
+   },
+   "gear": {
+    "range_of_mean": 0.0,
+    "range_of_max": 0.0,
+    "mean_std": 0.0
+   }
+  }
+ },
+ {
+  "system": "syn_00464",
+  "families": [
+   "cruise_pi_controller",
+   "derived_signal_filters",
+   "driver_input_shaping",
+   "engine_with_delay",
+   "multi_ratio_gearbox",
+   "shift_logic_lookup_thresholds",
+   "torque_converter",
+   "unit_delay_sampling",
+   "vehicle_longitudinal",
+   "wheel_slip_traction_limit"
+  ],
+  "input_slot": "driver_input_shaping",
+  "brake_slot": "none",
+  "throttle_reaches_outputs": [
+   "v_mph",
+   "rpm",
+   "gear_sel"
+  ],
+  "structurally_inert": false,
+  "practically_inert": true,
+  "meaningful_throttle_effect": false,
+  "spread_brake_off": {
+   "speed": {
+    "range_of_mean": 0.0,
+    "range_of_max": 0.0,
+    "mean_std": 2.653190327130135e-13
+   },
+   "rpm": {
+    "range_of_mean": 0.0,
+    "range_of_max": 0.0,
+    "mean_std": 1.6488024125602325e-11
+   },
+   "gear": {
+    "range_of_mean": 0.0,
+    "range_of_max": 0.0,
+    "mean_std": 0.0
+   }
+  },
+  "spread_batch1": {
+   "speed": {
+    "range_of_mean": 44.72857691857584,
+    "range_of_max": 79.30562755225314,
+    "mean_std": 11.660068536327723
+   },
+   "rpm": {
+    "range_of_mean": 1837.2686696286792,
+    "range_of_max": 3257.5537802653366,
+    "mean_std": 478.94836105597597
+   },
+   "gear": {
+    "range_of_mean": 0.0,
+    "range_of_max": 0.0,
+    "mean_std": 0.0
+   }
+  }
+ },
+ {
+  "system": "syn_00434",
+  "families": [
+   "cruise_pi_controller",
+   "driveline_compliance",
+   "engine_first_order",
+   "engine_start_stop_fsm",
+   "first_order_lag_sensor",
+   "fixed_ratio_gearbox",
+   "road_load",
+   "throttle_brake_interlock",
+   "vehicle_longitudinal"
+  ],
+  "input_slot": "throttle_brake_interlock",
+  "brake_slot": "none",
+  "throttle_reaches_outputs": [
+   "speed",
+   "rpm"
+  ],
+  "structurally_inert": false,
+  "practically_inert": false,
+  "meaningful_throttle_effect": true,
+  "spread_brake_off": {
+   "speed": {
+    "range_of_mean": 21.881324147074608,
+    "range_of_max": 35.7919251788141,
+    "mean_std": 4.6005026730892995
+   },
+   "rpm": {
+    "range_of_mean": 2017.5987598781026,
+    "range_of_max": 1522.1393678784925,
+    "mean_std": 497.5897973270331
+   },
+   "gear": {
+    "range_of_mean": 0.0,
+    "range_of_max": 0.0,
+    "mean_std": 0.0
+   }
+  },
+  "spread_batch1": {
+   "speed": {
+    "range_of_mean": 51.97742969747391,
+    "range_of_max": 71.80740215321607,
+    "mean_std": 11.69969798509385
+   },
+   "rpm": {
+    "range_of_mean": 2442.150821045243,
+    "range_of_max": 3316.7163623123033,
+    "mean_std": 768.7481267103387
+   },
+   "gear": {
+    "range_of_mean": 0.0,
+    "range_of_max": 0.0,
+    "mean_std": 0.0
+   }
+  }
+ },
+ {
+  "system": "syn_00351",
+  "families": [
+   "cruise_pi_controller",
+   "derived_signal_filters",
+   "driveline_compliance",
+   "engine_with_delay",
+   "first_order_lag_sensor",
+   "multi_ratio_gearbox",
+   "road_load",
+   "shift_logic_simple_comparator",
+   "throttle_brake_interlock",
+   "vehicle_longitudinal"
+  ],
+  "input_slot": "throttle_brake_interlock",
+  "brake_slot": "none",
+  "throttle_reaches_outputs": [
+   "veh_speed",
+   "rpm",
+   "gear_sel"
+  ],
+  "structurally_inert": false,
+  "practically_inert": false,
+  "meaningful_throttle_effect": true,
+  "spread_brake_off": {
+   "speed": {
+    "range_of_mean": 5.672949148346284,
+    "range_of_max": 8.4276190062496,
+    "mean_std": 1.3210705826260432
+   },
+   "rpm": {
+    "range_of_mean": 1094.8550537264787,
+    "range_of_max": 199.45283830713834,
+    "mean_std": 706.4863497819996
+   },
+   "gear": {
+    "range_of_mean": 0.2909418116376725,
+    "range_of_max": 1.0,
+    "mean_std": 0.16408744522551916
+   }
+  },
+  "spread_batch1": {
+   "speed": {
+    "range_of_mean": 59.49632113195505,
+    "range_of_max": 99.33914896613685,
+    "mean_std": 20.197840641675114
+   },
+   "rpm": {
+    "range_of_mean": 2968.6875736290526,
+    "range_of_max": 5144.055478733118,
+    "mean_std": 1073.7097675814275
+   },
+   "gear": {
+    "range_of_mean": 0.14517096580683853,
+    "range_of_max": 1.0,
+    "mean_std": 0.01930896156800979
+   }
+  }
+ },
+ {
+  "system": "syn_00364",
+  "families": [
+   "cruise_bangbang",
+   "electric_motor_drive",
+   "first_order_lag_sensor",
+   "lockup_clutch",
+   "multi_ratio_gearbox",
+   "shift_logic_statemachine",
+   "throttle_brake_interlock",
+   "unit_delay_sampling",
+   "vehicle_longitudinal",
+   "wheel_slip_traction_limit"
+  ],
+  "input_slot": "throttle_brake_interlock",
+  "brake_slot": "none",
+  "throttle_reaches_outputs": [
+   "velocity",
+   "rpm",
+   "gear"
+  ],
+  "structurally_inert": false,
+  "practically_inert": false,
+  "meaningful_throttle_effect": false,
+  "spread_brake_off": {
+   "speed": {
+    "range_of_mean": 0.0065230029916456544,
+    "range_of_max": 0.008803504847016086,
+    "mean_std": 0.0014538087605221576
+   },
+   "rpm": {
+    "range_of_mean": 0.0865588000889943,
+    "range_of_max": 0.25032217270643287,
+    "mean_std": 0.019291153536191295
+   },
+   "gear": {
+    "range_of_mean": 0.0,
+    "range_of_max": 0.0,
+    "mean_std": 0.0
+   }
+  },
+  "spread_batch1": {
+   "speed": {
+    "range_of_mean": 10.573656717415188,
+    "range_of_max": 17.255241805801056,
+    "mean_std": 2.2958042786953974
+   },
+   "rpm": {
+    "range_of_mean": 272.1520466088474,
+    "range_of_max": 5.472196865673027,
+    "mean_std": 185.7032875549442
+   },
+   "gear": {
+    "range_of_mean": 0.6586682663467307,
+    "range_of_max": 0.0,
+    "mean_std": 0.3943621104612912
+   }
+  }
+ },
+ {
+  "system": "syn_00380",
+  "families": [
+   "brake_system",
+   "cruise_pi_controller",
+   "engine_start_stop_fsm",
+   "engine_with_delay",
+   "multi_ratio_gearbox",
+   "shift_logic_lookup_thresholds",
+   "throttle_brake_interlock",
+   "unit_delay_sampling",
+   "vehicle_longitudinal",
+   "wheel_slip_traction_limit"
+  ],
+  "input_slot": "throttle_brake_interlock",
+  "brake_slot": "brake_system",
+  "throttle_reaches_outputs": [
+   "v_mph",
+   "rpm",
+   "ratio_idx"
+  ],
+  "structurally_inert": false,
+  "practically_inert": false,
+  "meaningful_throttle_effect": false,
+  "spread_brake_off": {
+   "speed": {
+    "range_of_mean": 0.09685701268051616,
+    "range_of_max": 0.0,
+    "mean_std": 0.03505169164953896
+   },
+   "rpm": {
+    "range_of_mean": 29.515758343682137,
+    "range_of_max": 0.0,
+    "mean_std": 57.65065559043028
+   },
+   "gear": {
+    "range_of_mean": 0.012997400519896063,
+    "range_of_max": 0.0,
+    "mean_std": 0.020722063626184326
+   }
+  },
+  "spread_batch1": {
+   "speed": {
+    "range_of_mean": 32.60793507050929,
+    "range_of_max": 44.955074218357296,
+    "mean_std": 9.95707900267625
+   },
+   "rpm": {
+    "range_of_mean": 368.7146490750438,
+    "range_of_max": 606.3557112706167,
+    "mean_std": 893.4626298816404
+   },
+   "gear": {
+    "range_of_mean": 0.1519696060787843,
+    "range_of_max": 0.0,
+    "mean_std": 0.4110577034954154
+   }
+  }
+ },
+ {
+  "system": "syn_00117",
+  "families": [
+   "brake_system",
+   "cruise_bangbang",
+   "derived_signal_filters",
+   "driver_input_shaping",
+   "engine_with_delay",
+   "first_order_lag_sensor",
+   "fixed_ratio_gearbox",
+   "lockup_clutch",
+   "vehicle_longitudinal",
+   "wheel_slip_traction_limit"
+  ],
+  "input_slot": "driver_input_shaping",
+  "brake_slot": "brake_system",
+  "throttle_reaches_outputs": [
+   "v_mph",
+   "rpm"
+  ],
+  "structurally_inert": false,
+  "practically_inert": false,
+  "meaningful_throttle_effect": true,
+  "spread_brake_off": {
+   "speed": {
+    "range_of_mean": 24.26739750434659,
+    "range_of_max": 44.293993310190714,
+    "mean_std": 6.3238907363080745
+   },
+   "rpm": {
+    "range_of_mean": 1799.3489731719733,
+    "range_of_max": 1315.3951179128162,
+    "mean_std": 518.9763037142868
+   },
+   "gear": {
+    "range_of_mean": 0.0,
+    "range_of_max": 0.0,
+    "mean_std": 0.0
+   }
+  },
+  "spread_batch1": {
+   "speed": {
+    "range_of_mean": 43.85252933423084,
+    "range_of_max": 74.11647398738523,
+    "mean_std": 6.625097646369685
+   },
+   "rpm": {
+    "range_of_mean": 3319.050337221422,
+    "range_of_max": 5875.893425816184,
+    "mean_std": 519.1723892635152
+   },
+   "gear": {
+    "range_of_mean": 0.0,
+    "range_of_max": 0.0,
+    "mean_std": 0.0
+   }
+  }
+ },
+ {
+  "system": "syn_00077",
+  "families": [
+   "brake_system",
+   "cruise_bangbang",
+   "cvt_ratio_control",
+   "derived_signal_filters",
+   "driveline_compliance",
+   "engine_first_order",
+   "engine_start_stop_fsm",
+   "throttle_brake_interlock",
+   "vehicle_longitudinal",
+   "wheel_slip_traction_limit"
+  ],
+  "input_slot": "throttle_brake_interlock",
+  "brake_slot": "brake_system",
+  "throttle_reaches_outputs": [
+   "speed",
+   "rpm"
+  ],
+  "structurally_inert": false,
+  "practically_inert": false,
+  "meaningful_throttle_effect": true,
+  "spread_brake_off": {
+   "speed": {
+    "range_of_mean": 14.941115576092031,
+    "range_of_max": 33.20661952719673,
+    "mean_std": 3.7098955045101736
+   },
+   "rpm": {
+    "range_of_mean": 1252.6972344629778,
+    "range_of_max": 717.7644103029529,
+    "mean_std": 408.13960033579656
+   },
+   "gear": {
+    "range_of_mean": 0.0,
+    "range_of_max": 0.0,
+    "mean_std": 0.0
+   }
+  },
+  "spread_batch1": {
+   "speed": {
+    "range_of_mean": 20.873091665955876,
+    "range_of_max": 29.90961077394343,
+    "mean_std": 4.076669493567552
+   },
+   "rpm": {
+    "range_of_mean": 931.5731080757082,
+    "range_of_max": 510.94871490757305,
+    "mean_std": 403.9954174131863
+   },
+   "gear": {
+    "range_of_mean": 0.0,
+    "range_of_max": 0.0,
+    "mean_std": 0.0
+   }
+  }
+ },
+ {
+  "system": "syn_00494",
+  "families": [
+   "brake_system",
+   "cruise_pi_controller",
+   "derived_signal_filters",
+   "engine_start_stop_fsm",
+   "engine_torque_map",
+   "multi_ratio_gearbox",
+   "road_load",
+   "shift_logic_statemachine",
+   "throttle_brake_interlock",
+   "torque_converter",
+   "vehicle_longitudinal"
+  ],
+  "input_slot": "throttle_brake_interlock",
+  "brake_slot": "brake_system",
+  "throttle_reaches_outputs": [
+   "speed",
+   "engine_rpm",
+   "gear"
+  ],
+  "structurally_inert": false,
+  "practically_inert": true,
+  "meaningful_throttle_effect": false,
+  "spread_brake_off": {
+   "speed": {
+    "range_of_mean": 0.0,
+    "range_of_max": 0.0,
+    "mean_std": 1.4332893278114632e-13
+   },
+   "rpm": {
+    "range_of_mean": 0.0,
+    "range_of_max": 0.0,
+    "mean_std": 1.0330453105178215e-11
+   },
+   "gear": {
+    "range_of_mean": 0.0,
+    "range_of_max": 0.0,
+    "mean_std": 0.0
+   }
+  },
+  "spread_batch1": {
+   "speed": {
+    "range_of_mean": 10.723162569846263,
+    "range_of_max": 16.23289237256722,
+    "mean_std": 2.7000643013218735
+   },
+   "rpm": {
+    "range_of_mean": 19.857565094473557,
+    "range_of_max": 7.716115643998819,
+    "mean_std": 11.002281543471579
+   },
+   "gear": {
+    "range_of_mean": 0.46030793841231743,
+    "range_of_max": 1.0,
+    "mean_std": 0.19198981656292222
+   }
+  }
+ },
+ {
+  "system": "syn_00288",
+  "families": [
+   "cvt_ratio_control",
+   "electric_motor_drive",
+   "first_order_lag_sensor",
+   "lockup_clutch",
+   "vehicle_longitudinal",
+   "wheel_slip_traction_limit"
+  ],
+  "input_slot": "none",
+  "brake_slot": "none",
+  "throttle_reaches_outputs": [
+   "speed",
+   "revs"
+  ],
+  "structurally_inert": false,
+  "practically_inert": false,
+  "meaningful_throttle_effect": true,
+  "spread_brake_off": {
+   "speed": {
+    "range_of_mean": 29.057414905043228,
+    "range_of_max": 60.707000589332694,
+    "mean_std": 6.843128653995162
+   },
+   "rpm": {
+    "range_of_mean": 716.9219643481274,
+    "range_of_max": 1560.1617732248915,
+    "mean_std": 182.46080415375465
+   },
+   "gear": {
+    "range_of_mean": 0.0,
+    "range_of_max": 0.0,
+    "mean_std": 0.0
+   }
+  },
+  "spread_batch1": {
+   "speed": {
+    "range_of_mean": 22.1944989000307,
+    "range_of_max": 37.38992924188196,
+    "mean_std": 3.1778749591126623
+   },
+   "rpm": {
+    "range_of_mean": 750.8307448465963,
+    "range_of_max": 1215.8255849307795,
+    "mean_std": 111.04095532650109
+   },
+   "gear": {
+    "range_of_mean": 0.0,
+    "range_of_max": 0.0,
+    "mean_std": 0.0
+   }
+  }
+ },
+ {
+  "system": "syn_00112",
+  "families": [
+   "cruise_bangbang",
+   "engine_first_order",
+   "engine_start_stop_fsm",
+   "fixed_ratio_gearbox",
+   "road_load",
+   "throttle_brake_interlock",
+   "vehicle_longitudinal"
+  ],
+  "input_slot": "throttle_brake_interlock",
+  "brake_slot": "none",
+  "throttle_reaches_outputs": [
+   "velocity",
+   "rpm"
+  ],
+  "structurally_inert": false,
+  "practically_inert": false,
+  "meaningful_throttle_effect": false,
+  "spread_brake_off": {
+   "speed": {
+    "range_of_mean": 0.023155255862377544,
+    "range_of_max": 0.005108758966713367,
+    "mean_std": 0.0017489317332508145
+   },
+   "rpm": {
+    "range_of_mean": 1.6319098521389606,
+    "range_of_max": 0.2867674356675707,
+    "mean_std": 0.16795464190789902
+   },
+   "gear": {
+    "range_of_mean": 0.0,
+    "range_of_max": 0.0,
+    "mean_std": 0.0
+   }
+  },
+  "spread_batch1": {
+   "speed": {
+    "range_of_mean": 58.26702089967189,
+    "range_of_max": 74.91073930673959,
+    "mean_std": 19.279230770606144
+   },
+   "rpm": {
+    "range_of_mean": 3217.23247086178,
+    "range_of_max": 4151.577472301696,
+    "mean_std": 1067.616951173007
+   },
+   "gear": {
+    "range_of_mean": 0.0,
+    "range_of_max": 0.0,
+    "mean_std": 0.0
+   }
+  }
+ },
+ {
+  "system": "syn_00462",
+  "families": [
+   "cruise_pi_controller",
+   "driver_input_shaping",
+   "engine_with_delay",
+   "first_order_lag_sensor",
+   "multi_ratio_gearbox",
+   "shift_logic_simple_comparator",
+   "torque_converter",
+   "vehicle_longitudinal",
+   "wheel_slip_traction_limit"
+  ],
+  "input_slot": "driver_input_shaping",
+  "brake_slot": "none",
+  "throttle_reaches_outputs": [
+   "veh_speed",
+   "rpm",
+   "ratio_idx"
+  ],
+  "structurally_inert": false,
+  "practically_inert": false,
+  "meaningful_throttle_effect": true,
+  "spread_brake_off": {
+   "speed": {
+    "range_of_mean": 18.797549080657618,
+    "range_of_max": 22.49057433604399,
+    "mean_std": 4.162402713186203
+   },
+   "rpm": {
+    "range_of_mean": 1133.1487379645257,
+    "range_of_max": 540.3257786390886,
+    "mean_std": 484.27242093214625
+   },
+   "gear": {
+    "range_of_mean": 0.7998400319936014,
+    "range_of_max": 1.0,
+    "mean_std": 0.24989309539945176
+   }
+  },
+  "spread_batch1": {
+   "speed": {
+    "range_of_mean": 26.047698975636994,
+    "range_of_max": 27.154981824754046,
+    "mean_std": 8.439488347509528
+   },
+   "rpm": {
+    "range_of_mean": 1323.5461496383386,
+    "range_of_max": 941.0133935985523,
+    "mean_std": 667.3725455724184
+   },
+   "gear": {
+    "range_of_mean": 0.7752449510097981,
+    "range_of_max": 1.0,
+    "mean_std": 0.2825259782189414
+   }
+  }
+ },
+ {
+  "system": "syn_00016",
+  "families": [
+   "driveline_compliance",
+   "engine_with_delay",
+   "first_order_lag_sensor",
+   "multi_ratio_gearbox",
+   "road_load",
+   "shift_logic_lookup_thresholds",
+   "vehicle_longitudinal"
+  ],
+  "input_slot": "none",
+  "brake_slot": "none",
+  "throttle_reaches_outputs": [
+   "velocity",
+   "rpm",
+   "gear"
+  ],
+  "structurally_inert": false,
+  "practically_inert": false,
+  "meaningful_throttle_effect": true,
+  "spread_brake_off": {
+   "speed": {
+    "range_of_mean": 53.21360133571218,
+    "range_of_max": 60.486513779048224,
+    "mean_std": 12.76760624871562
+   },
+   "rpm": {
+    "range_of_mean": 2471.5751598228926,
+    "range_of_max": 4136.467301806089,
+    "mean_std": 1044.6531134203847
+   },
+   "gear": {
+    "range_of_mean": 0.4125174965006999,
+    "range_of_max": 1.0,
+    "mean_std": 0.37612937604402585
+   }
+  },
+  "spread_batch1": {
+   "speed": {
+    "range_of_mean": 40.53971795067243,
+    "range_of_max": 65.81810783014768,
+    "mean_std": 10.299671317553726
+   },
+   "rpm": {
+    "range_of_mean": 2429.024041385682,
+    "range_of_max": 3963.5756396688994,
+    "mean_std": 677.8036915860167
+   },
+   "gear": {
+    "range_of_mean": 0.2785442911417717,
+    "range_of_max": 1.0,
+    "mean_std": 0.1110770850799947
+   }
+  }
+ },
+ {
+  "system": "syn_00023",
+  "families": [
+   "battery_power_limit",
+   "cruise_pi_controller",
+   "cvt_ratio_control",
+   "derived_signal_filters",
+   "driver_input_shaping",
+   "electric_motor_drive",
+   "vehicle_longitudinal",
+   "wheel_slip_traction_limit"
+  ],
+  "input_slot": "driver_input_shaping",
+  "brake_slot": "none",
+  "throttle_reaches_outputs": [
+   "v_mph",
+   "n_eng"
+  ],
+  "structurally_inert": false,
+  "practically_inert": false,
+  "meaningful_throttle_effect": false,
+  "spread_brake_off": {
+   "speed": {
+    "range_of_mean": 0.008748695781235938,
+    "range_of_max": 0.7883738736044563,
+    "mean_std": 0.0017642591512467573
+   },
+   "rpm": {
+    "range_of_mean": 2.296254136832431,
+    "range_of_max": 183.4495643921441,
+    "mean_std": 0.6332460358064783
+   },
+   "gear": {
+    "range_of_mean": 0.0,
+    "range_of_max": 0.0,
+    "mean_std": 0.0
+   }
+  },
+  "spread_batch1": {
+   "speed": {
+    "range_of_mean": 49.45603775829577,
+    "range_of_max": 79.01834715241219,
+    "mean_std": 12.02516581670013
+   },
+   "rpm": {
+    "range_of_mean": 974.1083904885614,
+    "range_of_max": 1303.5299568805308,
+    "mean_std": 237.86745345079535
+   },
+   "gear": {
+    "range_of_mean": 0.0,
+    "range_of_max": 0.0,
+    "mean_std": 0.0
+   }
+  }
+ },
+ {
+  "system": "syn_00360",
+  "families": [
+   "brake_system",
+   "cruise_pi_controller",
+   "cvt_ratio_control",
+   "driver_input_shaping",
+   "electric_motor_drive",
+   "road_load",
+   "vehicle_longitudinal"
+  ],
+  "input_slot": "driver_input_shaping",
+  "brake_slot": "brake_system",
+  "throttle_reaches_outputs": [
+   "speed",
+   "n_eng"
+  ],
+  "structurally_inert": false,
+  "practically_inert": true,
+  "meaningful_throttle_effect": false,
+  "spread_brake_off": {
+   "speed": {
+    "range_of_mean": 0.0,
+    "range_of_max": 0.0,
+    "mean_std": 9.233803746963206e-14
+   },
+   "rpm": {
+    "range_of_mean": 0.0,
+    "range_of_max": 0.0,
+    "mean_std": 2.760626131298295e-12
+   },
+   "gear": {
+    "range_of_mean": 0.0,
+    "range_of_max": 0.0,
+    "mean_std": 0.0
+   }
+  },
+  "spread_batch1": {
+   "speed": {
+    "range_of_mean": 14.210078256227304,
+    "range_of_max": 27.091004595931107,
+    "mean_std": 2.296225965736701
+   },
+   "rpm": {
+    "range_of_mean": 457.2560351504111,
+    "range_of_max": 855.7454455153567,
+    "mean_std": 75.59262194290179
+   },
+   "gear": {
+    "range_of_mean": 0.0,
+    "range_of_max": 0.0,
+    "mean_std": 0.0
+   }
+  }
+ },
+ {
+  "system": "syn_00223",
+  "families": [
+   "cruise_pi_controller",
+   "electric_motor_drive",
+   "fixed_ratio_gearbox",
+   "road_load",
+   "torque_converter",
+   "vehicle_longitudinal"
+  ],
+  "input_slot": "none",
+  "brake_slot": "none",
+  "throttle_reaches_outputs": [
+   "v_mph",
+   "rpm"
+  ],
+  "structurally_inert": false,
+  "practically_inert": false,
+  "meaningful_throttle_effect": false,
+  "spread_brake_off": {
+   "speed": {
+    "range_of_mean": 1.7077357862855962,
+    "range_of_max": 8.589338321160128,
+    "mean_std": 0.5146289390916388
+   },
+   "rpm": {
+    "range_of_mean": 91.27049849900777,
+    "range_of_max": 459.06000017370934,
+    "mean_std": 27.504512226140232
+   },
+   "gear": {
+    "range_of_mean": 0.0,
+    "range_of_max": 0.0,
+    "mean_std": 0.0
+   }
+  },
+  "spread_batch1": {
+   "speed": {
+    "range_of_mean": 57.34227693958469,
+    "range_of_max": 79.54770372267316,
+    "mean_std": 14.132467105581279
+   },
+   "rpm": {
+    "range_of_mean": 3064.6767745773495,
+    "range_of_max": 4251.453082804673,
+    "mean_std": 755.3143338131806
+   },
+   "gear": {
+    "range_of_mean": 0.0,
+    "range_of_max": 0.0,
+    "mean_std": 0.0
+   }
+  }
+ },
+ {
+  "system": "syn_00440",
+  "families": [
+   "brake_system",
+   "cruise_bangbang",
+   "derived_signal_filters",
+   "engine_torque_map",
+   "multi_ratio_gearbox",
+   "shift_logic_lookup_thresholds",
+   "vehicle_longitudinal",
+   "wheel_slip_traction_limit"
+  ],
+  "input_slot": "none",
+  "brake_slot": "brake_system",
+  "throttle_reaches_outputs": [
+   "speed",
+   "rpm",
+   "gear"
+  ],
+  "structurally_inert": false,
+  "practically_inert": false,
+  "meaningful_throttle_effect": false,
+  "spread_brake_off": {
+   "speed": {
+    "range_of_mean": 4.786458267137675,
+    "range_of_max": 7.267649280493373,
+    "mean_std": 0.9880675977151975
+   },
+   "rpm": {
+    "range_of_mean": 262.74398399088386,
+    "range_of_max": 0.0,
+    "mean_std": 76.53254540800113
+   },
+   "gear": {
+    "range_of_mean": 0.060387922415516826,
+    "range_of_max": 1.0,
+    "mean_std": 0.35412815855601687
+   }
+  },
+  "spread_batch1": {
+   "speed": {
+    "range_of_mean": 45.494923461640916,
+    "range_of_max": 69.4165050808627,
+    "mean_std": 12.97181719648128
+   },
+   "rpm": {
+    "range_of_mean": 1096.7356957813167,
+    "range_of_max": 1480.1090135539712,
+    "mean_std": 319.891001239644
+   },
+   "gear": {
+    "range_of_mean": 0.41911617676464696,
+    "range_of_max": 1.0,
+    "mean_std": 0.2900559435410846
+   }
+  }
+ },
+ {
+  "system": "syn_00432",
+  "families": [
+   "cruise_bangbang",
+   "driveline_compliance",
+   "engine_start_stop_fsm",
+   "engine_with_delay",
+   "first_order_lag_sensor",
+   "fixed_ratio_gearbox",
+   "vehicle_longitudinal",
+   "wheel_slip_traction_limit"
+  ],
+  "input_slot": "none",
+  "brake_slot": "none",
+  "throttle_reaches_outputs": [
+   "speed",
+   "rpm"
+  ],
+  "structurally_inert": false,
+  "practically_inert": false,
+  "meaningful_throttle_effect": true,
+  "spread_brake_off": {
+   "speed": {
+    "range_of_mean": 44.23664984626145,
+    "range_of_max": 86.54610169583552,
+    "mean_std": 9.896926092978541
+   },
+   "rpm": {
+    "range_of_mean": 3363.6099204401344,
+    "range_of_max": 3169.6560066317124,
+    "mean_std": 927.130190568923
+   },
+   "gear": {
+    "range_of_mean": 0.0,
+    "range_of_max": 0.0,
+    "mean_std": 0.0
+   }
+  },
+  "spread_batch1": {
+   "speed": {
+    "range_of_mean": 47.32121622295472,
+    "range_of_max": 77.14899491525793,
+    "mean_std": 10.873765667431256
+   },
+   "rpm": {
+    "range_of_mean": 3072.260467559058,
+    "range_of_max": 3233.620618676614,
+    "mean_std": 936.1166970449228
+   },
+   "gear": {
+    "range_of_mean": 0.0,
+    "range_of_max": 0.0,
+    "mean_std": 0.0
+   }
+  }
+ },
+ {
+  "system": "syn_00266",
+  "families": [
+   "brake_system",
+   "cruise_bangbang",
+   "engine_with_delay",
+   "fixed_ratio_gearbox",
+   "road_load",
+   "throttle_brake_interlock",
+   "vehicle_longitudinal"
+  ],
+  "input_slot": "throttle_brake_interlock",
+  "brake_slot": "brake_system",
+  "throttle_reaches_outputs": [
+   "veh_speed",
+   "engine_rpm"
+  ],
+  "structurally_inert": false,
+  "practically_inert": false,
+  "meaningful_throttle_effect": true,
+  "spread_brake_off": {
+   "speed": {
+    "range_of_mean": 14.565497821634274,
+    "range_of_max": 17.42715627292634,
+    "mean_std": 2.3408146329184008
+   },
+   "rpm": {
+    "range_of_mean": 955.2086877171905,
+    "range_of_max": 1051.6973101410013,
+    "mean_std": 158.52351628050786
+   },
+   "gear": {
+    "range_of_mean": 0.0,
+    "range_of_max": 0.0,
+    "mean_std": 0.0
+   }
+  },
+  "spread_batch1": {
+   "speed": {
+    "range_of_mean": 44.03341415996678,
+    "range_of_max": 74.62354976536321,
+    "mean_std": 12.797582857405695
+   },
+   "rpm": {
+    "range_of_mean": 2277.5884038529034,
+    "range_of_max": 3944.42816984291,
+    "mean_std": 657.9646430242009
+   },
+   "gear": {
+    "range_of_mean": 0.0,
+    "range_of_max": 0.0,
+    "mean_std": 0.0
+   }
+  }
+ },
+ {
+  "system": "syn_00034",
+  "families": [
+   "driver_input_shaping",
+   "electric_motor_drive",
+   "multi_ratio_gearbox",
+   "shift_logic_lookup_thresholds",
+   "vehicle_longitudinal",
+   "wheel_slip_traction_limit"
+  ],
+  "input_slot": "driver_input_shaping",
+  "brake_slot": "none",
+  "throttle_reaches_outputs": [
+   "velocity",
+   "rpm",
+   "gear"
+  ],
+  "structurally_inert": false,
+  "practically_inert": false,
+  "meaningful_throttle_effect": true,
+  "spread_brake_off": {
+   "speed": {
+    "range_of_mean": 44.63676607809721,
+    "range_of_max": 50.276366057937054,
+    "mean_std": 9.65830747279602
+   },
+   "rpm": {
+    "range_of_mean": 800.1289677348259,
+    "range_of_max": 796.292184967628,
+    "mean_std": 212.4034449035032
+   },
+   "gear": {
+    "range_of_mean": 2.2463507298540293,
+    "range_of_max": 2.0,
+    "mean_std": 0.6342132788561802
+   }
+  },
+  "spread_batch1": {
+   "speed": {
+    "range_of_mean": 42.45905123231402,
+    "range_of_max": 67.56134541993876,
+    "mean_std": 10.434667184362853
+   },
+   "rpm": {
+    "range_of_mean": 1024.1625959309995,
+    "range_of_max": 1648.6717936047805,
+    "mean_std": 318.9189254089638
+   },
+   "gear": {
+    "range_of_mean": 1.8992201559688064,
+    "range_of_max": 3.0,
+    "mean_std": 0.4346060878179106
+   }
+  }
+ }
+]
