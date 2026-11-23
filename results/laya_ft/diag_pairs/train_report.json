@@ -1,0 +1,109 @@
+{
+  "eval_source": "diag_pairs\\pairs_holdout.jsonl",
+  "eval_mode": "held_out",
+  "is_held_out": true,
+  "eval_items": 36,
+  "note": "Metrics reflect independent held-out evaluation.",
+  "before": {
+    "items": 36,
+    "loss": 1.8256,
+    "accuracy": 0.2222,
+    "mean_confidence": 0.6549,
+    "ece": 0.4327,
+    "brier": 0.691,
+    "brier_top1": 0.3546,
+    "by_type": {
+      "choice": {
+        "items": 36,
+        "loss": 1.8256,
+        "accuracy": 0.2222,
+        "mean_confidence": 0.6549,
+        "ece": 0.4327,
+        "brier": 0.691,
+        "brier_top1": 0.3546
+      }
+    }
+  },
+  "after": {
+    "items": 36,
+    "loss": 1.0059,
+    "accuracy": 0.6389,
+    "mean_confidence": 0.5818,
+    "ece": 0.2375,
+    "brier": 0.2445,
+    "brier_top1": 0.2231,
+    "by_type": {
+      "choice": {
+        "items": 36,
+        "loss": 1.0059,
+        "accuracy": 0.6389,
+        "mean_confidence": 0.5818,
+        "ece": 0.2375,
+        "brier": 0.2445,
+        "brier_top1": 0.2231
+      }
+    }
+  },
+  "comparison": {
+    "delta_accuracy": 0.4167,
+    "delta_loss": -0.8197,
+    "delta_ece": -0.1952,
+    "delta_brier": -0.4465,
+    "delta_brier_top1": -0.1315,
+    "delta_mean_confidence": -0.0731
+  },
+  "calibration": {
+    "choice": {
+      "items": 0,
+      "temperature": 1.0,
+      "issues": []
+    },
+    "score": {
+      "items": 0,
+      "temperature": 1.0,
+      "issues": []
+    },
+    "noul": {
+      "items": 0,
+      "temperature": 1.0,
+      "issues": []
+    }
+  },
+  "abstention_thresholds": {},
+  "training": {
+    "epochs": 40,
+    "micro_batch": 4,
+    "grad_accum": 1,
+    "encoder_lr": 2.5e-05,
+    "head_lr": 0.0001,
+    "min_lr": 1e-06,
+    "weight_decay": 0.01,
+    "grad_clip": 1.0,
+    "loss": "rlcd",
+    "rl_samples": 4,
+    "sigma_start": 0.4,
+    "sigma_end": 0.1,
+    "w_sph": 0.75,
+    "w_rps": 1.0,
+    "shuffle_options": [],
+    "option_layout": null,
+    "freeze_encoder": false,
+    "calib_max": 400,
+    "calib_frac": 0.0,
+    "calib_seed": 20260922,
+    "seed": 0,
+    "max_len": null,
+    "head_max_len": null,
+    "amp": null,
+    "gradient_checkpointing": true,
+    "log_every": 4,
+    "label_smoothing": 0.0,
+    "text_column": "text",
+    "label_column": "label",
+    "question_id": "label",
+    "instructions": null,
+    "eval_data": "diag_pairs\\pairs_holdout.jsonl",
+    "target_error": 0.1,
+    "min_abstain_n": 10
+  }
+}
