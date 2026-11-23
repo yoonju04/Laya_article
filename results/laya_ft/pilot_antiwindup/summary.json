@@ -1,0 +1,578 @@
+{
+ "syn_00209": {
+  "masked": {
+   "pass_fraction_all": 0.0,
+   "pass_fraction_brake_off": 0.0,
+   "pass_fraction_brake_on": 0.0,
+   "runs_with_any_pass": 0,
+   "cmd_at_100_fraction": 1.0,
+   "speed_range_of_mean_brake_off": 0.0,
+   "speed_range_of_mean_all": 68.55080904018482,
+   "speed_mean": 59.761542553319266,
+   "corr_driver_mean_vs_speed_mean_brake_off": 0.0
+  },
+  "slots": {
+   "input": "throttle_brake_interlock",
+   "source": "engine_torque_map",
+   "coupling": "none",
+   "gearbox": "multi_ratio_gearbox",
+   "shift": "shift_logic_lookup_thresholds",
+   "vehicle": "vehicle_longitudinal",
+   "load": "wheel_slip_traction_limit",
+   "brake": "brake_system",
+   "controller": "cruise_pi_controller"
+  },
+  "assigned_variant": "antiwindup",
+  "antiwindup": {
+   "pass_fraction_all": 0.1635646204092515,
+   "pass_fraction_brake_off": 0.3236166100113311,
+   "pass_fraction_brake_on": 0.003512630807171899,
+   "runs_with_any_pass": 152,
+   "cmd_at_100_fraction": 0.6720575884823036,
+   "speed_range_of_mean_brake_off": 5.285270867690642,
+   "speed_range_of_mean_all": 67.84035450921388,
+   "speed_mean": 57.554241466801905,
+   "corr_driver_mean_vs_speed_mean_brake_off": 0.6108782950577368
+  }
+ },
+ "syn_00498": {
+  "masked": {
+   "pass_fraction_all": 0.0,
+   "pass_fraction_brake_off": 0.0,
+   "pass_fraction_brake_on": 0.0,
+   "runs_with_any_pass": 0,
+   "cmd_at_100_fraction": 1.0,
+   "speed_range_of_mean_brake_off": 0.0,
+   "speed_range_of_mean_all": 19.411834693085098,
+   "speed_mean": 10.07903147697528,
+   "corr_driver_mean_vs_speed_mean_brake_off": 0.0
+  },
+  "slots": {
+   "input": "throttle_brake_interlock",
+   "source": "engine_first_order",
+   "coupling": "lockup_clutch",
+   "gearbox": "cvt_ratio_control",
+   "shift": "none",
+   "vehicle": "vehicle_longitudinal",
+   "load": "wheel_slip_traction_limit",
+   "brake": "brake_system",
+   "controller": "cruise_pi_controller"
+  },
+  "assigned_variant": "masked",
+  "antiwindup": {
+   "pass_fraction_all": 0.10506698660267946,
+   "pass_fraction_brake_off": 0.21013397320535893,
+   "pass_fraction_brake_on": 0.0,
+   "runs_with_any_pass": 150,
+   "cmd_at_100_fraction": 0.8289342131573685,
+   "speed_range_of_mean_brake_off": 0.974513058735269,
+   "speed_range_of_mean_all": 19.53947852486866,
+   "speed_mean": 9.951113219743933,
+   "corr_driver_mean_vs_speed_mean_brake_off": 0.4450543702083696
+  }
+ },
+ "syn_00373": {
+  "masked": {
+   "pass_fraction_all": 0.0,
+   "pass_fraction_brake_off": 0.0,
+   "pass_fraction_brake_on": 0.0,
+   "runs_with_any_pass": 0,
+   "cmd_at_100_fraction": 1.0,
+   "speed_range_of_mean_brake_off": 0.0,
+   "speed_range_of_mean_all": 51.950159005655586,
+   "speed_mean": 37.217024274057565,
+   "corr_driver_mean_vs_speed_mean_brake_off": 0.0
+  },
+  "slots": {
+   "input": "driver_input_shaping",
+   "source": "electric_motor_drive",
+   "coupling": "none",
+   "gearbox": "multi_ratio_gearbox",
+   "shift": "shift_logic_simple_comparator",
+   "vehicle": "vehicle_longitudinal",
+   "load": "wheel_slip_traction_limit",
+   "brake": "brake_system",
+   "controller": "cruise_pi_controller"
+  },
+  "assigned_variant": "antiwindup",
+  "antiwindup": {
+   "pass_fraction_all": 0.0,
+   "pass_fraction_brake_off": 0.0,
+   "pass_fraction_brake_on": 0.0,
+   "runs_with_any_pass": 0,
+   "cmd_at_100_fraction": 1.0,
+   "speed_range_of_mean_brake_off": 0.0,
+   "speed_range_of_mean_all": 51.950159005655586,
+   "speed_mean": 37.217024274057565,
+   "corr_driver_mean_vs_speed_mean_brake_off": 0.0
+  }
+ },
+ "syn_00336": {
+  "masked": {
+   "pass_fraction_all": 0.0,
+   "pass_fraction_brake_off": 0.0,
+   "pass_fraction_brake_on": 0.0,
+   "runs_with_any_pass": 0,
+   "cmd_at_100_fraction": 1.0,
+   "speed_range_of_mean_brake_off": 0.0,
+   "speed_range_of_mean_all": 41.103358116494974,
+   "speed_mean": 31.801714084067136,
+   "corr_driver_mean_vs_speed_mean_brake_off": 0.0
+  },
+  "slots": {
+   "input": "throttle_brake_interlock",
+   "source": "engine_torque_map",
+   "coupling": "torque_converter",
+   "gearbox": "multi_ratio_gearbox",
+   "shift": "shift_logic_lookup_thresholds",
+   "vehicle": "vehicle_longitudinal",
+   "load": "wheel_slip_traction_limit",
+   "brake": "none",
+   "controller": "cruise_pi_controller"
+  },
+  "assigned_variant": "masked",
+  "antiwindup": {
+   "pass_fraction_all": 0.0,
+   "pass_fraction_brake_off": 0.0,
+   "pass_fraction_brake_on": 0.0,
+   "runs_with_any_pass": 0,
+   "cmd_at_100_fraction": 1.0,
+   "speed_range_of_mean_brake_off": 0.0,
+   "speed_range_of_mean_all": 41.103358116494974,
+   "speed_mean": 31.801714084067136,
+   "corr_driver_mean_vs_speed_mean_brake_off": 0.0
+  }
+ },
+ "syn_00048": {
+  "masked": {
+   "pass_fraction_all": 0.0,
+   "pass_fraction_brake_off": 0.0,
+   "pass_fraction_brake_on": 0.0,
+   "runs_with_any_pass": 0,
+   "cmd_at_100_fraction": 1.0,
+   "speed_range_of_mean_brake_off": 0.0,
+   "speed_range_of_mean_all": 7.928660723633218,
+   "speed_mean": 31.72156820233656,
+   "corr_driver_mean_vs_speed_mean_brake_off": 0.0
+  },
+  "slots": {
+   "input": "driver_input_shaping",
+   "source": "engine_with_delay",
+   "coupling": "none",
+   "gearbox": "multi_ratio_gearbox",
+   "shift": "shift_logic_simple_comparator",
+   "vehicle": "vehicle_longitudinal",
+   "load": "road_load",
+   "brake": "none",
+   "controller": "cruise_pi_controller"
+  },
+  "assigned_variant": "antiwindup",
+  "antiwindup": {
+   "pass_fraction_all": 0.0,
+   "pass_fraction_brake_off": 0.0,
+   "pass_fraction_brake_on": 0.0,
+   "runs_with_any_pass": 0,
+   "cmd_at_100_fraction": 1.0,
+   "speed_range_of_mean_brake_off": 0.0,
+   "speed_range_of_mean_all": 7.928660723633218,
+   "speed_mean": 31.72156820233656,
+   "corr_driver_mean_vs_speed_mean_brake_off": 0.0
+  }
+ },
+ "syn_00464": {
+  "masked": {
+   "pass_fraction_all": 0.0,
+   "pass_fraction_brake_off": 0.0,
+   "pass_fraction_brake_on": 0.0,
+   "runs_with_any_pass": 0,
+   "cmd_at_100_fraction": 1.0,
+   "speed_range_of_mean_brake_off": 0.0,
+   "speed_range_of_mean_all": 47.00506874040303,
+   "speed_mean": 59.54279827205903,
+   "corr_driver_mean_vs_speed_mean_brake_off": 0.0
+  },
+  "slots": {
+   "input": "driver_input_shaping",
+   "source": "engine_with_delay",
+   "coupling": "torque_converter",
+   "gearbox": "multi_ratio_gearbox",
+   "shift": "shift_logic_lookup_thresholds",
+   "vehicle": "vehicle_longitudinal",
+   "load": "wheel_slip_traction_limit",
+   "brake": "none",
+   "controller": "cruise_pi_controller"
+  },
+  "assigned_variant": "masked",
+  "antiwindup": {
+   "pass_fraction_all": 0.1821629007531827,
+   "pass_fraction_brake_off": 0.33545557555155636,
+   "pass_fraction_brake_on": 0.028870225954809037,
+   "runs_with_any_pass": 174,
+   "cmd_at_100_fraction": 0.7307191894954342,
+   "speed_range_of_mean_brake_off": 5.27903862002259,
+   "speed_range_of_mean_all": 44.679115301675324,
+   "speed_mean": 56.53939179151559,
+   "corr_driver_mean_vs_speed_mean_brake_off": 0.594990925155616
+  }
+ },
+ "syn_00494": {
+  "masked": {
+   "pass_fraction_all": 0.0,
+   "pass_fraction_brake_off": 0.0,
+   "pass_fraction_brake_on": 0.0,
+   "runs_with_any_pass": 0,
+   "cmd_at_100_fraction": 1.0,
+   "speed_range_of_mean_brake_off": 0.0,
+   "speed_range_of_mean_all": 10.93692465844246,
+   "speed_mean": 34.61653075523882,
+   "corr_driver_mean_vs_speed_mean_brake_off": 0.0
+  },
+  "slots": {
+   "input": "throttle_brake_interlock",
+   "source": "engine_torque_map",
+   "coupling": "torque_converter",
+   "gearbox": "multi_ratio_gearbox",
+   "shift": "shift_logic_statemachine",
+   "vehicle": "vehicle_longitudinal",
+   "load": "road_load",
+   "brake": "brake_system",
+   "controller": "cruise_pi_controller"
+  },
+  "assigned_variant": "antiwindup",
+  "antiwindup": {
+   "pass_fraction_all": 0.004789042191561688,
+   "pass_fraction_brake_off": 0.009578084383123376,
+   "pass_fraction_brake_on": 0.0,
+   "runs_with_any_pass": 35,
+   "cmd_at_100_fraction": 0.912010931147104,
+   "speed_range_of_mean_brake_off": 0.036072717669448195,
+   "speed_range_of_mean_all": 10.908438354131238,
+   "speed_mean": 34.58459934953263,
+   "corr_driver_mean_vs_speed_mean_brake_off": 0.15655697614701514
+  }
+ },
+ "syn_00360": {
+  "masked": {
+   "pass_fraction_all": 0.0,
+   "pass_fraction_brake_off": 0.0,
+   "pass_fraction_brake_on": 0.0,
+   "runs_with_any_pass": 0,
+   "cmd_at_100_fraction": 1.0,
+   "speed_range_of_mean_brake_off": 0.0,
+   "speed_range_of_mean_all": 25.719802716637588,
+   "speed_mean": 13.399862382865193,
+   "corr_driver_mean_vs_speed_mean_brake_off": 0.0
+  },
+  "slots": {
+   "input": "driver_input_shaping",
+   "source": "electric_motor_drive",
+   "coupling": "none",
+   "gearbox": "cvt_ratio_control",
+   "shift": "none",
+   "vehicle": "vehicle_longitudinal",
+   "load": "road_load",
+   "brake": "brake_system",
+   "controller": "cruise_pi_controller"
+  },
+  "assigned_variant": "masked",
+  "antiwindup": {
+   "pass_fraction_all": 0.012426847963740585,
+   "pass_fraction_brake_off": 0.02485369592748117,
+   "pass_fraction_brake_on": 0.0,
+   "runs_with_any_pass": 58,
+   "cmd_at_100_fraction": 0.9054189162167566,
+   "speed_range_of_mean_brake_off": 0.1086107083686052,
+   "speed_range_of_mean_all": 25.626868021787942,
+   "speed_mean": 13.30322731813652,
+   "corr_driver_mean_vs_speed_mean_brake_off": 0.2336117143080529
+  }
+ },
+ "syn_00362": {
+  "masked": {
+   "pass_fraction_all": 0.03980137305872159,
+   "pass_fraction_brake_off": 0.07960274611744318,
+   "pass_fraction_brake_on": 0.0,
+   "runs_with_any_pass": 150,
+   "cmd_at_100_fraction": 0.9444111177764447,
+   "speed_range_of_mean_brake_off": 0.4354185062965712,
+   "speed_range_of_mean_all": 61.929477457539456,
+   "speed_mean": 34.51622120017145,
+   "corr_driver_mean_vs_speed_mean_brake_off": 0.39768093861389164
+  },
+  "slots": {
+   "input": "throttle_brake_interlock",
+   "source": "electric_motor_drive",
+   "coupling": "torque_converter",
+   "gearbox": "cvt_ratio_control",
+   "shift": "none",
+   "vehicle": "vehicle_longitudinal",
+   "load": "road_load",
+   "brake": "brake_system",
+   "controller": "cruise_pi_controller"
+  },
+  "assigned_variant": "masked",
+  "antiwindup": {
+   "pass_fraction_all": 0.21489302139572086,
+   "pass_fraction_brake_off": 0.427247883756582,
+   "pass_fraction_brake_on": 0.002538159034859695,
+   "runs_with_any_pass": 148,
+   "cmd_at_100_fraction": 0.6923255348930214,
+   "speed_range_of_mean_brake_off": 8.073379886212642,
+   "speed_range_of_mean_all": 60.22537955579964,
+   "speed_mean": 31.121661375552236,
+   "corr_driver_mean_vs_speed_mean_brake_off": 0.6883264401537779
+  }
+ },
+ "syn_00489": {
+  "masked": {
+   "pass_fraction_all": 0.12910551223088715,
+   "pass_fraction_brake_off": 0.25722855428914215,
+   "pass_fraction_brake_on": 0.0009824701726321402,
+   "runs_with_any_pass": 152,
+   "cmd_at_100_fraction": 0.8598033726588016,
+   "speed_range_of_mean_brake_off": 2.6143617599963633,
+   "speed_range_of_mean_all": 61.78875427764148,
+   "speed_mean": 40.81771427626228,
+   "corr_driver_mean_vs_speed_mean_brake_off": 0.5336254990865346
+  },
+  "slots": {
+   "input": "throttle_brake_interlock",
+   "source": "engine_with_delay",
+   "coupling": "driveline_compliance",
+   "gearbox": "fixed_ratio_gearbox",
+   "shift": "none",
+   "vehicle": "vehicle_longitudinal",
+   "load": "road_load",
+   "brake": "brake_system",
+   "controller": "cruise_pi_controller"
+  },
+  "assigned_variant": "antiwindup",
+  "antiwindup": {
+   "pass_fraction_all": 0.27279144171165765,
+   "pass_fraction_brake_off": 0.5380777177897754,
+   "pass_fraction_brake_on": 0.007505165633539959,
+   "runs_with_any_pass": 158,
+   "cmd_at_100_fraction": 0.6290181963607279,
+   "speed_range_of_mean_brake_off": 12.500951903022333,
+   "speed_range_of_mean_all": 60.18906849907859,
+   "speed_mean": 36.864140733103035,
+   "corr_driver_mean_vs_speed_mean_brake_off": 0.7100020750926962
+  }
+ },
+ "syn_00380": {
+  "masked": {
+   "pass_fraction_all": 0.03590215290275278,
+   "pass_fraction_brake_off": 0.07180430580550556,
+   "pass_fraction_brake_on": 0.0,
+   "runs_with_any_pass": 150,
+   "cmd_at_100_fraction": 0.9455175631540359,
+   "speed_range_of_mean_brake_off": 0.09685472252908767,
+   "speed_range_of_mean_all": 33.18921061684224,
+   "speed_mean": 65.32098032161,
+   "corr_driver_mean_vs_speed_mean_brake_off": 0.3770619033212012
+  },
+  "slots": {
+   "input": "throttle_brake_interlock",
+   "source": "engine_with_delay",
+   "coupling": "none",
+   "gearbox": "multi_ratio_gearbox",
+   "shift": "shift_logic_lookup_thresholds",
+   "vehicle": "vehicle_longitudinal",
+   "load": "wheel_slip_traction_limit",
+   "brake": "brake_system",
+   "controller": "cruise_pi_controller"
+  },
+  "assigned_variant": "masked",
+  "antiwindup": {
+   "pass_fraction_all": 0.24295540891821635,
+   "pass_fraction_brake_off": 0.4820875824835033,
+   "pass_fraction_brake_on": 0.003823235352929414,
+   "runs_with_any_pass": 152,
+   "cmd_at_100_fraction": 0.5505165633539959,
+   "speed_range_of_mean_brake_off": 8.77908970741936,
+   "speed_range_of_mean_all": 32.07035302655817,
+   "speed_mean": 60.749340773359194,
+   "corr_driver_mean_vs_speed_mean_brake_off": 0.6983756588583019
+  }
+ },
+ "syn_00023": {
+  "masked": {
+   "pass_fraction_all": 0.00429247483836566,
+   "pass_fraction_brake_off": 0.00858494967673132,
+   "pass_fraction_brake_on": 0.0,
+   "runs_with_any_pass": 99,
+   "cmd_at_100_fraction": 0.9693094714390456,
+   "speed_range_of_mean_brake_off": 0.007046430915977453,
+   "speed_range_of_mean_all": 50.07583634986305,
+   "speed_mean": 53.815685107260556,
+   "corr_driver_mean_vs_speed_mean_brake_off": 0.223227494795795
+  },
+  "slots": {
+   "input": "driver_input_shaping",
+   "source": "electric_motor_drive",
+   "coupling": "none",
+   "gearbox": "cvt_ratio_control",
+   "shift": "none",
+   "vehicle": "vehicle_longitudinal",
+   "load": "wheel_slip_traction_limit",
+   "brake": "none",
+   "controller": "cruise_pi_controller"
+  },
+  "assigned_variant": "antiwindup",
+  "antiwindup": {
+   "pass_fraction_all": 0.25091981603679264,
+   "pass_fraction_brake_off": 0.4231886955942145,
+   "pass_fraction_brake_on": 0.0786509364793708,
+   "runs_with_any_pass": 201,
+   "cmd_at_100_fraction": 0.628882890088649,
+   "speed_range_of_mean_brake_off": 8.515119845063367,
+   "speed_range_of_mean_all": 48.18504558480758,
+   "speed_mean": 50.429428246576485,
+   "corr_driver_mean_vs_speed_mean_brake_off": 0.6680734284693303
+  }
+ },
+ "syn_00223": {
+  "masked": {
+   "pass_fraction_all": 0.09845964140505233,
+   "pass_fraction_brake_off": 0.18988069052856096,
+   "pass_fraction_brake_on": 0.007038592281543691,
+   "runs_with_any_pass": 244,
+   "cmd_at_100_fraction": 0.8882716789975338,
+   "speed_range_of_mean_brake_off": 1.6902856143725273,
+   "speed_range_of_mean_all": 59.49756869962067,
+   "speed_mean": 59.52119590937295,
+   "corr_driver_mean_vs_speed_mean_brake_off": 0.45191033089231175
+  },
+  "slots": {
+   "input": "none",
+   "source": "electric_motor_drive",
+   "coupling": "torque_converter",
+   "gearbox": "fixed_ratio_gearbox",
+   "shift": "none",
+   "vehicle": "vehicle_longitudinal",
+   "load": "road_load",
+   "brake": "none",
+   "controller": "cruise_pi_controller"
+  },
+  "assigned_variant": "antiwindup",
+  "antiwindup": {
+   "pass_fraction_all": 0.37243284676398053,
+   "pass_fraction_brake_off": 0.5488968872892088,
+   "pass_fraction_brake_on": 0.19596880623875226,
+   "runs_with_any_pass": 281,
+   "cmd_at_100_fraction": 0.5374818369659401,
+   "speed_range_of_mean_brake_off": 13.554906615554096,
+   "speed_range_of_mean_all": 59.32595789914774,
+   "speed_mean": 55.9972787553472,
+   "corr_driver_mean_vs_speed_mean_brake_off": 0.7075787240881067
+  }
+ },
+ "syn_00204": {
+  "masked": {
+   "pass_fraction_all": 0.2840191961607679,
+   "pass_fraction_brake_off": 0.5522322202226222,
+   "pass_fraction_brake_on": 0.01580617209891355,
+   "runs_with_any_pass": 168,
+   "cmd_at_100_fraction": 0.3305325601546357,
+   "speed_range_of_mean_brake_off": 6.45569399380603,
+   "speed_range_of_mean_all": 27.44518179616849,
+   "speed_mean": 32.04293972157758,
+   "corr_driver_mean_vs_speed_mean_brake_off": 0.7465480163516723
+  },
+  "slots": {
+   "input": "throttle_brake_interlock",
+   "source": "engine_torque_map",
+   "coupling": "torque_converter",
+   "gearbox": "cvt_ratio_control",
+   "shift": "none",
+   "vehicle": "vehicle_longitudinal",
+   "load": "wheel_slip_traction_limit",
+   "brake": "none",
+   "controller": "cruise_pi_controller"
+  },
+  "assigned_variant": "masked",
+  "antiwindup": {
+   "pass_fraction_all": 0.2850709858028394,
+   "pass_fraction_brake_off": 0.5522322202226222,
+   "pass_fraction_brake_on": 0.017909751383056723,
+   "runs_with_any_pass": 170,
+   "cmd_at_100_fraction": 0.26016530027327867,
+   "speed_range_of_mean_brake_off": 6.45569399380603,
+   "speed_range_of_mean_all": 27.44518179616849,
+   "speed_mean": 31.682666178812962,
+   "corr_driver_mean_vs_speed_mean_brake_off": 0.7465480163516723
+  }
+ },
+ "syn_00221": {
+  "masked": {
+   "pass_fraction_all": 0.7991621675664867,
+   "pass_fraction_brake_off": 0.8473252016263414,
+   "pass_fraction_brake_on": 0.750999133506632,
+   "runs_with_any_pass": 298,
+   "cmd_at_100_fraction": 0.012382856761980938,
+   "speed_range_of_mean_brake_off": 37.307149666717045,
+   "speed_range_of_mean_all": 41.540719743824646,
+   "speed_mean": 53.82928294498811,
+   "corr_driver_mean_vs_speed_mean_brake_off": 0.8980129582061064
+  },
+  "slots": {
+   "input": "none",
+   "source": "electric_motor_drive",
+   "coupling": "driveline_compliance",
+   "gearbox": "multi_ratio_gearbox",
+   "shift": "shift_logic_lookup_thresholds",
+   "vehicle": "vehicle_longitudinal",
+   "load": "road_load",
+   "brake": "brake_system",
+   "controller": "cruise_pi_controller"
+  },
+  "assigned_variant": "antiwindup",
+  "antiwindup": {
+   "pass_fraction_all": 0.795126974605079,
+   "pass_fraction_brake_off": 0.8473252016263414,
+   "pass_fraction_brake_on": 0.7429287475838166,
+   "runs_with_any_pass": 298,
+   "cmd_at_100_fraction": 0.011211757648470306,
+   "speed_range_of_mean_brake_off": 37.307149666717045,
+   "speed_range_of_mean_all": 41.60508324730849,
+   "speed_mean": 53.84504088518194,
+   "corr_driver_mean_vs_speed_mean_brake_off": 0.8980129582061064
+  }
+ },
+ "syn_00395": {
+  "masked": {
+   "pass_fraction_all": 0.5835466240085316,
+   "pass_fraction_brake_off": 0.7860641205092315,
+   "pass_fraction_brake_on": 0.38102912750783174,
+   "runs_with_any_pass": 284,
+   "cmd_at_100_fraction": 0.15654269146170766,
+   "speed_range_of_mean_brake_off": 35.41254480858675,
+   "speed_range_of_mean_all": 39.31258968550119,
+   "speed_mean": 63.53524288748297,
+   "corr_driver_mean_vs_speed_mean_brake_off": 0.9111440896479129
+  },
+  "slots": {
+   "input": "driver_input_shaping",
+   "source": "electric_motor_drive",
+   "coupling": "torque_converter",
+   "gearbox": "multi_ratio_gearbox",
+   "shift": "shift_logic_lookup_thresholds",
+   "vehicle": "vehicle_longitudinal",
+   "load": "road_load",
+   "brake": "none",
+   "controller": "cruise_pi_controller"
+  },
+  "assigned_variant": "masked",
+  "antiwindup": {
+   "pass_fraction_all": 0.5877731120442579,
+   "pass_fraction_brake_off": 0.788129040858495,
+   "pass_fraction_brake_on": 0.38741718323002067,
+   "runs_with_any_pass": 286,
+   "cmd_at_100_fraction": 0.11480170632540158,
+   "speed_range_of_mean_brake_off": 35.75784577536818,
+   "speed_range_of_mean_all": 43.03330005265295,
+   "speed_mean": 62.48899047585243,
+   "corr_driver_mean_vs_speed_mean_brake_off": 0.9167605055665754
+  }
+ }
+}

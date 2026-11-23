@@ -1,0 +1,13 @@
+{
+ "generator_version": "v2",
+ "frozen": "2026-11-22 (PST)",
+ "files": {
+  "experiments/laya_ft/generator.py": "639db53b8ea858cea7be4e12e757e64c278777706aeb55930c1a24ce711f915e",
+  "experiments/laya_ft/blocks.py": "1a300d2680350ce518ca373e0527d9f5a20977648d735e789e43250ac363ca10",
+  "experiments/laya_ft/graph.py": "c79d23c147229a02abf68a24124c724eef95242c41f59dc7f5508184902b6c89",
+  "experiments/laya_ft/structures.yaml": "0126a8d29fd0580ae6607933c93558d53ebb250478abe8b936c4344a54ed395d"
+ },
+ "combined_sha256": "250b5330253767fb1ba7d6fabd5902cdaf9cfff5ade4c964de97af4902ef44ac",
+ "input_distribution": "generator.design: 300 scrambled-Sobol runs (seed 31000+model seed), throttle 7 cp + brake 3 cp on [0,100], PCHIP, 50 s; brake identically 0 on run indices 0..149 (exactly 150/300), brake sampled as before on 150..299",
+ "pi_variant": "crc32('pi_aw|<seed>') even -> back-calculation anti-windup (kb=min(ki/kp,10)), odd -> masked (v1 integrator)"
+}

@@ -1,0 +1,56 @@
+{
+ "round_id": "labels_batch1_v2",
+ "generator_version": "v2",
+ "pi_variant": "antiwindup",
+ "system_id": "syn_00351",
+ "source": "synthetic",
+ "seed": 351,
+ "split": "train",
+ "model_file_sha256": "e202d9a796c8a6f70472e6474c4d01e4a134708f4ee194abb8a6d866d99160be",
+ "model_text_sha256": null,
+ "model_text_note": "encoder (exp-laya-ft-enc) not merged; filled at row building",
+ "model_struct_hash": "cb8c3149f562406b6b2d1079bcc12827",
+ "networkx": "3.7",
+ "at_similarity": 0.3475,
+ "at_name_score": 0.0,
+ "at_similarity_threshold": {
+  "struct": 0.8,
+  "name": 0.3
+ },
+ "specs": [
+  {
+   "spec": "S0",
+   "stl": "(G[0,6.25] (veh_speed < 18.3)) -> (G[12.5,18.75] (veh_speed < 13.9))",
+   "template": "T4",
+   "spec_sha256": "c30ce70e4f2193e28c0f32e7ccd701c8cc9008b7adb955454f58f122d9a38f84",
+   "spec_template_sha256": "fee5e51d15d426be64f3beae2b2f9318bc5356e4a4f89e72dd19e76b8e0db939"
+  },
+  {
+   "spec": "S1",
+   "stl": "(G[0,25] (rpm < 3950)) -> (G[31.25,37.5] (rpm < 3490))",
+   "template": "T4",
+   "spec_sha256": "ce3c2bb0248dc85fff1e9742e2b30fbceb32c039696b5afe70612e948ccd5139",
+   "spec_template_sha256": "fee5e51d15d426be64f3beae2b2f9318bc5356e4a4f89e72dd19e76b8e0db939"
+  },
+  {
+   "spec": "S2",
+   "stl": "F[0,12.5] (rpm > 1730)",
+   "template": "T3",
+   "spec_sha256": "0d44174981f4485739abb96601ff4836795eec8debcedcba311f492745ec0187",
+   "spec_template_sha256": "25b9988c779967243524ed73661333391bfcd28ccffc6c81d61161aeb72b927b"
+  },
+  {
+   "spec": "S3",
+   "stl": "(G[43.75,50] (rpm < 5570)) -> (G[0,50] (rpm < 3870))",
+   "template": "T4",
+   "spec_sha256": "65a47dd64b2a6b6c167ab835006dd6d324565a1851918ec0ac9f98e08fe5d554",
+   "spec_template_sha256": "fee5e51d15d426be64f3beae2b2f9318bc5356e4a4f89e72dd19e76b8e0db939"
+  }
+ ],
+ "n_specs_blocked_at_form": 1,
+ "traj_set_root": "b99a71db71826e536d12ddaaefe3c813ec52689e7f68ac66a50e8497511fe261",
+ "n_traj": 300,
+ "label_sha256": "077ec83bc38d106c4bed3a4d0d26367b43e37ef3fdc45614a74d538717fc2240",
+ "blocked": false,
+ "block_reason": null
+}

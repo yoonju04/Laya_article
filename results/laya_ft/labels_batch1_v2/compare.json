@@ -1,0 +1,642 @@
+{
+ "before": "results/laya_ft/labels_batch1_cap8",
+ "after": "results/laya_ft/labels_batch1_v2",
+ "before_summary": {
+  "models": 50,
+  "specs": 200,
+  "predicates": 281,
+  "q1_top": {
+   "brake": 262,
+   "throttle": 19
+  },
+  "throttle_zero": 136,
+  "all_zero": 0,
+  "all_zero_share": 0.0,
+  "questions": 5337,
+  "q7": 2246,
+  "q7_share": 0.4208,
+  "q7_lower": 1066,
+  "q7_higher": 1180,
+  "q7_by_signal": {
+   "brake": 1934,
+   "throttle": 312
+  },
+  "violation_rate": {
+   "min": 0.063,
+   "p10": 0.12,
+   "p25": 0.147,
+   "median": 0.22,
+   "p75": 0.318,
+   "p90": 0.38,
+   "max": 0.5
+  },
+  "violation_hist_5pct_bins": [
+   7,
+   48,
+   30,
+   30,
+   28,
+   20,
+   30,
+   5,
+   1,
+   1
+  ],
+  "specs_per_template": {
+   "T5": 35,
+   "T4": 46,
+   "T3": 43,
+   "T1": 40,
+   "T2": 36
+  },
+  "by_controller": {
+   "cruise_bangbang": {
+    "n_pred": 106,
+    "throttle_top": 2,
+    "throttle_zero": 39,
+    "all_zero": 0,
+    "q7": 848,
+    "q7_higher": 422
+   },
+   "none": {
+    "n_pred": 49,
+    "throttle_top": 10,
+    "throttle_zero": 7,
+    "all_zero": 0,
+    "q7": 392,
+    "q7_higher": 226
+   },
+   "pi_masked(v1)": {
+    "n_pred": 126,
+    "throttle_top": 7,
+    "throttle_zero": 90,
+    "all_zero": 0,
+    "q7": 1006,
+    "q7_higher": 532
+   }
+  },
+  "by_input_slot": {
+   "driver_input_shaping": {
+    "n_pred": 103,
+    "throttle_top": 7,
+    "throttle_zero": 41,
+    "all_zero": 0,
+    "q7": 824,
+    "q7_higher": 420
+   },
+   "none": {
+    "n_pred": 78,
+    "throttle_top": 12,
+    "throttle_zero": 11,
+    "all_zero": 0,
+    "q7": 624,
+    "q7_higher": 320
+   },
+   "throttle_brake_interlock": {
+    "n_pred": 100,
+    "throttle_top": 0,
+    "throttle_zero": 84,
+    "all_zero": 0,
+    "q7": 798,
+    "q7_higher": 440
+   }
+  },
+  "by_family": {
+   "battery_power_limit": {
+    "n_pred": 64,
+    "throttle_top": 8,
+    "throttle_zero": 26,
+    "all_zero": 0,
+    "q7": 512,
+    "q7_higher": 242
+   },
+   "brake_system": {
+    "n_pred": 142,
+    "throttle_top": 9,
+    "throttle_zero": 69,
+    "all_zero": 0,
+    "q7": 1134,
+    "q7_higher": 508
+   },
+   "cruise_bangbang": {
+    "n_pred": 106,
+    "throttle_top": 2,
+    "throttle_zero": 39,
+    "all_zero": 0,
+    "q7": 848,
+    "q7_higher": 422
+   },
+   "cruise_pi_controller": {
+    "n_pred": 126,
+    "throttle_top": 7,
+    "throttle_zero": 90,
+    "all_zero": 0,
+    "q7": 1006,
+    "q7_higher": 532
+   },
+   "cvt_ratio_control": {
+    "n_pred": 56,
+    "throttle_top": 0,
+    "throttle_zero": 39,
+    "all_zero": 0,
+    "q7": 448,
+    "q7_higher": 232
+   },
+   "derived_signal_filters": {
+    "n_pred": 158,
+    "throttle_top": 11,
+    "throttle_zero": 78,
+    "all_zero": 0,
+    "q7": 1262,
+    "q7_higher": 733
+   },
+   "driveline_compliance": {
+    "n_pred": 76,
+    "throttle_top": 10,
+    "throttle_zero": 30,
+    "all_zero": 0,
+    "q7": 608,
+    "q7_higher": 318
+   },
+   "driver_input_shaping": {
+    "n_pred": 103,
+    "throttle_top": 7,
+    "throttle_zero": 41,
+    "all_zero": 0,
+    "q7": 824,
+    "q7_higher": 420
+   },
+   "electric_motor_drive": {
+    "n_pred": 96,
+    "throttle_top": 8,
+    "throttle_zero": 46,
+    "all_zero": 0,
+    "q7": 768,
+    "q7_higher": 414
+   },
+   "engine_first_order": {
+    "n_pred": 58,
+    "throttle_top": 6,
+    "throttle_zero": 23,
+    "all_zero": 0,
+    "q7": 464,
+    "q7_higher": 258
+   },
+   "engine_start_stop_fsm": {
+    "n_pred": 121,
+    "throttle_top": 9,
+    "throttle_zero": 57,
+    "all_zero": 0,
+    "q7": 966,
+    "q7_higher": 480
+   },
+   "engine_torque_map": {
+    "n_pred": 54,
+    "throttle_top": 2,
+    "throttle_zero": 28,
+    "all_zero": 0,
+    "q7": 430,
+    "q7_higher": 200
+   },
+   "engine_with_delay": {
+    "n_pred": 73,
+    "throttle_top": 3,
+    "throttle_zero": 39,
+    "all_zero": 0,
+    "q7": 584,
+    "q7_higher": 308
+   },
+   "first_order_lag_sensor": {
+    "n_pred": 128,
+    "throttle_top": 7,
+    "throttle_zero": 55,
+    "all_zero": 0,
+    "q7": 1024,
+    "q7_higher": 583
+   },
+   "fixed_ratio_gearbox": {
+    "n_pred": 69,
+    "throttle_top": 3,
+    "throttle_zero": 30,
+    "all_zero": 0,
+    "q7": 552,
+    "q7_higher": 270
+   },
+   "lockup_clutch": {
+    "n_pred": 56,
+    "throttle_top": 2,
+    "throttle_zero": 21,
+    "all_zero": 0,
+    "q7": 448,
+    "q7_higher": 244
+   },
+   "multi_ratio_gearbox": {
+    "n_pred": 156,
+    "throttle_top": 16,
+    "throttle_zero": 67,
+    "all_zero": 0,
+    "q7": 1246,
+    "q7_higher": 678
+   },
+   "road_load": {
+    "n_pred": 140,
+    "throttle_top": 14,
+    "throttle_zero": 75,
+    "all_zero": 0,
+    "q7": 1118,
+    "q7_higher": 576
+   },
+   "shift_logic_lookup_thresholds": {
+    "n_pred": 71,
+    "throttle_top": 11,
+    "throttle_zero": 25,
+    "all_zero": 0,
+    "q7": 568,
+    "q7_higher": 293
+   },
+   "shift_logic_simple_comparator": {
+    "n_pred": 38,
+    "throttle_top": 4,
+    "throttle_zero": 16,
+    "all_zero": 0,
+    "q7": 304,
+    "q7_higher": 175
+   },
+   "shift_logic_statemachine": {
+    "n_pred": 47,
+    "throttle_top": 1,
+    "throttle_zero": 26,
+    "all_zero": 0,
+    "q7": 374,
+    "q7_higher": 210
+   },
+   "throttle_brake_interlock": {
+    "n_pred": 100,
+    "throttle_top": 0,
+    "throttle_zero": 84,
+    "all_zero": 0,
+    "q7": 798,
+    "q7_higher": 440
+   },
+   "torque_converter": {
+    "n_pred": 73,
+    "throttle_top": 4,
+    "throttle_zero": 43,
+    "all_zero": 0,
+    "q7": 582,
+    "q7_higher": 268
+   },
+   "unit_delay_sampling": {
+    "n_pred": 82,
+    "throttle_top": 8,
+    "throttle_zero": 42,
+    "all_zero": 0,
+    "q7": 656,
+    "q7_higher": 330
+   },
+   "vehicle_longitudinal": {
+    "n_pred": 281,
+    "throttle_top": 19,
+    "throttle_zero": 136,
+    "all_zero": 0,
+    "q7": 2246,
+    "q7_higher": 1180
+   },
+   "wheel_slip_traction_limit": {
+    "n_pred": 141,
+    "throttle_top": 5,
+    "throttle_zero": 61,
+    "all_zero": 0,
+    "q7": 1128,
+    "q7_higher": 604
+   }
+  }
+ },
+ "after_summary": {
+  "models": 50,
+  "specs": 200,
+  "predicates": 285,
+  "q1_top": {
+   "brake": 279,
+   "throttle": 6
+  },
+  "throttle_zero": 72,
+  "all_zero": 0,
+  "all_zero_share": 0.0,
+  "questions": 5415,
+  "q7": 2280,
+  "q7_share": 0.4211,
+  "q7_lower": 1030,
+  "q7_higher": 1250,
+  "q7_by_signal": {
+   "brake": 2081,
+   "throttle": 199
+  },
+  "violation_rate": {
+   "min": 0.05,
+   "p10": 0.117,
+   "p25": 0.15,
+   "median": 0.227,
+   "p75": 0.32,
+   "p90": 0.387,
+   "max": 0.5
+  },
+  "violation_hist_5pct_bins": [
+   9,
+   43,
+   28,
+   29,
+   33,
+   20,
+   27,
+   2,
+   2,
+   7
+  ],
+  "specs_per_template": {
+   "T5": 35,
+   "T3": 43,
+   "T4": 50,
+   "T1": 32,
+   "T2": 40
+  },
+  "by_controller": {
+   "cruise_bangbang": {
+    "n_pred": 107,
+    "throttle_top": 1,
+    "throttle_zero": 11,
+    "all_zero": 0,
+    "q7": 856,
+    "q7_higher": 468
+   },
+   "none": {
+    "n_pred": 53,
+    "throttle_top": 5,
+    "throttle_zero": 1,
+    "all_zero": 0,
+    "q7": 424,
+    "q7_higher": 249
+   },
+   "pi_antiwindup": {
+    "n_pred": 74,
+    "throttle_top": 0,
+    "throttle_zero": 25,
+    "all_zero": 0,
+    "q7": 592,
+    "q7_higher": 341
+   },
+   "pi_masked": {
+    "n_pred": 51,
+    "throttle_top": 0,
+    "throttle_zero": 35,
+    "all_zero": 0,
+    "q7": 408,
+    "q7_higher": 192
+   }
+  },
+  "by_input_slot": {
+   "driver_input_shaping": {
+    "n_pred": 105,
+    "throttle_top": 3,
+    "throttle_zero": 28,
+    "all_zero": 0,
+    "q7": 840,
+    "q7_higher": 466
+   },
+   "none": {
+    "n_pred": 79,
+    "throttle_top": 2,
+    "throttle_zero": 3,
+    "all_zero": 0,
+    "q7": 632,
+    "q7_higher": 359
+   },
+   "throttle_brake_interlock": {
+    "n_pred": 101,
+    "throttle_top": 1,
+    "throttle_zero": 41,
+    "all_zero": 0,
+    "q7": 808,
+    "q7_higher": 425
+   }
+  },
+  "by_family": {
+   "battery_power_limit": {
+    "n_pred": 64,
+    "throttle_top": 0,
+    "throttle_zero": 13,
+    "all_zero": 0,
+    "q7": 512,
+    "q7_higher": 283
+   },
+   "brake_system": {
+    "n_pred": 141,
+    "throttle_top": 3,
+    "throttle_zero": 40,
+    "all_zero": 0,
+    "q7": 1128,
+    "q7_higher": 559
+   },
+   "cruise_bangbang": {
+    "n_pred": 107,
+    "throttle_top": 1,
+    "throttle_zero": 11,
+    "all_zero": 0,
+    "q7": 856,
+    "q7_higher": 468
+   },
+   "cruise_pi_antiwindup": {
+    "n_pred": 74,
+    "throttle_top": 0,
+    "throttle_zero": 25,
+    "all_zero": 0,
+    "q7": 592,
+    "q7_higher": 341
+   },
+   "cruise_pi_controller": {
+    "n_pred": 125,
+    "throttle_top": 0,
+    "throttle_zero": 60,
+    "all_zero": 0,
+    "q7": 1000,
+    "q7_higher": 533
+   },
+   "cvt_ratio_control": {
+    "n_pred": 55,
+    "throttle_top": 0,
+    "throttle_zero": 18,
+    "all_zero": 0,
+    "q7": 440,
+    "q7_higher": 225
+   },
+   "derived_signal_filters": {
+    "n_pred": 161,
+    "throttle_top": 5,
+    "throttle_zero": 36,
+    "all_zero": 0,
+    "q7": 1288,
+    "q7_higher": 775
+   },
+   "driveline_compliance": {
+    "n_pred": 79,
+    "throttle_top": 3,
+    "throttle_zero": 5,
+    "all_zero": 0,
+    "q7": 632,
+    "q7_higher": 363
+   },
+   "driver_input_shaping": {
+    "n_pred": 105,
+    "throttle_top": 3,
+    "throttle_zero": 28,
+    "all_zero": 0,
+    "q7": 840,
+    "q7_higher": 466
+   },
+   "electric_motor_drive": {
+    "n_pred": 99,
+    "throttle_top": 0,
+    "throttle_zero": 21,
+    "all_zero": 0,
+    "q7": 792,
+    "q7_higher": 459
+   },
+   "engine_first_order": {
+    "n_pred": 57,
+    "throttle_top": 4,
+    "throttle_zero": 11,
+    "all_zero": 0,
+    "q7": 456,
+    "q7_higher": 218
+   },
+   "engine_start_stop_fsm": {
+    "n_pred": 119,
+    "throttle_top": 5,
+    "throttle_zero": 33,
+    "all_zero": 0,
+    "q7": 952,
+    "q7_higher": 447
+   },
+   "engine_torque_map": {
+    "n_pred": 55,
+    "throttle_top": 1,
+    "throttle_zero": 18,
+    "all_zero": 0,
+    "q7": 440,
+    "q7_higher": 229
+   },
+   "engine_with_delay": {
+    "n_pred": 74,
+    "throttle_top": 1,
+    "throttle_zero": 22,
+    "all_zero": 0,
+    "q7": 592,
+    "q7_higher": 344
+   },
+   "first_order_lag_sensor": {
+    "n_pred": 133,
+    "throttle_top": 0,
+    "throttle_zero": 25,
+    "all_zero": 0,
+    "q7": 1064,
+    "q7_higher": 645
+   },
+   "fixed_ratio_gearbox": {
+    "n_pred": 69,
+    "throttle_top": 1,
+    "throttle_zero": 6,
+    "all_zero": 0,
+    "q7": 552,
+    "q7_higher": 296
+   },
+   "lockup_clutch": {
+    "n_pred": 56,
+    "throttle_top": 1,
+    "throttle_zero": 10,
+    "all_zero": 0,
+    "q7": 448,
+    "q7_higher": 256
+   },
+   "multi_ratio_gearbox": {
+    "n_pred": 161,
+    "throttle_top": 5,
+    "throttle_zero": 48,
+    "all_zero": 0,
+    "q7": 1288,
+    "q7_higher": 729
+   },
+   "road_load": {
+    "n_pred": 142,
+    "throttle_top": 3,
+    "throttle_zero": 30,
+    "all_zero": 0,
+    "q7": 1136,
+    "q7_higher": 611
+   },
+   "shift_logic_lookup_thresholds": {
+    "n_pred": 70,
+    "throttle_top": 2,
+    "throttle_zero": 24,
+    "all_zero": 0,
+    "q7": 560,
+    "q7_higher": 286
+   },
+   "shift_logic_simple_comparator": {
+    "n_pred": 39,
+    "throttle_top": 2,
+    "throttle_zero": 13,
+    "all_zero": 0,
+    "q7": 312,
+    "q7_higher": 212
+   },
+   "shift_logic_statemachine": {
+    "n_pred": 52,
+    "throttle_top": 1,
+    "throttle_zero": 11,
+    "all_zero": 0,
+    "q7": 416,
+    "q7_higher": 231
+   },
+   "throttle_brake_interlock": {
+    "n_pred": 101,
+    "throttle_top": 1,
+    "throttle_zero": 41,
+    "all_zero": 0,
+    "q7": 808,
+    "q7_higher": 425
+   },
+   "torque_converter": {
+    "n_pred": 74,
+    "throttle_top": 0,
+    "throttle_zero": 26,
+    "all_zero": 0,
+    "q7": 592,
+    "q7_higher": 287
+   },
+   "unit_delay_sampling": {
+    "n_pred": 84,
+    "throttle_top": 3,
+    "throttle_zero": 30,
+    "all_zero": 0,
+    "q7": 672,
+    "q7_higher": 346
+   },
+   "vehicle_longitudinal": {
+    "n_pred": 285,
+    "throttle_top": 6,
+    "throttle_zero": 72,
+    "all_zero": 0,
+    "q7": 2280,
+    "q7_higher": 1250
+   },
+   "wheel_slip_traction_limit": {
+    "n_pred": 143,
+    "throttle_top": 3,
+    "throttle_zero": 42,
+    "all_zero": 0,
+    "q7": 1144,
+    "q7_higher": 639
+   }
+  }
+ }
+}

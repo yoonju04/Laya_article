@@ -127,3 +127,33 @@ plus `results/laya_ft/leakage/<round_id>/manifest.json` = list of system records
 CC2/CC3/CCx are Track-C confirmation candidates and CC1/CC4/CC5 were used in v1/v2 with Laya/hint arms. If the CC
 model enters training, every CC spec loses its value as a confirmation spec. User decision pending; until then the CC
 model and all CC specs are on the block list by default.
+
+## 5. Synthetic generator + input distribution — FROZEN (v2)
+
+> **Change note, 2026-11-22 ~23:45 PST (user decisions 22:57 PST, after labels batch 1 and the brake-off diagnostic).**
+> Generator v1 (exp-laya-ft-sim 642c988) → **v2**. Frozen from here; `experiments/tests/test_laya_ft_frozen.py`
+> fails on any edit of the files below unless `FROZEN_GENERATOR.json` and `GENERATOR_VERSION` are bumped on purpose.
+> 1. **PI cruise controller, two variants, both kept.** `masked` = the v1 plain integrator (winds up; the driver
+>    throttle is truly overridden by `max(driver, command)`), kept as legitimate training cases. `antiwindup` =
+>    back-calculation `dI/dt = ki·e + kb·(sat(u) − u)`, `kb = min(ki/kp, 10)` (Tt = Ti), built from Sum/Gain blocks
+>    with fixed names. **Proportion: 50/50 by hash** — `crc32("pi_aw|<seed>")` even → antiwindup, odd → masked;
+>    independent of every other draw, so masked and non-PI models are byte-identical to v1 and an antiwindup model
+>    differs from its masked twin only by 3 added blocks. Decided as the neutral equal share (user: "produce both";
+>    no proportion given). Realised: 79 / 168 PI candidates of seeds 0–499 (47 %); accepted corpus 69 antiwindup / 78 masked of 147 PI models; batch 1: 13 / 9 of 22.
+> 2. **Brake sampling.** Exactly half of the 300 runs have the brake identically 0: **run indices 0–149**; runs
+>    150–299 are sampled as before (brake 3 cp on [0,100] from the same Sobol design). The same for every model.
+>    An odd/even assignment was tried first and rejected: Sobol index parity is tied to one coordinate
+>    (|Spearman| 0.86 with a throttle feature), which would have leaked a fake throttle effect into the labels; the
+>    first-half block has max |ρ| ≤ 0.08 over the 60 throttle features (20 design seeds checked; test added).
+> 3. Corpus rebuilt with v2: `laya-ft-shared/sim_corpus500_v2` — same 382 / 500 accepted as v1, same system split.
+> 4. Synthetic training specs re-drawn / thresholds re-tuned on the v2 trajectories with the unchanged §2.1 procedure
+>    (5–50 % violation). AT / CC / confirmation specs untouched (none is used). Labels regenerated:
+>    `results/laya_ft/labels_batch1_v2` (Q7 cap 8, train-only guard).
+
+Frozen record `experiments/laya_ft/FROZEN_GENERATOR.json` — generator_version **v2**, combined sha256
+`250b5330253767fb1ba7d6fabd5902cdaf9cfff5ade4c964de97af4902ef44ac`:
+  `experiments/laya_ft/generator.py` sha256 `639db53b8ea858cea7be4e12e757e64c278777706aeb55930c1a24ce711f915e`
+  `experiments/laya_ft/blocks.py` sha256 `1a300d2680350ce518ca373e0527d9f5a20977648d735e789e43250ac363ca10`
+  `experiments/laya_ft/graph.py` sha256 `c79d23c147229a02abf68a24124c724eef95242c41f59dc7f5508184902b6c89`
+  `experiments/laya_ft/structures.yaml` sha256 `0126a8d29fd0580ae6607933c93558d53ebb250478abe8b936c4344a54ed395d`
+Input distribution: generator.design: 300 scrambled-Sobol runs (seed 31000+model seed), throttle 7 cp + brake 3 cp on [0,100], PCHIP, 50 s; brake identically 0 on run indices 0..149 (exactly 150/300), brake sampled as before on 150..299.

@@ -68,13 +68,15 @@ class Graph:
                 raise ValueError(f"algebraic loop among {left}")
         return order
 
-    def simulate(self, U: np.ndarray) -> np.ndarray:
-        """U: (Bt, n_in, T+1) values at t=k*h. Returns Y (Bt, n_out, T+1) sampled at t=k*h."""
+    def simulate(self, U: np.ndarray, probe: list | None = None):
+        """U: (Bt, n_in, T+1) values at t=k*h. Returns Y (Bt, n_out, T+1) sampled at t=k*h.
+        probe: optional block names; then returns (Y, {name: (Bt, T+1)}) (diagnostics only, same semantics)."""
         Bt, _, T1 = U.shape
         order = self._order()
         st = {n: b.init_state(Bt, self.h) for n, b in self.nodes.items()}
         stateful = [n for n, b in self.nodes.items() if not b.feedthrough]
         Y = np.zeros((Bt, len(self.outports), T1))
+        PR = {n: np.zeros((Bt, T1)) for n in (probe or [])}
         for k in range(T1):
             val = {n: U[:, i, k] for i, n in enumerate(self.inports)}
             for n in stateful:
@@ -83,9 +85,11 @@ class Graph:
                 val[n] = self.nodes[n].out(st[n], [val[s] for s in self.src[n]])
             for i, n in enumerate(self.outports):
                 Y[:, i, k] = val[n]
+            for n in PR:
+                PR[n][:, k] = val[n]
             for n in stateful:
                 st[n] = self.nodes[n].update(st[n], [val[s] for s in self.src[n]], self.h)
-        return Y
+        return (Y, PR) if probe is not None else Y
 
     # ---- .mdl
     def to_mdl(self) -> str:

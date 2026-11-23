@@ -26,11 +26,12 @@ from scipy.stats import qmc
 from ..sf.v4_features import map_features
 from . import laya_labels as L
 from . import specs as S
-from .generator import INPUT_RANGES, N_CP, generate
+from .generator import GENERATOR_VERSION, INPUT_RANGES, N_CP, SOBOL_SEED0, design, generate
 from .graph import make_inputs
 
-SPLIT_SEED, BATCH_SEED, SOBOL_SEED0, SPEC_SEED0 = 20261122, 20261123, 31000, 41000
+SPLIT_SEED, BATCH_SEED, SPEC_SEED0 = 20261122, 20261123, 41000
 SPLIT_FRAC = (0.8, 0.1, 0.1)
+ROUND_ID = "labels_batch1"
 FORBIDDEN = ("autotrans", "sldemo", "cars", "at6", "arch")
 
 
@@ -64,13 +65,8 @@ def run_model(row, split, npz_dir: Path):
     assert name.startswith("syn_") and not any(f in name.lower() for f in FORBIDDEN), name
     Gm = generate(seed); g = Gm.graph
     assert g.name == name
-    with warnings.catch_warnings():
-        warnings.simplefilter("ignore")
-        Uu = qmc.Sobol(sum(N_CP), scramble=True, seed=SOBOL_SEED0 + seed).random(L.N_RUNS)
+    Uu, cps = design(seed)                 # frozen input distribution (generator.design)
     sig = [(nm, lo, hi, k) for nm, (lo, hi), k in zip(g.inports, INPUT_RANGES, N_CP)]
-    cps, k0 = [], 0
-    for _n, lo, hi, k in sig:
-        cps.append(lo + Uu[:, k0:k0 + k] * (hi - lo)); k0 += k
     Y = g.simulate(make_inputs(cps, g.stop, g.h))
     if not np.isfinite(Y).all():
         return None, dict(model=name, error="nonfinite")
@@ -92,7 +88,7 @@ def run_model(row, split, npz_dir: Path):
                        output_role=p["output_role"], op=p["op"], rel=p["rel"], T=g.stop,
                        violation_rate=sp["violation_rate"], families=Gm.families, slots=Gm.slots)
             out.append(lab)
-    rec = dict(round_id="labels_batch1", system_id=name, source="synthetic", seed=seed, split=split,
+    rec = dict(round_id=ROUND_ID, generator_version=GENERATOR_VERSION, pi_variant=Gm.meta.get("pi_variant"), system_id=name, source="synthetic", seed=seed, split=split,
                model_file_sha256=hashlib.sha256(g.to_mdl().encode()).hexdigest(), model_text_sha256=None,
                model_text_note="encoder (exp-laya-ft-enc) not merged; filled at row building",
                model_struct_hash=struct_hash(g), networkx=nx.__version__, at_similarity=row["struct"],
@@ -109,7 +105,11 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("corpus"); ap.add_argument("parity_selection"); ap.add_argument("out"); ap.add_argument("npz")
     ap.add_argument("--n", type=int, default=50)
+    ap.add_argument("--round", default="labels_batch1")
+    ap.add_argument("--seeds-from", help="manifest.json of an earlier round: label exactly those systems")
     a = ap.parse_args()
+    global ROUND_ID
+    ROUND_ID = a.round
     corpus, out, npz = Path(a.corpus), Path(a.out), Path(a.npz)
     out.mkdir(parents=True, exist_ok=True); npz.mkdir(parents=True, exist_ok=True); (out / "leakage").mkdir(exist_ok=True)
     rows = [json.loads(l) for l in (corpus / "scores.jsonl").read_text().splitlines()]
@@ -122,6 +122,12 @@ def main():
     rest = sorted(s for s in acc if sp[s] == "train" and s not in batch)
     fill = np.random.default_rng(BATCH_SEED).choice(rest, size=max(0, a.n - len(batch)), replace=False).tolist()
     batch = (batch + [int(s) for s in fill])[:a.n]
+    if a.seeds_from:
+        prev = [int(x["system_id"][4:]) for x in json.loads(Path(a.seeds_from).read_text())["systems"]]
+        missing = [s for s in prev if s not in acc or sp[s] != "train"]
+        if missing:
+            print("not accepted / not train any more:", missing)
+        batch = [s for s in prev if s in acc and sp[s] == "train"]
     (out / "splits.json").write_text(json.dumps(dict(seed=SPLIT_SEED, frac=SPLIT_FRAC,
         counts=Counter(sp.values()), split={acc[s]["model"]: v for s, v in sorted(sp.items())}), indent=0))
     labs, recs = [], []
@@ -136,7 +142,7 @@ def main():
     with gzip.open(out / "labels.jsonl.gz", "wt", encoding="utf-8") as fh:
         for x in labs:
             fh.write(json.dumps(x, allow_nan=False) + "\n")
-    (out / "leakage" / "manifest.json").write_text(json.dumps(dict(round_id="labels_batch1", systems=[
+    (out / "leakage" / "manifest.json").write_text(json.dumps(dict(round_id=ROUND_ID, generator_version=GENERATOR_VERSION, systems=[
         dict(system_id=r["system_id"], model_file_sha256=r["model_file_sha256"], model_struct_hash=r["model_struct_hash"],
              traj_set_root=r["traj_set_root"], label_sha256=r["label_sha256"]) for r in recs],
         batch=dict(n=len(recs), parity_overlap=len([s for s in par if sp.get(s) == "train"]), batch_seed=BATCH_SEED),

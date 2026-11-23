@@ -11,6 +11,7 @@ from __future__ import annotations
 
 import json
 import math
+import zlib
 from dataclasses import dataclass, field
 from pathlib import Path
 
@@ -26,6 +27,42 @@ SLOTS = SPEC["compositions"]["slots"]
 INPUT_RANGES = [(0.0, 100.0), (0.0, 100.0)]
 N_CP = [7, 3]
 MPH = 2.23694
+
+# ---- frozen generator / input distribution (research/laya_ft_plan.md §5); bump on any change
+GENERATOR_VERSION = "v2"
+AW_SHARE_SALT = "pi_aw"     # PI variant = crc32(f"pi_aw|{seed}") parity: even -> antiwindup, odd -> masked (~50 %)
+AW_KB_MAX = 10.0            # cap on the back-calculation gain (Euler h = 0.01 -> kb*h <= 0.1)
+N_RUNS = 300
+SOBOL_SEED0 = 31000         # per-model scrambled Sobol seed = SOBOL_SEED0 + model seed
+
+
+def pi_antiwindup(seed: int) -> bool:
+    """Deterministic 50/50 assignment of the PI variant, independent of every other random draw of the model."""
+    return zlib.crc32(f"{AW_SHARE_SALT}|{seed}".encode()) % 2 == 0
+
+
+def brake_zero_runs(n: int = N_RUNS) -> np.ndarray:
+    """Runs whose brake is identically 0: the first n//2 run indices (0..149 of 300), the same for every model.
+    Chosen over odd indices because the parity of a Sobol index is strongly tied to one coordinate (odd-index rule:
+    |Spearman| 0.86 with a throttle feature); the first-half block has max |rho| <= 0.08 over the 60 throttle
+    features (checked over 20 design seeds, research/laya_ft_antiwindup_v2.md)."""
+    return np.arange(n) < n // 2
+
+
+def design(seed: int, n: int = N_RUNS):
+    """Frozen input distribution (v2). Unit scrambled-Sobol design over throttle (7 cp) + brake (3 cp), seed
+    SOBOL_SEED0 + seed; brake control points set to 0 on brake_zero_runs() (runs 0..n/2-1, exactly half), others as sampled.
+    Returns (U_unit (n, 10), control points per input in physical units)."""
+    import warnings
+    from scipy.stats import qmc
+    with warnings.catch_warnings():
+        warnings.simplefilter("ignore")
+        Uu = qmc.Sobol(sum(N_CP), scramble=True, seed=SOBOL_SEED0 + seed).random(n)
+    Uu[brake_zero_runs(n), N_CP[0]:] = 0.0
+    cps, k0 = [], 0
+    for (lo, hi), k in zip(INPUT_RANGES, N_CP):
+        cps.append(lo + Uu[:, k0:k0 + k] * (hi - lo)); k0 += k
+    return Uu, cps
 
 SYN = {
     "throttle": ["throttle", "pedal_pos", "accel_cmd", "gas"], "brake": ["brake", "brake_pedal", "decel_cmd"],
@@ -73,11 +110,13 @@ def P(fam, key):
 
 
 class Builder:
-    def __init__(self, seed, slots):
+    def __init__(self, seed, slots, pi_aw=None):
+        self.pi_aw = pi_antiwindup(seed) if pi_aw is None else bool(pi_aw)
         self.rng = np.random.default_rng(seed)
         self.nm = Namer(self.rng)
         self.g = Graph(f"syn_{seed:05d}")
         self.slots, self.fams = slots, []
+        self.probe = {}
         self.seed = seed
 
     # ---- primitives
@@ -145,15 +184,32 @@ class Builder:
             ref = self.const("speed_ref", U(rng, 20, 90))
             err = self.add("error", B.Sum("+-"), ref, meas)
             if S["controller"] == "cruise_pi_controller":
-                kp = self.gain("kp", U(rng, *P("cruise_pi_controller", "kp")), err)
-                integ = self.add("integ", B.Integrator(ic=0.0), self.gain("ki", U(rng, *P("cruise_pi_controller", "ki")), err))
-                cmd = self.sat("throttle_sat", 0, 100, self.add("pi_sum", B.Sum("++"), kp, integ))
+                kp_v = U(rng, *P("cruise_pi_controller", "kp"))
+                kp = self.gain("kp", kp_v, err)
+                ki_v = U(rng, *P("cruise_pi_controller", "ki"))
+                ki = self.gain("ki", ki_v, err)
+                if not self.pi_aw:
+                    # variant "masked" (generator v1 structure, kept on purpose): plain integrator, winds up
+                    integ = self.add("integ", B.Integrator(ic=0.0), ki)
+                    cmd = self.sat("throttle_sat", 0, 100, self.add("pi_sum", B.Sum("++"), kp, integ))
+                else:
+                    # variant "antiwindup": back-calculation, dI/dt = ki*e + kb*(sat(u) - u), kb = 1/Tt, Tt = Ti = kp/ki.
+                    # Extra blocks get fixed names (no Namer / rng use) so every other draw equals the masked variant.
+                    integ = g.declare(self.nm("integ"), B.Integrator(ic=0.0))
+                    u = self.add("pi_sum", B.Sum("++"), kp, integ)
+                    cmd = self.sat("throttle_sat", 0, 100, u)
+                    d = g.add(f"{integ}_aw_err", B.Sum("+-"), cmd, u)
+                    kb = g.add(f"{integ}_aw_kb", B.Gain(k=float(min(ki_v / kp_v, AW_KB_MAX))), d)
+                    g.connect(integ, g.add(f"{integ}_aw_in", B.Sum("++"), ki, kb))
+                    self.fam("cruise_pi_antiwindup")
             else:
                 band = U(rng, *P("cruise_bangbang", "band"))
                 tb = self.add("relay_arg", B.Sum("+-"), err, self.const("band", -band))
                 cmd = self.add("relay", B.Switch(thr=0.5), self.const("full_throttle", U(rng, 40, 100)),
                                self.add("below", B.RelOp(op=">"), tb, self.const("zero", 0.0)), self.const("zero_cmd", 0.0))
+            drv = t_in
             t_in = self.add("throttle_eff", B.MinMax("max", 2), t_in, cmd)
+            self.probe = {"driver": drv, "cmd": cmd, "engine_in": t_in}
         # shift -> gear
         gearbox = S["gearbox"]
         n_gears = int(rng.integers(2, 7)) if gearbox == "multi_ratio_gearbox" else 1
@@ -352,13 +408,17 @@ def draw_slots(rng):
     return S
 
 
-def generate(seed: int) -> Gen:
+def generate(seed: int, pi_aw: bool | None = None) -> Gen:
+    """pi_aw: None = frozen assignment (pi_antiwindup(seed)); True/False forces the PI variant (pilot only)."""
     rng = np.random.default_rng(10_000_003 * 7 + seed)
     slots = draw_slots(rng)
-    b = Builder(seed, slots)
+    b = Builder(seed, slots, pi_aw)
     g = b.build()
     fams = sorted(set(b.fams) | {s for k, s in slots.items() if k not in ("modifiers",) and s != "none"})
-    return Gen(g, fams, slots, seed, {"n_blocks": len(g.nodes)})
+    meta = {"n_blocks": len(g.nodes), "generator_version": GENERATOR_VERSION, "probe_nodes": b.probe}
+    if slots["controller"] == "cruise_pi_controller":
+        meta["pi_variant"] = "antiwindup" if b.pi_aw else "masked"
+    return Gen(g, fams, slots, seed, meta)
 
 
 def test_inputs(g: Graph, Bt: int, rng) -> np.ndarray:
