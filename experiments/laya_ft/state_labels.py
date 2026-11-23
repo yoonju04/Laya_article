@@ -230,12 +230,13 @@ def main():
                 (Tb if st == "braking" else Tp)[i] = new
                 applied = new - thr[i]
                 m[st] = dict(window=[w0, w1], sign=sgn, applied_mean=float(np.abs(applied[msk]).mean()),
-                             clipped=bool(np.abs(applied[msk]).mean() < D - 1e-9),
+                             clipped=bool(np.abs(applied - sgn * D * box).max() > 1e-9),
                              brake_state_ok=bool((brk[i][msk] > theta).all() if st == "braking" else (brk[i][msk] <= theta).all()))
                 if st == "braking":
                     bs = 1.0 if brk[i][msk].mean() <= 50 else -1.0
                     nb_ = np.clip(brk[i] + bs * D * box, *INPUT_RANGES[1]); Bb[i] = nb_
                     m["brake_change"] = dict(sign=bs, applied_mean=float(np.abs((nb_ - brk[i])[msk]).mean()),
+                                             clipped=bool(np.abs(nb_ - brk[i] - bs * D * box).max() > 1e-9),
                                              stays_braking=bool((nb_[msk] > theta).all()))
             m.update(valid_braking="braking" in wins, valid_post="post_release" in wins); meta.append(m)
         probes = [n for n in (nodes["driver"], nodes["cmd"], nodes["engine_in"], inter and inter["relop"]) if n]
@@ -261,7 +262,7 @@ def main():
                         r0 = t >= w0
                         applied = m["brake_change"]["applied_mean"] if st == "braking_brake" else w["applied_mean"]
                         rec_c = dict(cid, window=w["window"], margin_range=[max(p["a"], w0), p["b"]],
-                                     applied_mean=applied, clipped=bool(applied < D - 1e-9), delta_margin=dm,
+                                     applied_mean=applied, clipped=(m["brake_change"] if st == "braking_brake" else w)["clipped"], delta_margin=dm,
                                      margin_scale=s_m,
                                      d_driver=float(np.abs(P1[nodes["driver"]][i, r0] - P0[nodes["driver"]][i, r0]).max()),
                                      d_cmd=None if not nodes["cmd"] else float(np.abs(P1[nodes["cmd"]][i, r0] - P0[nodes["cmd"]][i, r0]).max()),

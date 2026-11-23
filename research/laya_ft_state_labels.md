@@ -42,3 +42,18 @@ leaves the braking state; fewer than 4 valid comparisons per (predicate, state).
   throttle / brake / neither
 Parity: each row carries the model's Python–Simulink parity status (v2.1 parity set, Sobol parity input); the replay
 inputs themselves were not re-run in Simulink.
+
+## Batch-1 results (run after the criteria commit 71d19fe; `results/laya_ft/state_labels_batch1/`)
+Post-commit fix (reporting field only, no criterion/label change): `clipped` now means "the [0,100] clip changed the
+applied pulse"; it was wrongly true for every window because of the raised-cosine edges. 0 valid comparisons are clipped
+(the sign rule keeps ±20 inside range). Labels and rows identical before/after the fix.
+
+1. Valid counts (50 models; 12 base runs each): braking 2,692 / 3,420 comparisons valid (50 models); post-release
+   2,106 / 3,420 (50 models); brake-only (braking) 2,692 / 3,420. Every invalid comparison is "predicate window ends
+   before perturbation". Rows: state_braking 265, state_post_release 215, state_rank_braking 265 (all 50 models);
+   unmeasurable (excluded, not "no effect"): 20 / 70 / 20.
+2. Throttle effect by interlock / cruise (fraction of valid comparisons reaching the engine / affecting the margin):
+   see `stats.json` `by_group`. Interlock models: while braking 0 % reach the engine (gate), after release 14–100 %.
+   No interlock: while braking the max(driver, cmd) cruise path still passes 41–59 %; no controller 100 %.
+3. Full label vs state label differ: 63 of 215 predicates with both state rows have different braking vs post-release
+   answers; 10 predicates have full-sample Q1 P(throttle) < 0.05 but a "large effect" after release.
