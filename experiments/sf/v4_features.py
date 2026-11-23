@@ -39,17 +39,18 @@ def feature_names(spec: str) -> list[str]:
     return names
 
 
-def features(spec: str, U: np.ndarray) -> np.ndarray:
+def map_features(signals, T: float, U: np.ndarray) -> np.ndarray:
+    """Generic form of the feature map: signals = [(name, lo, hi, n_control_points), ...] in input order, U = unit
+    control points (n, sum k). Returns (n, n_signals*15*4) in signal / window (whole, halves, quarters, eighths) /
+    filter (max, min, mean, slope) order. features() = map_features() + raw control points (used by laya_ft labels)."""
     U = np.atleast_2d(np.clip(np.asarray(U, float), 0, 1))
-    m = arch.MODELS_I1[arch.SPECS[spec]["model"]]
-    T = m["T"]
     ts = np.round(np.arange(0.0, T + 1e-9, STEP), 6)
     W = windows(T)
     masks = [(ts >= a - 1e-9) & (ts <= b + 1e-9) for a, b in W]
     ends = [(int(np.argmin(np.abs(ts - a))), int(np.argmin(np.abs(ts - b)))) for a, b in W]
     cols = []
     k0 = 0
-    for _n, lo, hi, k in m["signals"]:
+    for _n, lo, hi, k in signals:
         knots = np.linspace(0.0, T, k)
         vals = lo + U[:, k0:k0 + k] * (hi - lo)
         S = PchipInterpolator(knots, vals, axis=1)(ts)            # (n, len(ts))
@@ -57,7 +58,13 @@ def features(spec: str, U: np.ndarray) -> np.ndarray:
             seg = S[:, msk]
             cols += [seg.max(1), seg.min(1), seg.mean(1), (S[:, ib] - S[:, ia]) / (b - a)]
         k0 += k
-    F = np.column_stack(cols)
+    return np.column_stack(cols)
+
+
+def features(spec: str, U: np.ndarray) -> np.ndarray:
+    U = np.atleast_2d(np.clip(np.asarray(U, float), 0, 1))
+    m = arch.MODELS_I1[arch.SPECS[spec]["model"]]
+    F = map_features(m["signals"], m["T"], U)
     return np.hstack([F, U])                                          # raw control points (unit) appended
 
 

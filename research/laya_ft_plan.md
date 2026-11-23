@@ -60,43 +60,57 @@ plus `results/laya_ft/leakage/<round_id>/manifest.json` = list of system records
   simulated dev/confirmation trajectory can enter labels.
 * Nothing from simulations of AT ever reaches training rows; AT6b/AT6c are used only in the offline pass/fail test.
 
-## 2. Label definition (from the user's proposal; mechanical, fixed now)
+## 2. Label definition
 
-### 2.1 Specs from templates, reusing trajectories
-* Per system: N = 512 random inputs (scrambled Sobol over the system's input box, seed recorded), simulated once
-  (Python simulator for synthetic systems, Simulink for real ones); input and output trajectories stored.
+> **Change log, 2026-11-22 21:50 PST (before any label was generated).** The earlier §2.2–§2.3 definition
+> (Spearman per cell, 200-bootstrap CI zeroing, temperature τ = 0.1 softmax `exp(a/τ)`, `σ(−r/τ)` direction label,
+> `max a < 0.2` → uniform + "uninformative" 10 % share, keep/break re-orientation of the target, extra whole-spec
+> perspective, N = 512 runs) is **superseded**. Reason: the user supplied their own label calculator
+> (`laya_labels.py`, sha256 `cbce2824…bae2`) and asked for it to be THE label definition, with three changes
+> (below). No label, training row or checkpoint had been produced under the old definition (only the stage-1
+> plan and Day-0 timing existed), so nothing has to be regenerated. Code: `experiments/laya_ft/laya_labels.py`;
+> tests: `experiments/tests/test_laya_labels.py`.
+
+### 2.1 Specs from templates, reusing trajectories (`experiments/laya_ft/specs.py`)
+* Per system: **N = 300** scrambled-Sobol inputs over the system's input box (seed recorded), simulated once (Python
+  simulator for synthetic systems, Simulink for real ones); input control points and output trajectories stored.
 * Specs are instantiated afterwards from templates on the stored trajectories (no extra simulation):
   `G[a,b] (y < c)`, `G[a,b] (y > c)`, `F[a,b] (y > c)`, `G[a,b] (y1 < c1) -> G[a2,b2] (y2 < c2)`,
-  `G[a,b] (y1 < c1) -> F[a2,b2] (y2 > c2)`; y over the system's outputs; windows from the same 15-cell grid on [0,T];
-  thresholds c = output quantiles chosen so that the violation rate over the N runs is in [5 %, 50 %] (specs outside are
-  discarded). Up to K = 4 specs per system, drawn with a recorded seed. Spec templates that equal (template hash) an
-  AT/confirmation spec template are allowed only with a different number of operands or different operators — exact
-  AT template forms `G[0,a](y1<c1) -> G[0,b](y2<c2)` with AT signal roles are blocked (§1.1).
+  `G[a,b] (y1 < c1) -> F[a2,b2] (y2 > c2)`; y over the system's outputs; windows from the 15-cell grid on [0,T];
+  thresholds c = output quantiles (3 significant digits) chosen so that the violation rate (ρ < 0) over the N runs is in
+  [5 %, 50 %] (specs outside are discarded). Up to K = 4 distinct specs per system, drawn with a recorded seed.
+* AT template block, operationalised by **output role** (speed / rpm / gear), not name: `G[0,b](speed < c)` (AT1),
+  `G[0,b](rpm < c)` (AT2) and `G[0,b](rpm < c1) -> G[0,b2](speed < c2)` (AT6a/b/c and the AT6abc conjuncts) are refused.
 
-### 2.2 Perspectives and roles (fixes the keep/break flaw)
-* One perspective per atomic condition, as in v4 (§3.1 of the v4 brief), plus its **role**: in `A -> B`, atoms of A are
-  `keep` (a violation needs A to hold), atoms of B are `break`; in a plain `G`/`F` spec the atom is `break`.
-* Perspective target: `z_p(run)` = robustness of the atom's temporal sub-formula (e.g. ρ(G[a,b] y<c)) on that run,
-  oriented so that "good for falsification" is LOW: `z_p = ρ_atom` for `break`, `z_p = −ρ_atom` for `keep`.
-  Additionally `z_spec` = spec robustness (one extra whole-spec perspective).
+### 2.2 Predicates and roles
+* One label target per atomic predicate. Role (`laya_labels.py`): implication antecedent atoms = `preserve`,
+  consequent atoms and the atom of a plain `G`/`F` spec = `violate`. Assigned upstream from the parsed spec.
+* Target: the **temporal atomic margin** of the predicate (robustness of its temporal sub-formula at t = 0,
+  e.g. `min_[a,b](c − y)`), **larger = condition better met, not re-oriented by role**. No whole-spec perspective.
+* Margins and robustness are label targets only; they never enter a Laya input (`questions.py` renders spec text,
+  signal names and windows only).
 
-### 2.3 Cell statistics → answer probabilities (fixes the independence flaw)
-* Cells: input signal s × window w (15-window grid on [0,T]) × filter f ∈ {max, min, mean, slope}, computed on the
-  input signals exactly as `v4_features.py` (PCHIP / ZOH as the system defines, 0.1 s grid).
-* Relationship per cell and perspective: `r_c = Spearman(feature_c, z_p)` over the N runs; strength `a_c = |r_c|`,
-  direction `sign(r_c)` (negative = increasing the feature helps falsify). Reliability: 200 bootstrap resamples;
-  cells whose 95 % CI of `a_c` includes 0 get `a_c = 0`.
-* Probabilities with a fixed temperature τ = 0.1 (fixed now, not tuned):
-  `P(s) ∝ Σ_{w,f} exp(a_{s,w,f}/τ)`, `P(w | s) ∝ Σ_f exp(a_{s,w,f}/τ)`, `P(f | s, w) ∝ exp(a_{s,w,f}/τ)`;
-  direction label `P(increase helps | s,w,f)` from sign and strength: `σ(−r_c/τ)`.
-  So signal-conditional window/filter questions are trained (not P(sig)·P(win)·P(filt)).
-* A perspective whose max `a_c` < 0.2 (no input effect) is labelled with a uniform distribution and flagged
-  `uninformative` (kept at a fixed 10 % share of rows, so the model can learn "no preference").
-* Question wording/format and how many conditional questions fit in one row = owned by the encoding worker; labels
-  are stored per (perspective, s, w, f) so any question layout can be rendered from them.
+### 2.3 Cell scores → questions (user's `laya_labels.py`)
+* Cells: input signal × window (whole, halves, quarters, eighths = 15) × statistic (max, min, mean, slope) from the
+  existing PCHIP feature extractor (`v4_features.map_features`, 0.1 s grid) → features `[300, signals, 15, 4]`.
+* Rank correlation (Spearman via unit-norm centred ranks) of each cell with the margin; null = 200 permutations of the
+  margin ranks; per-cell cutoff = 95 % quantile of |null|; weight = max(0, |r| − cutoff). BLAS limited to 1 thread.
+* Q1 P(signal) ∝ Σ weights over windows and statistics. Q3/Q4/Q5 P(location | signal, scale 2/4/8) ∝ per-location
+  score (weights summed over statistics). Q6 P(statistic | signal) ∝ Σ over windows. All-zero vector → uniform.
+* **[change 1] Q2** P(scale | signal): per scale n ∈ {1,2,4,8} the **mean** of the n per-location scores, then
+  normalised across the four scales (original file: raw sum, which favours fine scales by construction).
+* **[change 2] Q7** (direction): asked **only for cells whose weight > 0**; options exactly `['lower', 'higher']` =
+  direction of change of the original atomic margin when the cell feature increases (sign of r), one-hot.
+  No 'no effect' option. Training rows and evaluation prompts use the same renderer (`questions.render_question`,
+  `render_eval_q7`).
+* **[change 3]** All weights 0 for a predicate: Q1–Q6 keep uniform labels, Q7 is omitted entirely.
+* Guards kept: 300 aligned unique run IDs, finite values, `split == 'train'` only, role ∈ {preserve, violate}.
 
 ### 2.4 Splits
-* Split by system (never by row): train / calibration / held-out = 80 / 10 / 10 % of systems, seed recorded.
+* Split by system (never by row): train / calibration / held-out = 80 / 10 / 10 % of systems, seed recorded
+  (synthetic: `label_batch.SPLIT_SEED` = 20261122 over the accepted corpus). `laya_labels.py` refuses non-train
+  systems, so calibration / held-out targets need a decision (relax the guard for evaluation targets, or a separate
+  evaluation path) before held-out evaluation.
   Held-out systems are excluded from every training round of stage 1.
 * Real systems (CC, LMCPS) and synthetic systems are reported separately in the held-out evaluation.
 
