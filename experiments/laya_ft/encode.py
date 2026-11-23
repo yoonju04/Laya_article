@@ -37,7 +37,8 @@ PARAM_KEYS = {"Gain": "K", "InitialCondition": "ic", "Value": "val", "Expr": "ex
               "Function": "fn", "MATLABFcn": "fn", "Multiplication": "mult", "DelayLength": "delay",
               "DelayTime": "delay", "Bias": "bias", "Slope": "slope"}
 ESSENTIAL = {"Gain", "Value", "Expr", "Inputs", "Operator", "InitialCondition", "UpperSaturationLimit",
-             "LowerSaturationLimit", "DelayLength", "DelayTime", "Bias", "Slope", "UpperLimit", "LowerLimit", "Numerator", "Denominator", "relop", "Threshold"}
+             "LowerSaturationLimit", "DelayLength", "DelayTime", "Bias", "Slope", "UpperLimit", "LowerLimit", "Numerator", "Denominator", "relop", "Threshold",
+             "Function"}  # Function (MinMax min|max) added 2026-11-22 for laya-ft rows: without it max(driver, cmd) is unreadable
 TABLE_KEYS = {"RowIndex": "rows", "ColumnIndex": "cols", "BreakpointsForDimension1": "bp1",
               "BreakpointsForDimension2": "bp2", "InputValues": "x", "Table": "tab"}
 SMALL_ARRAY = 6            # arrays up to this length are printed in full (gear ratios, transfer-function coefficients)
@@ -585,14 +586,23 @@ def render(g: Graph, lvl: int, targets, rename: str, io_map, inputs=None) -> Enc
                                             charts=len(set(charts))))
 
 
+def round_numbers(text: str, sig: int | None) -> str:
+    """Mechanical number compaction (laya-ft rows, 2026-11-22): every decimal literal -> `sig` significant digits.
+    Must be applied identically to training and evaluation states."""
+    if not sig:
+        return text
+    return re.sub(r"(?<![\w.])-?\d+\.\d+(?:[eE][-+]?\d+)?", lambda m: f"{float(m.group(0)):.{sig}g}", text)
+
+
 def encode(mdl_path, mat_path=None, *, targets=None, inputs=None, rename="keep", io_map=None, header: str = "",
-           count_tokens=None, budget: int | None = None, level: int | None = None) -> Encoded:
+           count_tokens=None, budget: int | None = None, level: int | None = None, number_sig: int | None = None) -> Encoded:
     """Lowest-loss level whose (header + encoding) token count is <= budget (budget = min over the questions of
     1024 - question head - 1, see measure_tokens.min_room). The L5 result may still not fit -> caller uses chunk()."""
     g = build_graph(mdl_path, mat_path)
     e = None
     for lv in ([level] if level is not None else range(6)):
         e = render(g, lv, targets, rename, io_map, inputs)
+        e.text = round_numbers(e.text, number_sig)
         if count_tokens is not None:
             e.tokens = count_tokens(header + e.text)
             if budget is not None and e.tokens <= budget:
