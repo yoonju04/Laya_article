@@ -73,7 +73,8 @@ def main(sd, pb, pf, outp):
             k = list(g["gold"])[0]; assert p["qid"] == k
             gp = g["gold"][k]["probabilities"]; pp = p["probabilities"]
             ga = gold_answer(m["qtype"], gp); pa = max(pp, key=lambda o: pp[o])
-            for key in (m["qtype"], "ALL"):
+            for key in (m["qtype"], "ALL", "size:" + str(m.get("size_bucket")), "chunked:" + str(m.get("chunked", False)),
+                        "group:" + ("state" if m["qtype"].startswith("state_") else m["qtype"])):
                 a = agg[key]; a["n"] += 1; a["top1"] += pa == ga; a["gw"] += gp[pa]
                 a["ce"] += -sum(w * math.log(max(pp.get(o, 0.0), 1e-9)) for o, w in gp.items()); a["trunc"] += p["truncated"]
             ans[(m["system"], m["spec"], m["predicate"], m["qtype"])] = (pa, ga)

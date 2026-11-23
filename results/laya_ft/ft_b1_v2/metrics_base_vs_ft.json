@@ -1,0 +1,404 @@
+{
+ "always_brake_baseline": {
+  "Q1": {
+   "n": 35,
+   "top1": 0.943,
+   "gold_weight_of_pred": 0.863
+  },
+  "state_rank_braking": {
+   "n": 33,
+   "top1": 0.364,
+   "gold_weight_of_pred": 0.361
+  }
+ },
+ "base": {
+  "ALL": {
+   "n": 703,
+   "top1": 0.313,
+   "gold_weight_of_pred": 0.295,
+   "ce": 1.29,
+   "truncated": 0
+  },
+  "Q1": {
+   "n": 35,
+   "top1": 0.057,
+   "gold_weight_of_pred": 0.137,
+   "ce": 2.578,
+   "truncated": 0
+  },
+  "Q2": {
+   "n": 70,
+   "top1": 0.329,
+   "gold_weight_of_pred": 0.253,
+   "ce": 1.473,
+   "truncated": 0
+  },
+  "Q3": {
+   "n": 70,
+   "top1": 0.443,
+   "gold_weight_of_pred": 0.465,
+   "ce": 0.775,
+   "truncated": 0
+  },
+  "Q4": {
+   "n": 55,
+   "top1": 0.345,
+   "gold_weight_of_pred": 0.283,
+   "ce": 1.438,
+   "truncated": 0
+  },
+  "Q5": {
+   "n": 32,
+   "top1": 0.281,
+   "gold_weight_of_pred": 0.207,
+   "ce": 2.189,
+   "truncated": 0
+  },
+  "Q6": {
+   "n": 70,
+   "top1": 0.329,
+   "gold_weight_of_pred": 0.255,
+   "ce": 1.434,
+   "truncated": 0
+  },
+  "Q7": {
+   "n": 280,
+   "top1": 0.343,
+   "gold_weight_of_pred": 0.343,
+   "ce": 0.718,
+   "truncated": 0
+  },
+  "chunked:False": {
+   "n": 688,
+   "top1": 0.311,
+   "gold_weight_of_pred": 0.296,
+   "ce": 1.278,
+   "truncated": 0
+  },
+  "chunked:True": {
+   "n": 15,
+   "top1": 0.4,
+   "gold_weight_of_pred": 0.246,
+   "ce": 1.841,
+   "truncated": 0
+  },
+  "group:Q1": {
+   "n": 35,
+   "top1": 0.057,
+   "gold_weight_of_pred": 0.137,
+   "ce": 2.578,
+   "truncated": 0
+  },
+  "group:Q2": {
+   "n": 70,
+   "top1": 0.329,
+   "gold_weight_of_pred": 0.253,
+   "ce": 1.473,
+   "truncated": 0
+  },
+  "group:Q3": {
+   "n": 70,
+   "top1": 0.443,
+   "gold_weight_of_pred": 0.465,
+   "ce": 0.775,
+   "truncated": 0
+  },
+  "group:Q4": {
+   "n": 55,
+   "top1": 0.345,
+   "gold_weight_of_pred": 0.283,
+   "ce": 1.438,
+   "truncated": 0
+  },
+  "group:Q5": {
+   "n": 32,
+   "top1": 0.281,
+   "gold_weight_of_pred": 0.207,
+   "ce": 2.189,
+   "truncated": 0
+  },
+  "group:Q6": {
+   "n": 70,
+   "top1": 0.329,
+   "gold_weight_of_pred": 0.255,
+   "ce": 1.434,
+   "truncated": 0
+  },
+  "group:Q7": {
+   "n": 280,
+   "top1": 0.343,
+   "gold_weight_of_pred": 0.343,
+   "ce": 0.718,
+   "truncated": 0
+  },
+  "group:state": {
+   "n": 91,
+   "top1": 0.187,
+   "gold_weight_of_pred": 0.178,
+   "ce": 2.294,
+   "truncated": 0
+  },
+  "size:M 56-65": {
+   "n": 462,
+   "top1": 0.305,
+   "gold_weight_of_pred": 0.292,
+   "ce": 1.237,
+   "truncated": 0
+  },
+  "size:S <=55 blocks": {
+   "n": 241,
+   "top1": 0.328,
+   "gold_weight_of_pred": 0.301,
+   "ce": 1.391,
+   "truncated": 0
+  },
+  "state_braking": {
+   "n": 33,
+   "top1": 0.0,
+   "gold_weight_of_pred": 0.066,
+   "ce": 2.393,
+   "truncated": 0
+  },
+  "state_post_release": {
+   "n": 25,
+   "top1": 0.44,
+   "gold_weight_of_pred": 0.28,
+   "ce": 1.709,
+   "truncated": 0
+  },
+  "state_rank_braking": {
+   "n": 33,
+   "top1": 0.182,
+   "gold_weight_of_pred": 0.212,
+   "ce": 2.638,
+   "truncated": 0
+  },
+  "brake_state_differ": {
+   "pairs": 18,
+   "both_right": 0,
+   "model_answers_differ": 0
+  },
+  "state_questions": {
+   "state_braking": {
+    "n": 33,
+    "top1": 0.0,
+    "gold_weight_of_pred": 0.066,
+    "ce": 2.393,
+    "truncated": 0
+   },
+   "state_post_release": {
+    "n": 25,
+    "top1": 0.44,
+    "gold_weight_of_pred": 0.28,
+    "ce": 1.709,
+    "truncated": 0
+   },
+   "state_rank_braking": {
+    "n": 33,
+    "top1": 0.182,
+    "gold_weight_of_pred": 0.212,
+    "ce": 2.638,
+    "truncated": 0
+   }
+  },
+  "brake_choice_rate": {
+   "Q1": 0.0,
+   "state_rank_braking": 0.273
+  }
+ },
+ "ft": {
+  "ALL": {
+   "n": 703,
+   "top1": 0.623,
+   "gold_weight_of_pred": 0.613,
+   "ce": 1.181,
+   "truncated": 0
+  },
+  "Q1": {
+   "n": 35,
+   "top1": 0.943,
+   "gold_weight_of_pred": 0.863,
+   "ce": 0.627,
+   "truncated": 0
+  },
+  "Q2": {
+   "n": 70,
+   "top1": 0.229,
+   "gold_weight_of_pred": 0.246,
+   "ce": 1.386,
+   "truncated": 0
+  },
+  "Q3": {
+   "n": 70,
+   "top1": 0.571,
+   "gold_weight_of_pred": 0.551,
+   "ce": 0.693,
+   "truncated": 0
+  },
+  "Q4": {
+   "n": 55,
+   "top1": 0.236,
+   "gold_weight_of_pred": 0.287,
+   "ce": 1.386,
+   "truncated": 0
+  },
+  "Q5": {
+   "n": 32,
+   "top1": 0.156,
+   "gold_weight_of_pred": 0.151,
+   "ce": 2.077,
+   "truncated": 0
+  },
+  "Q6": {
+   "n": 70,
+   "top1": 0.457,
+   "gold_weight_of_pred": 0.348,
+   "ce": 1.255,
+   "truncated": 0
+  },
+  "Q7": {
+   "n": 280,
+   "top1": 0.875,
+   "gold_weight_of_pred": 0.875,
+   "ce": 1.231,
+   "truncated": 0
+  },
+  "chunked:False": {
+   "n": 688,
+   "top1": 0.626,
+   "gold_weight_of_pred": 0.619,
+   "ce": 1.167,
+   "truncated": 0
+  },
+  "chunked:True": {
+   "n": 15,
+   "top1": 0.467,
+   "gold_weight_of_pred": 0.341,
+   "ce": 1.841,
+   "truncated": 0
+  },
+  "group:Q1": {
+   "n": 35,
+   "top1": 0.943,
+   "gold_weight_of_pred": 0.863,
+   "ce": 0.627,
+   "truncated": 0
+  },
+  "group:Q2": {
+   "n": 70,
+   "top1": 0.229,
+   "gold_weight_of_pred": 0.246,
+   "ce": 1.386,
+   "truncated": 0
+  },
+  "group:Q3": {
+   "n": 70,
+   "top1": 0.571,
+   "gold_weight_of_pred": 0.551,
+   "ce": 0.693,
+   "truncated": 0
+  },
+  "group:Q4": {
+   "n": 55,
+   "top1": 0.236,
+   "gold_weight_of_pred": 0.287,
+   "ce": 1.386,
+   "truncated": 0
+  },
+  "group:Q5": {
+   "n": 32,
+   "top1": 0.156,
+   "gold_weight_of_pred": 0.151,
+   "ce": 2.077,
+   "truncated": 0
+  },
+  "group:Q6": {
+   "n": 70,
+   "top1": 0.457,
+   "gold_weight_of_pred": 0.348,
+   "ce": 1.255,
+   "truncated": 0
+  },
+  "group:Q7": {
+   "n": 280,
+   "top1": 0.875,
+   "gold_weight_of_pred": 0.875,
+   "ce": 1.231,
+   "truncated": 0
+  },
+  "group:state": {
+   "n": 91,
+   "top1": 0.593,
+   "gold_weight_of_pred": 0.604,
+   "ce": 0.963,
+   "truncated": 0
+  },
+  "size:M 56-65": {
+   "n": 462,
+   "top1": 0.628,
+   "gold_weight_of_pred": 0.615,
+   "ce": 1.394,
+   "truncated": 0
+  },
+  "size:S <=55 blocks": {
+   "n": 241,
+   "top1": 0.614,
+   "gold_weight_of_pred": 0.609,
+   "ce": 0.773,
+   "truncated": 0
+  },
+  "state_braking": {
+   "n": 33,
+   "top1": 0.939,
+   "gold_weight_of_pred": 0.841,
+   "ce": 0.558,
+   "truncated": 0
+  },
+  "state_post_release": {
+   "n": 25,
+   "top1": 0.28,
+   "gold_weight_of_pred": 0.396,
+   "ce": 1.568,
+   "truncated": 0
+  },
+  "state_rank_braking": {
+   "n": 33,
+   "top1": 0.485,
+   "gold_weight_of_pred": 0.525,
+   "ce": 0.91,
+   "truncated": 0
+  },
+  "brake_state_differ": {
+   "pairs": 18,
+   "both_right": 0,
+   "model_answers_differ": 0
+  },
+  "state_questions": {
+   "state_braking": {
+    "n": 33,
+    "top1": 0.939,
+    "gold_weight_of_pred": 0.841,
+    "ce": 0.558,
+    "truncated": 0
+   },
+   "state_post_release": {
+    "n": 25,
+    "top1": 0.28,
+    "gold_weight_of_pred": 0.396,
+    "ce": 1.568,
+    "truncated": 0
+   },
+   "state_rank_braking": {
+    "n": 33,
+    "top1": 0.485,
+    "gold_weight_of_pred": 0.525,
+    "ce": 0.91,
+    "truncated": 0
+   }
+  },
+  "brake_choice_rate": {
+   "Q1": 1.0,
+   "state_rank_braking": 0.212
+  }
+ }
+}

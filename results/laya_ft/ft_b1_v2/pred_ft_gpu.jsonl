@@ -1,0 +1,703 @@
+{"qid": "p0.Q1", "probabilities": {"throttle": 0.1548, "decel_cmd": 0.8452}, "choice": "decel_cmd", "truncated": false}
+{"qid": "p0.Q2.throttle", "probabilities": {"1": 0.2439, "2": 0.252, "4": 0.252, "8": 0.252}, "choice": "2", "truncated": false}
+{"qid": "p0.Q3.throttle.2", "probabilities": {"1": 0.4959, "2": 0.5041}, "choice": "2", "truncated": false}
+{"qid": "p0.Q4.throttle.4", "probabilities": {"1": 0.252, "2": 0.248, "3": 0.252, "4": 0.248}, "choice": "1", "truncated": false}
+{"qid": "p0.Q6.throttle", "probabilities": {"max": 0.3004, "min": 0.3207, "mean": 0.3314, "slope": 0.0475}, "choice": "mean", "truncated": false}
+{"qid": "p0.Q2.decel_cmd", "probabilities": {"1": 0.2439, "2": 0.252, "4": 0.252, "8": 0.252}, "choice": "2", "truncated": false}
+{"qid": "p0.Q3.decel_cmd.2", "probabilities": {"1": 0.4959, "2": 0.5041}, "choice": "2", "truncated": false}
+{"qid": "p0.Q4.decel_cmd.4", "probabilities": {"1": 0.251, "2": 0.251, "3": 0.251, "4": 0.247}, "choice": "1", "truncated": false}
+{"qid": "p0.Q6.decel_cmd", "probabilities": {"max": 0.3064, "min": 0.3165, "mean": 0.327, "slope": 0.05}, "choice": "mean", "truncated": false}
+{"qid": "p0.Q7.decel_cmd.1.1.mean", "probabilities": {"lower": 0.9983, "higher": 0.0017}, "choice": "lower", "truncated": false}
+{"qid": "p0.Q7.decel_cmd.2.2.mean", "probabilities": {"lower": 0.998, "higher": 0.002}, "choice": "lower", "truncated": false}
+{"qid": "p0.Q7.decel_cmd.8.6.max", "probabilities": {"lower": 0.9991, "higher": 0.0009}, "choice": "lower", "truncated": false}
+{"qid": "p0.Q7.decel_cmd.8.6.min", "probabilities": {"lower": 0.9988, "higher": 0.0012}, "choice": "lower", "truncated": false}
+{"qid": "p0.Q7.decel_cmd.8.6.mean", "probabilities": {"lower": 0.9993, "higher": 0.0007}, "choice": "lower", "truncated": false}
+{"qid": "p0.Q7.decel_cmd.8.7.max", "probabilities": {"lower": 0.999, "higher": 0.001}, "choice": "lower", "truncated": false}
+{"qid": "p0.Q7.decel_cmd.8.7.min", "probabilities": {"lower": 0.9987, "higher": 0.0013}, "choice": "lower", "truncated": false}
+{"qid": "p0.Q7.decel_cmd.8.7.mean", "probabilities": {"lower": 0.9992, "higher": 0.0008}, "choice": "lower", "truncated": false}
+{"qid": "p0.state_braking", "probabilities": {"no effect": 0.8972, "small effect": 0.0637, "large effect": 0.0391}, "choice": "no effect", "truncated": false}
+{"qid": "p0.state_post_release", "probabilities": {"no effect": 0.8882, "small effect": 0.0685, "large effect": 0.0433}, "choice": "no effect", "truncated": false}
+{"qid": "p0.state_rank_braking", "probabilities": {"throttle": 0.0737, "brake": 0.3309, "neither": 0.5955}, "choice": "neither", "truncated": false}
+{"qid": "p0.Q1", "probabilities": {"throttle": 0.1167, "decel_cmd": 0.8833}, "choice": "decel_cmd", "truncated": false}
+{"qid": "p0.Q2.throttle", "probabilities": {"1": 0.2439, "2": 0.2479, "4": 0.2562, "8": 0.252}, "choice": "4", "truncated": false}
+{"qid": "p0.Q3.throttle.2", "probabilities": {"1": 0.5, "2": 0.5}, "choice": "1", "truncated": false}
+{"qid": "p0.Q4.throttle.4", "probabilities": {"1": 0.25, "2": 0.25, "3": 0.25, "4": 0.25}, "choice": "1", "truncated": false}
+{"qid": "p0.Q5.throttle.8", "probabilities": {"1": 0.1247, "2": 0.1247, "3": 0.1247, "4": 0.1247, "5": 0.1247, "6": 0.1268, "7": 0.1247, "8": 0.1247}, "choice": "6", "truncated": false}
+{"qid": "p0.Q6.throttle", "probabilities": {"max": 0.3098, "min": 0.2999, "mean": 0.3307, "slope": 0.0596}, "choice": "mean", "truncated": false}
+{"qid": "p0.Q2.decel_cmd", "probabilities": {"1": 0.2449, "2": 0.249, "4": 0.2531, "8": 0.2531}, "choice": "4", "truncated": false}
+{"qid": "p0.Q3.decel_cmd.2", "probabilities": {"1": 0.5, "2": 0.5}, "choice": "1", "truncated": false}
+{"qid": "p0.Q4.decel_cmd.4", "probabilities": {"1": 0.249, "2": 0.2531, "3": 0.249, "4": 0.249}, "choice": "2", "truncated": false}
+{"qid": "p0.Q6.decel_cmd", "probabilities": {"max": 0.3121, "min": 0.2972, "mean": 0.3277, "slope": 0.063}, "choice": "mean", "truncated": false}
+{"qid": "p0.Q7.decel_cmd.1.1.mean", "probabilities": {"lower": 0.9997, "higher": 0.0003}, "choice": "lower", "truncated": false}
+{"qid": "p0.Q7.decel_cmd.4.3.max", "probabilities": {"lower": 0.9998, "higher": 0.0002}, "choice": "lower", "truncated": false}
+{"qid": "p0.Q7.decel_cmd.4.3.min", "probabilities": {"lower": 0.9997, "higher": 0.0003}, "choice": "lower", "truncated": false}
+{"qid": "p0.Q7.decel_cmd.4.3.mean", "probabilities": {"lower": 0.9998, "higher": 0.0002}, "choice": "lower", "truncated": false}
+{"qid": "p0.Q7.decel_cmd.8.5.min", "probabilities": {"lower": 0.9997, "higher": 0.0003}, "choice": "lower", "truncated": false}
+{"qid": "p0.Q7.decel_cmd.8.6.max", "probabilities": {"lower": 0.9997, "higher": 0.0003}, "choice": "lower", "truncated": false}
+{"qid": "p0.Q7.decel_cmd.8.6.min", "probabilities": {"lower": 0.9997, "higher": 0.0003}, "choice": "lower", "truncated": false}
+{"qid": "p0.Q7.decel_cmd.8.6.mean", "probabilities": {"lower": 0.9998, "higher": 0.0002}, "choice": "lower", "truncated": false}
+{"qid": "p0.state_braking", "probabilities": {"no effect": 0.9072, "small effect": 0.0604, "large effect": 0.0325}, "choice": "no effect", "truncated": false}
+{"qid": "p0.state_post_release", "probabilities": {"no effect": 0.8945, "small effect": 0.0678, "large effect": 0.0377}, "choice": "no effect", "truncated": false}
+{"qid": "p0.state_rank_braking", "probabilities": {"throttle": 0.062, "brake": 0.4119, "neither": 0.5261}, "choice": "neither", "truncated": false}
+{"qid": "p0.Q1", "probabilities": {"throttle": 0.1167, "decel_cmd": 0.8833}, "choice": "decel_cmd", "truncated": false}
+{"qid": "p0.Q2.throttle", "probabilities": {"1": 0.251, "2": 0.251, "4": 0.251, "8": 0.247}, "choice": "1", "truncated": false}
+{"qid": "p0.Q3.throttle.2", "probabilities": {"1": 0.4959, "2": 0.5041}, "choice": "2", "truncated": false}
+{"qid": "p0.Q4.throttle.4", "probabilities": {"1": 0.25, "2": 0.25, "3": 0.25, "4": 0.25}, "choice": "1", "truncated": false}
+{"qid": "p0.Q6.throttle", "probabilities": {"max": 0.3506, "min": 0.27, "mean": 0.3284, "slope": 0.0511}, "choice": "max", "truncated": false}
+{"qid": "p0.Q2.decel_cmd", "probabilities": {"1": 0.252, "2": 0.248, "4": 0.252, "8": 0.248}, "choice": "1", "truncated": false}
+{"qid": "p0.Q3.decel_cmd.2", "probabilities": {"1": 0.5, "2": 0.5}, "choice": "1", "truncated": false}
+{"qid": "p0.Q4.decel_cmd.4", "probabilities": {"1": 0.252, "2": 0.252, "3": 0.248, "4": 0.248}, "choice": "1", "truncated": false}
+{"qid": "p0.Q6.decel_cmd", "probabilities": {"max": 0.3426, "min": 0.2726, "mean": 0.3316, "slope": 0.0533}, "choice": "max", "truncated": false}
+{"qid": "p0.Q7.decel_cmd.2.1.min", "probabilities": {"lower": 0.0001, "higher": 0.9999}, "choice": "higher", "truncated": false}
+{"qid": "p0.Q7.decel_cmd.2.1.mean", "probabilities": {"lower": 0.0001, "higher": 0.9999}, "choice": "higher", "truncated": false}
+{"qid": "p0.Q7.decel_cmd.4.2.min", "probabilities": {"lower": 0.0001, "higher": 0.9999}, "choice": "higher", "truncated": false}
+{"qid": "p0.Q7.decel_cmd.8.2.min", "probabilities": {"lower": 0.0001, "higher": 0.9999}, "choice": "higher", "truncated": false}
+{"qid": "p0.Q7.decel_cmd.8.2.mean", "probabilities": {"lower": 0.0001, "higher": 0.9999}, "choice": "higher", "truncated": false}
+{"qid": "p0.Q7.decel_cmd.8.3.max", "probabilities": {"lower": 0.0, "higher": 1.0}, "choice": "higher", "truncated": false}
+{"qid": "p0.Q7.decel_cmd.8.3.min", "probabilities": {"lower": 0.0, "higher": 1.0}, "choice": "higher", "truncated": false}
+{"qid": "p0.Q7.decel_cmd.8.3.mean", "probabilities": {"lower": 0.0, "higher": 1.0}, "choice": "higher", "truncated": false}
+{"qid": "p0.state_braking", "probabilities": {"no effect": 0.9059, "small effect": 0.0547, "large effect": 0.0394}, "choice": "no effect", "truncated": false}
+{"qid": "p0.state_post_release", "probabilities": {"no effect": 0.8926, "small effect": 0.0624, "large effect": 0.045}, "choice": "no effect", "truncated": false}
+{"qid": "p0.state_rank_braking", "probabilities": {"throttle": 0.0749, "brake": 0.1393, "neither": 0.7858}, "choice": "neither", "truncated": false}
+{"qid": "p1.Q1", "probabilities": {"throttle": 0.1167, "decel_cmd": 0.8833}, "choice": "decel_cmd", "truncated": false}
+{"qid": "p1.Q2.throttle", "probabilities": {"1": 0.25, "2": 0.25, "4": 0.25, "8": 0.25}, "choice": "1", "truncated": false}
+{"qid": "p1.Q3.throttle.2", "probabilities": {"1": 0.5, "2": 0.5}, "choice": "1", "truncated": false}
+{"qid": "p1.Q4.throttle.4", "probabilities": {"1": 0.25, "2": 0.25, "3": 0.25, "4": 0.25}, "choice": "1", "truncated": false}
+{"qid": "p1.Q5.throttle.8", "probabilities": {"1": 0.1245, "2": 0.1245, "3": 0.1245, "4": 0.1265, "5": 0.1245, "6": 0.1265, "7": 0.1245, "8": 0.1245}, "choice": "4", "truncated": false}
+{"qid": "p1.Q6.throttle", "probabilities": {"max": 0.3355, "min": 0.2583, "mean": 0.3523, "slope": 0.0539}, "choice": "mean", "truncated": false}
+{"qid": "p1.Q2.decel_cmd", "probabilities": {"1": 0.25, "2": 0.25, "4": 0.25, "8": 0.25}, "choice": "1", "truncated": false}
+{"qid": "p1.Q3.decel_cmd.2", "probabilities": {"1": 0.5, "2": 0.5}, "choice": "1", "truncated": false}
+{"qid": "p1.Q4.decel_cmd.4", "probabilities": {"1": 0.247, "2": 0.251, "3": 0.251, "4": 0.251}, "choice": "2", "truncated": false}
+{"qid": "p1.Q6.decel_cmd", "probabilities": {"max": 0.3334, "min": 0.2741, "mean": 0.3334, "slope": 0.0591}, "choice": "max", "truncated": false}
+{"qid": "p1.Q7.decel_cmd.1.1.mean", "probabilities": {"lower": 0.0, "higher": 1.0}, "choice": "higher", "truncated": false}
+{"qid": "p1.Q7.decel_cmd.2.1.mean", "probabilities": {"lower": 0.0, "higher": 1.0}, "choice": "higher", "truncated": false}
+{"qid": "p1.Q7.decel_cmd.8.2.max", "probabilities": {"lower": 0.0001, "higher": 0.9999}, "choice": "higher", "truncated": false}
+{"qid": "p1.Q7.decel_cmd.8.2.min", "probabilities": {"lower": 0.0, "higher": 1.0}, "choice": "higher", "truncated": false}
+{"qid": "p1.Q7.decel_cmd.8.2.mean", "probabilities": {"lower": 0.0001, "higher": 0.9999}, "choice": "higher", "truncated": false}
+{"qid": "p1.Q7.decel_cmd.8.3.max", "probabilities": {"lower": 0.0001, "higher": 0.9999}, "choice": "higher", "truncated": false}
+{"qid": "p1.Q7.decel_cmd.8.3.min", "probabilities": {"lower": 0.0, "higher": 1.0}, "choice": "higher", "truncated": false}
+{"qid": "p1.Q7.decel_cmd.8.3.mean", "probabilities": {"lower": 0.0001, "higher": 0.9999}, "choice": "higher", "truncated": false}
+{"qid": "p1.state_braking", "probabilities": {"no effect": 0.9045, "small effect": 0.0592, "large effect": 0.0363}, "choice": "no effect", "truncated": false}
+{"qid": "p1.state_post_release", "probabilities": {"no effect": 0.8948, "small effect": 0.0636, "large effect": 0.0416}, "choice": "no effect", "truncated": false}
+{"qid": "p1.state_rank_braking", "probabilities": {"throttle": 0.0747, "brake": 0.2266, "neither": 0.6988}, "choice": "neither", "truncated": false}
+{"qid": "p0.Q1", "probabilities": {"throttle": 0.168, "decel_cmd": 0.832}, "choice": "decel_cmd", "truncated": false}
+{"qid": "p0.Q2.throttle", "probabilities": {"1": 0.247, "2": 0.251, "4": 0.251, "8": 0.251}, "choice": "2", "truncated": false}
+{"qid": "p0.Q3.throttle.2", "probabilities": {"1": 0.5, "2": 0.5}, "choice": "1", "truncated": false}
+{"qid": "p0.Q4.throttle.4", "probabilities": {"1": 0.2531, "2": 0.249, "3": 0.249, "4": 0.249}, "choice": "1", "truncated": false}
+{"qid": "p0.Q6.throttle", "probabilities": {"max": 0.3291, "min": 0.2795, "mean": 0.3291, "slope": 0.0623}, "choice": "max", "truncated": false}
+{"qid": "p0.Q2.decel_cmd", "probabilities": {"1": 0.247, "2": 0.251, "4": 0.251, "8": 0.251}, "choice": "2", "truncated": false}
+{"qid": "p0.Q3.decel_cmd.2", "probabilities": {"1": 0.5, "2": 0.5}, "choice": "1", "truncated": false}
+{"qid": "p0.Q4.decel_cmd.4", "probabilities": {"1": 0.251, "2": 0.251, "3": 0.247, "4": 0.251}, "choice": "1", "truncated": false}
+{"qid": "p0.Q6.decel_cmd", "probabilities": {"max": 0.3291, "min": 0.2795, "mean": 0.3291, "slope": 0.0623}, "choice": "max", "truncated": false}
+{"qid": "p0.Q7.decel_cmd.4.3.max", "probabilities": {"lower": 0.0, "higher": 1.0}, "choice": "higher", "truncated": false}
+{"qid": "p0.Q7.decel_cmd.4.3.min", "probabilities": {"lower": 0.0, "higher": 1.0}, "choice": "higher", "truncated": false}
+{"qid": "p0.Q7.decel_cmd.4.3.mean", "probabilities": {"lower": 0.0, "higher": 1.0}, "choice": "higher", "truncated": false}
+{"qid": "p0.Q7.decel_cmd.8.5.min", "probabilities": {"lower": 0.0, "higher": 1.0}, "choice": "higher", "truncated": false}
+{"qid": "p0.Q7.decel_cmd.8.5.mean", "probabilities": {"lower": 0.0, "higher": 1.0}, "choice": "higher", "truncated": false}
+{"qid": "p0.Q7.decel_cmd.8.6.max", "probabilities": {"lower": 0.0, "higher": 1.0}, "choice": "higher", "truncated": false}
+{"qid": "p0.Q7.decel_cmd.8.6.min", "probabilities": {"lower": 0.0, "higher": 1.0}, "choice": "higher", "truncated": false}
+{"qid": "p0.Q7.decel_cmd.8.6.mean", "probabilities": {"lower": 0.0, "higher": 1.0}, "choice": "higher", "truncated": false}
+{"qid": "p0.state_braking", "probabilities": {"no effect": 0.9084, "small effect": 0.0539, "large effect": 0.0377}, "choice": "no effect", "truncated": false}
+{"qid": "p0.state_post_release", "probabilities": {"no effect": 0.8928, "small effect": 0.0614, "large effect": 0.0458}, "choice": "no effect", "truncated": false}
+{"qid": "p0.state_rank_braking", "probabilities": {"throttle": 0.0675, "brake": 0.1255, "neither": 0.807}, "choice": "neither", "truncated": false}
+{"qid": "p0.Q1", "probabilities": {"throttle": 0.0137, "brake": 0.9863}, "choice": "brake", "truncated": false}
+{"qid": "p0.Q2.throttle", "probabilities": {"1": 0.25, "2": 0.25, "4": 0.25, "8": 0.25}, "choice": "1", "truncated": false}
+{"qid": "p0.Q3.throttle.2", "probabilities": {"1": 0.5, "2": 0.5}, "choice": "1", "truncated": false}
+{"qid": "p0.Q4.throttle.4", "probabilities": {"1": 0.25, "2": 0.25, "3": 0.25, "4": 0.25}, "choice": "1", "truncated": false}
+{"qid": "p0.Q5.throttle.8", "probabilities": {"1": 0.1209, "2": 0.1209, "3": 0.1249, "4": 0.14, "5": 0.1269, "6": 0.1228, "7": 0.1228, "8": 0.1209}, "choice": "4", "truncated": false}
+{"qid": "p0.Q6.throttle", "probabilities": {"max": 0.3328, "min": 0.2736, "mean": 0.3496, "slope": 0.044}, "choice": "mean", "truncated": false}
+{"qid": "p0.Q2.brake", "probabilities": {"1": 0.25, "2": 0.25, "4": 0.25, "8": 0.25}, "choice": "1", "truncated": false}
+{"qid": "p0.Q3.brake.2", "probabilities": {"1": 0.5, "2": 0.5}, "choice": "1", "truncated": false}
+{"qid": "p0.Q6.brake", "probabilities": {"max": 0.3389, "min": 0.2741, "mean": 0.3444, "slope": 0.0426}, "choice": "mean", "truncated": false}
+{"qid": "p0.Q7.brake.4.2.max", "probabilities": {"lower": 0.0, "higher": 1.0}, "choice": "higher", "truncated": false}
+{"qid": "p0.Q7.brake.4.2.min", "probabilities": {"lower": 0.0, "higher": 1.0}, "choice": "higher", "truncated": false}
+{"qid": "p0.Q7.brake.4.2.mean", "probabilities": {"lower": 0.0, "higher": 1.0}, "choice": "higher", "truncated": false}
+{"qid": "p0.Q7.brake.8.3.min", "probabilities": {"lower": 0.0, "higher": 1.0}, "choice": "higher", "truncated": false}
+{"qid": "p0.Q7.brake.8.3.mean", "probabilities": {"lower": 0.0, "higher": 1.0}, "choice": "higher", "truncated": false}
+{"qid": "p0.Q7.brake.8.4.max", "probabilities": {"lower": 0.0, "higher": 1.0}, "choice": "higher", "truncated": false}
+{"qid": "p0.Q7.brake.8.4.min", "probabilities": {"lower": 0.0, "higher": 1.0}, "choice": "higher", "truncated": false}
+{"qid": "p0.Q7.brake.8.4.mean", "probabilities": {"lower": 0.0, "higher": 1.0}, "choice": "higher", "truncated": false}
+{"qid": "p0.state_braking", "probabilities": {"no effect": 0.895, "small effect": 0.0474, "large effect": 0.0576}, "choice": "no effect", "truncated": false}
+{"qid": "p0.state_post_release", "probabilities": {"no effect": 0.8788, "small effect": 0.0557, "large effect": 0.0656}, "choice": "no effect", "truncated": false}
+{"qid": "p0.state_rank_braking", "probabilities": {"throttle": 0.0388, "brake": 0.4493, "neither": 0.5119}, "choice": "neither", "truncated": false}
+{"qid": "p1.Q1", "probabilities": {"throttle": 0.0201, "brake": 0.9799}, "choice": "brake", "truncated": false}
+{"qid": "p1.Q2.throttle", "probabilities": {"1": 0.2531, "2": 0.249, "4": 0.249, "8": 0.249}, "choice": "1", "truncated": false}
+{"qid": "p1.Q3.throttle.2", "probabilities": {"1": 0.4959, "2": 0.5041}, "choice": "2", "truncated": false}
+{"qid": "p1.Q6.throttle", "probabilities": {"max": 0.3461, "min": 0.2709, "mean": 0.335, "slope": 0.048}, "choice": "max", "truncated": false}
+{"qid": "p1.Q2.brake", "probabilities": {"1": 0.2531, "2": 0.249, "4": 0.249, "8": 0.249}, "choice": "1", "truncated": false}
+{"qid": "p1.Q3.brake.2", "probabilities": {"1": 0.4959, "2": 0.5041}, "choice": "2", "truncated": false}
+{"qid": "p1.Q6.brake", "probabilities": {"max": 0.3535, "min": 0.2678, "mean": 0.3312, "slope": 0.0475}, "choice": "max", "truncated": false}
+{"qid": "p1.Q7.brake.2.1.min", "probabilities": {"lower": 0.0001, "higher": 0.9999}, "choice": "higher", "truncated": false}
+{"qid": "p1.Q7.brake.2.1.mean", "probabilities": {"lower": 0.0001, "higher": 0.9999}, "choice": "higher", "truncated": false}
+{"qid": "p1.Q7.brake.4.1.min", "probabilities": {"lower": 0.0001, "higher": 0.9999}, "choice": "higher", "truncated": false}
+{"qid": "p1.Q7.brake.4.1.mean", "probabilities": {"lower": 0.0001, "higher": 0.9999}, "choice": "higher", "truncated": false}
+{"qid": "p1.Q7.brake.8.2.max", "probabilities": {"lower": 0.0001, "higher": 0.9999}, "choice": "higher", "truncated": false}
+{"qid": "p1.Q7.brake.8.2.min", "probabilities": {"lower": 0.0001, "higher": 0.9999}, "choice": "higher", "truncated": false}
+{"qid": "p1.Q7.brake.8.2.mean", "probabilities": {"lower": 0.0001, "higher": 0.9999}, "choice": "higher", "truncated": false}
+{"qid": "p1.Q7.brake.8.3.mean", "probabilities": {"lower": 0.0, "higher": 1.0}, "choice": "higher", "truncated": false}
+{"qid": "p1.state_braking", "probabilities": {"no effect": 0.8313, "small effect": 0.0641, "large effect": 0.1046}, "choice": "no effect", "truncated": false}
+{"qid": "p1.state_rank_braking", "probabilities": {"throttle": 0.0608, "brake": 0.2912, "neither": 0.648}, "choice": "neither", "truncated": false}
+{"qid": "p0.Q1", "probabilities": {"throttle": 0.0222, "brake": 0.9778}, "choice": "brake", "truncated": false}
+{"qid": "p0.Q2.throttle", "probabilities": {"1": 0.25, "2": 0.25, "4": 0.25, "8": 0.25}, "choice": "1", "truncated": false}
+{"qid": "p0.Q3.throttle.2", "probabilities": {"1": 0.5041, "2": 0.4959}, "choice": "1", "truncated": false}
+{"qid": "p0.Q6.throttle", "probabilities": {"max": 0.3235, "min": 0.2839, "mean": 0.3454, "slope": 0.0471}, "choice": "mean", "truncated": false}
+{"qid": "p0.Q2.brake", "probabilities": {"1": 0.248, "2": 0.252, "4": 0.252, "8": 0.248}, "choice": "2", "truncated": false}
+{"qid": "p0.Q3.brake.2", "probabilities": {"1": 0.5, "2": 0.5}, "choice": "1", "truncated": false}
+{"qid": "p0.Q6.brake", "probabilities": {"max": 0.3289, "min": 0.2793, "mean": 0.3454, "slope": 0.0464}, "choice": "mean", "truncated": false}
+{"qid": "p0.Q7.brake.1.1.mean", "probabilities": {"lower": 0.0001, "higher": 0.9999}, "choice": "higher", "truncated": false}
+{"qid": "p0.Q7.brake.2.1.mean", "probabilities": {"lower": 0.0001, "higher": 0.9999}, "choice": "higher", "truncated": false}
+{"qid": "p0.Q7.brake.4.2.min", "probabilities": {"lower": 0.0001, "higher": 0.9999}, "choice": "higher", "truncated": false}
+{"qid": "p0.Q7.brake.4.2.mean", "probabilities": {"lower": 0.0001, "higher": 0.9999}, "choice": "higher", "truncated": false}
+{"qid": "p0.Q7.brake.8.2.min", "probabilities": {"lower": 0.0001, "higher": 0.9999}, "choice": "higher", "truncated": false}
+{"qid": "p0.Q7.brake.8.3.max", "probabilities": {"lower": 0.0001, "higher": 0.9999}, "choice": "higher", "truncated": false}
+{"qid": "p0.Q7.brake.8.3.min", "probabilities": {"lower": 0.0001, "higher": 0.9999}, "choice": "higher", "truncated": false}
+{"qid": "p0.Q7.brake.8.3.mean", "probabilities": {"lower": 0.0001, "higher": 0.9999}, "choice": "higher", "truncated": false}
+{"qid": "p0.state_braking", "probabilities": {"no effect": 0.858, "small effect": 0.0562, "large effect": 0.0859}, "choice": "no effect", "truncated": false}
+{"qid": "p0.state_rank_braking", "probabilities": {"throttle": 0.0536, "brake": 0.274, "neither": 0.6724}, "choice": "neither", "truncated": false}
+{"qid": "p1.Q1", "probabilities": {"throttle": 0.0172, "brake": 0.9828}, "choice": "brake", "truncated": false}
+{"qid": "p1.Q2.throttle", "probabilities": {"1": 0.248, "2": 0.248, "4": 0.252, "8": 0.252}, "choice": "4", "truncated": false}
+{"qid": "p1.Q3.throttle.2", "probabilities": {"1": 0.5, "2": 0.5}, "choice": "1", "truncated": false}
+{"qid": "p1.Q6.throttle", "probabilities": {"max": 0.3043, "min": 0.2945, "mean": 0.3356, "slope": 0.0656}, "choice": "mean", "truncated": false}
+{"qid": "p1.Q7.throttle.4.1.mean", "probabilities": {"lower": 0.9952, "higher": 0.0048}, "choice": "lower", "truncated": false}
+{"qid": "p1.Q7.throttle.8.2.max", "probabilities": {"lower": 0.9965, "higher": 0.0035}, "choice": "lower", "truncated": false}
+{"qid": "p1.Q7.throttle.8.2.min", "probabilities": {"lower": 0.9943, "higher": 0.0057}, "choice": "lower", "truncated": false}
+{"qid": "p1.Q7.throttle.8.2.mean", "probabilities": {"lower": 0.9944, "higher": 0.0056}, "choice": "lower", "truncated": false}
+{"qid": "p1.Q2.brake", "probabilities": {"1": 0.248, "2": 0.248, "4": 0.252, "8": 0.252}, "choice": "4", "truncated": false}
+{"qid": "p1.Q3.brake.2", "probabilities": {"1": 0.4959, "2": 0.5041}, "choice": "2", "truncated": false}
+{"qid": "p1.Q6.brake", "probabilities": {"max": 0.3123, "min": 0.2925, "mean": 0.3279, "slope": 0.0673}, "choice": "mean", "truncated": false}
+{"qid": "p1.Q7.brake.1.1.mean", "probabilities": {"lower": 0.9978, "higher": 0.0022}, "choice": "lower", "truncated": false}
+{"qid": "p1.Q7.brake.2.1.min", "probabilities": {"lower": 0.998, "higher": 0.002}, "choice": "lower", "truncated": false}
+{"qid": "p1.Q7.brake.4.2.min", "probabilities": {"lower": 0.999, "higher": 0.001}, "choice": "lower", "truncated": false}
+{"qid": "p1.Q7.brake.8.3.min", "probabilities": {"lower": 0.9986, "higher": 0.0014}, "choice": "lower", "truncated": false}
+{"qid": "p1.state_braking", "probabilities": {"no effect": 0.8495, "small effect": 0.0655, "large effect": 0.085}, "choice": "no effect", "truncated": false}
+{"qid": "p1.state_rank_braking", "probabilities": {"throttle": 0.0478, "brake": 0.4258, "neither": 0.5264}, "choice": "neither", "truncated": false}
+{"qid": "p0.Q1", "probabilities": {"throttle": 0.0049, "brake": 0.9951}, "choice": "brake", "truncated": false}
+{"qid": "p0.Q2.throttle", "probabilities": {"1": 0.249, "2": 0.249, "4": 0.2531, "8": 0.249}, "choice": "4", "truncated": false}
+{"qid": "p0.Q3.throttle.2", "probabilities": {"1": 0.5, "2": 0.5}, "choice": "1", "truncated": false}
+{"qid": "p0.Q4.throttle.4", "probabilities": {"1": 0.249, "2": 0.2531, "3": 0.249, "4": 0.249}, "choice": "2", "truncated": false}
+{"qid": "p0.Q5.throttle.8", "probabilities": {"1": 0.1245, "2": 0.1245, "3": 0.1245, "4": 0.1245, "5": 0.1245, "6": 0.1265, "7": 0.1265, "8": 0.1245}, "choice": "6", "truncated": false}
+{"qid": "p0.Q6.throttle", "probabilities": {"max": 0.3033, "min": 0.3083, "mean": 0.3291, "slope": 0.0593}, "choice": "mean", "truncated": false}
+{"qid": "p0.Q2.brake", "probabilities": {"1": 0.2459, "2": 0.25, "4": 0.2541, "8": 0.25}, "choice": "4", "truncated": false}
+{"qid": "p0.Q3.brake.2", "probabilities": {"1": 0.5, "2": 0.5}, "choice": "1", "truncated": false}
+{"qid": "p0.Q4.brake.4", "probabilities": {"1": 0.25, "2": 0.25, "3": 0.25, "4": 0.25}, "choice": "1", "truncated": false}
+{"qid": "p0.Q6.brake", "probabilities": {"max": 0.3074, "min": 0.3074, "mean": 0.3281, "slope": 0.0572}, "choice": "mean", "truncated": false}
+{"qid": "p0.Q7.brake.2.1.mean", "probabilities": {"lower": 0.9981, "higher": 0.0019}, "choice": "lower", "truncated": false}
+{"qid": "p0.Q7.brake.4.2.min", "probabilities": {"lower": 0.998, "higher": 0.002}, "choice": "lower", "truncated": false}
+{"qid": "p0.Q7.brake.4.2.mean", "probabilities": {"lower": 0.9979, "higher": 0.0021}, "choice": "lower", "truncated": false}
+{"qid": "p0.Q7.brake.8.3.max", "probabilities": {"lower": 0.9975, "higher": 0.0025}, "choice": "lower", "truncated": false}
+{"qid": "p0.Q7.brake.8.3.min", "probabilities": {"lower": 0.9976, "higher": 0.0024}, "choice": "lower", "truncated": false}
+{"qid": "p0.Q7.brake.8.3.mean", "probabilities": {"lower": 0.9977, "higher": 0.0023}, "choice": "lower", "truncated": false}
+{"qid": "p0.Q7.brake.8.4.min", "probabilities": {"lower": 0.9982, "higher": 0.0018}, "choice": "lower", "truncated": false}
+{"qid": "p0.Q7.brake.8.4.mean", "probabilities": {"lower": 0.9982, "higher": 0.0018}, "choice": "lower", "truncated": false}
+{"qid": "p0.state_braking", "probabilities": {"no effect": 0.8443, "small effect": 0.064, "large effect": 0.0917}, "choice": "no effect", "truncated": false}
+{"qid": "p0.state_post_release", "probabilities": {"no effect": 0.8291, "small effect": 0.0716, "large effect": 0.0993}, "choice": "no effect", "truncated": false}
+{"qid": "p0.state_rank_braking", "probabilities": {"throttle": 0.0377, "brake": 0.5047, "neither": 0.4576}, "choice": "brake", "truncated": false}
+{"qid": "p0.Q1", "probabilities": {"throttle": 0.0169, "brake": 0.9831}, "choice": "brake", "truncated": false}
+{"qid": "p0.Q2.throttle", "probabilities": {"1": 0.2459, "2": 0.25, "4": 0.2541, "8": 0.25}, "choice": "4", "truncated": false}
+{"qid": "p0.Q3.throttle.2", "probabilities": {"1": 0.4959, "2": 0.5041}, "choice": "2", "truncated": false}
+{"qid": "p0.Q4.throttle.4", "probabilities": {"1": 0.248, "2": 0.252, "3": 0.248, "4": 0.252}, "choice": "2", "truncated": false}
+{"qid": "p0.Q5.throttle.8", "probabilities": {"1": 0.1235, "2": 0.1235, "3": 0.1255, "4": 0.1235, "5": 0.1255, "6": 0.1297, "7": 0.1235, "8": 0.1255}, "choice": "6", "truncated": false}
+{"qid": "p0.Q6.throttle", "probabilities": {"max": 0.288, "min": 0.3074, "mean": 0.3446, "slope": 0.0601}, "choice": "mean", "truncated": false}
+{"qid": "p0.Q7.throttle.4.2.min", "probabilities": {"lower": 0.9975, "higher": 0.0025}, "choice": "lower", "truncated": false}
+{"qid": "p0.Q7.throttle.4.2.mean", "probabilities": {"lower": 0.9974, "higher": 0.0026}, "choice": "lower", "truncated": false}
+{"qid": "p0.Q7.throttle.8.4.min", "probabilities": {"lower": 0.9979, "higher": 0.0021}, "choice": "lower", "truncated": false}
+{"qid": "p0.Q7.throttle.8.4.mean", "probabilities": {"lower": 0.9981, "higher": 0.0019}, "choice": "lower", "truncated": false}
+{"qid": "p0.Q2.brake", "probabilities": {"1": 0.2469, "2": 0.2469, "4": 0.2551, "8": 0.251}, "choice": "4", "truncated": false}
+{"qid": "p0.Q3.brake.2", "probabilities": {"1": 0.5, "2": 0.5}, "choice": "1", "truncated": false}
+{"qid": "p0.Q4.brake.4", "probabilities": {"1": 0.25, "2": 0.25, "3": 0.25, "4": 0.25}, "choice": "1", "truncated": false}
+{"qid": "p0.Q6.brake", "probabilities": {"max": 0.2947, "min": 0.3045, "mean": 0.3413, "slope": 0.0595}, "choice": "mean", "truncated": false}
+{"qid": "p0.Q7.brake.2.1.mean", "probabilities": {"lower": 0.9992, "higher": 0.0008}, "choice": "lower", "truncated": false}
+{"qid": "p0.Q7.brake.4.1.min", "probabilities": {"lower": 0.9991, "higher": 0.0009}, "choice": "lower", "truncated": false}
+{"qid": "p0.Q7.brake.8.2.min", "probabilities": {"lower": 0.9993, "higher": 0.0007}, "choice": "lower", "truncated": false}
+{"qid": "p0.Q7.brake.8.3.max", "probabilities": {"lower": 0.9994, "higher": 0.0006}, "choice": "lower", "truncated": false}
+{"qid": "p0.state_braking", "probabilities": {"no effect": 0.8808, "small effect": 0.0577, "large effect": 0.0616}, "choice": "no effect", "truncated": false}
+{"qid": "p0.state_post_release", "probabilities": {"no effect": 0.8644, "small effect": 0.0645, "large effect": 0.0711}, "choice": "no effect", "truncated": false}
+{"qid": "p0.state_rank_braking", "probabilities": {"throttle": 0.0392, "brake": 0.4922, "neither": 0.4686}, "choice": "brake", "truncated": false}
+{"qid": "p0.Q1", "probabilities": {"throttle": 0.0368, "brake": 0.9632}, "choice": "brake", "truncated": false}
+{"qid": "p0.Q2.throttle", "probabilities": {"1": 0.25, "2": 0.25, "4": 0.25, "8": 0.25}, "choice": "1", "truncated": false}
+{"qid": "p0.Q3.throttle.2", "probabilities": {"1": 0.5041, "2": 0.4959}, "choice": "1", "truncated": false}
+{"qid": "p0.Q4.throttle.4", "probabilities": {"1": 0.25, "2": 0.25, "3": 0.25, "4": 0.25}, "choice": "1", "truncated": false}
+{"qid": "p0.Q5.throttle.8", "probabilities": {"1": 0.1247, "2": 0.1247, "3": 0.1247, "4": 0.1247, "5": 0.1247, "6": 0.1268, "7": 0.1247, "8": 0.1247}, "choice": "6", "truncated": false}
+{"qid": "p0.Q6.throttle", "probabilities": {"max": 0.3521, "min": 0.2712, "mean": 0.3408, "slope": 0.0358}, "choice": "max", "truncated": false}
+{"qid": "p0.Q2.brake", "probabilities": {"1": 0.25, "2": 0.25, "4": 0.25, "8": 0.25}, "choice": "1", "truncated": false}
+{"qid": "p0.Q3.brake.2", "probabilities": {"1": 0.5041, "2": 0.4959}, "choice": "1", "truncated": false}
+{"qid": "p0.Q4.brake.4", "probabilities": {"1": 0.25, "2": 0.25, "3": 0.25, "4": 0.25}, "choice": "1", "truncated": false}
+{"qid": "p0.Q5.brake.8", "probabilities": {"1": 0.124, "2": 0.126, "3": 0.124, "4": 0.126, "5": 0.124, "6": 0.126, "7": 0.124, "8": 0.126}, "choice": "2", "truncated": false}
+{"qid": "p0.Q6.brake", "probabilities": {"max": 0.349, "min": 0.2777, "mean": 0.3378, "slope": 0.0355}, "choice": "max", "truncated": false}
+{"qid": "p0.Q7.brake.1.1.mean", "probabilities": {"lower": 0.0, "higher": 1.0}, "choice": "higher", "truncated": false}
+{"qid": "p0.Q7.brake.2.2.mean", "probabilities": {"lower": 0.0, "higher": 1.0}, "choice": "higher", "truncated": false}
+{"qid": "p0.Q7.brake.4.2.min", "probabilities": {"lower": 0.0, "higher": 1.0}, "choice": "higher", "truncated": false}
+{"qid": "p0.Q7.brake.4.3.min", "probabilities": {"lower": 0.0, "higher": 1.0}, "choice": "higher", "truncated": false}
+{"qid": "p0.Q7.brake.4.3.mean", "probabilities": {"lower": 0.0, "higher": 1.0}, "choice": "higher", "truncated": false}
+{"qid": "p0.Q7.brake.8.3.min", "probabilities": {"lower": 0.0, "higher": 1.0}, "choice": "higher", "truncated": false}
+{"qid": "p0.Q7.brake.8.6.min", "probabilities": {"lower": 0.0, "higher": 1.0}, "choice": "higher", "truncated": false}
+{"qid": "p0.Q7.brake.8.6.mean", "probabilities": {"lower": 0.0, "higher": 1.0}, "choice": "higher", "truncated": false}
+{"qid": "p0.state_braking", "probabilities": {"no effect": 0.8577, "small effect": 0.0804, "large effect": 0.0619}, "choice": "no effect", "truncated": false}
+{"qid": "p0.state_post_release", "probabilities": {"no effect": 0.862, "small effect": 0.0757, "large effect": 0.0622}, "choice": "no effect", "truncated": false}
+{"qid": "p0.state_rank_braking", "probabilities": {"throttle": 0.0401, "brake": 0.4956, "neither": 0.4643}, "choice": "brake", "truncated": false}
+{"qid": "p1.Q1", "probabilities": {"throttle": 0.0795, "brake": 0.9205}, "choice": "brake", "truncated": false}
+{"qid": "p1.Q2.throttle", "probabilities": {"1": 0.25, "2": 0.25, "4": 0.25, "8": 0.25}, "choice": "1", "truncated": false}
+{"qid": "p1.Q3.throttle.2", "probabilities": {"1": 0.5, "2": 0.5}, "choice": "1", "truncated": false}
+{"qid": "p1.Q4.throttle.4", "probabilities": {"1": 0.25, "2": 0.25, "3": 0.25, "4": 0.25}, "choice": "1", "truncated": false}
+{"qid": "p1.Q5.throttle.8", "probabilities": {"1": 0.125, "2": 0.125, "3": 0.125, "4": 0.125, "5": 0.125, "6": 0.125, "7": 0.125, "8": 0.125}, "choice": "1", "truncated": false}
+{"qid": "p1.Q6.throttle", "probabilities": {"max": 0.3549, "min": 0.2438, "mean": 0.3608, "slope": 0.0405}, "choice": "mean", "truncated": false}
+{"qid": "p1.Q2.brake", "probabilities": {"1": 0.25, "2": 0.25, "4": 0.25, "8": 0.25}, "choice": "1", "truncated": false}
+{"qid": "p1.Q3.brake.2", "probabilities": {"1": 0.5, "2": 0.5}, "choice": "1", "truncated": false}
+{"qid": "p1.Q4.brake.4", "probabilities": {"1": 0.249, "2": 0.2531, "3": 0.249, "4": 0.249}, "choice": "2", "truncated": false}
+{"qid": "p1.Q5.brake.8", "probabilities": {"1": 0.1245, "2": 0.1245, "3": 0.1245, "4": 0.1245, "5": 0.1265, "6": 0.1245, "7": 0.1245, "8": 0.1265}, "choice": "5", "truncated": false}
+{"qid": "p1.Q6.brake", "probabilities": {"max": 0.3558, "min": 0.2445, "mean": 0.3617, "slope": 0.038}, "choice": "mean", "truncated": false}
+{"qid": "p1.Q7.brake.2.1.mean", "probabilities": {"lower": 0.0, "higher": 1.0}, "choice": "higher", "truncated": false}
+{"qid": "p1.Q7.brake.4.2.min", "probabilities": {"lower": 0.0, "higher": 1.0}, "choice": "higher", "truncated": false}
+{"qid": "p1.Q7.brake.8.2.max", "probabilities": {"lower": 0.0, "higher": 1.0}, "choice": "higher", "truncated": false}
+{"qid": "p1.Q7.brake.8.2.min", "probabilities": {"lower": 0.0001, "higher": 0.9999}, "choice": "higher", "truncated": false}
+{"qid": "p1.Q7.brake.8.2.mean", "probabilities": {"lower": 0.0001, "higher": 0.9999}, "choice": "higher", "truncated": false}
+{"qid": "p1.Q7.brake.8.3.max", "probabilities": {"lower": 0.0, "higher": 1.0}, "choice": "higher", "truncated": false}
+{"qid": "p1.Q7.brake.8.3.min", "probabilities": {"lower": 0.0001, "higher": 0.9999}, "choice": "higher", "truncated": false}
+{"qid": "p1.Q7.brake.8.3.mean", "probabilities": {"lower": 0.0, "higher": 1.0}, "choice": "higher", "truncated": false}
+{"qid": "p1.state_braking", "probabilities": {"no effect": 0.7869, "small effect": 0.0927, "large effect": 0.1204}, "choice": "no effect", "truncated": false}
+{"qid": "p1.state_post_release", "probabilities": {"no effect": 0.7508, "small effect": 0.1025, "large effect": 0.1467}, "choice": "no effect", "truncated": false}
+{"qid": "p1.state_rank_braking", "probabilities": {"throttle": 0.0746, "brake": 0.1432, "neither": 0.7822}, "choice": "neither", "truncated": false}
+{"qid": "p0.Q1", "probabilities": {"throttle": 0.026, "brake": 0.974}, "choice": "brake", "truncated": false}
+{"qid": "p0.Q2.throttle", "probabilities": {"1": 0.252, "2": 0.252, "4": 0.248, "8": 0.248}, "choice": "1", "truncated": false}
+{"qid": "p0.Q3.throttle.2", "probabilities": {"1": 0.5, "2": 0.5}, "choice": "1", "truncated": false}
+{"qid": "p0.Q4.throttle.4", "probabilities": {"1": 0.25, "2": 0.25, "3": 0.25, "4": 0.25}, "choice": "1", "truncated": false}
+{"qid": "p0.Q5.throttle.8", "probabilities": {"1": 0.125, "2": 0.125, "3": 0.125, "4": 0.125, "5": 0.125, "6": 0.125, "7": 0.125, "8": 0.125}, "choice": "1", "truncated": false}
+{"qid": "p0.Q6.throttle", "probabilities": {"max": 0.3561, "min": 0.2407, "mean": 0.362, "slope": 0.0413}, "choice": "mean", "truncated": false}
+{"qid": "p0.Q2.brake", "probabilities": {"1": 0.251, "2": 0.251, "4": 0.251, "8": 0.247}, "choice": "1", "truncated": false}
+{"qid": "p0.Q3.brake.2", "probabilities": {"1": 0.5, "2": 0.5}, "choice": "1", "truncated": false}
+{"qid": "p0.Q4.brake.4", "probabilities": {"1": 0.249, "2": 0.249, "3": 0.249, "4": 0.2531}, "choice": "4", "truncated": false}
+{"qid": "p0.Q5.brake.8", "probabilities": {"1": 0.1242, "2": 0.1263, "3": 0.1242, "4": 0.1263, "5": 0.1242, "6": 0.1242, "7": 0.1242, "8": 0.1263}, "choice": "2", "truncated": false}
+{"qid": "p0.Q6.brake", "probabilities": {"max": 0.3649, "min": 0.2348, "mean": 0.3649, "slope": 0.0354}, "choice": "max", "truncated": false}
+{"qid": "p0.Q7.brake.4.2.max", "probabilities": {"lower": 0.0, "higher": 1.0}, "choice": "higher", "truncated": false}
+{"qid": "p0.Q7.brake.4.2.min", "probabilities": {"lower": 0.0, "higher": 1.0}, "choice": "higher", "truncated": false}
+{"qid": "p0.Q7.brake.4.2.mean", "probabilities": {"lower": 0.0, "higher": 1.0}, "choice": "higher", "truncated": false}
+{"qid": "p0.Q7.brake.8.3.max", "probabilities": {"lower": 0.0, "higher": 1.0}, "choice": "higher", "truncated": false}
+{"qid": "p0.Q7.brake.8.3.min", "probabilities": {"lower": 0.0001, "higher": 0.9999}, "choice": "higher", "truncated": false}
+{"qid": "p0.Q7.brake.8.3.mean", "probabilities": {"lower": 0.0, "higher": 1.0}, "choice": "higher", "truncated": false}
+{"qid": "p0.Q7.brake.8.4.max", "probabilities": {"lower": 0.0, "higher": 1.0}, "choice": "higher", "truncated": false}
+{"qid": "p0.Q7.brake.8.4.mean", "probabilities": {"lower": 0.0, "higher": 1.0}, "choice": "higher", "truncated": false}
+{"qid": "p0.state_braking", "probabilities": {"no effect": 0.8028, "small effect": 0.0858, "large effect": 0.1114}, "choice": "no effect", "truncated": false}
+{"qid": "p0.state_post_release", "probabilities": {"no effect": 0.7865, "small effect": 0.0912, "large effect": 0.1223}, "choice": "no effect", "truncated": false}
+{"qid": "p0.state_rank_braking", "probabilities": {"throttle": 0.0508, "brake": 0.2685, "neither": 0.6807}, "choice": "neither", "truncated": false}
+{"qid": "p1.Q1", "probabilities": {"throttle": 0.0319, "brake": 0.9681}, "choice": "brake", "truncated": false}
+{"qid": "p1.Q2.throttle", "probabilities": {"1": 0.251, "2": 0.251, "4": 0.251, "8": 0.247}, "choice": "1", "truncated": false}
+{"qid": "p1.Q3.throttle.2", "probabilities": {"1": 0.5, "2": 0.5}, "choice": "1", "truncated": false}
+{"qid": "p1.Q4.throttle.4", "probabilities": {"1": 0.25, "2": 0.25, "3": 0.25, "4": 0.25}, "choice": "1", "truncated": false}
+{"qid": "p1.Q5.throttle.8", "probabilities": {"1": 0.125, "2": 0.125, "3": 0.125, "4": 0.125, "5": 0.125, "6": 0.125, "7": 0.125, "8": 0.125}, "choice": "1", "truncated": false}
+{"qid": "p1.Q6.throttle", "probabilities": {"max": 0.3409, "min": 0.2668, "mean": 0.3465, "slope": 0.0458}, "choice": "mean", "truncated": false}
+{"qid": "p1.Q2.brake", "probabilities": {"1": 0.25, "2": 0.25, "4": 0.25, "8": 0.25}, "choice": "1", "truncated": false}
+{"qid": "p1.Q3.brake.2", "probabilities": {"1": 0.5, "2": 0.5}, "choice": "1", "truncated": false}
+{"qid": "p1.Q4.brake.4", "probabilities": {"1": 0.25, "2": 0.25, "3": 0.25, "4": 0.25}, "choice": "1", "truncated": false}
+{"qid": "p1.Q5.brake.8", "probabilities": {"1": 0.126, "2": 0.126, "3": 0.124, "4": 0.124, "5": 0.126, "6": 0.124, "7": 0.124, "8": 0.126}, "choice": "1", "truncated": false}
+{"qid": "p1.Q6.brake", "probabilities": {"max": 0.3377, "min": 0.2687, "mean": 0.3489, "slope": 0.0446}, "choice": "mean", "truncated": false}
+{"qid": "p1.Q7.brake.2.1.mean", "probabilities": {"lower": 0.0, "higher": 1.0}, "choice": "higher", "truncated": false}
+{"qid": "p1.Q7.brake.4.1.mean", "probabilities": {"lower": 0.0, "higher": 1.0}, "choice": "higher", "truncated": false}
+{"qid": "p1.Q7.brake.8.2.max", "probabilities": {"lower": 0.0, "higher": 1.0}, "choice": "higher", "truncated": false}
+{"qid": "p1.Q7.brake.8.2.min", "probabilities": {"lower": 0.0, "higher": 1.0}, "choice": "higher", "truncated": false}
+{"qid": "p1.Q7.brake.8.2.mean", "probabilities": {"lower": 0.0, "higher": 1.0}, "choice": "higher", "truncated": false}
+{"qid": "p1.Q7.brake.8.3.max", "probabilities": {"lower": 0.0, "higher": 1.0}, "choice": "higher", "truncated": false}
+{"qid": "p1.Q7.brake.8.3.min", "probabilities": {"lower": 0.0, "higher": 1.0}, "choice": "higher", "truncated": false}
+{"qid": "p1.Q7.brake.8.3.mean", "probabilities": {"lower": 0.0, "higher": 1.0}, "choice": "higher", "truncated": false}
+{"qid": "p1.state_braking", "probabilities": {"no effect": 0.7888, "small effect": 0.0885, "large effect": 0.1227}, "choice": "no effect", "truncated": false}
+{"qid": "p1.state_post_release", "probabilities": {"no effect": 0.7675, "small effect": 0.0919, "large effect": 0.1405}, "choice": "no effect", "truncated": false}
+{"qid": "p1.state_rank_braking", "probabilities": {"throttle": 0.0461, "brake": 0.4381, "neither": 0.5158}, "choice": "neither", "truncated": false}
+{"qid": "p0.Q1", "probabilities": {"throttle": 0.0451, "brake": 0.9549}, "choice": "brake", "truncated": false}
+{"qid": "p0.Q2.throttle", "probabilities": {"1": 0.252, "2": 0.252, "4": 0.248, "8": 0.248}, "choice": "1", "truncated": false}
+{"qid": "p0.Q3.throttle.2", "probabilities": {"1": 0.5, "2": 0.5}, "choice": "1", "truncated": false}
+{"qid": "p0.Q4.throttle.4", "probabilities": {"1": 0.2531, "2": 0.249, "3": 0.249, "4": 0.249}, "choice": "1", "truncated": false}
+{"qid": "p0.Q5.throttle.8", "probabilities": {"1": 0.124, "2": 0.124, "3": 0.124, "4": 0.1302, "5": 0.124, "6": 0.126, "7": 0.124, "8": 0.124}, "choice": "4", "truncated": false}
+{"qid": "p0.Q6.throttle", "probabilities": {"max": 0.3338, "min": 0.257, "mean": 0.3621, "slope": 0.0471}, "choice": "mean", "truncated": false}
+{"qid": "p0.Q2.brake", "probabilities": {"1": 0.2541, "2": 0.25, "4": 0.25, "8": 0.2459}, "choice": "1", "truncated": false}
+{"qid": "p0.Q3.brake.2", "probabilities": {"1": 0.5, "2": 0.5}, "choice": "1", "truncated": false}
+{"qid": "p0.Q4.brake.4", "probabilities": {"1": 0.2531, "2": 0.249, "3": 0.249, "4": 0.249}, "choice": "1", "truncated": false}
+{"qid": "p0.Q5.brake.8", "probabilities": {"1": 0.1245, "2": 0.1245, "3": 0.1245, "4": 0.1286, "5": 0.1245, "6": 0.1245, "7": 0.1245, "8": 0.1245}, "choice": "4", "truncated": false}
+{"qid": "p0.Q6.brake", "probabilities": {"max": 0.3352, "min": 0.2582, "mean": 0.3637, "slope": 0.0429}, "choice": "mean", "truncated": false}
+{"qid": "p0.Q7.brake.1.1.mean", "probabilities": {"lower": 0.0001, "higher": 0.9999}, "choice": "higher", "truncated": false}
+{"qid": "p0.Q7.brake.4.2.min", "probabilities": {"lower": 0.0001, "higher": 0.9999}, "choice": "higher", "truncated": false}
+{"qid": "p0.Q7.brake.4.3.min", "probabilities": {"lower": 0.0001, "higher": 0.9999}, "choice": "higher", "truncated": false}
+{"qid": "p0.Q7.brake.4.3.mean", "probabilities": {"lower": 0.0001, "higher": 0.9999}, "choice": "higher", "truncated": false}
+{"qid": "p0.Q7.brake.8.4.max", "probabilities": {"lower": 0.0001, "higher": 0.9999}, "choice": "higher", "truncated": false}
+{"qid": "p0.Q7.brake.8.5.min", "probabilities": {"lower": 0.0001, "higher": 0.9999}, "choice": "higher", "truncated": false}
+{"qid": "p0.Q7.brake.8.6.min", "probabilities": {"lower": 0.0, "higher": 1.0}, "choice": "higher", "truncated": false}
+{"qid": "p0.Q7.brake.8.6.mean", "probabilities": {"lower": 0.0, "higher": 1.0}, "choice": "higher", "truncated": false}
+{"qid": "p0.state_braking", "probabilities": {"no effect": 0.8093, "small effect": 0.0954, "large effect": 0.0954}, "choice": "no effect", "truncated": false}
+{"qid": "p0.state_post_release", "probabilities": {"no effect": 0.791, "small effect": 0.1028, "large effect": 0.1062}, "choice": "no effect", "truncated": false}
+{"qid": "p0.state_rank_braking", "probabilities": {"throttle": 0.0679, "brake": 0.2426, "neither": 0.6895}, "choice": "neither", "truncated": false}
+{"qid": "p0.Q1", "probabilities": {"throttle": 0.0411, "brake": 0.9589}, "choice": "brake", "truncated": false}
+{"qid": "p0.Q2.throttle", "probabilities": {"1": 0.248, "2": 0.252, "4": 0.248, "8": 0.252}, "choice": "2", "truncated": false}
+{"qid": "p0.Q3.throttle.2", "probabilities": {"1": 0.5, "2": 0.5}, "choice": "1", "truncated": false}
+{"qid": "p0.Q4.throttle.4", "probabilities": {"1": 0.252, "2": 0.252, "3": 0.248, "4": 0.248}, "choice": "1", "truncated": false}
+{"qid": "p0.Q5.throttle.8", "probabilities": {"1": 0.1247, "2": 0.1247, "3": 0.1247, "4": 0.1247, "5": 0.1247, "6": 0.1268, "7": 0.1247, "8": 0.1247}, "choice": "6", "truncated": false}
+{"qid": "p0.Q6.throttle", "probabilities": {"max": 0.3169, "min": 0.3169, "mean": 0.3118, "slope": 0.0544}, "choice": "max", "truncated": false}
+{"qid": "p0.Q2.brake", "probabilities": {"1": 0.25, "2": 0.25, "4": 0.25, "8": 0.25}, "choice": "1", "truncated": false}
+{"qid": "p0.Q3.brake.2", "probabilities": {"1": 0.5, "2": 0.5}, "choice": "1", "truncated": false}
+{"qid": "p0.Q4.brake.4", "probabilities": {"1": 0.251, "2": 0.251, "3": 0.251, "4": 0.247}, "choice": "1", "truncated": false}
+{"qid": "p0.Q5.brake.8", "probabilities": {"1": 0.124, "2": 0.126, "3": 0.126, "4": 0.124, "5": 0.124, "6": 0.126, "7": 0.124, "8": 0.126}, "choice": "2", "truncated": false}
+{"qid": "p0.Q6.brake", "probabilities": {"max": 0.3191, "min": 0.314, "mean": 0.314, "slope": 0.053}, "choice": "max", "truncated": false}
+{"qid": "p0.Q7.brake.2.1.mean", "probabilities": {"lower": 0.9992, "higher": 0.0008}, "choice": "lower", "truncated": false}
+{"qid": "p0.Q7.brake.4.2.min", "probabilities": {"lower": 0.9995, "higher": 0.0005}, "choice": "lower", "truncated": false}
+{"qid": "p0.Q7.brake.4.2.mean", "probabilities": {"lower": 0.9995, "higher": 0.0005}, "choice": "lower", "truncated": false}
+{"qid": "p0.Q7.brake.8.2.min", "probabilities": {"lower": 0.9992, "higher": 0.0008}, "choice": "lower", "truncated": false}
+{"qid": "p0.Q7.brake.8.2.mean", "probabilities": {"lower": 0.9991, "higher": 0.0009}, "choice": "lower", "truncated": false}
+{"qid": "p0.Q7.brake.8.3.max", "probabilities": {"lower": 0.9993, "higher": 0.0007}, "choice": "lower", "truncated": false}
+{"qid": "p0.Q7.brake.8.3.min", "probabilities": {"lower": 0.9991, "higher": 0.0009}, "choice": "lower", "truncated": false}
+{"qid": "p0.Q7.brake.8.3.mean", "probabilities": {"lower": 0.9991, "higher": 0.0009}, "choice": "lower", "truncated": false}
+{"qid": "p0.state_braking", "probabilities": {"no effect": 0.8192, "small effect": 0.1065, "large effect": 0.0743}, "choice": "no effect", "truncated": false}
+{"qid": "p0.state_post_release", "probabilities": {"no effect": 0.8122, "small effect": 0.1091, "large effect": 0.0787}, "choice": "no effect", "truncated": false}
+{"qid": "p0.state_rank_braking", "probabilities": {"throttle": 0.0511, "brake": 0.4706, "neither": 0.4783}, "choice": "neither", "truncated": false}
+{"qid": "p0.Q1", "probabilities": {"throttle": 0.0951, "brake": 0.9049}, "choice": "brake", "truncated": false}
+{"qid": "p0.Q2.throttle", "probabilities": {"1": 0.25, "2": 0.25, "4": 0.25, "8": 0.25}, "choice": "1", "truncated": false}
+{"qid": "p0.Q3.throttle.2", "probabilities": {"1": 0.5, "2": 0.5}, "choice": "1", "truncated": false}
+{"qid": "p0.Q4.throttle.4", "probabilities": {"1": 0.252, "2": 0.252, "3": 0.248, "4": 0.248}, "choice": "1", "truncated": false}
+{"qid": "p0.Q6.throttle", "probabilities": {"max": 0.3161, "min": 0.2356, "mean": 0.3845, "slope": 0.0638}, "choice": "mean", "truncated": false}
+{"qid": "p0.Q2.brake", "probabilities": {"1": 0.249, "2": 0.249, "4": 0.249, "8": 0.2531}, "choice": "8", "truncated": false}
+{"qid": "p0.Q3.brake.2", "probabilities": {"1": 0.5, "2": 0.5}, "choice": "1", "truncated": false}
+{"qid": "p0.Q4.brake.4", "probabilities": {"1": 0.251, "2": 0.251, "3": 0.247, "4": 0.251}, "choice": "1", "truncated": false}
+{"qid": "p0.Q6.brake", "probabilities": {"max": 0.3185, "min": 0.2298, "mean": 0.3874, "slope": 0.0643}, "choice": "mean", "truncated": false}
+{"qid": "p0.Q7.brake.1.1.min", "probabilities": {"lower": 0.0002, "higher": 0.9998}, "choice": "higher", "truncated": false}
+{"qid": "p0.Q7.brake.1.1.mean", "probabilities": {"lower": 0.0001, "higher": 0.9999}, "choice": "higher", "truncated": false}
+{"qid": "p0.Q7.brake.2.2.min", "probabilities": {"lower": 0.0002, "higher": 0.9998}, "choice": "higher", "truncated": false}
+{"qid": "p0.Q7.brake.2.2.mean", "probabilities": {"lower": 0.0001, "higher": 0.9999}, "choice": "higher", "truncated": false}
+{"qid": "p0.Q7.brake.4.3.min", "probabilities": {"lower": 0.0001, "higher": 0.9999}, "choice": "higher", "truncated": false}
+{"qid": "p0.Q7.brake.8.6.min", "probabilities": {"lower": 0.0001, "higher": 0.9999}, "choice": "higher", "truncated": false}
+{"qid": "p0.Q7.brake.8.7.min", "probabilities": {"lower": 0.0001, "higher": 0.9999}, "choice": "higher", "truncated": false}
+{"qid": "p0.Q7.brake.8.7.mean", "probabilities": {"lower": 0.0001, "higher": 0.9999}, "choice": "higher", "truncated": false}
+{"qid": "p0.state_braking", "probabilities": {"no effect": 0.8115, "small effect": 0.1004, "large effect": 0.0881}, "choice": "no effect", "truncated": false}
+{"qid": "p0.state_post_release", "probabilities": {"no effect": 0.816, "small effect": 0.101, "large effect": 0.083}, "choice": "no effect", "truncated": false}
+{"qid": "p0.state_rank_braking", "probabilities": {"throttle": 0.0935, "brake": 0.1255, "neither": 0.781}, "choice": "neither", "truncated": false}
+{"qid": "p1.Q1", "probabilities": {"throttle": 0.0211, "brake": 0.9789}, "choice": "brake", "truncated": false}
+{"qid": "p1.Q2.throttle", "probabilities": {"1": 0.248, "2": 0.248, "4": 0.252, "8": 0.252}, "choice": "4", "truncated": false}
+{"qid": "p1.Q3.throttle.2", "probabilities": {"1": 0.5, "2": 0.5}, "choice": "1", "truncated": false}
+{"qid": "p1.Q4.throttle.4", "probabilities": {"1": 0.251, "2": 0.251, "3": 0.247, "4": 0.251}, "choice": "1", "truncated": false}
+{"qid": "p1.Q5.throttle.8", "probabilities": {"1": 0.1263, "2": 0.1242, "3": 0.1242, "4": 0.1263, "5": 0.1242, "6": 0.1242, "7": 0.1263, "8": 0.1242}, "choice": "1", "truncated": false}
+{"qid": "p1.Q6.throttle", "probabilities": {"max": 0.2945, "min": 0.2945, "mean": 0.3411, "slope": 0.07}, "choice": "mean", "truncated": false}
+{"qid": "p1.Q7.throttle.4.1.max", "probabilities": {"lower": 0.9996, "higher": 0.0004}, "choice": "lower", "truncated": false}
+{"qid": "p1.Q7.throttle.4.1.mean", "probabilities": {"lower": 0.9995, "higher": 0.0005}, "choice": "lower", "truncated": false}
+{"qid": "p1.Q7.throttle.8.1.max", "probabilities": {"lower": 0.9995, "higher": 0.0005}, "choice": "lower", "truncated": false}
+{"qid": "p1.Q7.throttle.8.1.mean", "probabilities": {"lower": 0.9995, "higher": 0.0005}, "choice": "lower", "truncated": false}
+{"qid": "p1.Q7.throttle.8.2.max", "probabilities": {"lower": 0.9996, "higher": 0.0004}, "choice": "lower", "truncated": false}
+{"qid": "p1.Q7.throttle.8.2.min", "probabilities": {"lower": 0.9996, "higher": 0.0004}, "choice": "lower", "truncated": false}
+{"qid": "p1.Q7.throttle.8.2.mean", "probabilities": {"lower": 0.9996, "higher": 0.0004}, "choice": "lower", "truncated": false}
+{"qid": "p1.Q7.throttle.8.3.slope", "probabilities": {"lower": 0.9996, "higher": 0.0004}, "choice": "lower", "truncated": false}
+{"qid": "p1.Q2.brake", "probabilities": {"1": 0.247, "2": 0.251, "4": 0.251, "8": 0.251}, "choice": "2", "truncated": false}
+{"qid": "p1.Q3.brake.2", "probabilities": {"1": 0.5, "2": 0.5}, "choice": "1", "truncated": false}
+{"qid": "p1.Q4.brake.4", "probabilities": {"1": 0.25, "2": 0.25, "3": 0.25, "4": 0.25}, "choice": "1", "truncated": false}
+{"qid": "p1.Q6.brake", "probabilities": {"max": 0.298, "min": 0.2884, "mean": 0.3451, "slope": 0.0686}, "choice": "mean", "truncated": false}
+{"qid": "p0.Q1", "probabilities": {"throttle": 0.0225, "brake": 0.9775}, "choice": "brake", "truncated": false}
+{"qid": "p0.Q2.throttle", "probabilities": {"1": 0.251, "2": 0.247, "4": 0.251, "8": 0.251}, "choice": "1", "truncated": false}
+{"qid": "p0.Q3.throttle.2", "probabilities": {"1": 0.4959, "2": 0.5041}, "choice": "2", "truncated": false}
+{"qid": "p0.Q4.throttle.4", "probabilities": {"1": 0.25, "2": 0.25, "3": 0.25, "4": 0.25}, "choice": "1", "truncated": false}
+{"qid": "p0.Q6.throttle", "probabilities": {"max": 0.2495, "min": 0.3459, "mean": 0.3574, "slope": 0.0472}, "choice": "mean", "truncated": false}
+{"qid": "p0.Q2.brake", "probabilities": {"1": 0.248, "2": 0.248, "4": 0.252, "8": 0.252}, "choice": "4", "truncated": false}
+{"qid": "p0.Q3.brake.2", "probabilities": {"1": 0.5, "2": 0.5}, "choice": "1", "truncated": false}
+{"qid": "p0.Q4.brake.4", "probabilities": {"1": 0.25, "2": 0.25, "3": 0.25, "4": 0.25}, "choice": "1", "truncated": false}
+{"qid": "p0.Q6.brake", "probabilities": {"max": 0.2571, "min": 0.3394, "mean": 0.3564, "slope": 0.0471}, "choice": "mean", "truncated": false}
+{"qid": "p0.Q7.brake.1.1.mean", "probabilities": {"lower": 0.9991, "higher": 0.0009}, "choice": "lower", "truncated": false}
+{"qid": "p0.Q7.brake.4.2.max", "probabilities": {"lower": 0.999, "higher": 0.001}, "choice": "lower", "truncated": false}
+{"qid": "p0.Q7.brake.4.2.mean", "probabilities": {"lower": 0.9989, "higher": 0.0011}, "choice": "lower", "truncated": false}
+{"qid": "p0.Q7.brake.8.3.max", "probabilities": {"lower": 0.9992, "higher": 0.0008}, "choice": "lower", "truncated": false}
+{"qid": "p0.Q7.brake.8.4.max", "probabilities": {"lower": 0.999, "higher": 0.001}, "choice": "lower", "truncated": false}
+{"qid": "p0.Q7.brake.8.4.min", "probabilities": {"lower": 0.9989, "higher": 0.0011}, "choice": "lower", "truncated": false}
+{"qid": "p0.Q7.brake.8.4.mean", "probabilities": {"lower": 0.9989, "higher": 0.0011}, "choice": "lower", "truncated": false}
+{"qid": "p0.Q7.brake.8.5.min", "probabilities": {"lower": 0.9986, "higher": 0.0014}, "choice": "lower", "truncated": false}
+{"qid": "p0.state_braking", "probabilities": {"no effect": 0.7772, "small effect": 0.1114, "large effect": 0.1114}, "choice": "no effect", "truncated": false}
+{"qid": "p0.state_post_release", "probabilities": {"no effect": 0.7657, "small effect": 0.1172, "large effect": 0.1172}, "choice": "no effect", "truncated": false}
+{"qid": "p0.state_rank_braking", "probabilities": {"throttle": 0.0675, "brake": 0.3688, "neither": 0.5637}, "choice": "neither", "truncated": false}
+{"qid": "p0.Q1", "probabilities": {"throttle": 0.0151, "brake": 0.9849}, "choice": "brake", "truncated": false}
+{"qid": "p0.Q2.throttle", "probabilities": {"1": 0.251, "2": 0.247, "4": 0.251, "8": 0.251}, "choice": "1", "truncated": false}
+{"qid": "p0.Q3.throttle.2", "probabilities": {"1": 0.5, "2": 0.5}, "choice": "1", "truncated": false}
+{"qid": "p0.Q4.throttle.4", "probabilities": {"1": 0.249, "2": 0.249, "3": 0.2531, "4": 0.249}, "choice": "3", "truncated": false}
+{"qid": "p0.Q5.throttle.8", "probabilities": {"1": 0.1234, "2": 0.1234, "3": 0.1234, "4": 0.1234, "5": 0.1234, "6": 0.1234, "7": 0.1339, "8": 0.1255}, "choice": "7", "truncated": false}
+{"qid": "p0.Q6.throttle", "probabilities": {"max": 0.2851, "min": 0.2851, "mean": 0.3702, "slope": 0.0595}, "choice": "mean", "truncated": false}
+{"qid": "p0.Q7.throttle.2.2.mean", "probabilities": {"lower": 0.832, "higher": 0.168}, "choice": "lower", "truncated": false}
+{"qid": "p0.Q7.throttle.4.4.max", "probabilities": {"lower": 0.9123, "higher": 0.0877}, "choice": "lower", "truncated": false}
+{"qid": "p0.Q7.throttle.4.4.mean", "probabilities": {"lower": 0.8991, "higher": 0.1009}, "choice": "lower", "truncated": false}
+{"qid": "p0.Q7.throttle.8.7.max", "probabilities": {"lower": 0.9422, "higher": 0.0578}, "choice": "lower", "truncated": false}
+{"qid": "p0.Q7.throttle.8.7.min", "probabilities": {"lower": 0.918, "higher": 0.082}, "choice": "lower", "truncated": false}
+{"qid": "p0.Q7.throttle.8.7.mean", "probabilities": {"lower": 0.9199, "higher": 0.0801}, "choice": "lower", "truncated": false}
+{"qid": "p0.Q7.throttle.8.8.max", "probabilities": {"lower": 0.9448, "higher": 0.0552}, "choice": "lower", "truncated": false}
+{"qid": "p0.Q7.throttle.8.8.mean", "probabilities": {"lower": 0.9295, "higher": 0.0705}, "choice": "lower", "truncated": false}
+{"qid": "p0.Q2.brake", "probabilities": {"1": 0.25, "2": 0.25, "4": 0.25, "8": 0.25}, "choice": "1", "truncated": false}
+{"qid": "p0.Q3.brake.2", "probabilities": {"1": 0.5, "2": 0.5}, "choice": "1", "truncated": false}
+{"qid": "p0.Q4.brake.4", "probabilities": {"1": 0.25, "2": 0.25, "3": 0.25, "4": 0.25}, "choice": "1", "truncated": false}
+{"qid": "p0.Q6.brake", "probabilities": {"max": 0.2981, "min": 0.2792, "mean": 0.3625, "slope": 0.0602}, "choice": "mean", "truncated": false}
+{"qid": "p0.state_braking", "probabilities": {"no effect": 0.8883, "small effect": 0.0631, "large effect": 0.0486}, "choice": "no effect", "truncated": false}
+{"qid": "p0.state_post_release", "probabilities": {"no effect": 0.885, "small effect": 0.065, "large effect": 0.05}, "choice": "no effect", "truncated": false}
+{"qid": "p0.state_rank_braking", "probabilities": {"throttle": 0.0624, "brake": 0.3635, "neither": 0.5741}, "choice": "neither", "truncated": false}
+{"qid": "p1.Q1", "probabilities": {"throttle": 0.0222, "brake": 0.9778}, "choice": "brake", "truncated": false}
+{"qid": "p1.Q2.throttle", "probabilities": {"1": 0.25, "2": 0.25, "4": 0.25, "8": 0.25}, "choice": "1", "truncated": false}
+{"qid": "p1.Q3.throttle.2", "probabilities": {"1": 0.5, "2": 0.5}, "choice": "1", "truncated": false}
+{"qid": "p1.Q4.throttle.4", "probabilities": {"1": 0.252, "2": 0.248, "3": 0.252, "4": 0.248}, "choice": "1", "truncated": false}
+{"qid": "p1.Q5.throttle.8", "probabilities": {"1": 0.1237, "2": 0.1258, "3": 0.1237, "4": 0.1237, "5": 0.1237, "6": 0.1237, "7": 0.1299, "8": 0.1258}, "choice": "7", "truncated": false}
+{"qid": "p1.Q6.throttle", "probabilities": {"max": 0.2948, "min": 0.2948, "mean": 0.3528, "slope": 0.0576}, "choice": "mean", "truncated": false}
+{"qid": "p1.Q7.throttle.2.1.mean", "probabilities": {"lower": 0.9991, "higher": 0.0009}, "choice": "lower", "truncated": false}
+{"qid": "p1.Q7.throttle.4.1.max", "probabilities": {"lower": 0.9993, "higher": 0.0007}, "choice": "lower", "truncated": false}
+{"qid": "p1.Q7.throttle.4.1.mean", "probabilities": {"lower": 0.9992, "higher": 0.0008}, "choice": "lower", "truncated": false}
+{"qid": "p1.Q7.throttle.8.1.max", "probabilities": {"lower": 0.9992, "higher": 0.0008}, "choice": "lower", "truncated": false}
+{"qid": "p1.Q7.throttle.8.1.mean", "probabilities": {"lower": 0.9992, "higher": 0.0008}, "choice": "lower", "truncated": false}
+{"qid": "p1.Q7.throttle.8.2.max", "probabilities": {"lower": 0.9994, "higher": 0.0006}, "choice": "lower", "truncated": false}
+{"qid": "p1.Q7.throttle.8.2.min", "probabilities": {"lower": 0.9993, "higher": 0.0007}, "choice": "lower", "truncated": false}
+{"qid": "p1.Q7.throttle.8.2.mean", "probabilities": {"lower": 0.9993, "higher": 0.0007}, "choice": "lower", "truncated": false}
+{"qid": "p1.Q2.brake", "probabilities": {"1": 0.251, "2": 0.247, "4": 0.251, "8": 0.251}, "choice": "1", "truncated": false}
+{"qid": "p1.Q3.brake.2", "probabilities": {"1": 0.5, "2": 0.5}, "choice": "1", "truncated": false}
+{"qid": "p1.Q4.brake.4", "probabilities": {"1": 0.25, "2": 0.25, "3": 0.25, "4": 0.25}, "choice": "1", "truncated": false}
+{"qid": "p1.Q6.brake", "probabilities": {"max": 0.3091, "min": 0.2896, "mean": 0.3465, "slope": 0.0548}, "choice": "mean", "truncated": false}
+{"qid": "p1.state_braking", "probabilities": {"no effect": 0.8641, "small effect": 0.0735, "large effect": 0.0624}, "choice": "no effect", "truncated": false}
+{"qid": "p1.state_rank_braking", "probabilities": {"throttle": 0.073, "brake": 0.4257, "neither": 0.5012}, "choice": "neither", "truncated": false}
+{"qid": "p0.Q1", "probabilities": {"throttle": 0.0314, "brake": 0.9686}, "choice": "brake", "truncated": false}
+{"qid": "p0.Q2.throttle", "probabilities": {"1": 0.251, "2": 0.247, "4": 0.251, "8": 0.251}, "choice": "1", "truncated": false}
+{"qid": "p0.Q3.throttle.2", "probabilities": {"1": 0.5, "2": 0.5}, "choice": "1", "truncated": false}
+{"qid": "p0.Q4.throttle.4", "probabilities": {"1": 0.248, "2": 0.252, "3": 0.248, "4": 0.252}, "choice": "2", "truncated": false}
+{"qid": "p0.Q6.throttle", "probabilities": {"max": 0.2899, "min": 0.325, "mean": 0.3303, "slope": 0.0548}, "choice": "mean", "truncated": false}
+{"qid": "p0.Q2.brake", "probabilities": {"1": 0.25, "2": 0.25, "4": 0.25, "8": 0.25}, "choice": "1", "truncated": false}
+{"qid": "p0.Q3.brake.2", "probabilities": {"1": 0.5, "2": 0.5}, "choice": "1", "truncated": false}
+{"qid": "p0.Q4.brake.4", "probabilities": {"1": 0.25, "2": 0.25, "3": 0.25, "4": 0.25}, "choice": "1", "truncated": false}
+{"qid": "p0.Q6.brake", "probabilities": {"max": 0.2977, "min": 0.323, "mean": 0.3283, "slope": 0.0511}, "choice": "mean", "truncated": false}
+{"qid": "p0.Q7.brake.1.1.mean", "probabilities": {"lower": 0.9993, "higher": 0.0007}, "choice": "lower", "truncated": false}
+{"qid": "p0.Q7.brake.2.2.min", "probabilities": {"lower": 0.9994, "higher": 0.0006}, "choice": "lower", "truncated": false}
+{"qid": "p0.Q7.brake.2.2.mean", "probabilities": {"lower": 0.9994, "higher": 0.0006}, "choice": "lower", "truncated": false}
+{"qid": "p0.Q7.brake.4.4.min", "probabilities": {"lower": 0.9995, "higher": 0.0005}, "choice": "lower", "truncated": false}
+{"qid": "p0.Q7.brake.8.6.min", "probabilities": {"lower": 0.9996, "higher": 0.0004}, "choice": "lower", "truncated": false}
+{"qid": "p0.Q7.brake.8.6.mean", "probabilities": {"lower": 0.9996, "higher": 0.0004}, "choice": "lower", "truncated": false}
+{"qid": "p0.Q7.brake.8.7.min", "probabilities": {"lower": 0.9997, "higher": 0.0003}, "choice": "lower", "truncated": false}
+{"qid": "p0.Q7.brake.8.7.mean", "probabilities": {"lower": 0.9997, "higher": 0.0003}, "choice": "lower", "truncated": false}
+{"qid": "p0.state_braking", "probabilities": {"no effect": 0.7657, "small effect": 0.1153, "large effect": 0.1191}, "choice": "no effect", "truncated": false}
+{"qid": "p0.state_post_release", "probabilities": {"no effect": 0.7507, "small effect": 0.1267, "large effect": 0.1226}, "choice": "no effect", "truncated": false}
+{"qid": "p0.state_rank_braking", "probabilities": {"throttle": 0.0689, "brake": 0.4014, "neither": 0.5298}, "choice": "neither", "truncated": false}
+{"qid": "p0.Q1", "probabilities": {"accel_cmd": 0.2997, "decel_cmd": 0.7003}, "choice": "decel_cmd", "truncated": false}
+{"qid": "p0.Q2.accel_cmd", "probabilities": {"1": 0.2459, "2": 0.25, "4": 0.25, "8": 0.2541}, "choice": "8", "truncated": false}
+{"qid": "p0.Q3.accel_cmd.2", "probabilities": {"1": 0.4959, "2": 0.5041}, "choice": "2", "truncated": false}
+{"qid": "p0.Q4.accel_cmd.4", "probabilities": {"1": 0.248, "2": 0.248, "3": 0.252, "4": 0.252}, "choice": "3", "truncated": false}
+{"qid": "p0.Q5.accel_cmd.8", "probabilities": {"1": 0.1229, "2": 0.1229, "3": 0.1229, "4": 0.125, "5": 0.127, "6": 0.1312, "7": 0.127, "8": 0.1209}, "choice": "6", "truncated": false}
+{"qid": "p0.Q6.accel_cmd", "probabilities": {"max": 0.3123, "min": 0.3123, "mean": 0.3123, "slope": 0.0631}, "choice": "max", "truncated": false}
+{"qid": "p0.Q2.decel_cmd", "probabilities": {"1": 0.248, "2": 0.248, "4": 0.252, "8": 0.252}, "choice": "4", "truncated": false}
+{"qid": "p0.Q3.decel_cmd.2", "probabilities": {"1": 0.5, "2": 0.5}, "choice": "1", "truncated": false}
+{"qid": "p0.Q4.decel_cmd.4", "probabilities": {"1": 0.25, "2": 0.25, "3": 0.25, "4": 0.25}, "choice": "1", "truncated": false}
+{"qid": "p0.Q5.decel_cmd.8", "probabilities": {"1": 0.124, "2": 0.122, "3": 0.124, "4": 0.126, "5": 0.126, "6": 0.1302, "7": 0.126, "8": 0.122}, "choice": "6", "truncated": false}
+{"qid": "p0.Q6.decel_cmd", "probabilities": {"max": 0.3142, "min": 0.3091, "mean": 0.3142, "slope": 0.0624}, "choice": "max", "truncated": false}
+{"qid": "p0.Q7.decel_cmd.1.1.min", "probabilities": {"lower": 0.9995, "higher": 0.0005}, "choice": "lower", "truncated": false}
+{"qid": "p0.Q7.decel_cmd.4.1.max", "probabilities": {"lower": 0.9996, "higher": 0.0004}, "choice": "lower", "truncated": false}
+{"qid": "p0.Q7.decel_cmd.4.1.min", "probabilities": {"lower": 0.9995, "higher": 0.0005}, "choice": "lower", "truncated": false}
+{"qid": "p0.Q7.decel_cmd.4.1.mean", "probabilities": {"lower": 0.9996, "higher": 0.0004}, "choice": "lower", "truncated": false}
+{"qid": "p0.Q7.decel_cmd.8.1.max", "probabilities": {"lower": 0.9996, "higher": 0.0004}, "choice": "lower", "truncated": false}
+{"qid": "p0.Q7.decel_cmd.8.1.min", "probabilities": {"lower": 0.9994, "higher": 0.0006}, "choice": "lower", "truncated": false}
+{"qid": "p0.Q7.decel_cmd.8.1.mean", "probabilities": {"lower": 0.9995, "higher": 0.0005}, "choice": "lower", "truncated": false}
+{"qid": "p0.Q7.decel_cmd.8.8.min", "probabilities": {"lower": 0.9995, "higher": 0.0005}, "choice": "lower", "truncated": false}
+{"qid": "p0.state_braking", "probabilities": {"no effect": 0.8833, "small effect": 0.0776, "large effect": 0.0391}, "choice": "no effect", "truncated": false}
+{"qid": "p0.state_post_release", "probabilities": {"no effect": 0.8639, "small effect": 0.0865, "large effect": 0.0496}, "choice": "no effect", "truncated": false}
+{"qid": "p0.state_rank_braking", "probabilities": {"throttle": 0.0633, "brake": 0.4492, "neither": 0.4874}, "choice": "neither", "truncated": false}
+{"qid": "p0.Q1", "probabilities": {"accel_cmd": 0.4112, "decel_cmd": 0.5888}, "choice": "decel_cmd", "truncated": false}
+{"qid": "p0.Q2.accel_cmd", "probabilities": {"1": 0.251, "2": 0.251, "4": 0.251, "8": 0.247}, "choice": "1", "truncated": false}
+{"qid": "p0.Q3.accel_cmd.2", "probabilities": {"1": 0.5, "2": 0.5}, "choice": "1", "truncated": false}
+{"qid": "p0.Q6.accel_cmd", "probabilities": {"max": 0.3297, "min": 0.2893, "mean": 0.3297, "slope": 0.0513}, "choice": "max", "truncated": false}
+{"qid": "p0.Q2.decel_cmd", "probabilities": {"1": 0.249, "2": 0.2531, "4": 0.249, "8": 0.249}, "choice": "2", "truncated": false}
+{"qid": "p0.Q3.decel_cmd.2", "probabilities": {"1": 0.5, "2": 0.5}, "choice": "1", "truncated": false}
+{"qid": "p0.Q6.decel_cmd", "probabilities": {"max": 0.3279, "min": 0.2878, "mean": 0.3333, "slope": 0.051}, "choice": "mean", "truncated": false}
+{"qid": "p0.Q7.decel_cmd.2.1.mean", "probabilities": {"lower": 0.0, "higher": 1.0}, "choice": "higher", "truncated": false}
+{"qid": "p0.Q7.decel_cmd.4.1.max", "probabilities": {"lower": 0.0, "higher": 1.0}, "choice": "higher", "truncated": false}
+{"qid": "p0.Q7.decel_cmd.4.1.min", "probabilities": {"lower": 0.0, "higher": 1.0}, "choice": "higher", "truncated": false}
+{"qid": "p0.Q7.decel_cmd.4.1.mean", "probabilities": {"lower": 0.0, "higher": 1.0}, "choice": "higher", "truncated": false}
+{"qid": "p0.Q7.decel_cmd.8.1.mean", "probabilities": {"lower": 0.0, "higher": 1.0}, "choice": "higher", "truncated": false}
+{"qid": "p0.Q7.decel_cmd.8.2.max", "probabilities": {"lower": 0.0, "higher": 1.0}, "choice": "higher", "truncated": false}
+{"qid": "p0.Q7.decel_cmd.8.2.min", "probabilities": {"lower": 0.0, "higher": 1.0}, "choice": "higher", "truncated": false}
+{"qid": "p0.Q7.decel_cmd.8.2.mean", "probabilities": {"lower": 0.0, "higher": 1.0}, "choice": "higher", "truncated": false}
+{"qid": "p0.state_braking", "probabilities": {"no effect": 0.9043, "small effect": 0.0564, "large effect": 0.0394}, "choice": "no effect", "truncated": false}
+{"qid": "p0.state_rank_braking", "probabilities": {"throttle": 0.0819, "brake": 0.2566, "neither": 0.6615}, "choice": "neither", "truncated": false}
+{"qid": "p1.Q1", "probabilities": {"accel_cmd": 0.38, "decel_cmd": 0.62}, "choice": "decel_cmd", "truncated": false}
+{"qid": "p1.Q2.accel_cmd", "probabilities": {"1": 0.25, "2": 0.25, "4": 0.25, "8": 0.25}, "choice": "1", "truncated": false}
+{"qid": "p1.Q3.accel_cmd.2", "probabilities": {"1": 0.5, "2": 0.5}, "choice": "1", "truncated": false}
+{"qid": "p1.Q6.accel_cmd", "probabilities": {"max": 0.3094, "min": 0.3094, "mean": 0.3145, "slope": 0.0667}, "choice": "mean", "truncated": false}
+{"qid": "p1.Q2.decel_cmd", "probabilities": {"1": 0.249, "2": 0.249, "4": 0.249, "8": 0.2531}, "choice": "8", "truncated": false}
+{"qid": "p1.Q3.decel_cmd.2", "probabilities": {"1": 0.5, "2": 0.5}, "choice": "1", "truncated": false}
+{"qid": "p1.Q6.decel_cmd", "probabilities": {"max": 0.3101, "min": 0.3101, "mean": 0.3152, "slope": 0.0647}, "choice": "mean", "truncated": false}
+{"qid": "p1.Q7.decel_cmd.4.3.max", "probabilities": {"lower": 0.9997, "higher": 0.0003}, "choice": "lower", "truncated": false}
+{"qid": "p1.Q7.decel_cmd.4.3.min", "probabilities": {"lower": 0.9996, "higher": 0.0004}, "choice": "lower", "truncated": false}
+{"qid": "p1.Q7.decel_cmd.4.3.mean", "probabilities": {"lower": 0.9997, "higher": 0.0003}, "choice": "lower", "truncated": false}
+{"qid": "p1.Q7.decel_cmd.8.5.max", "probabilities": {"lower": 0.9997, "higher": 0.0003}, "choice": "lower", "truncated": false}
+{"qid": "p1.Q7.decel_cmd.8.5.min", "probabilities": {"lower": 0.9996, "higher": 0.0004}, "choice": "lower", "truncated": false}
+{"qid": "p1.Q7.decel_cmd.8.5.mean", "probabilities": {"lower": 0.9997, "higher": 0.0003}, "choice": "lower", "truncated": false}
+{"qid": "p1.Q7.decel_cmd.8.6.min", "probabilities": {"lower": 0.9995, "higher": 0.0005}, "choice": "lower", "truncated": false}
+{"qid": "p1.Q7.decel_cmd.8.6.mean", "probabilities": {"lower": 0.9996, "higher": 0.0004}, "choice": "lower", "truncated": false}
+{"qid": "p1.state_braking", "probabilities": {"no effect": 0.8987, "small effect": 0.0628, "large effect": 0.0385}, "choice": "no effect", "truncated": false}
+{"qid": "p1.state_post_release", "probabilities": {"no effect": 0.8836, "small effect": 0.0704, "large effect": 0.046}, "choice": "no effect", "truncated": false}
+{"qid": "p1.state_rank_braking", "probabilities": {"throttle": 0.0534, "brake": 0.4043, "neither": 0.5423}, "choice": "neither", "truncated": false}
+{"qid": "p0.Q1", "probabilities": {"accel_cmd": 0.4271, "decel_cmd": 0.5729}, "choice": "decel_cmd", "truncated": false}
+{"qid": "p0.Q2.accel_cmd", "probabilities": {"1": 0.25, "2": 0.25, "4": 0.25, "8": 0.25}, "choice": "1", "truncated": false}
+{"qid": "p0.Q3.accel_cmd.2", "probabilities": {"1": 0.5041, "2": 0.4959}, "choice": "1", "truncated": false}
+{"qid": "p0.Q4.accel_cmd.4", "probabilities": {"1": 0.2531, "2": 0.249, "3": 0.249, "4": 0.249}, "choice": "1", "truncated": false}
+{"qid": "p0.Q6.accel_cmd", "probabilities": {"max": 0.3333, "min": 0.2878, "mean": 0.3279, "slope": 0.051}, "choice": "max", "truncated": false}
+{"qid": "p0.Q2.decel_cmd", "probabilities": {"1": 0.251, "2": 0.251, "4": 0.251, "8": 0.247}, "choice": "1", "truncated": false}
+{"qid": "p0.Q3.decel_cmd.2", "probabilities": {"1": 0.5, "2": 0.5}, "choice": "1", "truncated": false}
+{"qid": "p0.Q4.decel_cmd.4", "probabilities": {"1": 0.2531, "2": 0.249, "3": 0.249, "4": 0.249}, "choice": "1", "truncated": false}
+{"qid": "p0.Q6.decel_cmd", "probabilities": {"max": 0.3309, "min": 0.2904, "mean": 0.3255, "slope": 0.0532}, "choice": "max", "truncated": false}
+{"qid": "p0.Q7.decel_cmd.4.1.max", "probabilities": {"lower": 0.0001, "higher": 0.9999}, "choice": "higher", "truncated": false}
+{"qid": "p0.Q7.decel_cmd.4.1.min", "probabilities": {"lower": 0.0001, "higher": 0.9999}, "choice": "higher", "truncated": false}
+{"qid": "p0.Q7.decel_cmd.4.1.mean", "probabilities": {"lower": 0.0001, "higher": 0.9999}, "choice": "higher", "truncated": false}
+{"qid": "p0.Q7.decel_cmd.8.1.max", "probabilities": {"lower": 0.0001, "higher": 0.9999}, "choice": "higher", "truncated": false}
+{"qid": "p0.Q7.decel_cmd.8.1.min", "probabilities": {"lower": 0.0001, "higher": 0.9999}, "choice": "higher", "truncated": false}
+{"qid": "p0.Q7.decel_cmd.8.1.mean", "probabilities": {"lower": 0.0001, "higher": 0.9999}, "choice": "higher", "truncated": false}
+{"qid": "p0.Q7.decel_cmd.8.2.min", "probabilities": {"lower": 0.0001, "higher": 0.9999}, "choice": "higher", "truncated": false}
+{"qid": "p0.Q7.decel_cmd.8.2.mean", "probabilities": {"lower": 0.0, "higher": 1.0}, "choice": "higher", "truncated": false}
+{"qid": "p1.Q1", "probabilities": {"accel_cmd": 0.4431, "decel_cmd": 0.5569}, "choice": "decel_cmd", "truncated": false}
+{"qid": "p1.Q2.accel_cmd", "probabilities": {"1": 0.2531, "2": 0.249, "4": 0.249, "8": 0.249}, "choice": "1", "truncated": false}
+{"qid": "p1.Q3.accel_cmd.2", "probabilities": {"1": 0.5, "2": 0.5}, "choice": "1", "truncated": false}
+{"qid": "p1.Q4.accel_cmd.4", "probabilities": {"1": 0.252, "2": 0.248, "3": 0.252, "4": 0.248}, "choice": "1", "truncated": false}
+{"qid": "p1.Q6.accel_cmd", "probabilities": {"max": 0.3297, "min": 0.2846, "mean": 0.3243, "slope": 0.0614}, "choice": "max", "truncated": false}
+{"qid": "p1.Q2.decel_cmd", "probabilities": {"1": 0.251, "2": 0.251, "4": 0.251, "8": 0.247}, "choice": "1", "truncated": false}
+{"qid": "p1.Q3.decel_cmd.2", "probabilities": {"1": 0.5, "2": 0.5}, "choice": "1", "truncated": false}
+{"qid": "p1.Q4.decel_cmd.4", "probabilities": {"1": 0.25, "2": 0.25, "3": 0.25, "4": 0.25}, "choice": "1", "truncated": false}
+{"qid": "p1.Q6.decel_cmd", "probabilities": {"max": 0.3351, "min": 0.2893, "mean": 0.3191, "slope": 0.0565}, "choice": "max", "truncated": false}
+{"qid": "p1.Q7.decel_cmd.4.1.max", "probabilities": {"lower": 0.0, "higher": 1.0}, "choice": "higher", "truncated": false}
+{"qid": "p1.Q7.decel_cmd.4.1.min", "probabilities": {"lower": 0.0, "higher": 1.0}, "choice": "higher", "truncated": false}
+{"qid": "p1.Q7.decel_cmd.4.1.mean", "probabilities": {"lower": 0.0, "higher": 1.0}, "choice": "higher", "truncated": false}
+{"qid": "p1.Q7.decel_cmd.8.1.min", "probabilities": {"lower": 0.0, "higher": 1.0}, "choice": "higher", "truncated": false}
+{"qid": "p1.Q7.decel_cmd.8.1.mean", "probabilities": {"lower": 0.0, "higher": 1.0}, "choice": "higher", "truncated": false}
+{"qid": "p1.Q7.decel_cmd.8.2.max", "probabilities": {"lower": 0.0, "higher": 1.0}, "choice": "higher", "truncated": false}
+{"qid": "p1.Q7.decel_cmd.8.2.min", "probabilities": {"lower": 0.0, "higher": 1.0}, "choice": "higher", "truncated": false}
+{"qid": "p1.Q7.decel_cmd.8.2.mean", "probabilities": {"lower": 0.0, "higher": 1.0}, "choice": "higher", "truncated": false}
+{"qid": "p1.state_braking", "probabilities": {"no effect": 0.8464, "small effect": 0.0756, "large effect": 0.0781}, "choice": "no effect", "truncated": false}
+{"qid": "p1.state_rank_braking", "probabilities": {"throttle": 0.088, "brake": 0.3465, "neither": 0.5655}, "choice": "neither", "truncated": false}
+{"qid": "p0.Q1", "probabilities": {"accel_cmd": 0.3955, "decel_cmd": 0.6045}, "choice": "decel_cmd", "truncated": false}
+{"qid": "p0.Q2.accel_cmd", "probabilities": {"1": 0.25, "2": 0.25, "4": 0.25, "8": 0.25}, "choice": "1", "truncated": false}
+{"qid": "p0.Q3.accel_cmd.2", "probabilities": {"1": 0.5041, "2": 0.4959}, "choice": "1", "truncated": false}
+{"qid": "p0.Q6.accel_cmd", "probabilities": {"max": 0.3346, "min": 0.2842, "mean": 0.3292, "slope": 0.052}, "choice": "max", "truncated": false}
+{"qid": "p0.Q2.decel_cmd", "probabilities": {"1": 0.25, "2": 0.25, "4": 0.25, "8": 0.25}, "choice": "1", "truncated": false}
+{"qid": "p0.Q3.decel_cmd.2", "probabilities": {"1": 0.5, "2": 0.5}, "choice": "1", "truncated": false}
+{"qid": "p0.Q6.decel_cmd", "probabilities": {"max": 0.3279, "min": 0.2925, "mean": 0.3279, "slope": 0.0518}, "choice": "max", "truncated": false}
+{"qid": "p0.Q7.decel_cmd.2.1.mean", "probabilities": {"lower": 0.0001, "higher": 0.9999}, "choice": "higher", "truncated": false}
+{"qid": "p0.Q7.decel_cmd.4.1.max", "probabilities": {"lower": 0.0, "higher": 1.0}, "choice": "higher", "truncated": false}
+{"qid": "p0.Q7.decel_cmd.4.1.min", "probabilities": {"lower": 0.0001, "higher": 0.9999}, "choice": "higher", "truncated": false}
+{"qid": "p0.Q7.decel_cmd.4.1.mean", "probabilities": {"lower": 0.0001, "higher": 0.9999}, "choice": "higher", "truncated": false}
+{"qid": "p0.Q7.decel_cmd.8.1.mean", "probabilities": {"lower": 0.0001, "higher": 0.9999}, "choice": "higher", "truncated": false}
+{"qid": "p0.Q7.decel_cmd.8.2.max", "probabilities": {"lower": 0.0, "higher": 1.0}, "choice": "higher", "truncated": false}
+{"qid": "p0.Q7.decel_cmd.8.2.min", "probabilities": {"lower": 0.0001, "higher": 0.9999}, "choice": "higher", "truncated": false}
+{"qid": "p0.Q7.decel_cmd.8.2.mean", "probabilities": {"lower": 0.0001, "higher": 0.9999}, "choice": "higher", "truncated": false}
+{"qid": "p0.state_braking", "probabilities": {"no effect": 0.8954, "small effect": 0.0616, "large effect": 0.043}, "choice": "no effect", "truncated": false}
+{"qid": "p0.state_rank_braking", "probabilities": {"throttle": 0.0759, "brake": 0.33, "neither": 0.594}, "choice": "neither", "truncated": false}
+{"qid": "p1.Q1", "probabilities": {"accel_cmd": 0.4112, "decel_cmd": 0.5888}, "choice": "decel_cmd", "truncated": false}
+{"qid": "p1.Q2.accel_cmd", "probabilities": {"1": 0.251, "2": 0.251, "4": 0.251, "8": 0.247}, "choice": "1", "truncated": false}
+{"qid": "p1.Q3.accel_cmd.2", "probabilities": {"1": 0.5041, "2": 0.4959}, "choice": "1", "truncated": false}
+{"qid": "p1.Q6.accel_cmd", "probabilities": {"max": 0.3285, "min": 0.2883, "mean": 0.3231, "slope": 0.0601}, "choice": "max", "truncated": false}
+{"qid": "p1.Q2.decel_cmd", "probabilities": {"1": 0.25, "2": 0.25, "4": 0.25, "8": 0.25}, "choice": "1", "truncated": false}
+{"qid": "p1.Q3.decel_cmd.2", "probabilities": {"1": 0.5, "2": 0.5}, "choice": "1", "truncated": false}
+{"qid": "p1.Q6.decel_cmd", "probabilities": {"max": 0.3308, "min": 0.2903, "mean": 0.3202, "slope": 0.0586}, "choice": "max", "truncated": false}
+{"qid": "p1.Q7.decel_cmd.2.2.min", "probabilities": {"lower": 0.0, "higher": 1.0}, "choice": "higher", "truncated": false}
+{"qid": "p1.Q7.decel_cmd.2.2.mean", "probabilities": {"lower": 0.0, "higher": 1.0}, "choice": "higher", "truncated": false}
+{"qid": "p1.Q7.decel_cmd.4.4.min", "probabilities": {"lower": 0.0, "higher": 1.0}, "choice": "higher", "truncated": false}
+{"qid": "p1.Q7.decel_cmd.8.6.min", "probabilities": {"lower": 0.0, "higher": 1.0}, "choice": "higher", "truncated": false}
+{"qid": "p1.Q7.decel_cmd.8.7.min", "probabilities": {"lower": 0.0, "higher": 1.0}, "choice": "higher", "truncated": false}
+{"qid": "p1.Q7.decel_cmd.8.7.mean", "probabilities": {"lower": 0.0, "higher": 1.0}, "choice": "higher", "truncated": false}
+{"qid": "p1.Q7.decel_cmd.8.8.min", "probabilities": {"lower": 0.0, "higher": 1.0}, "choice": "higher", "truncated": false}
+{"qid": "p1.Q7.decel_cmd.8.8.mean", "probabilities": {"lower": 0.0, "higher": 1.0}, "choice": "higher", "truncated": false}
+{"qid": "p1.state_braking", "probabilities": {"no effect": 0.891, "small effect": 0.0633, "large effect": 0.0457}, "choice": "no effect", "truncated": false}
+{"qid": "p1.state_post_release", "probabilities": {"no effect": 0.8749, "small effect": 0.0697, "large effect": 0.0554}, "choice": "no effect", "truncated": false}
+{"qid": "p1.state_rank_braking", "probabilities": {"throttle": 0.0694, "brake": 0.1788, "neither": 0.7519}, "choice": "neither", "truncated": false}
+{"qid": "p0.Q1", "probabilities": {"throttle": 0.107, "decel_cmd": 0.893}, "choice": "decel_cmd", "truncated": false}
+{"qid": "p0.Q2.throttle", "probabilities": {"1": 0.25, "2": 0.2459, "4": 0.2541, "8": 0.25}, "choice": "4", "truncated": false}
+{"qid": "p0.Q3.throttle.2", "probabilities": {"1": 0.4959, "2": 0.5041}, "choice": "2", "truncated": false}
+{"qid": "p0.Q4.throttle.4", "probabilities": {"1": 0.249, "2": 0.249, "3": 0.249, "4": 0.2531}, "choice": "4", "truncated": false}
+{"qid": "p0.Q5.throttle.8", "probabilities": {"1": 0.125, "2": 0.125, "3": 0.125, "4": 0.125, "5": 0.125, "6": 0.125, "7": 0.125, "8": 0.125}, "choice": "1", "truncated": false}
+{"qid": "p0.Q6.throttle", "probabilities": {"max": 0.2997, "min": 0.3199, "mean": 0.336, "slope": 0.0444}, "choice": "mean", "truncated": false}
+{"qid": "p0.Q2.decel_cmd", "probabilities": {"1": 0.2531, "2": 0.2449, "4": 0.2531, "8": 0.249}, "choice": "1", "truncated": false}
+{"qid": "p0.Q3.decel_cmd.2", "probabilities": {"1": 0.5, "2": 0.5}, "choice": "1", "truncated": false}
+{"qid": "p0.Q4.decel_cmd.4", "probabilities": {"1": 0.251, "2": 0.251, "3": 0.247, "4": 0.251}, "choice": "1", "truncated": false}
+{"qid": "p0.Q5.decel_cmd.8", "probabilities": {"1": 0.1245, "2": 0.1245, "3": 0.1245, "4": 0.1265, "5": 0.1245, "6": 0.1245, "7": 0.1245, "8": 0.1265}, "choice": "4", "truncated": false}
+{"qid": "p0.Q6.decel_cmd", "probabilities": {"max": 0.2911, "min": 0.321, "mean": 0.3427, "slope": 0.0453}, "choice": "mean", "truncated": false}
+{"qid": "p0.Q7.decel_cmd.2.1.mean", "probabilities": {"lower": 0.9946, "higher": 0.0054}, "choice": "lower", "truncated": false}
+{"qid": "p0.Q7.decel_cmd.4.2.max", "probabilities": {"lower": 0.9972, "higher": 0.0028}, "choice": "lower", "truncated": false}
+{"qid": "p0.Q7.decel_cmd.4.2.mean", "probabilities": {"lower": 0.9958, "higher": 0.0042}, "choice": "lower", "truncated": false}
+{"qid": "p0.Q7.decel_cmd.8.2.min", "probabilities": {"lower": 0.9957, "higher": 0.0043}, "choice": "lower", "truncated": false}
+{"qid": "p0.Q7.decel_cmd.8.2.mean", "probabilities": {"lower": 0.9962, "higher": 0.0038}, "choice": "lower", "truncated": false}
+{"qid": "p0.Q7.decel_cmd.8.3.max", "probabilities": {"lower": 0.9964, "higher": 0.0036}, "choice": "lower", "truncated": false}
+{"qid": "p0.Q7.decel_cmd.8.3.min", "probabilities": {"lower": 0.996, "higher": 0.004}, "choice": "lower", "truncated": false}
+{"qid": "p0.Q7.decel_cmd.8.3.mean", "probabilities": {"lower": 0.9963, "higher": 0.0037}, "choice": "lower", "truncated": false}
+{"qid": "p0.state_braking", "probabilities": {"no effect": 0.8385, "small effect": 0.0926, "large effect": 0.069}, "choice": "no effect", "truncated": false}
+{"qid": "p0.state_post_release", "probabilities": {"no effect": 0.8271, "small effect": 0.0991, "large effect": 0.0738}, "choice": "no effect", "truncated": false}
+{"qid": "p0.state_rank_braking", "probabilities": {"throttle": 0.0601, "brake": 0.4853, "neither": 0.4546}, "choice": "brake", "truncated": false}
+{"qid": "p0.Q1", "probabilities": {"throttle": 0.0587, "decel_cmd": 0.9413}, "choice": "decel_cmd", "truncated": false}
+{"qid": "p0.Q2.throttle", "probabilities": {"1": 0.249, "2": 0.249, "4": 0.2531, "8": 0.249}, "choice": "4", "truncated": false}
+{"qid": "p0.Q3.throttle.2", "probabilities": {"1": 0.4959, "2": 0.5041}, "choice": "2", "truncated": false}
+{"qid": "p0.Q4.throttle.4", "probabilities": {"1": 0.25, "2": 0.25, "3": 0.25, "4": 0.25}, "choice": "1", "truncated": false}
+{"qid": "p0.Q5.throttle.8", "probabilities": {"1": 0.125, "2": 0.125, "3": 0.125, "4": 0.125, "5": 0.125, "6": 0.125, "7": 0.125, "8": 0.125}, "choice": "1", "truncated": false}
+{"qid": "p0.Q6.throttle", "probabilities": {"max": 0.3193, "min": 0.3193, "mean": 0.3193, "slope": 0.0422}, "choice": "max", "truncated": false}
+{"qid": "p0.Q2.decel_cmd", "probabilities": {"1": 0.249, "2": 0.249, "4": 0.2531, "8": 0.249}, "choice": "4", "truncated": false}
+{"qid": "p0.Q3.decel_cmd.2", "probabilities": {"1": 0.5, "2": 0.5}, "choice": "1", "truncated": false}
+{"qid": "p0.Q4.decel_cmd.4", "probabilities": {"1": 0.252, "2": 0.252, "3": 0.248, "4": 0.248}, "choice": "1", "truncated": false}
+{"qid": "p0.Q5.decel_cmd.8", "probabilities": {"1": 0.1265, "2": 0.1245, "3": 0.1245, "4": 0.1245, "5": 0.1245, "6": 0.1245, "7": 0.1245, "8": 0.1265}, "choice": "1", "truncated": false}
+{"qid": "p0.Q6.decel_cmd", "probabilities": {"max": 0.3153, "min": 0.3205, "mean": 0.3205, "slope": 0.0437}, "choice": "min", "truncated": false}
+{"qid": "p0.Q7.decel_cmd.2.1.min", "probabilities": {"lower": 0.999, "higher": 0.001}, "choice": "lower", "truncated": false}
+{"qid": "p0.Q7.decel_cmd.4.1.min", "probabilities": {"lower": 0.9986, "higher": 0.0014}, "choice": "lower", "truncated": false}
+{"qid": "p0.Q7.decel_cmd.4.1.mean", "probabilities": {"lower": 0.9986, "higher": 0.0014}, "choice": "lower", "truncated": false}
+{"qid": "p0.Q7.decel_cmd.8.1.max", "probabilities": {"lower": 0.9989, "higher": 0.0011}, "choice": "lower", "truncated": false}
+{"qid": "p0.Q7.decel_cmd.8.1.min", "probabilities": {"lower": 0.9985, "higher": 0.0015}, "choice": "lower", "truncated": false}
+{"qid": "p0.Q7.decel_cmd.8.1.mean", "probabilities": {"lower": 0.9987, "higher": 0.0013}, "choice": "lower", "truncated": false}
+{"qid": "p0.Q7.decel_cmd.8.2.min", "probabilities": {"lower": 0.9988, "higher": 0.0012}, "choice": "lower", "truncated": false}
+{"qid": "p0.Q7.decel_cmd.8.2.mean", "probabilities": {"lower": 0.999, "higher": 0.001}, "choice": "lower", "truncated": false}
+{"qid": "p0.state_braking", "probabilities": {"no effect": 0.852, "small effect": 0.0812, "large effect": 0.0668}, "choice": "no effect", "truncated": false}
+{"qid": "p0.state_rank_braking", "probabilities": {"throttle": 0.0738, "brake": 0.4669, "neither": 0.4593}, "choice": "brake", "truncated": false}
+{"qid": "p0.Q1", "probabilities": {"throttle": 0.0624, "decel_cmd": 0.9376}, "choice": "decel_cmd", "truncated": false}
+{"qid": "p0.Q2.throttle", "probabilities": {"1": 0.2531, "2": 0.249, "4": 0.249, "8": 0.249}, "choice": "1", "truncated": false}
+{"qid": "p0.Q3.throttle.2", "probabilities": {"1": 0.4959, "2": 0.5041}, "choice": "2", "truncated": false}
+{"qid": "p0.Q4.throttle.4", "probabilities": {"1": 0.25, "2": 0.25, "3": 0.25, "4": 0.25}, "choice": "1", "truncated": false}
+{"qid": "p0.Q5.throttle.8", "probabilities": {"1": 0.1247, "2": 0.1247, "3": 0.1247, "4": 0.1247, "5": 0.1247, "6": 0.1268, "7": 0.1247, "8": 0.1247}, "choice": "6", "truncated": false}
+{"qid": "p0.Q6.throttle", "probabilities": {"max": 0.3268, "min": 0.3163, "mean": 0.3215, "slope": 0.0355}, "choice": "max", "truncated": false}
+{"qid": "p0.Q2.decel_cmd", "probabilities": {"1": 0.252, "2": 0.248, "4": 0.252, "8": 0.248}, "choice": "1", "truncated": false}
+{"qid": "p0.Q3.decel_cmd.2", "probabilities": {"1": 0.5, "2": 0.5}, "choice": "1", "truncated": false}
+{"qid": "p0.Q4.decel_cmd.4", "probabilities": {"1": 0.251, "2": 0.251, "3": 0.247, "4": 0.251}, "choice": "1", "truncated": false}
+{"qid": "p0.Q5.decel_cmd.8", "probabilities": {"1": 0.1245, "2": 0.1245, "3": 0.1245, "4": 0.1245, "5": 0.1245, "6": 0.1265, "7": 0.1245, "8": 0.1265}, "choice": "6", "truncated": false}
+{"qid": "p0.Q6.decel_cmd", "probabilities": {"max": 0.3294, "min": 0.3136, "mean": 0.3188, "slope": 0.0382}, "choice": "max", "truncated": false}
+{"qid": "p0.Q7.decel_cmd.2.1.mean", "probabilities": {"lower": 0.0, "higher": 1.0}, "choice": "higher", "truncated": false}
+{"qid": "p0.Q7.decel_cmd.4.2.max", "probabilities": {"lower": 0.0, "higher": 1.0}, "choice": "higher", "truncated": false}
+{"qid": "p0.Q7.decel_cmd.4.2.min", "probabilities": {"lower": 0.0, "higher": 1.0}, "choice": "higher", "truncated": false}
+{"qid": "p0.Q7.decel_cmd.4.2.mean", "probabilities": {"lower": 0.0, "higher": 1.0}, "choice": "higher", "truncated": false}
+{"qid": "p0.Q7.decel_cmd.8.2.min", "probabilities": {"lower": 0.0, "higher": 1.0}, "choice": "higher", "truncated": false}
+{"qid": "p0.Q7.decel_cmd.8.3.max", "probabilities": {"lower": 0.0, "higher": 1.0}, "choice": "higher", "truncated": false}
+{"qid": "p0.Q7.decel_cmd.8.3.min", "probabilities": {"lower": 0.0, "higher": 1.0}, "choice": "higher", "truncated": false}
+{"qid": "p0.Q7.decel_cmd.8.3.mean", "probabilities": {"lower": 0.0, "higher": 1.0}, "choice": "higher", "truncated": false}
+{"qid": "p0.state_braking", "probabilities": {"no effect": 0.8585, "small effect": 0.0742, "large effect": 0.0673}, "choice": "no effect", "truncated": false}
+{"qid": "p0.state_post_release", "probabilities": {"no effect": 0.8505, "small effect": 0.0772, "large effect": 0.0723}, "choice": "no effect", "truncated": false}
+{"qid": "p0.state_rank_braking", "probabilities": {"throttle": 0.0749, "brake": 0.4588, "neither": 0.4663}, "choice": "neither", "truncated": false}
+{"qid": "p0.Q1", "probabilities": {"throttle": 0.0643, "decel_cmd": 0.9357}, "choice": "decel_cmd", "truncated": false}
+{"qid": "p0.Q2.throttle", "probabilities": {"1": 0.2541, "2": 0.25, "4": 0.25, "8": 0.2459}, "choice": "1", "truncated": false}
+{"qid": "p0.Q3.throttle.2", "probabilities": {"1": 0.5, "2": 0.5}, "choice": "1", "truncated": false}
+{"qid": "p0.Q4.throttle.4", "probabilities": {"1": 0.25, "2": 0.25, "3": 0.25, "4": 0.25}, "choice": "1", "truncated": false}
+{"qid": "p0.Q5.throttle.8", "probabilities": {"1": 0.1247, "2": 0.1247, "3": 0.1247, "4": 0.1247, "5": 0.1247, "6": 0.1268, "7": 0.1247, "8": 0.1247}, "choice": "6", "truncated": false}
+{"qid": "p0.Q6.throttle", "probabilities": {"max": 0.323, "min": 0.3076, "mean": 0.3337, "slope": 0.0357}, "choice": "mean", "truncated": false}
+{"qid": "p0.Q2.decel_cmd", "probabilities": {"1": 0.2531, "2": 0.249, "4": 0.249, "8": 0.249}, "choice": "1", "truncated": false}
+{"qid": "p0.Q3.decel_cmd.2", "probabilities": {"1": 0.5041, "2": 0.4959}, "choice": "1", "truncated": false}
+{"qid": "p0.Q4.decel_cmd.4", "probabilities": {"1": 0.252, "2": 0.248, "3": 0.252, "4": 0.248}, "choice": "1", "truncated": false}
+{"qid": "p0.Q5.decel_cmd.8", "probabilities": {"1": 0.1263, "2": 0.1242, "3": 0.1242, "4": 0.1263, "5": 0.1242, "6": 0.1263, "7": 0.1242, "8": 0.1242}, "choice": "1", "truncated": false}
+{"qid": "p0.Q6.decel_cmd", "probabilities": {"max": 0.3268, "min": 0.3012, "mean": 0.3322, "slope": 0.0398}, "choice": "mean", "truncated": false}
+{"qid": "p0.Q7.decel_cmd.2.1.mean", "probabilities": {"lower": 0.0, "higher": 1.0}, "choice": "higher", "truncated": false}
+{"qid": "p0.Q7.decel_cmd.4.2.min", "probabilities": {"lower": 0.0, "higher": 1.0}, "choice": "higher", "truncated": false}
+{"qid": "p0.Q7.decel_cmd.4.2.mean", "probabilities": {"lower": 0.0, "higher": 1.0}, "choice": "higher", "truncated": false}
+{"qid": "p0.Q7.decel_cmd.8.3.max", "probabilities": {"lower": 0.0, "higher": 1.0}, "choice": "higher", "truncated": false}
+{"qid": "p0.Q7.decel_cmd.8.3.min", "probabilities": {"lower": 0.0, "higher": 1.0}, "choice": "higher", "truncated": false}
+{"qid": "p0.Q7.decel_cmd.8.3.mean", "probabilities": {"lower": 0.0, "higher": 1.0}, "choice": "higher", "truncated": false}
+{"qid": "p0.Q7.decel_cmd.8.4.min", "probabilities": {"lower": 0.0, "higher": 1.0}, "choice": "higher", "truncated": false}
+{"qid": "p0.Q7.decel_cmd.8.4.mean", "probabilities": {"lower": 0.0, "higher": 1.0}, "choice": "higher", "truncated": false}
+{"qid": "p0.state_braking", "probabilities": {"no effect": 0.8377, "small effect": 0.0825, "large effect": 0.0798}, "choice": "no effect", "truncated": false}
+{"qid": "p0.state_post_release", "probabilities": {"no effect": 0.8354, "small effect": 0.0836, "large effect": 0.0809}, "choice": "no effect", "truncated": false}
+{"qid": "p0.state_rank_braking", "probabilities": {"throttle": 0.0507, "brake": 0.4901, "neither": 0.4592}, "choice": "brake", "truncated": false}
+{"qid": "p1.Q1", "probabilities": {"throttle": 0.0587, "decel_cmd": 0.9413}, "choice": "decel_cmd", "truncated": false}
+{"qid": "p1.Q2.throttle", "probabilities": {"1": 0.251, "2": 0.247, "4": 0.251, "8": 0.251}, "choice": "1", "truncated": false}
+{"qid": "p1.Q3.throttle.2", "probabilities": {"1": 0.5, "2": 0.5}, "choice": "1", "truncated": false}
+{"qid": "p1.Q4.throttle.4", "probabilities": {"1": 0.25, "2": 0.25, "3": 0.25, "4": 0.25}, "choice": "1", "truncated": false}
+{"qid": "p1.Q5.throttle.8", "probabilities": {"1": 0.1247, "2": 0.1247, "3": 0.1247, "4": 0.1247, "5": 0.1247, "6": 0.1268, "7": 0.1247, "8": 0.1247}, "choice": "6", "truncated": false}
+{"qid": "p1.Q6.throttle", "probabilities": {"max": 0.2997, "min": 0.3199, "mean": 0.3306, "slope": 0.0498}, "choice": "mean", "truncated": false}
+{"qid": "p1.Q2.decel_cmd", "probabilities": {"1": 0.251, "2": 0.247, "4": 0.251, "8": 0.251}, "choice": "1", "truncated": false}
+{"qid": "p1.Q3.decel_cmd.2", "probabilities": {"1": 0.5, "2": 0.5}, "choice": "1", "truncated": false}
+{"qid": "p1.Q4.decel_cmd.4", "probabilities": {"1": 0.249, "2": 0.2531, "3": 0.249, "4": 0.249}, "choice": "2", "truncated": false}
+{"qid": "p1.Q5.decel_cmd.8", "probabilities": {"1": 0.1247, "2": 0.1247, "3": 0.1247, "4": 0.1247, "5": 0.1247, "6": 0.1247, "7": 0.1247, "8": 0.1268}, "choice": "8", "truncated": false}
+{"qid": "p1.Q6.decel_cmd", "probabilities": {"max": 0.3036, "min": 0.3189, "mean": 0.3295, "slope": 0.048}, "choice": "mean", "truncated": false}
+{"qid": "p1.Q7.decel_cmd.2.1.mean", "probabilities": {"lower": 0.993, "higher": 0.007}, "choice": "lower", "truncated": false}
+{"qid": "p1.Q7.decel_cmd.4.2.max", "probabilities": {"lower": 0.9981, "higher": 0.0019}, "choice": "lower", "truncated": false}
+{"qid": "p1.Q7.decel_cmd.4.2.min", "probabilities": {"lower": 0.9979, "higher": 0.0021}, "choice": "lower", "truncated": false}
+{"qid": "p1.Q7.decel_cmd.4.2.mean", "probabilities": {"lower": 0.9974, "higher": 0.0026}, "choice": "lower", "truncated": false}
+{"qid": "p1.Q7.decel_cmd.8.2.min", "probabilities": {"lower": 0.9987, "higher": 0.0013}, "choice": "lower", "truncated": false}
+{"qid": "p1.Q7.decel_cmd.8.3.max", "probabilities": {"lower": 0.9988, "higher": 0.0012}, "choice": "lower", "truncated": false}
+{"qid": "p1.Q7.decel_cmd.8.3.min", "probabilities": {"lower": 0.9988, "higher": 0.0012}, "choice": "lower", "truncated": false}
+{"qid": "p1.Q7.decel_cmd.8.3.mean", "probabilities": {"lower": 0.9986, "higher": 0.0014}, "choice": "lower", "truncated": false}
+{"qid": "p1.state_braking", "probabilities": {"no effect": 0.8133, "small effect": 0.104, "large effect": 0.0827}, "choice": "no effect", "truncated": false}
+{"qid": "p1.state_post_release", "probabilities": {"no effect": 0.8054, "small effect": 0.1099, "large effect": 0.0847}, "choice": "no effect", "truncated": false}
+{"qid": "p1.state_rank_braking", "probabilities": {"throttle": 0.0465, "brake": 0.4962, "neither": 0.4573}, "choice": "brake", "truncated": false}
