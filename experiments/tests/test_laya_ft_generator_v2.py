@@ -46,7 +46,7 @@ def test_brake_zero_exactly_half_and_design_frozen():
     assert (cps[1][~z] > 0).all()
     U2, _ = G.design(7)
     assert np.array_equal(U, U2)
-    assert G.GENERATOR_VERSION == "v2"
+    assert G.GENERATOR_VERSION == "v2.1"
 
 
 def test_brake_zero_assignment_not_confounded_with_throttle_features():
@@ -57,3 +57,19 @@ def test_brake_zero_assignment_not_confounded_with_throttle_features():
         U, _ = G.design(seed)
         F = map_features([("t", 0, 100, 7)], 50.0, U[:, :7])
         assert max(abs(spearmanr(z, F[:, j])[0]) for j in range(60)) < 0.15
+
+
+def test_mdl_declares_port_counts_v2_1():
+    """v2.1 exporter fix: every block declares Ports [nin, nout] so Simulink keeps multi-input MinMax lines."""
+    import re
+    from experiments.laya_ft.generator import generate
+    for seed in (177, 210, 351):
+        g = generate(seed).graph
+        txt = g.to_mdl()
+        assert "BooleanDataType\t  off" in txt and 'OutDataTypeStr\t\t      "double"' not in txt
+        blocks = re.findall(r'Block \{\n(.*?)\n    \}', txt, re.S)
+        assert blocks and all("Ports" in b for b in blocks)
+        for b in blocks:
+            if "BlockType\t\t      MinMax" in b:
+                n = int(re.search(r'Inputs\t\t      "(\d+)"', b).group(1))
+                assert re.search(rf'Ports\t\t      \[{n}, 1\]', b)

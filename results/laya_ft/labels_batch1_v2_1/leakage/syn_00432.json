@@ -1,0 +1,56 @@
+{
+ "round_id": "labels_batch1_v2_1",
+ "generator_version": "v2.1",
+ "pi_variant": null,
+ "system_id": "syn_00432",
+ "source": "synthetic",
+ "seed": 432,
+ "split": "train",
+ "model_file_sha256": "4194abea7807e4c878e94e1db1b63090c049b983cec4e81793f07ac7b5bf7a0b",
+ "model_text_sha256": null,
+ "model_text_note": "encoder (exp-laya-ft-enc) not merged; filled at row building",
+ "model_struct_hash": "22d2942c9da2831caec1f56fd7b9e636",
+ "networkx": "3.7",
+ "at_similarity": 0.2886,
+ "at_name_score": 0.0,
+ "at_similarity_threshold": {
+  "struct": 0.8,
+  "name": 0.3
+ },
+ "specs": [
+  {
+   "spec": "S0",
+   "stl": "(G[0,25] (rpm < 5690)) -> (F[43.75,50] (speed > 63.7))",
+   "template": "T5",
+   "spec_sha256": "cdf5269ce3d3890f1b0df4813da07617e9f534db7f4ff125ac2e7a1bade7bdf0",
+   "spec_template_sha256": "aa13250ef5c3ceb506e441b5c51b3ce44cfd7e052286732acab40af6f0dfb930"
+  },
+  {
+   "spec": "S1",
+   "stl": "(G[31.25,37.5] (rpm < 6970)) -> (G[31.25,37.5] (speed < 78.1))",
+   "template": "T4",
+   "spec_sha256": "14556fbf42b21973d238a5ff970d67607aaacb80c92d7bd1ec0d1abd5dc5af1f",
+   "spec_template_sha256": "e1305950eb126feed6935cfee6cdf2f3df97bdc4fcd9519273ff95afe9031332"
+  },
+  {
+   "spec": "S2",
+   "stl": "(G[0,25] (rpm < 5820)) -> (G[25,50] (speed < 90.1))",
+   "template": "T4",
+   "spec_sha256": "e810153589f0db70b3d3afd87c39ba5b5c24520b788d036714edd2345722206c",
+   "spec_template_sha256": "e1305950eb126feed6935cfee6cdf2f3df97bdc4fcd9519273ff95afe9031332"
+  },
+  {
+   "spec": "S3",
+   "stl": "(G[0,25] (speed < 58.9)) -> (G[18.75,25] (speed < 43.3))",
+   "template": "T4",
+   "spec_sha256": "f1ff6adc170004f9b7591ea24cdac2c570b1166f3e3fcff6ab622a79c3282daa",
+   "spec_template_sha256": "fee5e51d15d426be64f3beae2b2f9318bc5356e4a4f89e72dd19e76b8e0db939"
+  }
+ ],
+ "n_specs_blocked_at_form": 0,
+ "traj_set_root": "47501a512f6125756340b582ad9bd53efc4b7cbb5f214d53f2ca4d375822cb6c",
+ "n_traj": 300,
+ "label_sha256": "85df20918471d86279ea7f7e6d8b97e282d88ef39dfdef2992df2ec0860c000e",
+ "blocked": false,
+ "block_reason": null
+}

@@ -157,3 +157,22 @@ Frozen record `experiments/laya_ft/FROZEN_GENERATOR.json` — generator_version 
   `experiments/laya_ft/graph.py` sha256 `c79d23c147229a02abf68a24124c724eef95242c41f59dc7f5508184902b6c89`
   `experiments/laya_ft/structures.yaml` sha256 `0126a8d29fd0580ae6607933c93558d53ebb250478abe8b936c4344a54ed395d`
 Input distribution: generator.design: 300 scrambled-Sobol runs (seed 31000+model seed), throttle 7 cp + brake 3 cp on [0,100], PCHIP, 50 s; brake identically 0 on run indices 0..149 (exactly 150/300), brake sampled as before on 150..299.
+
+### 5.1 Change note 2026-11-22 23:30 PST — v2.1 (Simulink exporter fix only)
+
+Python–Simulink parity on v2 failed on all 3 starter models. Root cause: the `.mdl` blocks did not declare
+`Ports`; R2026b creates a MinMax with its default single input before applying `Inputs "2"`, so the line into port 2
+was dropped (load warning "invalid Destination … DstPort") and `max(a,b)` silently became `max(a)`. That also gave
+`e_safe = 0` → `speed_ratio = 0/0 = NaN`. Separately, `OutDataTypeStr "double"` is invalid for RelationalOperator in R2026b.
+Fix (blocks.py / graph.py): every block emits `Ports [nin, nout]`; RelationalOperator drops `OutDataTypeStr`; the
+Model sets `BooleanDataType off` (logical outputs are double, as in Python). Python `simulate`, rng draws and the input
+design are unchanged: corpus `sim_corpus500_v2_1` scores identical to v2 (same 382 accepted), labels
+`results/laya_ft/labels_batch1_v2_1/labels.jsonl.gz` byte-identical to `labels_batch1_v2`, NPZ identical; only
+`model_file_sha256` in the leakage records changes. New frozen record: generator_version **v2.1**, combined sha256
+`ae433889736c14eba6527800db6b9372cfe8355ae69fe135091d384bfac5caf1`
+(generator.py `d76973738bcbc51fa99d5aae6eba28c003aebb5ffd32236cd562cab88e3bb25a`,
+blocks.py `d02b9792c058f7cadb91a8131d91fe4b4dff6572e5071197981d7723539fcfcd`,
+graph.py `08040a9b2077ccae70de76259cb33b57433e295de431dc11c4d1824b75017e48`, structures.yaml unchanged).
+Parity v2.1: 72/72 PASS (first3 3/3; set = stratified 50 + 22 remaining batch models; all 50 batch-1 models covered),
+worst max abs error 6.4e-12, tolerance 1e-6·max(1, max|y|) per output. Exclusions: none
+(`results/laya_ft/parity_v2_1/label_exclusions.json`).

@@ -108,7 +108,7 @@ class Graph:
         for n in names:
             pos[n] = (30 + 120 * depth[n], 30 + 60 * col[depth[n]]); col[depth[n]] += 1
         out = [f'Model {{', f'  Name\t\t\t  "{self.name}"', '  Version\t\t  10.1',
-               '  SolverType\t\t  "Fixed-step"', '  Solver\t\t  "ode1"', f'  FixedStep\t\t  "{self.h!r}"',
+               '  SolverType\t\t  "Fixed-step"', '  BooleanDataType\t  off', '  Solver\t\t  "ode1"', f'  FixedStep\t\t  "{self.h!r}"',
                '  StartTime\t\t  "0.0"', f'  StopTime\t\t  "{self.stop!r}"', '  LoadExternalInput\t  on',
                '  ExternalInput\t\t  "uin"', '  SaveTime\t\t  on', '  TimeSaveName\t\t  "tout"', '  SaveOutput\t\t  on',
                '  OutputSaveName\t  "yout"', '  SaveFormat\t\t  "Array"', '  SaveState\t\t  off',

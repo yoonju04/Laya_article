@@ -51,6 +51,11 @@ class Block:
     def emit(self, name: str, pos, port=None) -> str:
         x, y = pos
         lines = ["    Block {", f'      BlockType\t\t      {self.mdl_type()}', f'      Name\t\t      "{name}"']
+        # v2.1: declare port counts explicitly. Without `Ports`, Simulink R2026b creates
+        # the block with its default port count (MinMax: 1 input) before applying
+        # `Inputs`, so lines to the extra ports are dropped ("invalid DstPort").
+        nout = 0 if self.type == "Outport" else 1
+        lines.append(f'      Ports\t\t      [{self.nin}, {nout}]' if nout else f'      Ports\t\t      [{self.nin}]')
         if port is not None:
             lines.append(f'      Port\t\t      "{port}"')
         for k, v in self.params_mdl():
@@ -279,7 +284,9 @@ class RelOp(Block):
         return self._f[self.p["op"]](ins[0], ins[1]).astype(float)
 
     def params_mdl(self):
-        return [("Operator", f'"{self.p["op"]}"'), ("OutDataTypeStr", '"double"')]
+        # v2.1: "double" is not a valid RelationalOperator output type in R2026b; the
+        # model sets BooleanDataType off so the logical output is double (graph.to_mdl).
+        return [("Operator", f'"{self.p["op"]}"')]
 
 
 class Switch(Block):

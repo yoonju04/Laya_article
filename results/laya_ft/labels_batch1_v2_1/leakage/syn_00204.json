@@ -1,0 +1,56 @@
+{
+ "round_id": "labels_batch1_v2_1",
+ "generator_version": "v2.1",
+ "pi_variant": "masked",
+ "system_id": "syn_00204",
+ "source": "synthetic",
+ "seed": 204,
+ "split": "train",
+ "model_file_sha256": "04be00616b953b1837005a8b2a243dbfa018da563252b189a76ecb0d85e751f3",
+ "model_text_sha256": null,
+ "model_text_note": "encoder (exp-laya-ft-enc) not merged; filled at row building",
+ "model_struct_hash": "59c29deb6762e7b4ae1d449940b0451d",
+ "networkx": "3.7",
+ "at_similarity": 0.3182,
+ "at_name_score": 0.1111,
+ "at_similarity_threshold": {
+  "struct": 0.8,
+  "name": 0.3
+ },
+ "specs": [
+  {
+   "spec": "S0",
+   "stl": "F[0,50] (engine_rpm > 1770)",
+   "template": "T3",
+   "spec_sha256": "1ec1a074dadc8ca6db812936d830bf0fe744863d64262b0dba75c418eb9c2e87",
+   "spec_template_sha256": "25b9988c779967243524ed73661333391bfcd28ccffc6c81d61161aeb72b927b"
+  },
+  {
+   "spec": "S1",
+   "stl": "(G[37.5,43.75] (engine_rpm < 1740)) -> (F[37.5,50] (engine_rpm > 1170))",
+   "template": "T5",
+   "spec_sha256": "351d6186b7a0d4774b52930b680445f2b76555c6b0213f2f2959a1fdb9f21230",
+   "spec_template_sha256": "6d82cabbec2104661a36c062472d9c1b325e8a47c0a0afea264d5acaa3f87877"
+  },
+  {
+   "spec": "S2",
+   "stl": "(G[0,50] (engine_rpm < 1890)) -> (F[0,25] (engine_rpm > 1770))",
+   "template": "T5",
+   "spec_sha256": "4b9ed92fb3c0406250e9d2fc7d8e5dade9c0bca9471867d30aaa11be4acd7331",
+   "spec_template_sha256": "6d82cabbec2104661a36c062472d9c1b325e8a47c0a0afea264d5acaa3f87877"
+  },
+  {
+   "spec": "S3",
+   "stl": "F[25,37.5] (velocity > 42.2)",
+   "template": "T3",
+   "spec_sha256": "91f553f16f49c1f5cc498c1a51d57dfb0fdc035b8cfa2e3c2b164f948c0badf2",
+   "spec_template_sha256": "25b9988c779967243524ed73661333391bfcd28ccffc6c81d61161aeb72b927b"
+  }
+ ],
+ "n_specs_blocked_at_form": 0,
+ "traj_set_root": "08cd785e2ddec538e1a00818c325bc67357ff0c29850f45d1fbdf2463802cbf0",
+ "n_traj": 300,
+ "label_sha256": "5775444efd6bad7223a53b485669b9dcd3cdcbe24f228794664f61e1d890cff4",
+ "blocked": false,
+ "block_reason": null
+}

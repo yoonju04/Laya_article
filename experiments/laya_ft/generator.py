@@ -29,7 +29,7 @@ N_CP = [7, 3]
 MPH = 2.23694
 
 # ---- frozen generator / input distribution (research/laya_ft_plan.md §5); bump on any change
-GENERATOR_VERSION = "v2"
+GENERATOR_VERSION = "v2.1"
 AW_SHARE_SALT = "pi_aw"     # PI variant = crc32(f"pi_aw|{seed}") parity: even -> antiwindup, odd -> masked (~50 %)
 AW_KB_MAX = 10.0            # cap on the back-calculation gain (Euler h = 0.01 -> kb*h <= 0.1)
 N_RUNS = 300
