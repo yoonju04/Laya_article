@@ -1,0 +1,57 @@
+SYSTEM Car
+  [Inport] thr
+  [Inport] pedal2
+  [Inport] clutch
+  [SubSystem] Eng
+  [SubSystem] Clutch
+  [Lookup] ratios | InputValues=[1 2 3 4 5]
+  [Product] mult
+  [SubSystem] Body
+  [Outport] kmh
+ lines:
+  thr:1 -> Eng:1
+  Eng:1 -> Clutch:1
+  clutch:1 -> Clutch:1
+  Clutch:1 -> mult:1
+  ratios:1 -> mult:1
+  mult:1 -> Body:1
+  Body:1 -> kmh:1, Eng:1
+SYSTEM Car/Eng
+  [Inport] a
+  [Inport] w
+  [Lookup2D] map
+  [Sum] net
+  [Gain] ginv
+  [Integrator] w state
+  [Outport] tq
+  [Outport] w out
+ lines:
+  a:1 -> map:1
+  w state:1 -> map:1, w out:1
+  map:1 -> net:1, tq:1
+  net:1 -> ginv:1
+  ginv:1 -> w state:1
+SYSTEM Car/Clutch
+  [Inport] cmd
+  [Inport] t
+  [Saturation] cap
+  [MinMax] m
+  [Outport] t out
+ lines:
+  cmd:1 -> cap:1
+  cap:1 -> m:1
+  t:1 -> m:1
+  m:1 -> t out:1
+SYSTEM Car/Body
+  [Inport] F
+  [Gain] g
+  [Integrator] i
+  [Fcn] drag
+  [Sum] s
+  [Outport] v
+ lines:
+  F:1 -> s:1
+  drag:1 -> s:1
+  s:1 -> g:1
+  g:1 -> i:1
+  i:1 -> drag:1, v:1

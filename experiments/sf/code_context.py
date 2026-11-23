@@ -21,7 +21,7 @@ PARAMS = ("Gain", "InitialCondition", "Value", "Expr", "Inputs", "Operator", "Ta
           "ColumnIndex", "UpperLimit", "LowerLimit", "UpperSaturationLimit", "LowerSaturationLimit", "Numerator",
           "Denominator", "Threshold", "Criteria", "Port", "Ports", "SourceType", "MaskValueString", "MaskVariables",
           "OutputDataTypeScalingMode", "Function", "MATLABFcn", "SampleTime", "Multiplication", "IconShape",
-          "relop", "Operator", "BreakpointsForDimension1", "BreakpointsForDimension2", "Table", "ZeroCross")
+          "relop", "Operator", "DelayLength", "BreakpointsForDimension1", "BreakpointsForDimension2", "Table", "ZeroCross")
 
 
 def _fmt_arr(v) -> str:

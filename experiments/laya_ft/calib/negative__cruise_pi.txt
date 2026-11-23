@@ -1,0 +1,26 @@
+SYSTEM Cruise
+  [Inport] ref
+  [Inport] v
+  [Sum] e | Inputs=+-
+  [Gain] kp
+  [Integrator] int | UpperLimit=100
+  [Gain] ki
+  [Sum] u
+  [Saturation] sat
+  [TransferFcn] actuator
+  [Gain] plant gain
+  [Integrator] plant
+  [Outport] throttle
+  [Outport] vout
+ lines:
+  ref:1 -> e:1
+  v:1 -> e:1
+  e:1 -> kp:1, int:1
+  int:1 -> ki:1
+  kp:1 -> u:1
+  ki:1 -> u:1
+  u:1 -> sat:1
+  sat:1 -> actuator:1, throttle:1
+  actuator:1 -> plant gain:1
+  plant gain:1 -> plant:1
+  plant:1 -> vout:1

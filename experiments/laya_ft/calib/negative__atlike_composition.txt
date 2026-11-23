@@ -1,0 +1,110 @@
+SYSTEM Drv
+  [Inport] accel
+  [Inport] brk
+  [SubSystem] Motor
+  [SubSystem] Fluid Coupling
+  [SubSystem] Gearset
+  [SubSystem] GearSelector
+  [SubSystem] SchedTable
+  [SubSystem] Chassis
+  [Outport] v
+  [Outport] n
+  [Outport] g
+ lines:
+  Fluid Coupling:1 -> Motor:1
+  Motor:1 -> Fluid Coupling:1, n:1
+  Chassis:1 -> GearSelector:1, v:1
+  GearSelector:1 -> Gearset:1, SchedTable:1, g:1
+  SchedTable:1 -> GearSelector:1
+  accel:1 -> Motor:1, SchedTable:1
+  Gearset:1 -> Chassis:1
+  brk:1 -> Chassis:1
+SYSTEM Drv/Motor
+  [Inport] lt
+  [Inport] pd
+  [Lookup2D] tmap
+  [Sum] bal | Inputs=-+
+  [Gain] inv j
+  [Integrator] w | UpperSaturationLimit=7000
+  [Outport] w out
+ lines:
+  pd:1 -> tmap:1
+  w:1 -> tmap:1, w out:1
+  tmap:1 -> bal:1
+  lt:1 -> bal:1
+  bal:1 -> inv j:1
+  inv j:1 -> w:1
+SYSTEM Drv/Fluid Coupling
+  [Inport] we
+  [Inport] wt
+  [Product] sr | Inputs=*/
+  [Lookup] kf
+  [Lookup] tr
+  [Fcn] sq | Expr=u^2
+  [Product] tt
+  [Outport] ti
+  [Outport] to
+ lines:
+  wt:1 -> sr:1
+  we:1 -> sr:1
+  sr:1 -> kf:1, tr:1
+  kf:1 -> sq:1
+  sq:1 -> tt:1, ti:1
+  tr:1 -> tt:1
+  tt:1 -> to:1
+SYSTEM Drv/Gearset
+  [Inport] tin
+  [Inport] gi
+  [Inport] wo
+  [Lookup] rt
+  [Product] p1
+  [Product] p2
+  [Outport] tout
+  [Outport] win
+ lines:
+  gi:1 -> rt:1
+  rt:1 -> p1:1, p2:1
+  tin:1 -> p1:1
+  wo:1 -> p2:1
+  p1:1 -> tout:1
+  p2:1 -> win:1
+SYSTEM Drv/Chassis
+  [Inport] tq
+  [Inport] bk
+  [Gain] fd
+  [Sum] fn | Inputs=+-
+  [Fcn] res | Expr=a+b*u^2
+  [Sum] fn2
+  [Gain] im
+  [Integrator] vi
+  [Outport] vel
+  [Outport] wr
+ lines:
+  tq:1 -> fd:1
+  fd:1 -> fn:1
+  bk:1 -> fn2:1
+  res:1 -> fn2:1
+  fn2:1 -> fn:1
+  fn:1 -> im:1
+  im:1 -> vi:1
+  vi:1 -> res:1, vel:1, wr:1
+STATEFLOW CHART GearSelector
+  state: g1 entry: gear = 1;
+  state: g2 entry: gear = 2;
+  state: g3 entry: gear = 3;
+  state: g4 entry: gear = 4;
+  state: hold
+  state: goup
+  state: godown
+  transition: (default) -> g1 : (no label)
+  transition: g1 -> g2 : UP
+  transition: g2 -> g3 : UP
+  transition: g3 -> g4 : UP
+  transition: g2 -> g1 : DOWN
+  transition: g3 -> g2 : DOWN
+  transition: g4 -> g3 : DOWN
+  transition: (default) -> hold : (no label)
+  transition: hold -> goup : [speed > up_th]
+  transition: hold -> godown : [speed < dn_th]
+  transition: goup -> hold : after(W,tick) [speed >= up_th] {UP}
+  transition: godown -> hold : after(W,tick) [speed <= dn_th] {DOWN}
