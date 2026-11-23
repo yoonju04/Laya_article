@@ -1,0 +1,161 @@
+{
+ "train": {
+  "n_pairs": 32,
+  "same_state": 31,
+  "ids_differ": 32,
+  "diff_only_in_head": 31,
+  "phrase_ok": 64,
+  "not_truncated": 64,
+  "option_order_ok": 64,
+  "target_ok": 64,
+  "examples": [
+   {
+    "system": "syn_00016",
+    "spec": "S1",
+    "predicate": "p0",
+    "first_diff_token": 35,
+    "head_len": [
+     93,
+     94
+    ],
+    "seq_len": [
+     863,
+     864
+    ],
+    "braking_tokens": " to hold. While braking, how much does",
+    "post_tokens": " to hold. After brake release, how much does changing",
+    "gold_braking": {
+     "no effect": 0.5833333333333334,
+     "small effect": 0.25,
+     "large effect": 0.16666666666666666
+    },
+    "gold_post": {
+     "no effect": 0.18181818181818182,
+     "small effect": 0.36363636363636365,
+     "large effect": 0.45454545454545453
+    }
+   },
+   {
+    "system": "syn_00016",
+    "spec": "S2",
+    "predicate": "p0",
+    "first_diff_token": 39,
+    "head_len": [
+     97,
+     98
+    ],
+    "seq_len": [
+     847,
+     848
+    ],
+    "braking_tokens": " to fail. While braking, how much does",
+    "post_tokens": " to fail. After brake release, how much does changing",
+    "gold_braking": {
+     "no effect": 0.5,
+     "small effect": 0.4166666666666667,
+     "large effect": 0.08333333333333333
+    },
+    "gold_post": {
+     "no effect": 0.08333333333333333,
+     "small effect": 0.5,
+     "large effect": 0.4166666666666667
+    }
+   }
+  ]
+ },
+ "holdout": {
+  "n_pairs": 18,
+  "same_state": 18,
+  "ids_differ": 18,
+  "diff_only_in_head": 18,
+  "phrase_ok": 36,
+  "not_truncated": 36,
+  "option_order_ok": 36,
+  "target_ok": 36,
+  "examples": [
+   {
+    "system": "syn_00000",
+    "spec": "S0",
+    "predicate": "p0",
+    "first_diff_token": 32,
+    "head_len": [
+     90,
+     91
+    ],
+    "seq_len": [
+     1012,
+     1013
+    ],
+    "braking_tokens": " to hold. While braking, how much does",
+    "post_tokens": " to hold. After brake release, how much does changing",
+    "gold_braking": {
+     "no effect": 1.0,
+     "small effect": 0.0,
+     "large effect": 0.0
+    },
+    "gold_post": {
+     "no effect": 0.16666666666666666,
+     "small effect": 0.8333333333333334,
+     "large effect": 0.0
+    }
+   },
+   {
+    "system": "syn_00000",
+    "spec": "S0",
+    "predicate": "p1",
+    "first_diff_token": 35,
+    "head_len": [
+     93,
+     94
+    ],
+    "seq_len": [
+     1015,
+     1016
+    ],
+    "braking_tokens": " to fail. While braking, how much does",
+    "post_tokens": " to fail. After brake release, how much does changing",
+    "gold_braking": {
+     "no effect": 1.0,
+     "small effect": 0.0,
+     "large effect": 0.0
+    },
+    "gold_post": {
+     "no effect": 0.3333333333333333,
+     "small effect": 0.16666666666666666,
+     "large effect": 0.5
+    }
+   }
+  ]
+ },
+ "gold_ties": {
+  "n": 17,
+  "examples": [
+   {
+    "no effect": 0.5,
+    "small effect": 0.5,
+    "large effect": 0.0
+   },
+   {
+    "no effect": 0.5,
+    "small effect": 0.5,
+    "large effect": 0.0
+   },
+   {
+    "no effect": 0.5,
+    "small effect": 0.5,
+    "large effect": 0.0
+   },
+   {
+    "no effect": 0.5,
+    "small effect": 0.5,
+    "large effect": 0.0
+   }
+  ],
+  "answers": [
+   "small effect",
+   "small effect",
+   "small effect",
+   "small effect"
+  ]
+ }
+}
