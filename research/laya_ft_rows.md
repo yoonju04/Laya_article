@@ -20,3 +20,22 @@ state_braking 100/265, state_post_release 87/215, state_rank_braking 105/265. 30
 ≈ 810 tokens vs ≈ 760–900 room). Coverage is therefore biased toward smaller models. Not done (needs a decision):
 chunking (the sanctioned fallback) or a shorter question prefix (the "Goal: …" sentence repeats the spec that the
 state header already contains, ≈ 60–90 tokens).
+
+## v2 (2026-11-23 PST): short Goal prefix + chunking with an input-path rule (rule committed before aggregation)
+
+**Goal prefix.** v1 instructions started with "Goal: find inputs that violate the requirement <full STL>. Focus on its
+condition <atom>. A violation needs this condition to hold/fail." The full STL is already in the state header
+(`SPEC: …`), so it was paid for twice (in the head, which is capped at 256 tokens, and in the state). v2
+(`questions.GOAL_STYLE = short-v2`): "Condition <atom> of the SPEC: a violation needs it to hold/fail." State questions
+say "…the margin of this condition?" (the literal "While braking" / "After brake release" stays). Same renderer
+(`questions.py`) for training rows and evaluation prompts (`render_eval_q7`, `render_state_question`).
+
+**Size buckets** (block count of the generated model, fixed): S ≤ 55, M 56–65, L 66–75, XL ≥ 76.
+
+**Chunking + path rule** (`chunk_path.py`, docstring is normative): io-repeat chunks (legend + all IN + all OUT lines
+in every chunk; internal lines split in encoding order, header + chunk ≤ the question's room). Required path R =
+shortest directed path from each asked input (Q1: all inputs; Q2–Q7: the context signal; state questions: throttle,
+ranking: throttle and brake) to the predicate's output, plus for state questions the interlock RelOp + gate and the
+cruise max(driver, cmd) + command block when present. Visibility per chunk: full / partial / none (/ no_path). Only the
+first chunk with **full** visibility becomes a training row with the question's label; partial / none / no_path are
+excluded and recorded in `gen.jsonl.gz` (not trained as if answerable). The same rule applies at evaluation.

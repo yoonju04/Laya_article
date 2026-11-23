@@ -28,10 +28,14 @@ def _w(a, b):
     return f"[{a:g}, {b:g}] s"
 
 
+GOAL_STYLE = "short-v2 (2026-11-23)"   # v1 repeated the whole STL, which the state header (SPEC: ...) already carries
+
+
 def goal(stl, pred_text, role):
-    want = ("A violation needs this condition to hold." if role == "preserve" else
-            "A violation needs this condition to fail.")
-    return f"Goal: find inputs that violate the requirement {stl}. Focus on its condition {pred_text}. {want}"
+    """Question prefix shared by training rows and evaluation prompts. The full requirement `stl` is NOT repeated here:
+    it is in the state header (`SPEC: <stl>`, encode.compact_header); only the condition the question is about."""
+    want = "hold" if role == "preserve" else "fail"
+    return f"Condition {pred_text} of the SPEC: a violation needs it to {want}."
 
 
 def q_key(pred, q, ctx):
@@ -81,3 +85,20 @@ def render(label: dict, stl: str, pred_text: str, T: float):
         qs[k] = render_question(r["question"], r["context"], r["options"], g, T)
         gold[k] = {"probabilities": {str(o): float(p) for o, p in zip(r["options"], r["probabilities"])}}
     return qs, gold
+
+
+# ---- brake-state questions (state_labels.py rows); ONE renderer for training and evaluation
+STATE_Q = {"state_braking": "While braking, how much does changing the driver throttle change the margin of this condition?",
+           "state_post_release": "After brake release, how much does changing the driver throttle change the margin of this condition?",
+           "state_rank_braking": "While braking, which pedal change moves the margin of this condition more: the driver throttle or the brake?"}
+STATE_PHRASE = {"state_braking": "while braking", "state_post_release": "after brake release", "state_rank_braking": "while braking"}
+STATE_CRIT = {"no effect": "no effect: changing the throttle does not change the margin",
+              "small effect": "small effect: the margin changes a little",
+              "large effect": "large effect: the margin changes a lot",
+              "throttle": "the driver throttle moves the margin more", "brake": "the brake pedal moves the margin more",
+              "neither": "neither pedal change moves the margin"}
+
+
+def render_state_question(qtype, options, stl, pred_text, role):
+    return dict(type="choice", instructions=f"{goal(stl, pred_text, role)} {STATE_Q[qtype]}",
+                criteria={o: STATE_CRIT[o] for o in options})
