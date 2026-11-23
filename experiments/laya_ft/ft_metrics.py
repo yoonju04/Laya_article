@@ -26,6 +26,15 @@ def _brake_opt(m, opts):
     return None
 
 
+def gold_answer(qtype, gp):
+    """Gold answer by the committed rule (state_labels.CRITERIA['answer']): effect questions break ties toward the
+    larger effect (last option); everything else (incl. pedal ranking, np.argmax) toward the first option."""
+    opts = list(gp)
+    if qtype in ("state_braking", "state_post_release"):
+        return max(reversed(opts), key=lambda o: gp[o])
+    return max(opts, key=lambda o: gp[o])
+
+
 def baseline(meta, gold):
     """Always pick the brake (Q1: the brake input; ranking: 'brake'). Not defined for other question types."""
     agg = {}
@@ -35,7 +44,7 @@ def baseline(meta, gold):
         if b is None:
             continue
         a = agg.setdefault(m["qtype"], dict(n=0, top1=0, gw=0.0, ce=0.0))
-        ga = max(gp, key=lambda o: gp[o])
+        ga = gold_answer(m["qtype"], gp)
         a["n"] += 1; a["top1"] += b == ga; a["gw"] += gp[b]
     return {q: dict(n=a["n"], top1=round(a["top1"] / a["n"], 3), gold_weight_of_pred=round(a["gw"] / a["n"], 3))
             for q, a in agg.items()}
@@ -63,7 +72,7 @@ def main(sd, pb, pf, outp):
         for m, g, p in zip(meta, gold, pr):
             k = list(g["gold"])[0]; assert p["qid"] == k
             gp = g["gold"][k]["probabilities"]; pp = p["probabilities"]
-            ga = max(gp, key=lambda o: gp[o]); pa = max(pp, key=lambda o: pp[o])
+            ga = gold_answer(m["qtype"], gp); pa = max(pp, key=lambda o: pp[o])
             for key in (m["qtype"], "ALL"):
                 a = agg[key]; a["n"] += 1; a["top1"] += pa == ga; a["gw"] += gp[pa]
                 a["ce"] += -sum(w * math.log(max(pp.get(o, 0.0), 1e-9)) for o, w in gp.items()); a["trunc"] += p["truncated"]
