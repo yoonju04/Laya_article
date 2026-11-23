@@ -104,13 +104,22 @@ plus `results/laya_ft/leakage/<round_id>/manifest.json` = list of system records
   No 'no effect' option. Training rows and evaluation prompts use the same renderer (`questions.render_question`,
   `render_eval_q7`).
 * **[change 3]** All weights 0 for a predicate: Q1–Q6 keep uniform labels, Q7 is omitted entirely.
+* **[change 4, user decision 2026-11-22 22:22 PST, after labels batch 1]** Q7 cap: per atomic predicate at most
+  **8** Q7 cells, the ones with the highest positive weights (`laya_labels.q7_cells`, `Q7_CAP = 8`). Deterministic
+  tie-break: equal weights ordered by feature-axis position (signal, window index 0..14, statistic max/min/mean/slope),
+  lowest first; kept cells are emitted in feature-axis order. Q1–Q6 still use all weights. Reason: batch 1 had
+  median 60 Q7 cells per predicate (85.5 % of all questions). Batch 1 is kept as recorded; the capped recomputation
+  is `results/laya_ft/labels_batch1_cap8` (Q7 2 246 of 5 337 questions = 42.1 %).
+* **Evaluation targets** (same date/decision): `experiments/laya_ft/laya_labels_eval.py` (`eval_labels`, own CLI),
+  same definition, refuses `split == 'train'` and any confirmation spec/system (§1.1: AT6a, AT6abc, Track-C
+  candidates, incl. `_thr`/`_ren`) before computing; output marked `purpose = 'eval'`, written only below an `eval*`
+  directory and never below a training-data directory. `laya_labels.labels` keeps its train-only guard.
 * Guards kept: 300 aligned unique run IDs, finite values, `split == 'train'` only, role ∈ {preserve, violate}.
 
 ### 2.4 Splits
 * Split by system (never by row): train / calibration / held-out = 80 / 10 / 10 % of systems, seed recorded
-  (synthetic: `label_batch.SPLIT_SEED` = 20261122 over the accepted corpus). `laya_labels.py` refuses non-train
-  systems, so calibration / held-out targets need a decision (relax the guard for evaluation targets, or a separate
-  evaluation path) before held-out evaluation.
+  (synthetic: `label_batch.SPLIT_SEED` = 20261122 over the accepted corpus). Training targets: train split only
+  (`laya_labels.labels`); calibration / held-out targets: `laya_labels_eval.eval_labels` (separate path, §2.3).
   Held-out systems are excluded from every training round of stage 1.
 * Real systems (CC, LMCPS) and synthetic systems are reported separately in the held-out evaluation.
 

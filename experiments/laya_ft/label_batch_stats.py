@@ -17,7 +17,8 @@ def main(d: Path):
     q7 = [q for x in labs for q in x["questions"] if q["question"] == "Q7"]
     lower = sum(q["probabilities"][0] == 1.0 for q in q7); higher = sum(q["probabilities"][1] == 1.0 for q in q7)
     allz = [x for x in labs if x["all_zero"]]
-    n_cells = lambda x: int(np.sum(np.array(x["scores"]) > 0))
+    n_cells = lambda x: sum(q["question"] == "Q7" for q in x["questions"])          # Q7 rows asked (after any cap)
+    n_cand = lambda x: int(np.sum(np.array(x["scores"]) > 0))                          # cells with weight > 0
 
     def group(key):
         g = defaultdict(list)
@@ -40,6 +41,10 @@ def main(d: Path):
               questions_total=tot, questions_by_type=dict(sorted(qc.items())),
               q7_share=round(qc["Q7"] / tot, 4), q7_lower=lower, q7_higher=higher,
               all_zero_predicates=len(allz), all_zero_fraction=round(len(allz) / len(labs), 4),
+              q7_candidates_per_predicate=dict(zip(("min", "median", "mean", "max"), (int(min(map(n_cand, labs))),
+                  float(np.median(list(map(n_cand, labs)))), round(float(np.mean(list(map(n_cand, labs)))), 1),
+                  int(max(map(n_cand, labs)))))),
+              predicates_hitting_cap=sum(n_cand(x) > n_cells(x) for x in labs),
               q7_per_predicate=dict(zip(("min", "median", "mean", "max"), (int(min(map(n_cells, labs))),
                   float(np.median(list(map(n_cells, labs)))), round(float(np.mean(list(map(n_cells, labs)))), 1),
                   int(max(map(n_cells, labs)))))),

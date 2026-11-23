@@ -54,7 +54,7 @@ def test_change2_q7_only_detected_cells_two_options_sign():
     cells = {(r["context"]["signal"], L.cell_index(r["context"]["scale"], r["context"]["location"]),
               r["context"]["statistic"]) for r in q7}
     pos = {(SIGNALS[s], w, L.STATS[k]) for s, w, k in zip(*np.nonzero(W > 0))}
-    assert cells == pos and len(cells) == len(q7)
+    assert cells <= pos and len(cells) == len(q7) == min(len(pos), L.Q7_CAP)
     for r in q7:
         assert r["options"] == ["lower", "higher"]
         assert sorted(r["probabilities"]) == [0.0, 1.0]
@@ -97,3 +97,29 @@ def test_guards_kept():
     with pytest.raises(ValueError):
         L.labels(data(lambda x, r: x[:, 0, 0, 0], role="keep"), seed=1)
     assert (L.N_RUNS, L.N_PERM, L.CUTOFF_Q) == (300, 200, 0.95)
+
+
+def test_change4_q7_cap_keeps_top8_by_weight():
+    f = lambda x, r: x[:, 0, :, 2].sum(axis=1) + x[:, 1, :, 0].sum(axis=1) + 0.3 * r.normal(size=300)
+    out = L.labels(data(f), seed=5)
+    W = np.array(out["scores"])
+    assert out["q7_candidates"] == int((W > 0).sum()) > L.Q7_CAP
+    q7 = rows(out, "Q7")
+    assert len(q7) == L.Q7_CAP == 8
+    kept = [W[SIGNALS.index(r["context"]["signal"]), L.cell_index(r["context"]["scale"], r["context"]["location"]),
+              L.STATS.index(r["context"]["statistic"])] for r in q7]
+    assert min(kept) >= np.sort(W[W > 0])[::-1][L.Q7_CAP - 1]
+    # Q1-Q6 still use all weights
+    assert np.allclose(rows(out, "Q1")[0]["probabilities"], W.sum(axis=(1, 2)) / W.sum())
+
+
+def test_change4_tie_break_is_feature_axis_order():
+    W = np.zeros((2, 15, 4)); W[1, 3, 0] = 0.5; W[0, 7, 2] = 0.5; W[0, 0, 0] = 0.9
+    for (i, w, k) in [(1, 0, 1), (0, 14, 3), (1, 14, 3), (0, 2, 1), (1, 9, 2), (0, 5, 0), (1, 1, 1), (0, 9, 3)]:
+        W[i, w, k] = 0.5
+    kept, n = L.q7_cells(W)
+    assert n == 11 and len(kept) == 8
+    assert (0, 0, 0) in kept                                           # highest weight always kept
+    ties = sorted((i, w, k) for i, w, k in zip(*np.nonzero(W == 0.5)))
+    assert kept == sorted([(0, 0, 0)] + ties[:7])                     # lowest feature-axis positions win ties
+    assert L.q7_cells(W) == (kept, n)                                  # deterministic

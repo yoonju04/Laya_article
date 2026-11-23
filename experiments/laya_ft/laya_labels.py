@@ -10,6 +10,9 @@ each marked [change N] below:
      rank correlation). (Original: every cell, plus a 'no effect' option.) Rendering: experiments/laya_ft/questions.py,
      shared by training and evaluation.
   3. All weights 0 for a predicate: Q1-Q6 keep uniform labels, Q7 is omitted entirely (follows from change 2).
+  4. (user decision 2026-11-22 22:22 PST, after labels batch 1) Q7 cap: per predicate at most Q7_CAP = 8 Q7 cells,
+     those with the highest positive weights; ties broken by feature-axis position (signal, window, statistic),
+     lowest first (q7_cells). Q1-Q6 still use all weights. Evaluation targets: laya_labels_eval.py (separate entry).
 
 python -m experiments.laya_ft.laya_labels predicate.npz labels.json --seed 37
 Input is one training system/spec/predicate only. Fields (no pickled objects):
@@ -46,6 +49,7 @@ CUTOFF_Q = 0.95
 STATS = ['max', 'min', 'mean', 'slope']
 SCALES = [1, 2, 4, 8]
 Q7_OPTIONS = ['lower', 'higher']          # [change 2] no 'no effect' option
+Q7_CAP = 8                                # [change 4] at most 8 Q7 cells per predicate
 
 
 def unit_ranks(values):
@@ -68,11 +72,11 @@ def cell_index(n, loc):
     return n + loc - 2
 
 
-def labels(data, seed):
+def _check(data):
     meta = {k: str(data[k].item()) for k in
             ('system', 'spec', 'predicate', 'role', 'split')}
-    if meta['split'] != 'train' or meta['role'] not in ('preserve', 'violate'):
-        raise ValueError('Expected training split and explicit predicate role')
+    if meta['role'] not in ('preserve', 'violate'):
+        raise ValueError('Expected explicit predicate role')
     signals = data['signals'].tolist()
     if not isinstance(signals, list) or not signals or not all(
             isinstance(s, str) and s for s in signals) or len(set(signals)) != len(signals):
@@ -88,6 +92,20 @@ def labels(data, seed):
         raise ValueError('Unexpected feature or margin shape')
     if not np.isfinite(x).all() or not np.isfinite(y).all():
         raise ValueError('Nonfinite features or margins')
+    return meta, signals, x, y
+
+
+def q7_cells(weights, cap=Q7_CAP):
+    """[change 4] Cells (signal i, window idx, statistic k) with weight > 0, top `cap` by weight.
+    Tie-break: equal weights are ordered by feature-axis position (signal, window idx, statistic), lowest first.
+    Returned in feature-axis order."""
+    cand = [(-float(weights[i, w, k]), i, w, k) for i, w, k in zip(*np.nonzero(weights > 0))]
+    kept = sorted(cand)[:cap]
+    return sorted((i, w, k) for _, i, w, k in kept), len(cand)
+
+
+def _compute(meta, signals, x, y, seed):
+    shape = (len(signals), 15, 4)
     xr = unit_ranks(x.reshape(N_RUNS, -1))
     yr = unit_ranks(y)
     rng = np.random.default_rng(seed)
@@ -103,26 +121,32 @@ def labels(data, seed):
         rows.append(dict(question=q, context=context, options=options,
                          probabilities=probabilities(values)))
 
+    loc_of = {cell_index(n, loc): (n, loc) for n in SCALES for loc in range(1, n+1)}
+    kept, n_cand = q7_cells(weights)
     add('Q1', signals, weights.sum(axis=(1, 2)))
-    for signal, grid, correlations in zip(signals, weights, corr):
+    for i, (signal, grid, correlations) in enumerate(zip(signals, weights, corr)):
         # per-location scores at each scale (weights summed over the four statistics)
         groups = [grid[n-1:2*n-1].sum(axis=1) for n in SCALES]
         add('Q2', SCALES, [g.mean() for g in groups], signal=signal)     # [change 1] mean, not sum
         for q, n, group in zip(['Q3', 'Q4', 'Q5'], SCALES[1:], groups[1:]):
             add(q, list(range(1, n+1)), group, signal=signal, scale=n)
         add('Q6', STATS, grid.sum(axis=0), signal=signal)
-        for n in SCALES:
-            for loc in range(1, n+1):
-                idx = cell_index(n, loc)
-                for k, stat in enumerate(STATS):
-                    if not grid[idx, k] > 0:                             # [change 2]/[change 3] detected cells only
-                        continue
-                    sign = np.sign(correlations[idx, k])
-                    add('Q7', Q7_OPTIONS, [sign < 0, sign > 0], signal=signal,
-                        scale=n, location=loc, statistic=stat)
+        for (_i, idx, k) in (c for c in kept if c[0] == i):           # [change 2]/[3]/[4] detected, capped
+            n, loc = loc_of[idx]
+            sign = np.sign(correlations[idx, k])
+            add('Q7', Q7_OPTIONS, [sign < 0, sign > 0], signal=signal,
+                scale=n, location=loc, statistic=STATS[k])
     return dict(**meta, seed=seed, direction_target='atomic_margin',
                 all_zero=bool(not weights.any()), scores=weights.tolist(),
-                questions=rows)
+                q7_candidates=n_cand, q7_cap=Q7_CAP, questions=rows)
+
+
+def labels(data, seed):
+    """Training targets. Refuses every split except 'train' (evaluation: laya_labels_eval.eval_labels)."""
+    meta, signals, x, y = _check(data)
+    if meta['split'] != 'train':
+        raise ValueError('Expected training split and explicit predicate role')
+    return _compute(meta, signals, x, y, seed)
 
 
 if __name__ == '__main__':
