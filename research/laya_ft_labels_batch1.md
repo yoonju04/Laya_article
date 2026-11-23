@@ -41,7 +41,7 @@
   brake mostly scale 8 (eighths).
 * Q6 argmax: brake → mean (212), throttle → max (191).
 * Per family (24 families + vehicle_longitudinal in all): no family has all-zero predicates; Q7 per predicate ranges
-  55 (throttle_brake_interlock) – 74 (no input shaping); higher share 0.45 (torque_converter) – 0.56. No family stands out
+  55 (throttle_brake_interlock) – 70 (driveline_compliance); higher share 0.45 (torque_converter) – 0.56. No family stands out
   beyond the brake / interlock effect.
 
 ## Problems / open items
