@@ -1,0 +1,87 @@
+{
+ "note": "base Laya multilingual, box CPU, by-model held-out val (6 models, 485 rows); fine-tuned run pending (PC offline)",
+ "base": {
+  "ALL": {
+   "n": 485,
+   "top1": 0.351,
+   "gold_weight_of_pred": 0.334,
+   "ce": 1.395,
+   "truncated": 0
+  },
+  "Q1": {
+   "n": 31,
+   "top1": 0.065,
+   "gold_weight_of_pred": 0.151,
+   "ce": 3.269,
+   "truncated": 0
+  },
+  "Q2": {
+   "n": 49,
+   "top1": 0.388,
+   "gold_weight_of_pred": 0.259,
+   "ce": 1.464,
+   "truncated": 0
+  },
+  "Q3": {
+   "n": 50,
+   "top1": 0.44,
+   "gold_weight_of_pred": 0.436,
+   "ce": 0.792,
+   "truncated": 0
+  },
+  "Q4": {
+   "n": 36,
+   "top1": 0.25,
+   "gold_weight_of_pred": 0.254,
+   "ce": 1.427,
+   "truncated": 0
+  },
+  "Q5": {
+   "n": 10,
+   "top1": 0.2,
+   "gold_weight_of_pred": 0.185,
+   "ce": 2.23,
+   "truncated": 0
+  },
+  "Q6": {
+   "n": 50,
+   "top1": 0.4,
+   "gold_weight_of_pred": 0.307,
+   "ce": 1.425,
+   "truncated": 0
+  },
+  "Q7": {
+   "n": 191,
+   "top1": 0.45,
+   "gold_weight_of_pred": 0.45,
+   "ce": 0.694,
+   "truncated": 0
+  },
+  "state_braking": {
+   "n": 23,
+   "top1": 0.0,
+   "gold_weight_of_pred": 0.058,
+   "ce": 2.431,
+   "truncated": 0
+  },
+  "state_post_release": {
+   "n": 21,
+   "top1": 0.333,
+   "gold_weight_of_pred": 0.294,
+   "ce": 1.668,
+   "truncated": 0
+  },
+  "state_rank_braking": {
+   "n": 24,
+   "top1": 0.125,
+   "gold_weight_of_pred": 0.12,
+   "ce": 3.987,
+   "truncated": 0
+  },
+  "brake_state_differ": {
+   "pairs": 12,
+   "both_right": 0,
+   "model_answers_differ": 0
+  }
+ }
+}
