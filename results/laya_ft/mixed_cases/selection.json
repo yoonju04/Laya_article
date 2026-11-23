@@ -1,0 +1,592 @@
+{
+ "selection": {
+  "unique_pairs": 74,
+  "unique_models": 34,
+  "rows": 148,
+  "pair_classes": {
+   "clear same": 39,
+   "clear diff": 19,
+   "tie-same": 3,
+   "tie-only diff": 13
+  },
+  "answer_combos": {
+   "no effect/no effect": 30,
+   "large effect/large effect": 12,
+   "no effect/large effect": 11,
+   "small effect/no effect": 5,
+   "no effect/small effect": 14,
+   "small effect/large effect": 2
+  },
+  "by_rule": {
+   "R1": 32,
+   "R2": 21,
+   "R3": 31
+  },
+  "rule_overlap": 10,
+  "cruise_models": 28,
+  "interlock_models": 11,
+  "interlock_pairs": 12,
+  "pi_models": {
+   "null": 20,
+   "antiwindup": 7,
+   "masked": 7
+  },
+  "train_split_pool": {
+   "pairs": 131,
+   "models": 34
+  }
+ },
+ "diag_reference": {
+  "pairs": 32,
+  "rows": 64,
+  "models": 12,
+  "updates": 640,
+  "epochs": 40
+ },
+ "training": {
+  "rows": 148,
+  "updates_per_epoch": 37,
+  "epochs": 17,
+  "total_updates": 629
+ },
+ "baselines": {
+  "A": {
+   "state_braking": "no effect",
+   "state_post_release": "small effect"
+  },
+  "B": {
+   "state_braking": "no effect",
+   "state_post_release": "no effect"
+  },
+  "C_cells": {
+   "state_braking|cruise=True": "no effect",
+   "state_braking|cruise=False": "no effect",
+   "state_post_release|cruise=True": "no effect",
+   "state_post_release|cruise=False": "large effect"
+  },
+  "C_counts": {
+   "state_braking|cruise=True": {
+    "no effect": 36,
+    "large effect": 11,
+    "small effect": 6
+   },
+   "state_braking|cruise=False": {
+    "no effect": 19,
+    "small effect": 1,
+    "large effect": 1
+   },
+   "state_post_release|cruise=True": {
+    "no effect": 30,
+    "large effect": 16,
+    "small effect": 7
+   },
+   "state_post_release|cruise=False": {
+    "no effect": 5,
+    "large effect": 9,
+    "small effect": 7
+   }
+  },
+  "C_full_cells": {
+   "state_braking|cruise=True": "no effect",
+   "state_braking|cruise=False": "no effect",
+   "state_post_release|cruise=True": "no effect",
+   "state_post_release|cruise=False": "large effect"
+  },
+  "C_full_counts": {
+   "state_braking|cruise=True": {
+    "no effect": 109,
+    "small effect": 8,
+    "large effect": 13
+   },
+   "state_braking|cruise=False": {
+    "no effect": 21,
+    "large effect": 6,
+    "small effect": 2
+   },
+   "state_post_release|cruise=True": {
+    "no effect": 84,
+    "large effect": 16,
+    "small effect": 8
+   },
+   "state_post_release|cruise=False": {
+    "large effect": 10,
+    "small effect": 8,
+    "no effect": 5
+   }
+  },
+  "C_state_fallback": {
+   "state_braking": "no effect",
+   "state_post_release": "no effect"
+  }
+ },
+ "contrast_cases": {
+  "cruise=True|after=no effect": [
+   {
+    "pair": "syn_00112 S3 p0",
+    "stl": "G[43.75,50] (rpm < 5120)",
+    "braking": "no effect",
+    "interlock": true,
+    "pi": null,
+    "cls": "clear same"
+   },
+   {
+    "pair": "syn_00223 S0 p0",
+    "stl": "G[25,37.5] (v_mph > 49.5)",
+    "braking": "no effect",
+    "interlock": false,
+    "pi": "antiwindup",
+    "cls": "clear same"
+   },
+   {
+    "pair": "syn_00094 S1 p0",
+    "stl": "G[0,25] (n_eng < 2500)",
+    "braking": "no effect",
+    "interlock": false,
+    "pi": null,
+    "cls": "clear same"
+   },
+   {
+    "pair": "syn_00360 S2 p0",
+    "stl": "G[25,50] (n_eng < 1350)",
+    "braking": "no effect",
+    "interlock": false,
+    "pi": "masked",
+    "cls": "clear same"
+   },
+   {
+    "pair": "syn_00168 S2 p0",
+    "stl": "G[43.75,50] (n_eng > 4050)",
+    "braking": "no effect",
+    "interlock": false,
+    "pi": null,
+    "cls": "clear same"
+   },
+   {
+    "pair": "syn_00362 S3 p0",
+    "stl": "G[25,37.5] (speed < 83.9)",
+    "braking": "no effect",
+    "interlock": true,
+    "pi": "masked",
+    "cls": "clear same"
+   },
+   {
+    "pair": "syn_00257 S2 p1",
+    "stl": "F[25,31.25] (gear > 2)",
+    "braking": "no effect",
+    "interlock": false,
+    "pi": null,
+    "cls": "clear same"
+   },
+   {
+    "pair": "syn_00336 S2 p0",
+    "stl": "G[12.5,18.75] (engine_rpm < 1650)",
+    "braking": "no effect",
+    "interlock": true,
+    "pi": "masked",
+    "cls": "clear same"
+   },
+   {
+    "pair": "syn_00499 S2 p0",
+    "stl": "G[25,37.5] (speed > 18)",
+    "braking": "no effect",
+    "interlock": false,
+    "pi": null,
+    "cls": "clear same"
+   },
+   {
+    "pair": "syn_00464 S3 p0",
+    "stl": "G[25,31.25] (rpm < 5350)",
+    "braking": "no effect",
+    "interlock": false,
+    "pi": "masked",
+    "cls": "clear same"
+   },
+   {
+    "pair": "syn_00204 S2 p0",
+    "stl": "G[0,50] (engine_rpm < 1890)",
+    "braking": "no effect",
+    "interlock": true,
+    "pi": "masked",
+    "cls": "clear same"
+   },
+   {
+    "pair": "syn_00498 S0 p0",
+    "stl": "G[25,31.25] (engine_rpm > 1330)",
+    "braking": "no effect",
+    "interlock": true,
+    "pi": "masked",
+    "cls": "clear same"
+   },
+   {
+    "pair": "syn_00395 S0 p0",
+    "stl": "G[0,50] (gear < 3)",
+    "braking": "no effect",
+    "interlock": false,
+    "pi": "masked",
+    "cls": "clear same"
+   },
+   {
+    "pair": "syn_00351 S1 p0",
+    "stl": "G[0,25] (rpm < 3950)",
+    "braking": "no effect",
+    "interlock": true,
+    "pi": "antiwindup",
+    "cls": "clear same"
+   },
+   {
+    "pair": "syn_00285 S1 p1",
+    "stl": "F[0,50] (rpm > 4020)",
+    "braking": "no effect",
+    "interlock": true,
+    "pi": null,
+    "cls": "clear same"
+   },
+   {
+    "pair": "syn_00440 S1 p0",
+    "stl": "G[37.5,50] (rpm < 5240)",
+    "braking": "no effect",
+    "interlock": false,
+    "pi": null,
+    "cls": "clear same"
+   },
+   {
+    "pair": "syn_00023 S3 p0",
+    "stl": "G[31.25,37.5] (n_eng < 1930)",
+    "braking": "no effect",
+    "interlock": false,
+    "pi": "antiwindup",
+    "cls": "clear same"
+   },
+   {
+    "pair": "syn_00489 S0 p0",
+    "stl": "G[37.5,50] (v_mph < 95.3)",
+    "braking": "no effect",
+    "interlock": true,
+    "pi": "antiwindup",
+    "cls": "clear same"
+   },
+   {
+    "pair": "syn_00117 S0 p0",
+    "stl": "G[0,25] (rpm < 4260)",
+    "braking": "no effect",
+    "interlock": false,
+    "pi": null,
+    "cls": "clear same"
+   },
+   {
+    "pair": "syn_00266 S1 p0",
+    "stl": "G[18.75,25] (engine_rpm < 3680)",
+    "braking": "no effect",
+    "interlock": true,
+    "pi": null,
+    "cls": "clear same"
+   },
+   {
+    "pair": "syn_00077 S3 p0",
+    "stl": "G[12.5,25] (rpm > 1410)",
+    "braking": "no effect",
+    "interlock": true,
+    "pi": null,
+    "cls": "clear same"
+   },
+   {
+    "pair": "syn_00221 S0 p0",
+    "stl": "G[25,31.25] (step < 2)",
+    "braking": "no effect",
+    "interlock": false,
+    "pi": "antiwindup",
+    "cls": "clear same"
+   },
+   {
+    "pair": "syn_00045 S3 p0",
+    "stl": "G[25,50] (n_eng < 3020)",
+    "braking": "no effect",
+    "interlock": false,
+    "pi": null,
+    "cls": "clear same"
+   },
+   {
+    "pair": "syn_00228 S1 p0",
+    "stl": "F[18.75,25] (n_eng > 1540)",
+    "braking": "no effect",
+    "interlock": false,
+    "pi": "antiwindup",
+    "cls": "clear same"
+   },
+   {
+    "pair": "syn_00178 S1 p0",
+    "stl": "G[18.75,25] (rpm < 922)",
+    "braking": "no effect",
+    "interlock": false,
+    "pi": null,
+    "cls": "clear same"
+   }
+  ],
+  "cruise=True|after=large effect": [
+   {
+    "pair": "syn_00432 S3 p0",
+    "stl": "G[0,25] (speed < 58.9)",
+    "braking": "large effect",
+    "interlock": false,
+    "pi": null,
+    "cls": "clear same"
+   },
+   {
+    "pair": "syn_00432 S0 p0",
+    "stl": "G[0,25] (rpm < 5690)",
+    "braking": "large effect",
+    "interlock": false,
+    "pi": null,
+    "cls": "clear same"
+   },
+   {
+    "pair": "syn_00221 S1 p0",
+    "stl": "G[25,37.5] (velocity < 72.1)",
+    "braking": "large effect",
+    "interlock": false,
+    "pi": "antiwindup",
+    "cls": "tie-same"
+   },
+   {
+    "pair": "syn_00221 S2 p0",
+    "stl": "F[0,25] (velocity > 47.7)",
+    "braking": "large effect",
+    "interlock": false,
+    "pi": "antiwindup",
+    "cls": "tie-same"
+   },
+   {
+    "pair": "syn_00462 S0 p0",
+    "stl": "G[25,50] (veh_speed < 65.6)",
+    "braking": "no effect",
+    "interlock": false,
+    "pi": "antiwindup",
+    "cls": "tie-only diff"
+   },
+   {
+    "pair": "syn_00221 S1 p1",
+    "stl": "G[18.75,25] (velocity < 43.2)",
+    "braking": "large effect",
+    "interlock": false,
+    "pi": "antiwindup",
+    "cls": "clear same"
+   },
+   {
+    "pair": "syn_00432 S0 p1",
+    "stl": "F[43.75,50] (speed > 63.7)",
+    "braking": "small effect",
+    "interlock": false,
+    "pi": null,
+    "cls": "tie-only diff"
+   },
+   {
+    "pair": "syn_00432 S3 p1",
+    "stl": "G[18.75,25] (speed < 43.3)",
+    "braking": "large effect",
+    "interlock": false,
+    "pi": null,
+    "cls": "clear same"
+   },
+   {
+    "pair": "syn_00395 S2 p0",
+    "stl": "G[25,50] (rpm < 3050)",
+    "braking": "no effect",
+    "interlock": false,
+    "pi": "masked",
+    "cls": "clear diff"
+   },
+   {
+    "pair": "syn_00395 S1 p0",
+    "stl": "G[25,50] (rpm < 2860)",
+    "braking": "no effect",
+    "interlock": false,
+    "pi": "masked",
+    "cls": "clear diff"
+   },
+   {
+    "pair": "syn_00432 S1 p0",
+    "stl": "G[31.25,37.5] (rpm < 6970)",
+    "braking": "large effect",
+    "interlock": false,
+    "pi": null,
+    "cls": "clear same"
+   },
+   {
+    "pair": "syn_00432 S2 p0",
+    "stl": "G[0,25] (rpm < 5820)",
+    "braking": "large effect",
+    "interlock": false,
+    "pi": null,
+    "cls": "clear same"
+   },
+   {
+    "pair": "syn_00432 S2 p1",
+    "stl": "G[25,50] (speed < 90.1)",
+    "braking": "large effect",
+    "interlock": false,
+    "pi": null,
+    "cls": "tie-same"
+   },
+   {
+    "pair": "syn_00432 S1 p1",
+    "stl": "G[31.25,37.5] (speed < 78.1)",
+    "braking": "large effect",
+    "interlock": false,
+    "pi": null,
+    "cls": "clear same"
+   },
+   {
+    "pair": "syn_00395 S1 p1",
+    "stl": "G[25,50] (rpm < 2520)",
+    "braking": "no effect",
+    "interlock": false,
+    "pi": "masked",
+    "cls": "clear diff"
+   },
+   {
+    "pair": "syn_00221 S0 p1",
+    "stl": "G[25,31.25] (velocity < 48)",
+    "braking": "large effect",
+    "interlock": false,
+    "pi": "antiwindup",
+    "cls": "clear same"
+   }
+  ],
+  "cruise=False|after=no effect": [
+   {
+    "pair": "syn_00396 S3 p0",
+    "stl": "G[0,50] (engine_rpm < 2730)",
+    "braking": "no effect",
+    "interlock": false,
+    "pi": null,
+    "cls": "clear same"
+   },
+   {
+    "pair": "syn_00288 S1 p0",
+    "stl": "G[25,50] (revs > 8.04)",
+    "braking": "no effect",
+    "interlock": false,
+    "pi": null,
+    "cls": "clear same"
+   },
+   {
+    "pair": "syn_00414 S0 p0",
+    "stl": "G[31.25,37.5] (velocity < 43)",
+    "braking": "no effect",
+    "interlock": false,
+    "pi": null,
+    "cls": "clear same"
+   },
+   {
+    "pair": "syn_00414 S1 p0",
+    "stl": "F[12.5,25] (velocity > 0.369)",
+    "braking": "no effect",
+    "interlock": false,
+    "pi": null,
+    "cls": "clear same"
+   },
+   {
+    "pair": "syn_00016 S3 p0",
+    "stl": "G[37.5,50] (gear < 2)",
+    "braking": "no effect",
+    "interlock": false,
+    "pi": null,
+    "cls": "clear same"
+   }
+  ],
+  "cruise=False|after=large effect": [
+   {
+    "pair": "syn_00260 S2 p0",
+    "stl": "G[43.75,50] (rpm < 2140)",
+    "braking": "no effect",
+    "interlock": false,
+    "pi": null,
+    "cls": "clear diff"
+   },
+   {
+    "pair": "syn_00288 S2 p0",
+    "stl": "G[12.5,25] (speed < 18.7)",
+    "braking": "no effect",
+    "interlock": false,
+    "pi": null,
+    "cls": "tie-only diff"
+   },
+   {
+    "pair": "syn_00016 S1 p0",
+    "stl": "G[25,37.5] (velocity < 56.9)",
+    "braking": "no effect",
+    "interlock": false,
+    "pi": null,
+    "cls": "clear diff"
+   },
+   {
+    "pair": "syn_00396 S3 p1",
+    "stl": "G[25,50] (engine_rpm < 2550)",
+    "braking": "small effect",
+    "interlock": false,
+    "pi": null,
+    "cls": "tie-only diff"
+   },
+   {
+    "pair": "syn_00414 S2 p0",
+    "stl": "F[37.5,50] (velocity > 0.213)",
+    "braking": "no effect",
+    "interlock": false,
+    "pi": null,
+    "cls": "tie-only diff"
+   },
+   {
+    "pair": "syn_00126 S2 p1",
+    "stl": "F[18.75,25] (veh_speed > 5.32)",
+    "braking": "large effect",
+    "interlock": false,
+    "pi": null,
+    "cls": "clear same"
+   }
+  ]
+ },
+ "reserved_final_confirmation": {
+  "rule": "labels_batch1_v2_1/splits.json 'heldout' models (382-model corpus) not among the 50 batch-1 models; never evaluated in this stage",
+  "models": [
+   "syn_00003",
+   "syn_00010",
+   "syn_00029",
+   "syn_00030",
+   "syn_00031",
+   "syn_00053",
+   "syn_00064",
+   "syn_00065",
+   "syn_00068",
+   "syn_00084",
+   "syn_00085",
+   "syn_00118",
+   "syn_00120",
+   "syn_00121",
+   "syn_00131",
+   "syn_00135",
+   "syn_00141",
+   "syn_00142",
+   "syn_00171",
+   "syn_00174",
+   "syn_00194",
+   "syn_00197",
+   "syn_00198",
+   "syn_00218",
+   "syn_00224",
+   "syn_00241",
+   "syn_00256",
+   "syn_00272",
+   "syn_00313",
+   "syn_00325",
+   "syn_00411",
+   "syn_00412",
+   "syn_00448",
+   "syn_00456",
+   "syn_00476",
+   "syn_00478",
+   "syn_00487",
+   "syn_00490"
+  ],
+  "n": 38
+ }
+}
