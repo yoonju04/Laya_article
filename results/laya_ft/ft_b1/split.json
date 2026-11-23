@@ -1,0 +1,63 @@
+{
+ "rule": "first 6 state-row models by crc32('laya_ft_val|model')",
+ "val_models": [
+  "syn_00486",
+  "syn_00034",
+  "syn_00430",
+  "syn_00434",
+  "syn_00079",
+  "syn_00000"
+ ],
+ "train_models": [
+  "syn_00016",
+  "syn_00023",
+  "syn_00094",
+  "syn_00112",
+  "syn_00117",
+  "syn_00126",
+  "syn_00168",
+  "syn_00178",
+  "syn_00221",
+  "syn_00223",
+  "syn_00260",
+  "syn_00266",
+  "syn_00288",
+  "syn_00351",
+  "syn_00360",
+  "syn_00362",
+  "syn_00380",
+  "syn_00414",
+  "syn_00432",
+  "syn_00440",
+  "syn_00462",
+  "syn_00464",
+  "syn_00489",
+  "syn_00499"
+ ],
+ "n_train": 1698,
+ "n_val": 485,
+ "train_qtypes": {
+  "Q1": 113,
+  "Q3": 183,
+  "Q2": 170,
+  "Q6": 178,
+  "state_rank_braking": 81,
+  "Q4": 132,
+  "Q5": 27,
+  "Q7": 671,
+  "state_braking": 77,
+  "state_post_release": 66
+ },
+ "val_qtypes": {
+  "Q1": 31,
+  "Q2": 49,
+  "Q3": 50,
+  "Q4": 36,
+  "Q6": 50,
+  "Q7": 191,
+  "state_braking": 23,
+  "state_post_release": 21,
+  "state_rank_braking": 24,
+  "Q5": 10
+ }
+}
