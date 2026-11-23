@@ -29,7 +29,8 @@ class PairRandom(random.Random):
 proxy = types.ModuleType("random_pairs"); proxy.__dict__.update(random.__dict__); proxy.Random = PairRandom
 LT.random = proxy
 md = os.path.join(snapshot_download("convaiinnovations/laya", allow_patterns=["multilingual/*"]), "multilingual")
-cfg = TrainConfig(epochs=int(sys.argv[3]), micro_batch=4, grad_accum=1, gradient_checkpointing=True, calib_frac=0.0,
+MB = int(sys.argv[5]) if len(sys.argv) > 5 else 4  # 2 => micro_batch 2 x grad_accum 2 (same 4 rows per update; used after VRAM spill)
+cfg = TrainConfig(epochs=int(sys.argv[3]), micro_batch=MB, grad_accum=4 // MB, gradient_checkpointing=True, calib_frac=0.0,
                   eval_data=sys.argv[4], log_every=4)
 # sanity: item order == row order and pairs adjacent
 from laya.router import Router
