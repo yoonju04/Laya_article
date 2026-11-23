@@ -13,13 +13,15 @@ N_VAL = 6
 SALT = "laya_ft_val"
 
 
-def main(rd: Path, out: Path):
+def main(rd: Path, out: Path, fixed: Path | None = None):
     out.mkdir(parents=True, exist_ok=True)
     R = [json.loads(l) for l in gzip.open(rd / "rows.jsonl.gz", "rt")]
     assert all(r["meta"]["split"] == "train" for r in R)       # synthetic training models only
     models = sorted({r["meta"]["system"] for r in R})
     st_models = sorted({r["meta"]["system"] for r in R if r["meta"]["qtype"].startswith("state")})
     val = sorted(st_models, key=lambda m: zlib.crc32(f"{SALT}|{m}".encode()))[:N_VAL]
+    if fixed:                     # keep the holdout models of an earlier split (before/after comparability)
+        val = json.loads(Path(fixed).read_text())["val_models"]
     tr = [r for r in R if r["meta"]["system"] not in val]; va = [r for r in R if r["meta"]["system"] in val]
     assert not ({r["meta"]["system"] for r in tr} & {r["meta"]["system"] for r in va})
     for f, rows in (("train.jsonl", tr), ("val.jsonl", va)):
@@ -27,7 +29,8 @@ def main(rd: Path, out: Path):
                                                 ensure_ascii=False) + "\n" for r in rows), encoding="utf-8")
     (out / "val_meta.jsonl").write_text("".join(json.dumps(r["meta"]) + "\n" for r in va))
     (out / "train_meta.jsonl").write_text("".join(json.dumps(r["meta"]) + "\n" for r in tr))
-    s = dict(rule=f"first {N_VAL} state-row models by crc32('{SALT}|model')", val_models=val,
+    s = dict(rule=f"first {N_VAL} state-row models by crc32('{SALT}|model')" + (f"; fixed from {fixed}" if fixed else ""), val_models=val,
+             n_train_chunked=sum(r["meta"].get("chunked", False) for r in tr), n_val_chunked=sum(r["meta"].get("chunked", False) for r in va),
              train_models=sorted({r["meta"]["system"] for r in tr}), n_train=len(tr), n_val=len(va),
              train_qtypes=dict(Counter(r["meta"]["qtype"] for r in tr)), val_qtypes=dict(Counter(r["meta"]["qtype"] for r in va)))
     (out / "split.json").write_text(json.dumps(s, indent=1))
@@ -35,4 +38,4 @@ def main(rd: Path, out: Path):
 
 
 if __name__ == "__main__":
-    main(Path(sys.argv[1]), Path(sys.argv[2]))
+    main(Path(sys.argv[1]), Path(sys.argv[2]), Path(sys.argv[3]) if len(sys.argv) > 3 else None)
