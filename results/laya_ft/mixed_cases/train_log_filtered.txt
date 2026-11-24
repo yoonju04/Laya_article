@@ -1,0 +1,22 @@
+eval items 36 from diag_pairs\pairs_holdout.jsonl (skipped {}, 0 overlapping training/calibration items)
+train items 148, calibration items 0, eval items 36 (diag_pairs\pairs_holdout.jsonl), skipped {}, device cuda
+optimizer budget: 148 train item(s), effective batch up to 4 (micro_batch 2 x grad_accum 2), 629 optimizer updates over 17 epoch(s)
+epoch 1/17 mean loss 1.0566
+epoch 2/17 mean loss 0.8424
+epoch 3/17 mean loss 0.8112
+epoch 4/17 mean loss 0.7940
+epoch 5/17 mean loss 0.8457
+epoch 6/17 mean loss 0.7664
+epoch 7/17 mean loss 1.1795
+epoch 8/17 mean loss 0.7155
+epoch 9/17 mean loss 0.6201
+epoch 10/17 mean loss 0.6004
+epoch 11/17 mean loss 0.5222
+epoch 12/17 mean loss 0.5039
+epoch 13/17 mean loss 0.5521
+epoch 14/17 mean loss 0.4965
+epoch 15/17 mean loss 0.3842
+epoch 16/17 mean loss 0.4807
+epoch 17/17 mean loss 0.3835
+=== Evaluation (before vs after fine-tuning on 36 held-out items from diag_pairs\pairs_holdout.jsonl) ===
+RESULT {"n_rows": 148, "wall_s": 5466.9, "peak_alloc_GB": 6.52, "epoch_loss": [1.0565652698278427, 0.8424403866803324, 0.8111822786363395, 0.7939733493871786, 0.8456546104941014, 0.7663861257401673, 1.1795006149741063, 0.7154662179559268, 0.620111117491851, 0.6003588724856239, 0.522164233245201, 0.5038501062002536, 0.5520827137940639, 0.4965438322239631, 0.38419993725177326, 0.48067281050355853, 0.38345132768154144]}

@@ -1,0 +1,1455 @@
+{
+ "table": {
+  "A (phrase, diag32)": {
+   "differing 18: both right": 6,
+   "same 7: answer changed": 7,
+   "same 7: both right": 0,
+   "clear-difference 14: both right": 6,
+   "tie-only 4: both right": 0,
+   "after-release top-1 (25)": "7/25",
+   "model-weighted both-right, differing": 0.361,
+   "model-weighted both-right, all 25": 0.228,
+   "contrast err differing / same": "0.352 / 0.802",
+   "mean TV all": 0.416
+  },
+  "B (phrase, all train)": {
+   "differing 18: both right": 0,
+   "same 7: answer changed": 0,
+   "same 7: both right": 6,
+   "clear-difference 14: both right": 0,
+   "tie-only 4: both right": 0,
+   "after-release top-1 (25)": "7/25",
+   "model-weighted both-right, differing": 0.0,
+   "model-weighted both-right, all 25": 0.239,
+   "contrast err differing / same": "0.648 / 0.198",
+   "mean TV all": 0.38
+  },
+  "C (phrase x cruise, mixed set)": {
+   "differing 18: both right": 6,
+   "same 7: answer changed": 2,
+   "same 7: both right": 4,
+   "clear-difference 14: both right": 5,
+   "tie-only 4: both right": 1,
+   "after-release top-1 (25)": "11/25",
+   "model-weighted both-right, differing": 0.333,
+   "model-weighted both-right, all 25": 0.406,
+   "contrast err differing / same": "0.524 / 0.19",
+   "mean TV all": 0.347
+  },
+  "C_full (phrase x cruise, all train)": {
+   "differing 18: both right": 6,
+   "same 7: answer changed": 2,
+   "same 7: both right": 4,
+   "clear-difference 14: both right": 5,
+   "tie-only 4: both right": 1,
+   "after-release top-1 (25)": "11/25",
+   "model-weighted both-right, differing": 0.333,
+   "model-weighted both-right, all 25": 0.406,
+   "contrast err differing / same": "0.524 / 0.19",
+   "mean TV all": 0.347
+  },
+  "old diag Laya (32 pairs)": {
+   "differing 18: both right": 3,
+   "same 7: answer changed": 7,
+   "same 7: both right": 0,
+   "clear-difference 14: both right": 3,
+   "tie-only 4: both right": 0,
+   "after-release top-1 (25)": "4/25",
+   "model-weighted both-right, differing": 0.139,
+   "model-weighted both-right, all 25": 0.125,
+   "contrast err differing / same": "0.34 / 0.301",
+   "mean TV all": 0.399
+  },
+  "new mixed Laya": {
+   "differing 18: both right": 1,
+   "same 7: answer changed": 0,
+   "same 7: both right": 6,
+   "clear-difference 14: both right": 1,
+   "tie-only 4: both right": 0,
+   "after-release top-1 (25)": "8/25",
+   "model-weighted both-right, differing": 0.056,
+   "model-weighted both-right, all 25": 0.294,
+   "contrast err differing / same": "0.424 / 0.144",
+   "mean TV all": 0.332
+  }
+ },
+ "detail": {
+  "A (phrase, diag32)": {
+   "all": {
+    "pairs": 25,
+    "models": 6,
+    "row_top1": 0.6,
+    "both_right": 6,
+    "answered_differently": 25,
+    "mean_TV": 0.416,
+    "mean_KL": 8.14,
+    "contrast_err": 0.478,
+    "model_mean_both_right": 0.228,
+    "models_with_a_pair_right": 3,
+    "pairs_per_model": {
+     "syn_00000": 6,
+     "syn_00034": 4,
+     "syn_00079": 5,
+     "syn_00430": 3,
+     "syn_00434": 3,
+     "syn_00486": 4
+    }
+   },
+   "clear diff": {
+    "pairs": 14,
+    "models": 6,
+    "row_top1": 0.714,
+    "both_right": 6,
+    "answered_differently": 14,
+    "mean_TV": 0.35,
+    "mean_KL": 6.714,
+    "contrast_err": 0.312,
+    "model_mean_both_right": 0.403,
+    "models_with_a_pair_right": 3,
+    "pairs_per_model": {
+     "syn_00000": 4,
+     "syn_00034": 3,
+     "syn_00079": 1,
+     "syn_00430": 1,
+     "syn_00434": 3,
+     "syn_00486": 2
+    }
+   },
+   "tie-only diff": {
+    "pairs": 4,
+    "models": 3,
+    "row_top1": 0.375,
+    "both_right": 0,
+    "answered_differently": 4,
+    "mean_TV": 0.503,
+    "mean_KL": 9.925,
+    "contrast_err": 0.494,
+    "model_mean_both_right": 0.0,
+    "models_with_a_pair_right": 0,
+    "pairs_per_model": {
+     "syn_00000": 2,
+     "syn_00430": 1,
+     "syn_00486": 1
+    }
+   },
+   "clear same": {
+    "pairs": 6,
+    "models": 4,
+    "row_top1": 0.5,
+    "both_right": 0,
+    "answered_differently": 6,
+    "mean_TV": 0.519,
+    "mean_KL": 10.442,
+    "contrast_err": 0.81,
+    "model_mean_both_right": 0.0,
+    "models_with_a_pair_right": 0,
+    "pairs_per_model": {
+     "syn_00034": 1,
+     "syn_00079": 3,
+     "syn_00430": 1,
+     "syn_00486": 1
+    },
+    "unnecessary_change_rate": 1.0
+   },
+   "tie-same": {
+    "pairs": 1,
+    "models": 1,
+    "row_top1": 0.5,
+    "both_right": 0,
+    "answered_differently": 1,
+    "mean_TV": 0.375,
+    "mean_KL": 7.143,
+    "contrast_err": 0.75,
+    "model_mean_both_right": 0.0,
+    "models_with_a_pair_right": 0,
+    "pairs_per_model": {
+     "syn_00079": 1
+    },
+    "unnecessary_change_rate": 1.0
+   },
+   "differing": {
+    "pairs": 18,
+    "models": 6,
+    "row_top1": 0.639,
+    "both_right": 6,
+    "answered_differently": 18,
+    "mean_TV": 0.384,
+    "mean_KL": 7.427,
+    "contrast_err": 0.352,
+    "model_mean_both_right": 0.361,
+    "models_with_a_pair_right": 3,
+    "pairs_per_model": {
+     "syn_00000": 6,
+     "syn_00034": 3,
+     "syn_00079": 1,
+     "syn_00430": 2,
+     "syn_00434": 3,
+     "syn_00486": 3
+    }
+   },
+   "same": {
+    "pairs": 7,
+    "models": 4,
+    "row_top1": 0.5,
+    "both_right": 0,
+    "answered_differently": 7,
+    "mean_TV": 0.498,
+    "mean_KL": 9.971,
+    "contrast_err": 0.802,
+    "model_mean_both_right": 0.0,
+    "models_with_a_pair_right": 0,
+    "pairs_per_model": {
+     "syn_00034": 1,
+     "syn_00079": 4,
+     "syn_00430": 1,
+     "syn_00486": 1
+    },
+    "unnecessary_change_rate": 1.0
+   }
+  },
+  "B (phrase, all train)": {
+   "all": {
+    "pairs": 25,
+    "models": 6,
+    "row_top1": 0.6,
+    "both_right": 6,
+    "answered_differently": 0,
+    "mean_TV": 0.38,
+    "mean_KL": 7.394,
+    "contrast_err": 0.522,
+    "model_mean_both_right": 0.239,
+    "models_with_a_pair_right": 4,
+    "pairs_per_model": {
+     "syn_00000": 6,
+     "syn_00034": 4,
+     "syn_00079": 5,
+     "syn_00430": 3,
+     "syn_00434": 3,
+     "syn_00486": 4
+    }
+   },
+   "clear diff": {
+    "pairs": 14,
+    "models": 6,
+    "row_top1": 0.5,
+    "both_right": 0,
+    "answered_differently": 0,
+    "mean_TV": 0.482,
+    "mean_KL": 9.464,
+    "contrast_err": 0.688,
+    "model_mean_both_right": 0.0,
+    "models_with_a_pair_right": 0,
+    "pairs_per_model": {
+     "syn_00000": 4,
+     "syn_00034": 3,
+     "syn_00079": 1,
+     "syn_00430": 1,
+     "syn_00434": 3,
+     "syn_00486": 2
+    }
+   },
+   "tie-only diff": {
+    "pairs": 4,
+    "models": 3,
+    "row_top1": 0.5,
+    "both_right": 0,
+    "answered_differently": 0,
+    "mean_TV": 0.303,
+    "mean_KL": 5.781,
+    "contrast_err": 0.506,
+    "model_mean_both_right": 0.0,
+    "models_with_a_pair_right": 0,
+    "pairs_per_model": {
+     "syn_00000": 2,
+     "syn_00430": 1,
+     "syn_00486": 1
+    }
+   },
+   "clear same": {
+    "pairs": 6,
+    "models": 4,
+    "row_top1": 1.0,
+    "both_right": 6,
+    "answered_differently": 0,
+    "mean_TV": 0.15,
+    "mean_KL": 2.815,
+    "contrast_err": 0.19,
+    "model_mean_both_right": 1.0,
+    "models_with_a_pair_right": 4,
+    "pairs_per_model": {
+     "syn_00034": 1,
+     "syn_00079": 3,
+     "syn_00430": 1,
+     "syn_00486": 1
+    },
+    "unnecessary_change_rate": 0.0
+   },
+   "tie-same": {
+    "pairs": 1,
+    "models": 1,
+    "row_top1": 0.0,
+    "both_right": 0,
+    "answered_differently": 0,
+    "mean_TV": 0.625,
+    "mean_KL": 12.324,
+    "contrast_err": 0.25,
+    "model_mean_both_right": 0.0,
+    "models_with_a_pair_right": 0,
+    "pairs_per_model": {
+     "syn_00079": 1
+    },
+    "unnecessary_change_rate": 0.0
+   },
+   "differing": {
+    "pairs": 18,
+    "models": 6,
+    "row_top1": 0.5,
+    "both_right": 0,
+    "answered_differently": 0,
+    "mean_TV": 0.442,
+    "mean_KL": 8.646,
+    "contrast_err": 0.648,
+    "model_mean_both_right": 0.0,
+    "models_with_a_pair_right": 0,
+    "pairs_per_model": {
+     "syn_00000": 6,
+     "syn_00034": 3,
+     "syn_00079": 1,
+     "syn_00430": 2,
+     "syn_00434": 3,
+     "syn_00486": 3
+    }
+   },
+   "same": {
+    "pairs": 7,
+    "models": 4,
+    "row_top1": 0.857,
+    "both_right": 6,
+    "answered_differently": 0,
+    "mean_TV": 0.218,
+    "mean_KL": 4.174,
+    "contrast_err": 0.198,
+    "model_mean_both_right": 0.938,
+    "models_with_a_pair_right": 4,
+    "pairs_per_model": {
+     "syn_00034": 1,
+     "syn_00079": 4,
+     "syn_00430": 1,
+     "syn_00486": 1
+    },
+    "unnecessary_change_rate": 0.0
+   }
+  },
+  "C (phrase x cruise, mixed set)": {
+   "all": {
+    "pairs": 25,
+    "models": 6,
+    "row_top1": 0.68,
+    "both_right": 10,
+    "answered_differently": 8,
+    "mean_TV": 0.347,
+    "mean_KL": 6.71,
+    "contrast_err": 0.431,
+    "model_mean_both_right": 0.406,
+    "models_with_a_pair_right": 4,
+    "pairs_per_model": {
+     "syn_00000": 6,
+     "syn_00034": 4,
+     "syn_00079": 5,
+     "syn_00430": 3,
+     "syn_00434": 3,
+     "syn_00486": 4
+    }
+   },
+   "clear diff": {
+    "pairs": 14,
+    "models": 6,
+    "row_top1": 0.679,
+    "both_right": 5,
+    "answered_differently": 5,
+    "mean_TV": 0.382,
+    "mean_KL": 7.38,
+    "contrast_err": 0.53,
+    "model_mean_both_right": 0.333,
+    "models_with_a_pair_right": 2,
+    "pairs_per_model": {
+     "syn_00000": 4,
+     "syn_00034": 3,
+     "syn_00079": 1,
+     "syn_00430": 1,
+     "syn_00434": 3,
+     "syn_00486": 2
+    }
+   },
+   "tie-only diff": {
+    "pairs": 4,
+    "models": 3,
+    "row_top1": 0.625,
+    "both_right": 1,
+    "answered_differently": 1,
+    "mean_TV": 0.303,
+    "mean_KL": 5.781,
+    "contrast_err": 0.506,
+    "model_mean_both_right": 0.333,
+    "models_with_a_pair_right": 1,
+    "pairs_per_model": {
+     "syn_00000": 2,
+     "syn_00430": 1,
+     "syn_00486": 1
+    }
+   },
+   "clear same": {
+    "pairs": 6,
+    "models": 4,
+    "row_top1": 0.833,
+    "both_right": 4,
+    "answered_differently": 2,
+    "mean_TV": 0.248,
+    "mean_KL": 4.83,
+    "contrast_err": 0.181,
+    "model_mean_both_right": 0.5,
+    "models_with_a_pair_right": 2,
+    "pairs_per_model": {
+     "syn_00034": 1,
+     "syn_00079": 3,
+     "syn_00430": 1,
+     "syn_00486": 1
+    },
+    "unnecessary_change_rate": 0.333
+   },
+   "tie-same": {
+    "pairs": 1,
+    "models": 1,
+    "row_top1": 0.0,
+    "both_right": 0,
+    "answered_differently": 0,
+    "mean_TV": 0.625,
+    "mean_KL": 12.324,
+    "contrast_err": 0.25,
+    "model_mean_both_right": 0.0,
+    "models_with_a_pair_right": 0,
+    "pairs_per_model": {
+     "syn_00079": 1
+    },
+    "unnecessary_change_rate": 0.0
+   },
+   "differing": {
+    "pairs": 18,
+    "models": 6,
+    "row_top1": 0.667,
+    "both_right": 6,
+    "answered_differently": 6,
+    "mean_TV": 0.364,
+    "mean_KL": 7.024,
+    "contrast_err": 0.524,
+    "model_mean_both_right": 0.333,
+    "models_with_a_pair_right": 2,
+    "pairs_per_model": {
+     "syn_00000": 6,
+     "syn_00034": 3,
+     "syn_00079": 1,
+     "syn_00430": 2,
+     "syn_00434": 3,
+     "syn_00486": 3
+    }
+   },
+   "same": {
+    "pairs": 7,
+    "models": 4,
+    "row_top1": 0.714,
+    "both_right": 4,
+    "answered_differently": 2,
+    "mean_TV": 0.302,
+    "mean_KL": 5.9,
+    "contrast_err": 0.19,
+    "model_mean_both_right": 0.438,
+    "models_with_a_pair_right": 2,
+    "pairs_per_model": {
+     "syn_00034": 1,
+     "syn_00079": 4,
+     "syn_00430": 1,
+     "syn_00486": 1
+    },
+    "unnecessary_change_rate": 0.286
+   }
+  },
+  "C_full (phrase x cruise, all train)": {
+   "all": {
+    "pairs": 25,
+    "models": 6,
+    "row_top1": 0.68,
+    "both_right": 10,
+    "answered_differently": 8,
+    "mean_TV": 0.347,
+    "mean_KL": 6.71,
+    "contrast_err": 0.431,
+    "model_mean_both_right": 0.406,
+    "models_with_a_pair_right": 4,
+    "pairs_per_model": {
+     "syn_00000": 6,
+     "syn_00034": 4,
+     "syn_00079": 5,
+     "syn_00430": 3,
+     "syn_00434": 3,
+     "syn_00486": 4
+    }
+   },
+   "clear diff": {
+    "pairs": 14,
+    "models": 6,
+    "row_top1": 0.679,
+    "both_right": 5,
+    "answered_differently": 5,
+    "mean_TV": 0.382,
+    "mean_KL": 7.38,
+    "contrast_err": 0.53,
+    "model_mean_both_right": 0.333,
+    "models_with_a_pair_right": 2,
+    "pairs_per_model": {
+     "syn_00000": 4,
+     "syn_00034": 3,
+     "syn_00079": 1,
+     "syn_00430": 1,
+     "syn_00434": 3,
+     "syn_00486": 2
+    }
+   },
+   "tie-only diff": {
+    "pairs": 4,
+    "models": 3,
+    "row_top1": 0.625,
+    "both_right": 1,
+    "answered_differently": 1,
+    "mean_TV": 0.303,
+    "mean_KL": 5.781,
+    "contrast_err": 0.506,
+    "model_mean_both_right": 0.333,
+    "models_with_a_pair_right": 1,
+    "pairs_per_model": {
+     "syn_00000": 2,
+     "syn_00430": 1,
+     "syn_00486": 1
+    }
+   },
+   "clear same": {
+    "pairs": 6,
+    "models": 4,
+    "row_top1": 0.833,
+    "both_right": 4,
+    "answered_differently": 2,
+    "mean_TV": 0.248,
+    "mean_KL": 4.83,
+    "contrast_err": 0.181,
+    "model_mean_both_right": 0.5,
+    "models_with_a_pair_right": 2,
+    "pairs_per_model": {
+     "syn_00034": 1,
+     "syn_00079": 3,
+     "syn_00430": 1,
+     "syn_00486": 1
+    },
+    "unnecessary_change_rate": 0.333
+   },
+   "tie-same": {
+    "pairs": 1,
+    "models": 1,
+    "row_top1": 0.0,
+    "both_right": 0,
+    "answered_differently": 0,
+    "mean_TV": 0.625,
+    "mean_KL": 12.324,
+    "contrast_err": 0.25,
+    "model_mean_both_right": 0.0,
+    "models_with_a_pair_right": 0,
+    "pairs_per_model": {
+     "syn_00079": 1
+    },
+    "unnecessary_change_rate": 0.0
+   },
+   "differing": {
+    "pairs": 18,
+    "models": 6,
+    "row_top1": 0.667,
+    "both_right": 6,
+    "answered_differently": 6,
+    "mean_TV": 0.364,
+    "mean_KL": 7.024,
+    "contrast_err": 0.524,
+    "model_mean_both_right": 0.333,
+    "models_with_a_pair_right": 2,
+    "pairs_per_model": {
+     "syn_00000": 6,
+     "syn_00034": 3,
+     "syn_00079": 1,
+     "syn_00430": 2,
+     "syn_00434": 3,
+     "syn_00486": 3
+    }
+   },
+   "same": {
+    "pairs": 7,
+    "models": 4,
+    "row_top1": 0.714,
+    "both_right": 4,
+    "answered_differently": 2,
+    "mean_TV": 0.302,
+    "mean_KL": 5.9,
+    "contrast_err": 0.19,
+    "model_mean_both_right": 0.438,
+    "models_with_a_pair_right": 2,
+    "pairs_per_model": {
+     "syn_00034": 1,
+     "syn_00079": 4,
+     "syn_00430": 1,
+     "syn_00486": 1
+    },
+    "unnecessary_change_rate": 0.286
+   }
+  },
+  "old diag Laya (32 pairs)": {
+   "all": {
+    "pairs": 25,
+    "models": 6,
+    "row_top1": 0.5,
+    "both_right": 3,
+    "answered_differently": 18,
+    "mean_TV": 0.399,
+    "mean_KL": 0.651,
+    "contrast_err": 0.329,
+    "model_mean_both_right": 0.125,
+    "models_with_a_pair_right": 3,
+    "pairs_per_model": {
+     "syn_00000": 6,
+     "syn_00034": 4,
+     "syn_00079": 5,
+     "syn_00430": 3,
+     "syn_00434": 3,
+     "syn_00486": 4
+    }
+   },
+   "clear diff": {
+    "pairs": 14,
+    "models": 6,
+    "row_top1": 0.607,
+    "both_right": 3,
+    "answered_differently": 9,
+    "mean_TV": 0.353,
+    "mean_KL": 0.507,
+    "contrast_err": 0.374,
+    "model_mean_both_right": 0.181,
+    "models_with_a_pair_right": 3,
+    "pairs_per_model": {
+     "syn_00000": 4,
+     "syn_00034": 3,
+     "syn_00079": 1,
+     "syn_00430": 1,
+     "syn_00434": 3,
+     "syn_00486": 2
+    }
+   },
+   "tie-only diff": {
+    "pairs": 4,
+    "models": 3,
+    "row_top1": 0.375,
+    "both_right": 0,
+    "answered_differently": 2,
+    "mean_TV": 0.338,
+    "mean_KL": 0.4,
+    "contrast_err": 0.223,
+    "model_mean_both_right": 0.0,
+    "models_with_a_pair_right": 0,
+    "pairs_per_model": {
+     "syn_00000": 2,
+     "syn_00430": 1,
+     "syn_00486": 1
+    }
+   },
+   "clear same": {
+    "pairs": 6,
+    "models": 4,
+    "row_top1": 0.333,
+    "both_right": 0,
+    "answered_differently": 6,
+    "mean_TV": 0.56,
+    "mean_KL": 1.187,
+    "contrast_err": 0.314,
+    "model_mean_both_right": 0.0,
+    "models_with_a_pair_right": 0,
+    "pairs_per_model": {
+     "syn_00034": 1,
+     "syn_00079": 3,
+     "syn_00430": 1,
+     "syn_00486": 1
+    },
+    "unnecessary_change_rate": 1.0
+   },
+   "tie-same": {
+    "pairs": 1,
+    "models": 1,
+    "row_top1": 0.5,
+    "both_right": 0,
+    "answered_differently": 1,
+    "mean_TV": 0.33,
+    "mean_KL": 0.451,
+    "contrast_err": 0.218,
+    "model_mean_both_right": 0.0,
+    "models_with_a_pair_right": 0,
+    "pairs_per_model": {
+     "syn_00079": 1
+    },
+    "unnecessary_change_rate": 1.0
+   },
+   "differing": {
+    "pairs": 18,
+    "models": 6,
+    "row_top1": 0.556,
+    "both_right": 3,
+    "answered_differently": 11,
+    "mean_TV": 0.35,
+    "mean_KL": 0.484,
+    "contrast_err": 0.34,
+    "model_mean_both_right": 0.139,
+    "models_with_a_pair_right": 3,
+    "pairs_per_model": {
+     "syn_00000": 6,
+     "syn_00034": 3,
+     "syn_00079": 1,
+     "syn_00430": 2,
+     "syn_00434": 3,
+     "syn_00486": 3
+    }
+   },
+   "same": {
+    "pairs": 7,
+    "models": 4,
+    "row_top1": 0.357,
+    "both_right": 0,
+    "answered_differently": 7,
+    "mean_TV": 0.527,
+    "mean_KL": 1.082,
+    "contrast_err": 0.301,
+    "model_mean_both_right": 0.0,
+    "models_with_a_pair_right": 0,
+    "pairs_per_model": {
+     "syn_00034": 1,
+     "syn_00079": 4,
+     "syn_00430": 1,
+     "syn_00486": 1
+    },
+    "unnecessary_change_rate": 1.0
+   }
+  },
+  "new mixed Laya": {
+   "all": {
+    "pairs": 25,
+    "models": 6,
+    "row_top1": 0.62,
+    "both_right": 7,
+    "answered_differently": 3,
+    "mean_TV": 0.332,
+    "mean_KL": 2.942,
+    "contrast_err": 0.346,
+    "model_mean_both_right": 0.294,
+    "models_with_a_pair_right": 5,
+    "pairs_per_model": {
+     "syn_00000": 6,
+     "syn_00034": 4,
+     "syn_00079": 5,
+     "syn_00430": 3,
+     "syn_00434": 3,
+     "syn_00486": 4
+    }
+   },
+   "clear diff": {
+    "pairs": 14,
+    "models": 6,
+    "row_top1": 0.536,
+    "both_right": 1,
+    "answered_differently": 3,
+    "mean_TV": 0.41,
+    "mean_KL": 3.578,
+    "contrast_err": 0.482,
+    "model_mean_both_right": 0.056,
+    "models_with_a_pair_right": 1,
+    "pairs_per_model": {
+     "syn_00000": 4,
+     "syn_00034": 3,
+     "syn_00079": 1,
+     "syn_00430": 1,
+     "syn_00434": 3,
+     "syn_00486": 2
+    }
+   },
+   "tie-only diff": {
+    "pairs": 4,
+    "models": 3,
+    "row_top1": 0.5,
+    "both_right": 0,
+    "answered_differently": 0,
+    "mean_TV": 0.252,
+    "mean_KL": 0.757,
+    "contrast_err": 0.224,
+    "model_mean_both_right": 0.0,
+    "models_with_a_pair_right": 0,
+    "pairs_per_model": {
+     "syn_00000": 2,
+     "syn_00430": 1,
+     "syn_00486": 1
+    }
+   },
+   "clear same": {
+    "pairs": 6,
+    "models": 4,
+    "row_top1": 1.0,
+    "both_right": 6,
+    "answered_differently": 0,
+    "mean_TV": 0.156,
+    "mean_KL": 1.35,
+    "contrast_err": 0.126,
+    "model_mean_both_right": 1.0,
+    "models_with_a_pair_right": 4,
+    "pairs_per_model": {
+     "syn_00034": 1,
+     "syn_00079": 3,
+     "syn_00430": 1,
+     "syn_00486": 1
+    },
+    "unnecessary_change_rate": 0.0
+   },
+   "tie-same": {
+    "pairs": 1,
+    "models": 1,
+    "row_top1": 0.0,
+    "both_right": 0,
+    "answered_differently": 0,
+    "mean_TV": 0.625,
+    "mean_KL": 12.324,
+    "contrast_err": 0.25,
+    "model_mean_both_right": 0.0,
+    "models_with_a_pair_right": 0,
+    "pairs_per_model": {
+     "syn_00079": 1
+    },
+    "unnecessary_change_rate": 0.0
+   },
+   "differing": {
+    "pairs": 18,
+    "models": 6,
+    "row_top1": 0.528,
+    "both_right": 1,
+    "answered_differently": 3,
+    "mean_TV": 0.375,
+    "mean_KL": 2.951,
+    "contrast_err": 0.424,
+    "model_mean_both_right": 0.056,
+    "models_with_a_pair_right": 1,
+    "pairs_per_model": {
+     "syn_00000": 6,
+     "syn_00034": 3,
+     "syn_00079": 1,
+     "syn_00430": 2,
+     "syn_00434": 3,
+     "syn_00486": 3
+    }
+   },
+   "same": {
+    "pairs": 7,
+    "models": 4,
+    "row_top1": 0.857,
+    "both_right": 6,
+    "answered_differently": 0,
+    "mean_TV": 0.223,
+    "mean_KL": 2.917,
+    "contrast_err": 0.144,
+    "model_mean_both_right": 0.938,
+    "models_with_a_pair_right": 4,
+    "pairs_per_model": {
+     "syn_00034": 1,
+     "syn_00079": 4,
+     "syn_00430": 1,
+     "syn_00486": 1
+    },
+    "unnecessary_change_rate": 0.0
+   }
+  }
+ },
+ "cases": [
+  {
+   "cruise": true,
+   "answers": {
+    "no effect": [
+     "syn_00079 S1 p0",
+     "syn_00079 S2 p0",
+     "syn_00079 S3 p0",
+     "syn_00430 S0 p0",
+     "syn_00430 S3 p0"
+    ],
+    "small effect": [
+     "syn_00000 S0 p0",
+     "syn_00000 S1 p0",
+     "syn_00000 S2 p0",
+     "syn_00079 S0 p0",
+     "syn_00079 S2 p1",
+     "syn_00434 S0 p0",
+     "syn_00434 S3 p1"
+    ],
+    "large effect": [
+     "syn_00000 S0 p1",
+     "syn_00000 S1 p1",
+     "syn_00000 S3 p0",
+     "syn_00430 S2 p0",
+     "syn_00434 S1 p1"
+    ]
+   }
+  },
+  {
+   "cruise": false,
+   "answers": {
+    "no effect": [
+     "syn_00034 S0 p0",
+     "syn_00486 S0 p0"
+    ],
+    "large effect": [
+     "syn_00034 S2 p0",
+     "syn_00034 S3 p0",
+     "syn_00034 S3 p1",
+     "syn_00486 S1 p0",
+     "syn_00486 S2 p0",
+     "syn_00486 S3 p0"
+    ]
+   }
+  }
+ ],
+ "pass": {
+  "P1": false,
+  "P2": true,
+  "PASS": false
+ },
+ "case_rows": {
+  "syn_00000 S0 p0": {
+   "cruise": true,
+   "interlock": true,
+   "pi": null,
+   "stl": "G[0,50] (rpm < 4600)",
+   "gold_post": {
+    "no effect": 0.167,
+    "small effect": 0.833,
+    "large effect": 0.0
+   },
+   "gold_post_top1": "small effect",
+   "gold_braking_top1": "no effect",
+   "C": "no effect",
+   "old diag Laya (32 pairs)": "small effect",
+   "new mixed Laya": "no effect",
+   "new mixed Laya probs": {
+    "no effect": 0.73,
+    "small effect": 0.14,
+    "large effect": 0.14
+   }
+  },
+  "syn_00000 S0 p1": {
+   "cruise": true,
+   "interlock": true,
+   "pi": null,
+   "stl": "G[12.5,25] (velocity < 43.6)",
+   "gold_post": {
+    "no effect": 0.333,
+    "small effect": 0.167,
+    "large effect": 0.5
+   },
+   "gold_post_top1": "large effect",
+   "gold_braking_top1": "no effect",
+   "C": "no effect",
+   "old diag Laya (32 pairs)": "no effect",
+   "new mixed Laya": "small effect",
+   "new mixed Laya probs": {
+    "no effect": 0.3,
+    "small effect": 0.35,
+    "large effect": 0.35
+   }
+  },
+  "syn_00000 S1 p0": {
+   "cruise": true,
+   "interlock": true,
+   "pi": null,
+   "stl": "G[31.25,37.5] (velocity < 53)",
+   "gold_post": {
+    "no effect": 0.1,
+    "small effect": 0.8,
+    "large effect": 0.1
+   },
+   "gold_post_top1": "small effect",
+   "gold_braking_top1": "no effect",
+   "C": "no effect",
+   "old diag Laya (32 pairs)": "no effect",
+   "new mixed Laya": "no effect",
+   "new mixed Laya probs": {
+    "no effect": 0.58,
+    "small effect": 0.28,
+    "large effect": 0.14
+   }
+  },
+  "syn_00000 S1 p1": {
+   "cruise": true,
+   "interlock": true,
+   "pi": null,
+   "stl": "G[12.5,18.75] (rpm < 777)",
+   "gold_post": {
+    "no effect": 0.5,
+    "small effect": 0.0,
+    "large effect": 0.5
+   },
+   "gold_post_top1": "large effect",
+   "gold_braking_top1": "no effect",
+   "C": "no effect",
+   "old diag Laya (32 pairs)": "no effect",
+   "new mixed Laya": "no effect",
+   "new mixed Laya probs": {
+    "no effect": 0.48,
+    "small effect": 0.37,
+    "large effect": 0.14
+   }
+  },
+  "syn_00000 S2 p0": {
+   "cruise": true,
+   "interlock": true,
+   "pi": null,
+   "stl": "G[25,50] (velocity < 83.3)",
+   "gold_post": {
+    "no effect": 0.167,
+    "small effect": 0.833,
+    "large effect": 0.0
+   },
+   "gold_post_top1": "small effect",
+   "gold_braking_top1": "no effect",
+   "C": "no effect",
+   "old diag Laya (32 pairs)": "no effect",
+   "new mixed Laya": "no effect",
+   "new mixed Laya probs": {
+    "no effect": 0.58,
+    "small effect": 0.31,
+    "large effect": 0.11
+   }
+  },
+  "syn_00000 S3 p0": {
+   "cruise": true,
+   "interlock": true,
+   "pi": null,
+   "stl": "F[0,25] (rpm > 1490)",
+   "gold_post": {
+    "no effect": 0.333,
+    "small effect": 0.333,
+    "large effect": 0.333
+   },
+   "gold_post_top1": "large effect",
+   "gold_braking_top1": "no effect",
+   "C": "no effect",
+   "old diag Laya (32 pairs)": "no effect",
+   "new mixed Laya": "no effect",
+   "new mixed Laya probs": {
+    "no effect": 0.73,
+    "small effect": 0.2,
+    "large effect": 0.07
+   }
+  },
+  "syn_00034 S0 p0": {
+   "cruise": false,
+   "interlock": false,
+   "pi": null,
+   "stl": "G[12.5,25] (velocity > 0.498)",
+   "gold_post": {
+    "no effect": 1.0,
+    "small effect": 0.0,
+    "large effect": 0.0
+   },
+   "gold_post_top1": "no effect",
+   "gold_braking_top1": "no effect",
+   "C": "large effect",
+   "old diag Laya (32 pairs)": "small effect",
+   "new mixed Laya": "no effect",
+   "new mixed Laya probs": {
+    "no effect": 0.71,
+    "small effect": 0.16,
+    "large effect": 0.13
+   }
+  },
+  "syn_00034 S2 p0": {
+   "cruise": false,
+   "interlock": false,
+   "pi": null,
+   "stl": "G[12.5,25] (rpm < 1190)",
+   "gold_post": {
+    "no effect": 0.0,
+    "small effect": 0.2,
+    "large effect": 0.8
+   },
+   "gold_post_top1": "large effect",
+   "gold_braking_top1": "no effect",
+   "C": "large effect",
+   "old diag Laya (32 pairs)": "small effect",
+   "new mixed Laya": "no effect",
+   "new mixed Laya probs": {
+    "no effect": 1.0,
+    "small effect": 0.0,
+    "large effect": 0.0
+   }
+  },
+  "syn_00034 S3 p0": {
+   "cruise": false,
+   "interlock": false,
+   "pi": null,
+   "stl": "G[18.75,25] (rpm < 1090)",
+   "gold_post": {
+    "no effect": 0.0,
+    "small effect": 0.2,
+    "large effect": 0.8
+   },
+   "gold_post_top1": "large effect",
+   "gold_braking_top1": "no effect",
+   "C": "large effect",
+   "old diag Laya (32 pairs)": "small effect",
+   "new mixed Laya": "no effect",
+   "new mixed Laya probs": {
+    "no effect": 1.0,
+    "small effect": 0.0,
+    "large effect": 0.0
+   }
+  },
+  "syn_00034 S3 p1": {
+   "cruise": false,
+   "interlock": false,
+   "pi": null,
+   "stl": "F[18.75,25] (velocity > 15.6)",
+   "gold_post": {
+    "no effect": 0.0,
+    "small effect": 0.2,
+    "large effect": 0.8
+   },
+   "gold_post_top1": "large effect",
+   "gold_braking_top1": "no effect",
+   "C": "large effect",
+   "old diag Laya (32 pairs)": "small effect",
+   "new mixed Laya": "no effect",
+   "new mixed Laya probs": {
+    "no effect": 0.49,
+    "small effect": 0.25,
+    "large effect": 0.26
+   }
+  },
+  "syn_00079 S0 p0": {
+   "cruise": true,
+   "interlock": false,
+   "pi": null,
+   "stl": "G[43.75,50] (veh_speed > 1.02)",
+   "gold_post": {
+    "no effect": 0.25,
+    "small effect": 0.75,
+    "large effect": 0.0
+   },
+   "gold_post_top1": "small effect",
+   "gold_braking_top1": "small effect",
+   "C": "no effect",
+   "old diag Laya (32 pairs)": "large effect",
+   "new mixed Laya": "no effect",
+   "new mixed Laya probs": {
+    "no effect": 1.0,
+    "small effect": 0.0,
+    "large effect": 0.0
+   }
+  },
+  "syn_00079 S1 p0": {
+   "cruise": true,
+   "interlock": false,
+   "pi": null,
+   "stl": "F[25,50] (n_eng > 1610)",
+   "gold_post": {
+    "no effect": 0.667,
+    "small effect": 0.333,
+    "large effect": 0.0
+   },
+   "gold_post_top1": "no effect",
+   "gold_braking_top1": "no effect",
+   "C": "no effect",
+   "old diag Laya (32 pairs)": "large effect",
+   "new mixed Laya": "no effect",
+   "new mixed Laya probs": {
+    "no effect": 1.0,
+    "small effect": 0.0,
+    "large effect": 0.0
+   }
+  },
+  "syn_00079 S2 p0": {
+   "cruise": true,
+   "interlock": false,
+   "pi": null,
+   "stl": "G[12.5,25] (ratio_idx < 3)",
+   "gold_post": {
+    "no effect": 1.0,
+    "small effect": 0.0,
+    "large effect": 0.0
+   },
+   "gold_post_top1": "no effect",
+   "gold_braking_top1": "no effect",
+   "C": "no effect",
+   "old diag Laya (32 pairs)": "large effect",
+   "new mixed Laya": "no effect",
+   "new mixed Laya probs": {
+    "no effect": 1.0,
+    "small effect": 0.0,
+    "large effect": 0.0
+   }
+  },
+  "syn_00079 S2 p1": {
+   "cruise": true,
+   "interlock": false,
+   "pi": null,
+   "stl": "G[18.75,25] (n_eng < 2740)",
+   "gold_post": {
+    "no effect": 0.25,
+    "small effect": 0.5,
+    "large effect": 0.25
+   },
+   "gold_post_top1": "small effect",
+   "gold_braking_top1": "no effect",
+   "C": "no effect",
+   "old diag Laya (32 pairs)": "small effect",
+   "new mixed Laya": "no effect",
+   "new mixed Laya probs": {
+    "no effect": 0.83,
+    "small effect": 0.1,
+    "large effect": 0.07
+   }
+  },
+  "syn_00079 S3 p0": {
+   "cruise": true,
+   "interlock": false,
+   "pi": null,
+   "stl": "G[31.25,37.5] (ratio_idx < 3)",
+   "gold_post": {
+    "no effect": 1.0,
+    "small effect": 0.0,
+    "large effect": 0.0
+   },
+   "gold_post_top1": "no effect",
+   "gold_braking_top1": "no effect",
+   "C": "no effect",
+   "old diag Laya (32 pairs)": "large effect",
+   "new mixed Laya": "no effect",
+   "new mixed Laya probs": {
+    "no effect": 1.0,
+    "small effect": 0.0,
+    "large effect": 0.0
+   }
+  },
+  "syn_00430 S0 p0": {
+   "cruise": true,
+   "interlock": false,
+   "pi": null,
+   "stl": "G[18.75,25] (n_eng < 3070)",
+   "gold_post": {
+    "no effect": 0.8,
+    "small effect": 0.2,
+    "large effect": 0.0
+   },
+   "gold_post_top1": "no effect",
+   "gold_braking_top1": "small effect",
+   "C": "no effect",
+   "old diag Laya (32 pairs)": "small effect",
+   "new mixed Laya": "no effect",
+   "new mixed Laya probs": {
+    "no effect": 1.0,
+    "small effect": 0.0,
+    "large effect": 0.0
+   }
+  },
+  "syn_00430 S2 p0": {
+   "cruise": true,
+   "interlock": false,
+   "pi": null,
+   "stl": "G[12.5,25] (n_eng > 1030)",
+   "gold_post": {
+    "no effect": 0.2,
+    "small effect": 0.2,
+    "large effect": 0.6
+   },
+   "gold_post_top1": "large effect",
+   "gold_braking_top1": "no effect",
+   "C": "no effect",
+   "old diag Laya (32 pairs)": "small effect",
+   "new mixed Laya": "no effect",
+   "new mixed Laya probs": {
+    "no effect": 1.0,
+    "small effect": 0.0,
+    "large effect": 0.0
+   }
+  },
+  "syn_00430 S3 p0": {
+   "cruise": true,
+   "interlock": false,
+   "pi": null,
+   "stl": "G[0,25] (n_eng > 994)",
+   "gold_post": {
+    "no effect": 1.0,
+    "small effect": 0.0,
+    "large effect": 0.0
+   },
+   "gold_post_top1": "no effect",
+   "gold_braking_top1": "no effect",
+   "C": "no effect",
+   "old diag Laya (32 pairs)": "small effect",
+   "new mixed Laya": "no effect",
+   "new mixed Laya probs": {
+    "no effect": 1.0,
+    "small effect": 0.0,
+    "large effect": 0.0
+   }
+  },
+  "syn_00434 S0 p0": {
+   "cruise": true,
+   "interlock": true,
+   "pi": "antiwindup",
+   "stl": "F[25,50] (rpm > 3080)",
+   "gold_post": {
+    "no effect": 0.333,
+    "small effect": 0.583,
+    "large effect": 0.083
+   },
+   "gold_post_top1": "small effect",
+   "gold_braking_top1": "no effect",
+   "C": "no effect",
+   "old diag Laya (32 pairs)": "large effect",
+   "new mixed Laya": "no effect",
+   "new mixed Laya probs": {
+    "no effect": 0.56,
+    "small effect": 0.26,
+    "large effect": 0.17
+   }
+  },
+  "syn_00434 S1 p1": {
+   "cruise": true,
+   "interlock": true,
+   "pi": "antiwindup",
+   "stl": "F[25,31.25] (speed > 22.5)",
+   "gold_post": {
+    "no effect": 0.222,
+    "small effect": 0.222,
+    "large effect": 0.556
+   },
+   "gold_post_top1": "large effect",
+   "gold_braking_top1": "no effect",
+   "C": "no effect",
+   "old diag Laya (32 pairs)": "small effect",
+   "new mixed Laya": "large effect",
+   "new mixed Laya probs": {
+    "no effect": 0.24,
+    "small effect": 0.21,
+    "large effect": 0.54
+   }
+  },
+  "syn_00434 S3 p1": {
+   "cruise": true,
+   "interlock": true,
+   "pi": "antiwindup",
+   "stl": "G[37.5,43.75] (speed < 93)",
+   "gold_post": {
+    "no effect": 0.167,
+    "small effect": 0.833,
+    "large effect": 0.0
+   },
+   "gold_post_top1": "small effect",
+   "gold_braking_top1": "no effect",
+   "C": "no effect",
+   "old diag Laya (32 pairs)": "small effect",
+   "new mixed Laya": "large effect",
+   "new mixed Laya probs": {
+    "no effect": 0.22,
+    "small effect": 0.13,
+    "large effect": 0.65
+   }
+  },
+  "syn_00486 S0 p0": {
+   "cruise": false,
+   "interlock": false,
+   "pi": null,
+   "stl": "G[0,50] (velocity < 35.9)",
+   "gold_post": {
+    "no effect": 0.417,
+    "small effect": 0.333,
+    "large effect": 0.25
+   },
+   "gold_post_top1": "no effect",
+   "gold_braking_top1": "no effect",
+   "C": "large effect",
+   "old diag Laya (32 pairs)": "small effect",
+   "new mixed Laya": "no effect",
+   "new mixed Laya probs": {
+    "no effect": 0.84,
+    "small effect": 0.11,
+    "large effect": 0.05
+   }
+  },
+  "syn_00486 S1 p0": {
+   "cruise": false,
+   "interlock": false,
+   "pi": null,
+   "stl": "G[31.25,37.5] (velocity > 0.143)",
+   "gold_post": {
+    "no effect": 0.5,
+    "small effect": 0.0,
+    "large effect": 0.5
+   },
+   "gold_post_top1": "large effect",
+   "gold_braking_top1": "no effect",
+   "C": "large effect",
+   "old diag Laya (32 pairs)": "small effect",
+   "new mixed Laya": "no effect",
+   "new mixed Laya probs": {
+    "no effect": 0.4,
+    "small effect": 0.23,
+    "large effect": 0.36
+   }
+  },
+  "syn_00486 S2 p0": {
+   "cruise": false,
+   "interlock": false,
+   "pi": null,
+   "stl": "G[43.75,50] (engine_rpm < 2680)",
+   "gold_post": {
+    "no effect": 0.25,
+    "small effect": 0.333,
+    "large effect": 0.417
+   },
+   "gold_post_top1": "large effect",
+   "gold_braking_top1": "no effect",
+   "C": "large effect",
+   "old diag Laya (32 pairs)": "large effect",
+   "new mixed Laya": "no effect",
+   "new mixed Laya probs": {
+    "no effect": 1.0,
+    "small effect": 0.0,
+    "large effect": 0.0
+   }
+  },
+  "syn_00486 S3 p0": {
+   "cruise": false,
+   "interlock": false,
+   "pi": null,
+   "stl": "F[25,50] (velocity > 1.77)",
+   "gold_post": {
+    "no effect": 0.25,
+    "small effect": 0.25,
+    "large effect": 0.5
+   },
+   "gold_post_top1": "large effect",
+   "gold_braking_top1": "no effect",
+   "C": "large effect",
+   "old diag Laya (32 pairs)": "no effect",
+   "new mixed Laya": "no effect",
+   "new mixed Laya probs": {
+    "no effect": 0.64,
+    "small effect": 0.17,
+    "large effect": 0.19
+   }
+  }
+ }
+}
