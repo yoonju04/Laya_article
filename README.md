@@ -20,23 +20,72 @@
 **출처 (논문이 보고한 값, 동일 하네스 재실행이 아님).**
 
 - **LLM-Falsifier** — ArjomandBigdeli, Zhou, Bak, *Large Language Models as Falsifiers for Cyber-Physical Systems*, arXiv:2609.20752v1 (2026-09-17), Table 1 (gpt-5-mini, reasoning high). 시뮬레이션 예산 **100회**.
-- **FReaK, 무작위 탐색(UR), Part-X** — Khandait et al., *ARCH-COMP 2025 Category Report: Falsification*, EPiC Series in Computing vol. 108, pp. 169–189, [easychair.org/publications/paper/xX5W](https://easychair.org/publications/paper/xX5W). Instance 1, 시뮬레이션 예산 **1500회**. UR/FReaK는 Table 5, Part-X는 확률 보증을 함께 보고하는 별도 표. 도구 논문: FReaK는 Bak et al., HSCC 2024, *Falsification using reachability of surrogate Koopman models*; Part-X는 Pedrielli et al., IEEE T-ASE 2023, *Part-X: A family of stochastic algorithms for search-based test generation with probabilistic guarantees*.
+- **FReaK, 무작위 탐색(UR), Part-X** — Khandait et al., *ARCH-COMP 2025 Category Report: Falsification*, EPiC Series in Computing vol. 108, pp. 169–189, [easychair.org/publications/paper/xX5W](https://easychair.org/publications/paper/xX5W). Instance 1. Part-X는 §5 Table 7에 위반 영역 크기의 신뢰 구간과 함께 수록되며, 도구 설정의 최대 예산은 2,000회입니다. 도구 논문: FReaK는 Bak et al., HSCC 2024, *Falsification using reachability of surrogate Koopman models*; Part-X는 Pedrielli et al., IEEE T-ASE 2023, *Part-X: A family of stochastic algorithms for search-based test generation with probabilistic guarantees*.
 
-예산이 100회와 1500회로 다르므로, 이 숫자를 그대로 “누가 더 낫다”고 한 줄에 비교하면 안 됩니다. 우리 방법의 칸은 측정 후에만 채웁니다.
+방법별 실행 예산과 하네스가 다르므로, 이 숫자를 그대로 “누가 더 낫다”고 한 줄에 비교하면 안 됩니다. 우리 방법의 칸은 측정 후에만 채웁니다.
 
-## 수정된 모델 구조 (현재 기본안)
+## ARCH에서 실행하는 두 탐색 경로
 
-1. **기본 Laya (mmBERT / multilingual router).** 시스템 코드(Simulink 텍스트 등)와 사양을 읽고, 질문 가족별로 답을 냅니다.
-2. **S1: 계열별 미세조정 6개 (F1–F6).** 기존 계획 B 학습 행을 질문 가족으로 나눠 각각 따로 학습합니다.
-   - F1 = Q1 (신호), F2 = Q2 (구간 크기), F3 = Q3/Q4/Q5 (구간 위치), F4 = Q6 (통계량), F5 = Q7 (방향), F6 = 상태(제동 등).
-   - **첫 실험에서 F6는 꺼 둡니다.** 예측은 기록할 수 있습니다.
-3. **라우터 (`experiments/laya_v5/router_arch.py`).** 계열 답을 이어 붙여 입력 수정 하나를 정합니다. 가장 높은 답만 고르지 않고 **확률대로 뽑습니다** (신호 → 구간 크기 → 구간 위치 → 통계량 → 방향). 그래야 후보가 한쪽으로 몰리지 않습니다.
-4. **대리 모델은 그대로 두고, 후보 풀만 바꿉니다.**
-   - **A** = 기존 GP만 (v2의 B1_gp와 같은 경로).
-   - **B** = 같은 GP, 매 라운드 후보 중 약 25%를 S1이 만든 수정 후보로 교체.
-   - S1은 GP의 사전값이나 입력 특징에 들어가지 않습니다. (그와 다르게, v2의 Laya 힌트 팔은 힌트를 GP 특징/사전값에 넣습니다. 둘은 따로 비교합니다.)
+주평가는 **ARCH-COMP FALS Instance 1에서 정해진 예산 안에 첫 반례를 찾는 실험**입니다. 합성 자동차의 질문 정답률은 Laya가 학습한 힌트를 진단하는 개발 지표입니다. 위 표의 AT1·AT2·AT52·AT53은 문헌 비교용이고, 아래 사전등록 A/B는 AT6b·AT6c·CC4·CC5에서 수행합니다.
 
-사전등록: `research/laya_v5_s1_prereg.md`, `research/laya_v5_arch_ab_prereg.md`.
+**기존 v2.** 원본 Laya는 사양별로 시스템 코드와 요구사항을 읽습니다. 힌트는 GP의 입력 특징과 커널 사전값에 들어갑니다. 시뮬레이션 결과는 GP의 다음 선택에 반영됩니다.
+
+```mermaid
+flowchart TD
+    I["시스템 코드와 사양"] --> L["원본 Laya"]
+    L --> H["템플릿 특징과 중요도"]
+    H --> G["GP · 특징과 길이척도 사전값"]
+    C["기존 입력 후보"] --> G
+    G --> S["선택한 입력으로 Simulink 실행"]
+    S --> R["사양 여유값 계산"]
+    R -->|계속 탐색| G
+    R -->|여유값 음수| V["첫 반례 기록"]
+```
+
+**S1의 독립 추론.** 여섯 체크포인트는 같은 원본에서 출발합니다. 각각 시스템 코드·사양과 자기 계열의 질문·보기를 받아 보기별 확률을 출력합니다. 이 병렬 구조에는 계열 사이의 실행 순서가 없습니다. 계열별 검증에서는 각 출력표를 별도로 채점합니다.
+
+```mermaid
+flowchart LR
+    I["코드와 사양 + 계열별 질문"] --> F1["F1 · 입력 신호"]
+    I --> F2["F2 · 시간 척도"]
+    I --> F3["F3 · 척도 안의 위치"]
+    I --> F4["F4 · 신호별 통계량"]
+    I --> F5["F5 · 특징과 조건 여유값의 방향"]
+    I --> F6["F6 · 제동 상태별 효과와 페달 순위"]
+    F1 --> P["사양·원자 조건·질문별 확률표"]
+    F2 --> P
+    F3 --> P
+    F4 --> P
+    F5 --> P
+    F6 --> P
+```
+
+**S1의 ARCH 연결.** 저장소에는 라우터와 입력 편집기가 구현돼 있습니다. F1~F5 확률로 실제 입력을 편집하고, GP가 일반 후보와 편집 후보를 같은 획득함수로 평가합니다. 사전등록 문서 작성 시점에는 예시 확률표로 편집기를 점검한 단계였습니다.
+
+```mermaid
+flowchart TD
+    T["F1~F5 확률표"] --> E["신호·구간·통계량·편집 방향 표본 추출"]
+    E --> X["입력 편집 후 실제 특징 변화 검사"]
+    X --> B["B 후보 풀 · 약 25%를 편집 후보로 교체"]
+    C["기존 후보 풀"] --> B
+    C --> A["A 후보 풀 · 기존 후보 사용"]
+    A --> G["각 실험에서 같은 GP 선택 규칙 적용"]
+    B --> G
+    G --> S["Simulink 실행 및 첫 반례 판정"]
+    F["F6 상태 확률"] --> D["로그에 기록"]
+```
+
+예를 들어 F2가 ‘절반’을 선택하면 F3의 절반 위치 분포만 사용합니다. F5는 특징을 높일 때 원자 조건의 여유값이 어느 방향으로 움직이는지를 예측합니다. 라우터는 그 조건을 유지해야 하는지 위반해야 하는지까지 반영해 편집 방향을 정합니다. [라우터 구현](experiments/laya_v5/router_arch.py)
+
+## 앞으로 진행할 실험
+
+| 순서 | 실험 | 확인할 결과 |
+| --- | --- | --- |
+| 1 | 합성 개발셋에서 S1 여섯 계열을 S0·질문 유형별 최빈 답과 비교합니다. F6는 상태 기준 A/B/C와도 비교합니다. | 모델별 동일 가중 정답률, 정답 분포와의 거리, 상태 쌍 정답률. [계열별 평가 사전등록](research/laya_v5_s1_prereg.md) |
+| 2 | 실제 S1 체크포인트로 ARCH 질문 938행의 확률표를 만들고, AT6b·CC5에서 시드 31~33 파일럿과 기존 GP 재현 검사를 합니다. | 예측 출처와 행 대응, 유효 편집률, 대체 후보 비율, 동일 입력 재생 여부 |
+| 3 | AT6b·AT6c·CC4·CC5에서 GP 단독(A)과 GP + S1 편집 후보(B)를 비교합니다. 사양별 30개 시드, 실행당 최대 100회로 총 4 × 30 × 2 = 240개 캠페인입니다. | 성공 횟수/30과 Wilson 95% 구간, 시드별 첫 반례까지 횟수. 실패는 사전등록대로 101에서 우측 검열합니다. 주 분석과 판정 기준은 [A/B 사전등록](research/laya_v5_arch_ab_prereg.md)을 따릅니다. |
+| 4 | **후속 제안.** 같은 편집기에서 균등 선택·원본 Laya·S0·S1을 비교합니다. 시간이나 방향 질문의 기여는 한 번에 한 계열만 균등 선택으로 바꿔 측정합니다. | 편집 규칙, Laya 가중치, 파인튜닝의 효과를 구분합니다. 실행 전 별도 프로토콜을 고정합니다. |
+| 5 | 같은 사양·인스턴스끼리 LLM-Falsifier, FReaK, Part-X와 비교합니다. 자체 재실행과 문헌 인용은 별도 열로 보고합니다. | 예산 내 성공률, 성공 시 첫 반례까지 평균·중앙값, 실패 횟수. Part-X의 위반 영역 크기는 별도 지표로 기록합니다. |
 
 **확인용 사양 AT6a, AT6abc는 실행하지 마세요.** 관련 코드(`arch_questions.py`, `runner_ab.py`)가 이 사양을 거부합니다.
 
