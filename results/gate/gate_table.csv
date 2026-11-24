@@ -1,0 +1,17 @@
+spec,family,n_sims,rho_unique,flat,n_features,n_nonconstant,max_abs_spearman,signed,best_feature,perm_p,gate_pass,min_rho,falsifying
+AT6b,H-human,200,179,False,4,4,0.7101,0.7101,df_down21,0.0005,True,2.3705,0
+AT6b,H-code,200,179,False,8,8,0.6567,0.6567,max_throttle_0_8,0.0005,True,2.3705,0
+AT6b,H-laya,200,179,False,6,6,0.8555,0.8555,tpl_max_value_throttle_0_30,0.0005,True,2.3705,0
+AT6b,H-laya-score,200,179,False,1,1,0.4513,-0.4513,s_laya,0.0005,True,2.3705,0
+AT6c,H-human,200,179,False,4,4,0.7101,0.7101,df_down21,0.0005,True,0.3326,0
+AT6c,H-code,200,179,False,8,8,0.8532,0.8532,max_throttle_0_20,0.0005,True,0.3326,0
+AT6c,H-laya,200,179,False,8,8,0.8547,0.8547,tpl_max_value_throttle_0_30,0.0005,True,0.3326,0
+AT6c,H-laya-score,200,179,False,1,1,0.7106,-0.7106,s_laya,0.0005,True,0.3326,0
+CC5,H-human,200,185,False,4,4,0.4941,-0.4941,lead_v_mean_0_50,0.0005,True,-1.0159,5
+CC5,H-code,200,185,False,8,8,0.5378,-0.5378,late_brake_energy_5_25,0.0005,True,-1.0159,5
+CC5,H-laya,200,185,False,10,10,0.1751,-0.1751,tpl_max_rate_throttle_0_72,0.0785,False,-1.0159,5
+CC5,H-laya-score,200,185,False,1,1,0.3087,-0.3087,s_laya,0.0005,True,-1.0159,5
+CC4,H-human,200,186,False,4,4,0.5391,-0.5391,lead_v_mean_0_50,0.0005,True,1.7855,0
+CC4,H-code,200,186,False,8,8,0.4412,-0.4412,mean_brake_first_30s,0.0005,True,1.7855,0
+CC4,H-laya,200,186,False,10,10,0.3211,0.3211,tpl_longest_above_throttle_0.82_0_65,0.0005,True,1.7855,0
+CC4,H-laya-score,200,186,False,1,1,0.2946,-0.2946,s_laya,0.0005,False,1.7855,0

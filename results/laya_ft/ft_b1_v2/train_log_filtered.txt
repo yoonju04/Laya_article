@@ -1,0 +1,603 @@
+﻿python.exe : 
+위치 C:\Users\omen\AppData\Local\Temp\ps-script-6329c95f-154b-479e-a0b0-004fa4c68378.ps1:620 문자:1
++ & $py "$r\ft_train.py" "$r" "$r\ckpt_ft" *> "$r\train.log"
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+Fetching 5 files:   0%|          | 0/5 [00:00<?, ?it/s]
+Fetching 5 files: 100%|██████████| 5/5 [00:00<00:00, 1418.53it/s]
+eval items 703 from C:\Users\omen\sil_bench\surrogate_falsif\results\laya_ft_b1_v2\ft_b1_v2\val.jsonl (skipped {}, 0 overlapping training/calibration items)
+train items 2895, calibration items 321, eval items 703 (C:\Users\omen\sil_bench\surrogate_falsif\results\laya_ft_b1_v2\ft_b1_v2\val.jsonl), skipped {}, device cuda
+optimizer budget: 2895 train item(s), effective batch up to 32 (micro_batch 4 x grad_accum 8), 364 optimizer updates over 4 epoch(s)
+C:\Users\omen\sil_bench\surrogate_falsif\.venv-laya-gpu\Lib\site-packages\laya\train.py:724: UserWarning: Detected call
+ of `lr_scheduler.step()` before `optimizer.step()`. In PyTorch 1.1.0 and later, you should call them in the opposite o
+rder: `optimizer.step()` before `lr_scheduler.step()`.  Failure to do this will result in PyTorch skipping the first va
+lue of the learning rate schedule. See more details at https://pytorch.org/docs/stable/optim.html#how-to-adjust-learnin
+g-rate
+  scheduler.step()
+epoch 1/4 step 10 loss 0.8173
+epoch 1/4 step 20 loss 1.1162
+epoch 1/4 step 30 loss 1.0385
+epoch 1/4 step 40 loss 0.9922
+epoch 1/4 step 50 loss 0.6104
+epoch 1/4 step 60 loss 0.6835
+epoch 1/4 step 70 loss 0.9635
+epoch 1/4 step 80 loss 0.5122
+epoch 1/4 step 90 loss 1.3916
+epoch 1/4 step 100 loss 0.6162
+epoch 1/4 step 110 loss 0.7663
+epoch 1/4 step 120 loss 0.7429
+epoch 1/4 step 130 loss 0.9739
+epoch 1/4 step 140 loss 0.9921
+epoch 1/4 step 150 loss 0.6436
+epoch 1/4 step 160 loss 1.9175
+epoch 1/4 step 170 loss 1.0902
+epoch 1/4 step 180 loss 0.6568
+epoch 1/4 step 190 loss 0.8908
+epoch 1/4 step 200 loss 0.3506
+epoch 1/4 step 210 loss 1.1718
+epoch 1/4 step 220 loss 0.4243
+epoch 1/4 step 230 loss 0.7875
+epoch 1/4 step 240 loss 0.7067
+epoch 1/4 step 250 loss 0.3525
+epoch 1/4 step 260 loss 0.6131
+epoch 1/4 step 270 loss 1.3105
+epoch 1/4 step 280 loss 1.9308
+epoch 1/4 step 290 loss 0.2789
+epoch 1/4 step 300 loss 0.9849
+epoch 1/4 step 310 loss 0.9760
+epoch 1/4 step 320 loss 0.7718
+epoch 1/4 step 330 loss 0.7955
+epoch 1/4 step 340 loss 0.9501
+epoch 1/4 step 350 loss 0.2225
+epoch 1/4 step 360 loss 0.9219
+epoch 1/4 step 370 loss 1.7847
+epoch 1/4 step 380 loss 1.1401
+epoch 1/4 step 390 loss 0.5212
+epoch 1/4 step 400 loss 0.7229
+epoch 1/4 step 410 loss 0.8954
+epoch 1/4 step 420 loss 0.4483
+epoch 1/4 step 430 loss 0.4666
+epoch 1/4 step 440 loss -0.0382
+epoch 1/4 step 450 loss 1.0056
+epoch 1/4 step 460 loss 0.2019
+epoch 1/4 step 470 loss 0.3706
+epoch 1/4 step 480 loss 0.2466
+epoch 1/4 step 490 loss 1.1048
+epoch 1/4 step 500 loss 0.6501
+epoch 1/4 step 510 loss 1.4198
+epoch 1/4 step 520 loss 1.1087
+epoch 1/4 step 530 loss 0.7094
+epoch 1/4 step 540 loss 0.7582
+epoch 1/4 step 550 loss 0.1132
+epoch 1/4 step 560 loss 0.9041
+epoch 1/4 step 570 loss 0.3261
+epoch 1/4 step 580 loss -0.0103
+epoch 1/4 step 590 loss 1.0361
+epoch 1/4 step 600 loss 0.4039
+epoch 1/4 step 610 loss 0.9024
+epoch 1/4 step 620 loss 0.4945
+epoch 1/4 step 630 loss 0.8984
+epoch 1/4 step 640 loss 1.7271
+epoch 1/4 step 650 loss 1.1586
+epoch 1/4 step 660 loss 2.0609
+epoch 1/4 step 670 loss 0.5125
+epoch 1/4 step 680 loss 0.7493
+epoch 1/4 step 690 loss -0.2328
+epoch 1/4 step 700 loss 0.7191
+epoch 1/4 step 710 loss 0.0580
+epoch 1/4 step 720 loss 0.9198
+epoch 1/4 mean loss 0.8041
+epoch 2/4 step 10 loss 0.0923
+epoch 2/4 step 20 loss 0.4021
+epoch 2/4 step 30 loss 0.1507
+epoch 2/4 step 40 loss 0.4883
+epoch 2/4 step 50 loss 0.3441
+epoch 2/4 step 60 loss 0.0881
+epoch 2/4 step 70 loss 1.8561
+epoch 2/4 step 80 loss 1.4098
+epoch 2/4 step 90 loss 0.4170
+epoch 2/4 step 100 loss 0.7969
+epoch 2/4 step 110 loss 0.6351
+epoch 2/4 step 120 loss 1.3252
+epoch 2/4 step 130 loss 0.9057
+epoch 2/4 step 140 loss 1.1195
+epoch 2/4 step 150 loss 0.4906
+epoch 2/4 step 160 loss 0.3397
+epoch 2/4 step 170 loss -0.0793
+epoch 2/4 step 180 loss 1.2355
+epoch 2/4 step 190 loss 1.3212
+epoch 2/4 step 200 loss 0.0199
+epoch 2/4 step 210 loss 1.2163
+epoch 2/4 step 220 loss 0.2720
+epoch 2/4 step 230 loss 0.7960
+epoch 2/4 step 240 loss 0.7916
+epoch 2/4 step 250 loss 0.8847
+epoch 2/4 step 260 loss 0.8364
+epoch 2/4 step 270 loss 1.0111
+epoch 2/4 step 280 loss 0.1473
+epoch 2/4 step 290 loss 0.5142
+epoch 2/4 step 300 loss 0.0246
+epoch 2/4 step 310 loss 0.3580
+epoch 2/4 step 320 loss 0.4295
+epoch 2/4 step 330 loss 0.2991
+epoch 2/4 step 340 loss 0.9327
+epoch 2/4 step 350 loss 1.0884
+epoch 2/4 step 360 loss -0.2191
+epoch 2/4 step 370 loss -0.4461
+epoch 2/4 step 380 loss -0.2566
+epoch 2/4 step 390 loss 0.2097
+epoch 2/4 step 400 loss 0.1713
+epoch 2/4 step 410 loss -0.0154
+epoch 2/4 step 420 loss 0.5705
+epoch 2/4 step 430 loss 0.9791
+epoch 2/4 step 440 loss 0.7932
+epoch 2/4 step 450 loss -0.7547
+epoch 2/4 step 460 loss 0.6068
+epoch 2/4 step 470 loss 1.0856
+epoch 2/4 step 480 loss 0.9836
+epoch 2/4 step 490 loss 0.6022
+epoch 2/4 step 500 loss 0.6573
+epoch 2/4 step 510 loss -0.1846
+epoch 2/4 step 520 loss -0.2406
+epoch 2/4 step 530 loss 1.0781
+epoch 2/4 step 540 loss 1.4067
+epoch 2/4 step 550 loss 0.0570
+epoch 2/4 step 560 loss 0.2972
+epoch 2/4 step 570 loss 1.0006
+epoch 2/4 step 580 loss 0.4218
+epoch 2/4 step 590 loss 0.6106
+epoch 2/4 step 600 loss 1.2392
+epoch 2/4 step 610 loss 0.8254
+epoch 2/4 step 620 loss 1.1156
+epoch 2/4 step 630 loss 0.8156
+epoch 2/4 step 640 loss 0.7705
+epoch 2/4 step 650 loss 0.5761
+epoch 2/4 step 660 loss 0.1530
+epoch 2/4 step 670 loss 0.1718
+epoch 2/4 step 680 loss 0.7922
+epoch 2/4 step 690 loss 0.7139
+epoch 2/4 step 700 loss 0.0083
+epoch 2/4 step 710 loss 0.0755
+epoch 2/4 step 720 loss 0.9048
+epoch 2/4 mean loss 0.6264
+epoch 3/4 step 10 loss 1.0230
+epoch 3/4 step 20 loss 0.1823
+epoch 3/4 step 30 loss 0.4826
+epoch 3/4 step 40 loss 0.4171
+epoch 3/4 step 50 loss 0.0914
+epoch 3/4 step 60 loss 0.1330
+epoch 3/4 step 70 loss 0.7542
+epoch 3/4 step 80 loss 2.1214
+epoch 3/4 step 90 loss 0.7316
+epoch 3/4 step 100 loss 1.3967
+epoch 3/4 step 110 loss -0.5611
+epoch 3/4 step 120 loss 0.2126
+epoch 3/4 step 130 loss 0.4340
+epoch 3/4 step 140 loss 0.2817
+epoch 3/4 step 150 loss 0.1693
+epoch 3/4 step 160 loss 1.9721
+epoch 3/4 step 170 loss 1.0683
+epoch 3/4 step 180 loss 0.3119
+epoch 3/4 step 190 loss 0.6519
+epoch 3/4 step 200 loss 0.1713
+epoch 3/4 step 210 loss 0.5766
+epoch 3/4 step 220 loss 1.4168
+epoch 3/4 step 230 loss 0.0021
+epoch 3/4 step 240 loss -0.1893
+epoch 3/4 step 250 loss 1.0808
+epoch 3/4 step 260 loss 1.1719
+epoch 3/4 step 270 loss 0.2844
+epoch 3/4 step 280 loss 0.0445
+epoch 3/4 step 290 loss -0.0232
+epoch 3/4 step 300 loss 0.0861
+epoch 3/4 step 310 loss 1.4105
+epoch 3/4 step 320 loss 0.1875
+epoch 3/4 step 330 loss -0.1148
+epoch 3/4 step 340 loss 1.2645
+epoch 3/4 step 350 loss 0.4559
+epoch 3/4 step 360 loss 0.6163
+epoch 3/4 step 370 loss 0.7337
+epoch 3/4 step 380 loss 1.1578
+epoch 3/4 step 390 loss 0.1921
+epoch 3/4 step 400 loss 1.1325
+epoch 3/4 step 410 loss 1.7145
+epoch 3/4 step 420 loss 0.4273
+epoch 3/4 step 430 loss 0.2977
+epoch 3/4 step 440 loss 0.4458
+epoch 3/4 step 450 loss 2.6350
+epoch 3/4 step 460 loss 0.7352
+epoch 3/4 step 470 loss -0.1043
+epoch 3/4 step 480 loss 0.6006
+epoch 3/4 step 490 loss -0.1848
+epoch 3/4 step 500 loss 0.2773
+epoch 3/4 step 510 loss 0.3687
+epoch 3/4 step 520 loss 0.2950
+epoch 3/4 step 530 loss 0.0739
+epoch 3/4 step 540 loss 0.2287
+epoch 3/4 step 550 loss 0.4330
+epoch 3/4 step 560 loss 0.0453
+epoch 3/4 step 570 loss 0.1484
+epoch 3/4 step 580 loss 0.8884
+epoch 3/4 step 590 loss 1.5379
+epoch 3/4 step 600 loss 0.4065
+epoch 3/4 step 610 loss 0.6612
+epoch 3/4 step 620 loss -0.1241
+epoch 3/4 step 630 loss 1.2356
+epoch 3/4 step 640 loss 0.1510
+epoch 3/4 step 650 loss 0.6156
+epoch 3/4 step 660 loss 0.0903
+epoch 3/4 step 670 loss 0.6082
+epoch 3/4 step 680 loss 0.5080
+epoch 3/4 step 690 loss 1.0945
+epoch 3/4 step 700 loss 0.6154
+epoch 3/4 step 710 loss -0.0501
+epoch 3/4 step 720 loss 1.0050
+epoch 3/4 mean loss 0.6217
+epoch 4/4 step 10 loss 0.6633
+epoch 4/4 step 20 loss 0.3765
+epoch 4/4 step 30 loss 0.1092
+epoch 4/4 step 40 loss 2.2433
+epoch 4/4 step 50 loss 0.4142
+epoch 4/4 step 60 loss 0.3313
+epoch 4/4 step 70 loss 0.8886
+epoch 4/4 step 80 loss 0.7122
+epoch 4/4 step 90 loss 1.0478
+epoch 4/4 step 100 loss 0.9545
+epoch 4/4 step 110 loss 0.3569
+epoch 4/4 step 120 loss 0.2909
+epoch 4/4 step 130 loss 0.6971
+epoch 4/4 step 140 loss 0.3474
+epoch 4/4 step 150 loss 2.1229
+epoch 4/4 step 160 loss 0.7847
+epoch 4/4 step 170 loss 0.1753
+epoch 4/4 step 180 loss 0.9618
+epoch 4/4 step 190 loss 0.5634
+epoch 4/4 step 200 loss 0.3527
+epoch 4/4 step 210 loss -0.0145
+epoch 4/4 step 220 loss 0.1283
+epoch 4/4 step 230 loss 0.6145
+epoch 4/4 step 240 loss 0.1078
+epoch 4/4 step 250 loss 0.7912
+epoch 4/4 step 260 loss 0.2582
+epoch 4/4 step 270 loss 0.8244
+epoch 4/4 step 280 loss 0.2599
+epoch 4/4 step 290 loss 0.1197
+epoch 4/4 step 300 loss 0.6499
+epoch 4/4 step 310 loss 0.1093
+epoch 4/4 step 320 loss 0.7801
+epoch 4/4 step 330 loss 0.8287
+epoch 4/4 step 340 loss 0.4889
+epoch 4/4 step 350 loss 1.0350
+epoch 4/4 step 360 loss 1.1832
+epoch 4/4 step 370 loss 0.8725
+epoch 4/4 step 380 loss 1.1188
+epoch 4/4 step 390 loss 0.6622
+epoch 4/4 step 400 loss 0.6542
+epoch 4/4 step 410 loss 1.7260
+epoch 4/4 step 420 loss 0.7235
+epoch 4/4 step 430 loss -0.1821
+epoch 4/4 step 440 loss 1.2405
+epoch 4/4 step 450 loss 0.0223
+epoch 4/4 step 460 loss 1.0322
+epoch 4/4 step 470 loss 0.0609
+epoch 4/4 step 480 loss 1.4608
+epoch 4/4 step 490 loss 0.9550
+epoch 4/4 step 500 loss 0.6974
+epoch 4/4 step 510 loss 0.6967
+epoch 4/4 step 520 loss -0.0802
+epoch 4/4 step 530 loss 0.4444
+epoch 4/4 step 540 loss 0.9703
+epoch 4/4 step 550 loss 0.2986
+epoch 4/4 step 560 loss 0.0540
+epoch 4/4 step 570 loss 0.2876
+epoch 4/4 step 580 loss 0.2703
+epoch 4/4 step 590 loss 1.3481
+epoch 4/4 step 600 loss 0.5160
+epoch 4/4 step 610 loss -0.0428
+epoch 4/4 step 620 loss 0.4956
+epoch 4/4 step 630 loss 0.4938
+epoch 4/4 step 640 loss 1.0791
+epoch 4/4 step 650 loss 0.3822
+epoch 4/4 step 660 loss 0.1480
+epoch 4/4 step 670 loss 0.2005
+epoch 4/4 step 680 loss 0.2968
+epoch 4/4 step 690 loss 0.8105
+epoch 4/4 step 700 loss -0.5242
+epoch 4/4 step 710 loss -0.0491
+epoch 4/4 step 720 loss 1.1979
+epoch 4/4 mean loss 0.6419
+
+=== Evaluation (before vs after fine-tuning on 703 held-out items from C:\Users\omen\sil_bench\surrogate_falsif\results\laya_ft_b1_v2\ft_b1_v2\val.jsonl) ===
+Metric                 Before         After          Delta         
+-----------------------------------------------------------------
+Accuracy               0.2945         0.6188         +0.3243       
+Loss                   1.2894         1.0656         -0.2238       
+ECE                    0.2341         0.0968         -0.1373       
+Brier (multi-class)    0.4484         0.1875         -0.2609       
+Brier (top-1)          0.2997         0.1697         -0.1300       
+Mean Confidence        0.5258         0.6723         +0.1465       
+-----------------------------------------------------------------
+
+schema detected for question 'p0.Q1' across rows; keeping first seen definition.
+schema detected for question 'p0.Q3.throttle.2' across rows; keeping first seen definition.
+schema detected for question 'p0.state_rank_braking' across rows; keeping first seen definition.
+schema detected for question 'p0.Q2.throttle' across rows; keeping first seen definition.
+schema detected for question 'p0.Q6.throttle' across rows; keeping first seen definition.
+schema detected for question 'p0.Q3.decel_cmd.2' across rows; keeping first seen definition.
+schema detected for question 'p0.Q6.decel_cmd' across rows; keeping first seen definition.
+schema detected for question 'p0.state_braking' across rows; keeping first seen definition.
+schema detected for question 'p1.Q1' across rows; keeping first seen definition.
+schema detected for question 'p1.Q3.throttle.2' across rows; keeping first seen definition.
+schema detected for question 'p1.Q3.decel_cmd.2' across rows; keeping first seen definition.
+schema detected for question 'p1.state_braking' across rows; keeping first seen definition.
+schema detected for question 'p1.state_rank_braking' across rows; keeping first seen definition.
+schema detected for question 'p0.Q4.throttle.4' across rows; keeping first seen definition.
+schema detected for question 'p0.Q5.throttle.8' across rows; keeping first seen definition.
+schema detected for question 'p0.Q2.decel_cmd' across rows; keeping first seen definition.
+schema detected for question 'p0.Q7.decel_cmd.4.2.max' across rows; keeping first seen definition.
+schema detected for question 'p0.state_post_release' across rows; keeping first seen definition.
+schema detected for question 'p0.Q2.gas' across rows; keeping first seen definition.
+schema detected for question 'p0.Q3.gas.2' across rows; keeping first seen definition.
+schema detected for question 'p0.Q4.gas.4' across rows; keeping first seen definition.
+schema detected for question 'p0.Q6.gas' across rows; keeping first seen definition.
+schema detected for question 'p0.Q2.brake' across rows; keeping first seen definition.
+schema detected for question 'p0.Q3.brake.2' across rows; keeping first seen definition.
+schema detected for question 'p0.Q4.brake.4' across rows; keeping first seen definition.
+schema detected for question 'p0.Q6.brake' across rows; keeping first seen definition.
+schema detected for question 'p1.state_post_release' across rows; keeping first seen definition.
+schema detected for question 'p0.Q7.brake.4.1.max' across rows; keeping first seen definition.
+schema detected for question 'p0.Q7.brake.4.1.min' across rows; keeping first seen definition.
+schema detected for question 'p0.Q7.brake.4.1.mean' across rows; keeping first seen definition.
+schema detected for question 'p0.Q7.brake.8.1.max' across rows; keeping first seen definition.
+schema detected for question 'p0.Q7.brake.8.1.min' across rows; keeping first seen definition.
+schema detected for question 'p0.Q7.brake.8.1.mean' across rows; keeping first seen definition.
+schema detected for question 'p0.Q7.brake.8.2.mean' across rows; keeping first seen definition.
+schema detected for question 'p1.Q2.gas' across rows; keeping first seen definition.
+schema detected for question 'p1.Q3.gas.2' across rows; keeping first seen definition.
+schema detected for question 'p1.Q4.gas.4' across rows; keeping first seen definition.
+schema detected for question 'p1.Q6.gas' across rows; keeping first seen definition.
+schema detected for question 'p1.Q2.brake' across rows; keeping first seen definition.
+schema detected for question 'p1.Q3.brake.2' across rows; keeping first seen definition.
+schema detected for question 'p1.Q4.brake.4' across rows; keeping first seen definition.
+schema detected for question 'p1.Q6.brake' across rows; keeping first seen definition.
+schema detected for question 'p0.Q7.brake.1.1.mean' across rows; keeping first seen definition.
+schema detected for question 'p0.Q5.gas.8' across rows; keeping first seen definition.
+schema detected for question 'p0.Q5.brake.8' across rows; keeping first seen definition.
+schema detected for question 'p0.Q7.brake.4.2.min' across rows; keeping first seen definition.
+schema detected for question 'p0.Q7.brake.8.2.min' across rows; keeping first seen definition.
+schema detected for question 'p0.Q7.brake.8.3.min' across rows; keeping first seen definition.
+schema detected for question 'p0.Q7.brake.8.3.mean' across rows; keeping first seen definition.
+schema detected for question 'p0.Q7.brake.4.2.max' across rows; keeping first seen definition.
+schema detected for question 'p0.Q7.brake.4.3.min' across rows; keeping first seen definition.
+schema detected for question 'p0.Q7.brake.4.3.mean' across rows; keeping first seen definition.
+schema detected for question 'p1.Q5.gas.8' across rows; keeping first seen definition.
+schema detected for question 'p1.Q5.brake.8' across rows; keeping first seen definition.
+schema detected for question 'p1.Q7.brake.4.1.mean' across rows; keeping first seen definition.
+schema detected for question 'p1.Q7.brake.4.2.min' across rows; keeping first seen definition.
+schema detected for question 'p1.Q7.brake.8.2.max' across rows; keeping first seen definition.
+schema detected for question 'p1.Q7.brake.8.2.mean' across rows; keeping first seen definition.
+schema detected for question 'p1.Q7.brake.8.3.min' across rows; keeping first seen definition.
+schema detected for question 'p1.Q7.brake.8.3.mean' across rows; keeping first seen definition.
+schema detected for question 'p0.Q7.brake.2.2.mean' across rows; keeping first seen definition.
+schema detected for question 'p0.Q7.brake.8.6.min' across rows; keeping first seen definition.
+schema detected for question 'p0.Q7.brake.8.6.mean' across rows; keeping first seen definition.
+schema detected for question 'p0.Q7.brake.8.7.min' across rows; keeping first seen definition.
+schema detected for question 'p0.Q7.brake.8.7.mean' across rows; keeping first seen definition.
+schema detected for question 'p0.Q7.brake.8.5.max' across rows; keeping first seen definition.
+schema detected for question 'p0.Q2.pedal_pos' across rows; keeping first seen definition.
+schema detected for question 'p0.Q3.pedal_pos.2' across rows; keeping first seen definition.
+schema detected for question 'p0.Q6.pedal_pos' across rows; keeping first seen definition.
+schema detected for question 'p0.Q7.pedal_pos.4.2.max' across rows; keeping first seen definition.
+schema detected for question 'p0.Q7.pedal_pos.8.4.max' across rows; keeping first seen definition.
+schema detected for question 'p0.Q7.pedal_pos.8.4.mean' across rows; keeping first seen definition.
+schema detected for question 'p1.Q2.pedal_pos' across rows; keeping first seen definition.
+schema detected for question 'p1.Q3.pedal_pos.2' across rows; keeping first seen definition.
+schema detected for question 'p1.Q6.pedal_pos' across rows; keeping first seen definition.
+schema detected for question 'p1.Q7.pedal_pos.4.2.max' across rows; keeping first seen definition.
+schema detected for question 'p1.Q7.pedal_pos.4.2.mean' across rows; keeping first seen definition.
+schema detected for question 'p1.Q7.pedal_pos.8.4.max' across rows; keeping first seen definition.
+schema detected for question 'p1.Q7.pedal_pos.8.4.mean' across rows; keeping first seen definition.
+schema detected for question 'p0.Q4.pedal_pos.4' across rows; keeping first seen definition.
+schema detected for question 'p0.Q7.pedal_pos.4.2.mean' across rows; keeping first seen definition.
+schema detected for question 'p0.Q7.pedal_pos.2.1.mean' across rows; keeping first seen definition.
+schema detected for question 'p0.Q7.pedal_pos.8.3.max' across rows; keeping first seen definition.
+schema detected for question 'p0.Q7.pedal_pos.8.3.min' across rows; keeping first seen definition.
+schema detected for question 'p0.Q7.brake.8.2.max' across rows; keeping first seen definition.
+schema detected for question 'p0.Q2.accel_cmd' across rows; keeping first seen definition.
+schema detected for question 'p0.Q3.accel_cmd.2' across rows; keeping first seen definition.
+schema detected for question 'p0.Q4.accel_cmd.4' across rows; keeping first seen definition.
+schema detected for question 'p0.Q5.accel_cmd.8' across rows; keeping first seen definition.
+schema detected for question 'p0.Q6.accel_cmd' across rows; keeping first seen definition.
+schema detected for question 'p0.Q7.brake.2.1.min' across rows; keeping first seen definition.
+schema detected for question 'p0.Q7.brake.4.3.max' across rows; keeping first seen definition.
+schema detected for question 'p1.Q2.throttle' across rows; keeping first seen definition.
+schema detected for question 'p1.Q6.throttle' across rows; keeping first seen definition.
+schema detected for question 'p1.Q7.brake.4.1.max' across rows; keeping first seen definition.
+schema detected for question 'p1.Q7.brake.4.1.min' across rows; keeping first seen definition.
+schema detected for question 'p1.Q7.brake.8.1.max' across rows; keeping first seen definition.
+schema detected for question 'p1.Q7.brake.8.1.mean' across rows; keeping first seen definition.
+schema detected for question 'p0.Q7.brake.8.6.max' across rows; keeping first seen definition.
+schema detected for question 'p0.Q7.brake.8.7.max' across rows; keeping first seen definition.
+schema detected for question 'p1.Q4.throttle.4' across rows; keeping first seen definition.
+schema detected for question 'p1.Q5.throttle.8' across rows; keeping first seen definition.
+schema detected for question 'p0.Q7.gas.2.2.max' across rows; keeping first seen definition.
+schema detected for question 'p0.Q7.gas.2.2.mean' across rows; keeping first seen definition.
+schema detected for question 'p0.Q7.gas.4.3.max' across rows; keeping first seen definition.
+schema detected for question 'p0.Q7.gas.4.4.max' across rows; keeping first seen definition.
+schema detected for question 'p0.Q7.gas.4.4.mean' across rows; keeping first seen definition.
+schema detected for question 'p0.Q7.gas.8.7.max' across rows; keeping first seen definition.
+schema detected for question 'p0.Q7.gas.8.7.mean' across rows; keeping first seen definition.
+schema detected for question 'p0.Q7.brake.8.4.max' across rows; keeping first seen definition.
+schema detected for question 'p0.Q7.brake.8.4.min' across rows; keeping first seen definition.
+schema detected for question 'p0.Q7.brake.8.4.mean' across rows; keeping first seen definition.
+schema detected for question 'p0.Q7.brake.8.5.min' across rows; keeping first seen definition.
+schema detected for question 'p0.Q7.brake.8.5.mean' across rows; keeping first seen definition.
+schema detected for question 'p0.Q7.brake.2.1.mean' across rows; keeping first seen definition.
+schema detected for question 'p1.Q7.brake.4.3.mean' across rows; keeping first seen definition.
+schema detected for question 'p1.Q7.brake.8.4.max' across rows; keeping first seen definition.
+schema detected for question 'p1.Q7.brake.8.4.min' across rows; keeping first seen definition.
+schema detected for question 'p1.Q7.brake.8.4.mean' across rows; keeping first seen definition.
+schema detected for question 'p1.Q7.brake.8.5.max' across rows; keeping first seen definition.
+schema detected for question 'p1.Q7.brake.8.5.min' across rows; keeping first seen definition.
+schema detected for question 'p1.Q7.brake.8.5.mean' across rows; keeping first seen definition.
+schema detected for question 'p1.Q7.brake.1.1.mean' across rows; keeping first seen definition.
+schema detected for question 'p1.Q7.brake.4.3.min' across rows; keeping first seen definition.
+schema detected for question 'p0.Q7.throttle.4.1.max' across rows; keeping first seen definition.
+schema detected for question 'p0.Q7.throttle.4.1.mean' across rows; keeping first seen definition.
+schema detected for question 'p0.Q7.throttle.8.1.mean' across rows; keeping first seen definition.
+schema detected for question 'p0.Q7.throttle.8.2.max' across rows; keeping first seen definition.
+schema detected for question 'p0.Q7.throttle.8.2.min' across rows; keeping first seen definition.
+schema detected for question 'p0.Q7.throttle.8.2.mean' across rows; keeping first seen definition.
+schema detected for question 'p0.Q7.brake.4.4.mean' across rows; keeping first seen definition.
+schema detected for question 'p0.Q7.throttle.8.1.max' across rows; keeping first seen definition.
+schema detected for question 'p0.Q5.pedal_pos.8' across rows; keeping first seen definition.
+schema detected for question 'p1.Q4.pedal_pos.4' across rows; keeping first seen definition.
+schema detected for question 'p1.Q5.pedal_pos.8' across rows; keeping first seen definition.
+schema detected for question 'p0.Q3.brake_pedal.2' across rows; keeping first seen definition.
+schema detected for question 'p0.Q2.brake_pedal' across rows; keeping first seen definition.
+schema detected for question 'p0.Q6.brake_pedal' across rows; keeping first seen definition.
+schema detected for question 'p0.Q7.brake_pedal.2.2.max' across rows; keeping first seen definition.
+schema detected for question 'p0.Q7.brake_pedal.4.4.max' across rows; keeping first seen definition.
+schema detected for question 'p0.Q7.brake_pedal.4.4.mean' across rows; keeping first seen definition.
+schema detected for question 'p0.Q7.brake_pedal.8.7.max' across rows; keeping first seen definition.
+schema detected for question 'p0.Q7.brake_pedal.8.7.mean' across rows; keeping first seen definition.
+schema detected for question 'p0.Q7.brake_pedal.8.8.max' across rows; keeping first seen definition.
+schema detected for question 'p0.Q7.brake_pedal.8.8.mean' across rows; keeping first seen definition.
+schema detected for question 'p1.Q3.brake_pedal.2' across rows; keeping first seen definition.
+schema detected for question 'p1.Q7.brake.2.1.mean' across rows; keeping first seen definition.
+schema detected for question 'p1.Q7.brake.8.1.min' across rows; keeping first seen definition.
+schema detected for question 'p1.Q7.brake.8.2.min' across rows; keeping first seen definition.
+schema detected for question 'p1.Q7.brake.8.6.max' across rows; keeping first seen definition.
+schema detected for question 'p1.Q7.brake.8.6.min' across rows; keeping first seen definition.
+schema detected for question 'p1.Q7.brake.8.6.mean' across rows; keeping first seen definition.
+schema detected for question 'p0.Q7.brake.4.2.mean' across rows; keeping first seen definition.
+schema detected for question 'p0.Q7.brake.8.3.max' across rows; keeping first seen definition.
+schema detected for question 'p1.Q7.brake.4.3.max' across rows; keeping first seen definition.
+schema detected for question 'p0.Q7.pedal_pos.1.1.mean' across rows; keeping first seen definition.
+schema detected for question 'p0.Q7.pedal_pos.4.3.max' across rows; keeping first seen definition.
+schema detected for question 'p0.Q7.pedal_pos.4.3.mean' across rows; keeping first seen definition.
+schema detected for question 'p0.Q7.pedal_pos.8.5.max' across rows; keeping first seen definition.
+schema detected for question 'p0.Q4.brake_pedal.4' across rows; keeping first seen definition.
+schema detected for question 'p0.Q7.brake_pedal.2.1.mean' across rows; keeping first seen definition.
+schema detected for question 'p0.Q7.brake_pedal.8.3.max' across rows; keeping first seen definition.
+schema detected for question 'p1.Q7.brake.2.1.min' across rows; keeping first seen definition.
+schema detected for question 'p0.Q7.brake_pedal.4.2.mean' across rows; keeping first seen definition.
+schema detected for question 'p0.Q7.brake_pedal.8.4.min' across rows; keeping first seen definition.
+schema detected for question 'p0.Q7.brake_pedal.4.2.max' across rows; keeping first seen definition.
+schema detected for question 'p0.Q7.brake_pedal.4.2.min' across rows; keeping first seen definition.
+schema detected for question 'p0.Q7.brake_pedal.8.3.min' across rows; keeping first seen definition.
+schema detected for question 'p0.Q7.brake_pedal.8.3.mean' across rows; keeping first seen definition.
+schema detected for question 'p0.Q7.brake_pedal.8.4.max' across rows; keeping first seen definition.
+schema detected for question 'p0.Q7.brake_pedal.2.2.mean' across rows; keeping first seen definition.
+schema detected for question 'p0.Q7.brake_pedal.8.8.min' across rows; keeping first seen definition.
+schema detected for question 'p0.Q7.pedal_pos.4.1.mean' across rows; keeping first seen definition.
+schema detected for question 'p0.Q7.pedal_pos.8.2.max' across rows; keeping first seen definition.
+schema detected for question 'p0.Q7.pedal_pos.8.2.min' across rows; keeping first seen definition.
+schema detected for question 'p0.Q7.pedal_pos.8.2.mean' across rows; keeping first seen definition.
+schema detected for question 'p1.Q7.brake.4.2.max' across rows; keeping first seen definition.
+schema detected for question 'p1.Q7.brake.4.2.mean' across rows; keeping first seen definition.
+schema detected for question 'p1.Q7.brake.8.3.max' across rows; keeping first seen definition.
+schema detected for question 'p0.Q7.decel_cmd.8.2.max' across rows; keeping first seen definition.
+schema detected for question 'p0.Q4.decel_cmd.4' across rows; keeping first seen definition.
+schema detected for question 'p0.Q5.decel_cmd.8' across rows; keeping first seen definition.
+schema detected for question 'p0.Q7.decel_cmd.2.1.mean' across rows; keeping first seen definition.
+schema detected for question 'p0.Q7.decel_cmd.4.2.min' across rows; keeping first seen definition.
+schema detected for question 'p0.Q7.decel_cmd.8.2.mean' across rows; keeping first seen definition.
+schema detected for question 'p0.Q7.decel_cmd.8.3.max' across rows; keeping first seen definition.
+schema detected for question 'p0.Q7.decel_cmd.8.3.min' across rows; keeping first seen definition.
+schema detected for question 'p0.Q7.decel_cmd.8.3.mean' across rows; keeping first seen definition.
+schema detected for question 'p1.Q2.decel_cmd' across rows; keeping first seen definition.
+schema detected for question 'p1.Q4.decel_cmd.4' across rows; keeping first seen definition.
+schema detected for question 'p1.Q5.decel_cmd.8' across rows; keeping first seen definition.
+schema detected for question 'p1.Q6.decel_cmd' across rows; keeping first seen definition.
+schema detected for question 'p1.Q7.decel_cmd.4.2.min' across rows; keeping first seen definition.
+schema detected for question 'p1.Q7.decel_cmd.8.3.min' across rows; keeping first seen definition.
+schema detected for question 'p0.Q7.decel_cmd.4.1.min' across rows; keeping first seen definition.
+schema detected for question 'p0.Q7.decel_cmd.4.1.mean' across rows; keeping first seen definition.
+schema detected for question 'p0.Q7.decel_cmd.8.1.max' across rows; keeping first seen definition.
+schema detected for question 'p0.Q7.decel_cmd.8.1.mean' across rows; keeping first seen definition.
+schema detected for question 'p0.Q7.decel_cmd.8.2.min' across rows; keeping first seen definition.
+schema detected for question 'p0.Q7.decel_cmd.1.1.mean' across rows; keeping first seen definition.
+schema detected for question 'p0.Q7.decel_cmd.4.3.min' across rows; keeping first seen definition.
+schema detected for question 'p1.Q7.brake.2.2.min' across rows; keeping first seen definition.
+schema detected for question 'p1.Q7.brake.2.2.mean' across rows; keeping first seen definition.
+schema detected for question 'p1.Q7.brake.8.7.min' across rows; keeping first seen definition.
+schema detected for question 'p0.Q7.brake.2.2.min' across rows; keeping first seen definition.
+schema detected for question 'p0.Q7.brake.4.4.min' across rows; keeping first seen definition.
+schema detected for question 'p0.Q7.brake.1.1.min' across rows; keeping first seen definition.
+schema detected for question 'p0.Q7.decel_cmd.4.1.max' across rows; keeping first seen definition.
+schema detected for question 'p0.Q7.decel_cmd.8.1.min' across rows; keeping first seen definition.
+schema detected for question 'p1.Q7.brake.4.4.min' across rows; keeping first seen definition.
+schema detected for question 'p1.Q7.brake.4.4.mean' across rows; keeping first seen definition.
+schema detected for question 'p1.Q7.brake.8.7.max' across rows; keeping first seen definition.
+schema detected for question 'p1.Q7.brake.8.7.mean' across rows; keeping first seen definition.
+schema detected for question 'p1.Q7.brake.8.8.min' across rows; keeping first seen definition.
+schema detected for question 'p0.Q7.brake.4.4.max' across rows; keeping first seen definition.
+schema detected for question 'p0.Q7.brake.2.2.max' across rows; keeping first seen definition.
+schema detected for question 'p0.Q7.brake.8.8.max' across rows; keeping first seen definition.
+schema detected for question 'p0.Q7.brake.8.8.mean' across rows; keeping first seen definition.
+schema detected for question 'p0.Q5.brake_pedal.8' across rows; keeping first seen definition.
+schema detected for question 'p0.Q7.brake_pedal.4.3.mean' across rows; keeping first seen definition.
+schema detected for question 'p0.Q7.brake_pedal.8.4.mean' across rows; keeping first seen definition.
+schema detected for question 'p0.Q7.brake_pedal.8.5.max' across rows; keeping first seen definition.
+schema detected for question 'p0.Q7.brake_pedal.8.5.min' across rows; keeping first seen definition.
+schema detected for question 'p0.Q7.brake_pedal.8.5.mean' across rows; keeping first seen definition.
+schema detected for question 'p1.Q2.brake_pedal' across rows; keeping first seen definition.
+schema detected for question 'p1.Q4.brake_pedal.4' across rows; keeping first seen definition.
+schema detected for question 'p1.Q5.brake_pedal.8' across rows; keeping first seen definition.
+schema detected for question 'p1.Q6.brake_pedal' across rows; keeping first seen definition.
+schema detected for question 'p0.Q7.brake_pedal.4.3.min' across rows; keeping first seen definition.
+schema detected for question 'p0.Q7.brake_pedal.8.6.min' across rows; keeping first seen definition.
+schema detected for question 'p0.Q7.brake_pedal.8.7.min' across rows; keeping first seen definition.
+schema detected for question 'p0.Q7.brake_pedal.8.6.max' across rows; keeping first seen definition.
+schema detected for question 'p0.Q7.brake_pedal.8.6.mean' across rows; keeping first seen definition.
+schema detected for question 'p1.Q7.brake_pedal.2.2.mean' across rows; keeping first seen definition.
+schema detected for question 'p1.Q7.brake_pedal.4.3.min' across rows; keeping first seen definition.
+schema detected for question 'p1.Q7.brake_pedal.8.6.min' across rows; keeping first seen definition.
+schema detected for question 'p1.Q7.brake_pedal.8.6.mean' across rows; keeping first seen definition.
+schema detected for question 'p1.Q7.brake_pedal.8.7.min' across rows; keeping first seen definition.
+schema detected for question 'p0.Q7.brake.8.8.min' across rows; keeping first seen definition.
+schema detected for question 'p0.Q7.decel_cmd.4.3.mean' across rows; keeping first seen definition.
+schema detected for question 'p0.Q7.decel_cmd.8.5.max' across rows; keeping first seen definition.
+schema detected for question 'p0.Q7.decel_cmd.8.5.min' across rows; keeping first seen definition.
+schema detected for question 'p0.Q7.decel_cmd.8.5.mean' across rows; keeping first seen definition.
+schema detected for question 'p0.Q7.decel_cmd.8.6.min' across rows; keeping first seen definition.
+schema detected for question 'p0.Q7.decel_cmd.8.6.mean' across rows; keeping first seen definition.
+schema detected for question 'p1.Q7.decel_cmd.2.1.mean' across rows; keeping first seen definition.
+schema detected for question 'p1.Q7.decel_cmd.4.2.mean' across rows; keeping first seen definition.
+schema detected for question 'p1.Q7.decel_cmd.8.2.mean' across rows; keeping first seen definition.
+schema detected for question 'p1.Q7.decel_cmd.8.3.max' across rows; keeping first seen definition.
+schema detected for question 'p1.Q7.decel_cmd.8.3.mean' across rows; keeping first seen definition.
+schema detected for question 'p1.Q7.decel_cmd.8.4.min' across rows; keeping first seen definition.
+schema detected for question 'p0.Q7.decel_cmd.4.2.mean' across rows; keeping first seen definition.
+schema detected for question 'p0.Q7.decel_cmd.8.4.max' across rows; keeping first seen definition.
+schema detected for question 'p1.Q7.decel_cmd.4.2.max' across rows; keeping first seen definition.
+schema detected for question 'p1.Q7.decel_cmd.8.4.mean' across rows; keeping first seen definition.
+schema detected for question 'p0.Q7.decel_cmd.2.2.mean' across rows; keeping first seen definition.
+schema detected for question 'p0.Q7.decel_cmd.8.7.max' across rows; keeping first seen definition.
+schema detected for question 'p0.Q7.decel_cmd.8.7.mean' across rows; keeping first seen definition.
+schema detected for question 'p0.Q7.decel_cmd.8.6.max' across rows; keeping first seen definition.
+schema detected for question 'p1.Q7.decel_cmd.1.1.mean' across rows; keeping first seen definition.
+schema detected for question 'p1.Q7.decel_cmd.2.2.mean' across rows; keeping first seen definition.
+schema detected for question 'p1.Q7.decel_cmd.4.3.max' across rows; keeping first seen definition.
+schema detected for question 'p1.Q7.decel_cmd.4.3.min' across rows; keeping first seen definition.
+schema detected for question 'p1.Q7.decel_cmd.4.3.mean' across rows; keeping first seen definition.
+schema detected for question 'p1.Q7.decel_cmd.8.6.max' across rows; keeping first seen definition.
+schema detected for question 'p1.Q7.decel_cmd.8.6.min' across rows; keeping first seen definition.
+schema detected for question 'p1.Q7.decel_cmd.8.6.mean' across rows; keeping first seen definition.
+schema detected for question 'p1.Q7.decel_cmd.8.2.max' across rows; keeping first seen definition.
+schema detected for question 'p1.Q7.decel_cmd.8.2.min' across rows; keeping first seen definition.
+schema detected for question 'p0.Q7.throttle.2.1.mean' across rows; keeping first seen definition.
+schema detected for question 'p0.Q7.throttle.1.1.mean' across rows; keeping first seen definition.
+schema detected for question 'p0.Q7.throttle.2.1.max' across rows; keeping first seen definition.
+schema detected for question 'p0.Q7.throttle.4.2.max' across rows; keeping first seen definition.
+schema detected for question 'p0.Q7.throttle.4.2.mean' across rows; keeping first seen definition.
+schema detected for question 'p0.Q7.throttle.8.4.max' across rows; keeping first seen definition.
+schema detected for question 'p0.Q7.throttle.8.4.min' across rows; keeping first seen definition.
+schema detected for question 'p0.Q7.throttle.8.4.mean' across rows; keeping first seen definition.
+schema detected for question 'p1.Q7.throttle.2.2.mean' across rows; keeping first seen definition.
+schema detected for question 'p1.Q7.decel_cmd.8.5.max' across rows; keeping first seen definition.
+schema detected for question 'p1.Q7.decel_cmd.4.1.mean' across rows; keeping first seen definition.
+RESULT {"wall_s": 3771.2, "peak_alloc_GB": 6.5, "config": {"epochs": 4, "micro_batch": 4, "grad_accum": 8, "encoder_lr": 2.5e-05, "head_lr": 0.0001, "min_lr": 1e-06, "weight_decay": 0.01, "grad_clip": 1.0, "loss": "rlcd", "rl_samples": 4, "sigma_start": 0.4, "sigma_end": 0.1, "w_sph": 0.75, "w_rps": 1.0, "shuffle_options": [], "option_layout": null, "freeze_encoder": false, "calib_max": 400, "calib_frac": 0.1, "calib_seed": 20260922, "seed": 0, "max_len": null, "head_max_len": null, "amp": null, "gradient_checkpointing": true, "log_every": 10, "label_smoothing": 0.0, "text_column": "text", "label_column": "label", "question_id": "label", "instructions": null, "eval_data": "C:\\Users\\omen\\sil_bench\\surrogate_falsif\\results\\laya_ft_b1_v2\\ft_b1_v2\\val.jsonl", "target_error": 0.1, "min_abstain_n": 10}}

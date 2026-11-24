@@ -1,0 +1,104 @@
+{
+ "spec": "AT6b",
+ "kind": "fill_random",
+ "seed": [
+  20261122,
+  "sum(ord(spec))"
+ ],
+ "instances": [
+  {
+   "template": "first_cross_time",
+   "X": "Ti",
+   "W": [
+    0.0,
+    25.0
+   ],
+   "computable": false,
+   "theta": null
+  },
+  {
+   "template": "integral",
+   "X": "throttle",
+   "W": [
+    0.0,
+    8.0
+   ],
+   "computable": true
+  },
+  {
+   "template": "time_above",
+   "X": "Tin",
+   "W": [
+    0.0,
+    30.0
+   ],
+   "computable": false,
+   "theta": null
+  },
+  {
+   "template": "max_value",
+   "X": "TransmissionRPM",
+   "W": [
+    25.0,
+    50.0
+   ],
+   "computable": false
+  },
+  {
+   "template": "min_value",
+   "X": "Tin",
+   "W": [
+    0.0,
+    30.0
+   ],
+   "computable": false
+  },
+  {
+   "template": "n_crossings",
+   "X": "BrakeTorque",
+   "W": [
+    0.0,
+    30.0
+   ],
+   "computable": false,
+   "theta": null
+  },
+  {
+   "template": "max_rate",
+   "X": "throttle",
+   "W": [
+    0.0,
+    8.0
+   ],
+   "computable": true
+  },
+  {
+   "template": "longest_above",
+   "X": "Nin",
+   "W": [
+    0.0,
+    50.0
+   ],
+   "computable": false,
+   "theta": null
+  },
+  {
+   "template": "time_at_max",
+   "X": "brake",
+   "W": [
+    0.0,
+    50.0
+   ],
+   "computable": true
+  },
+  {
+   "template": "time_at_min",
+   "X": "brake",
+   "W": [
+    0.0,
+    30.0
+   ],
+   "computable": true
+  }
+ ]
+}

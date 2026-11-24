@@ -1,0 +1,559 @@
+[
+ {
+  "cell": "cruise=True|after=large effect",
+  "pair": "syn_00432 S3 p0",
+  "stl": "G[0,25] (speed < 58.9)",
+  "matches": 4,
+  "exact_interval_and_op": [],
+  "examples": [
+   {
+    "pair": "syn_00223 S0 p0",
+    "stl": "G[25,37.5] (v_mph > 49.5)",
+    "same_op": false,
+    "interval_diff": "[0,25] vs [25,37.5]",
+    "same_interval": false
+   },
+   {
+    "pair": "syn_00362 S3 p0",
+    "stl": "G[25,37.5] (speed < 83.9)",
+    "same_op": true,
+    "interval_diff": "[0,25] vs [25,37.5]",
+    "same_interval": false
+   },
+   {
+    "pair": "syn_00499 S2 p0",
+    "stl": "G[25,37.5] (speed > 18)",
+    "same_op": false,
+    "interval_diff": "[0,25] vs [25,37.5]",
+    "same_interval": false
+   }
+  ]
+ },
+ {
+  "cell": "cruise=True|after=large effect",
+  "pair": "syn_00432 S0 p0",
+  "stl": "G[0,25] (rpm < 5690)",
+  "matches": 16,
+  "exact_interval_and_op": [
+   "syn_00094 S1 p0",
+   "syn_00351 S1 p0",
+   "syn_00117 S0 p0"
+  ],
+  "examples": [
+   {
+    "pair": "syn_00112 S3 p0",
+    "stl": "G[43.75,50] (rpm < 5120)",
+    "same_op": true,
+    "interval_diff": "[0,25] vs [43.75,50]",
+    "same_interval": false
+   },
+   {
+    "pair": "syn_00094 S1 p0",
+    "stl": "G[0,25] (n_eng < 2500)",
+    "same_op": true,
+    "interval_diff": "[0,25] vs [0,25]",
+    "same_interval": true
+   },
+   {
+    "pair": "syn_00360 S2 p0",
+    "stl": "G[25,50] (n_eng < 1350)",
+    "same_op": true,
+    "interval_diff": "[0,25] vs [25,50]",
+    "same_interval": false
+   }
+  ]
+ },
+ {
+  "cell": "cruise=True|after=large effect",
+  "pair": "syn_00221 S1 p0",
+  "stl": "G[25,37.5] (velocity < 72.1)",
+  "matches": 4,
+  "exact_interval_and_op": [
+   "syn_00362 S3 p0"
+  ],
+  "examples": [
+   {
+    "pair": "syn_00223 S0 p0",
+    "stl": "G[25,37.5] (v_mph > 49.5)",
+    "same_op": false,
+    "interval_diff": "[25,37.5] vs [25,37.5]",
+    "same_interval": true
+   },
+   {
+    "pair": "syn_00362 S3 p0",
+    "stl": "G[25,37.5] (speed < 83.9)",
+    "same_op": true,
+    "interval_diff": "[25,37.5] vs [25,37.5]",
+    "same_interval": true
+   },
+   {
+    "pair": "syn_00499 S2 p0",
+    "stl": "G[25,37.5] (speed > 18)",
+    "same_op": false,
+    "interval_diff": "[25,37.5] vs [25,37.5]",
+    "same_interval": true
+   }
+  ]
+ },
+ {
+  "cell": "cruise=True|after=large effect",
+  "pair": "syn_00221 S2 p0",
+  "stl": "F[0,25] (velocity > 47.7)",
+  "matches": 0,
+  "exact_interval_and_op": [],
+  "examples": []
+ },
+ {
+  "cell": "cruise=True|after=large effect",
+  "pair": "syn_00462 S0 p0",
+  "stl": "G[25,50] (veh_speed < 65.6)",
+  "matches": 4,
+  "exact_interval_and_op": [],
+  "examples": [
+   {
+    "pair": "syn_00223 S0 p0",
+    "stl": "G[25,37.5] (v_mph > 49.5)",
+    "same_op": false,
+    "interval_diff": "[25,50] vs [25,37.5]",
+    "same_interval": false
+   },
+   {
+    "pair": "syn_00362 S3 p0",
+    "stl": "G[25,37.5] (speed < 83.9)",
+    "same_op": true,
+    "interval_diff": "[25,50] vs [25,37.5]",
+    "same_interval": false
+   },
+   {
+    "pair": "syn_00499 S2 p0",
+    "stl": "G[25,37.5] (speed > 18)",
+    "same_op": false,
+    "interval_diff": "[25,50] vs [25,37.5]",
+    "same_interval": false
+   }
+  ]
+ },
+ {
+  "cell": "cruise=True|after=large effect",
+  "pair": "syn_00221 S1 p1",
+  "stl": "G[18.75,25] (velocity < 43.2)",
+  "matches": 4,
+  "exact_interval_and_op": [],
+  "examples": [
+   {
+    "pair": "syn_00223 S0 p0",
+    "stl": "G[25,37.5] (v_mph > 49.5)",
+    "same_op": false,
+    "interval_diff": "[18.75,25] vs [25,37.5]",
+    "same_interval": false
+   },
+   {
+    "pair": "syn_00362 S3 p0",
+    "stl": "G[25,37.5] (speed < 83.9)",
+    "same_op": true,
+    "interval_diff": "[18.75,25] vs [25,37.5]",
+    "same_interval": false
+   },
+   {
+    "pair": "syn_00499 S2 p0",
+    "stl": "G[25,37.5] (speed > 18)",
+    "same_op": false,
+    "interval_diff": "[18.75,25] vs [25,37.5]",
+    "same_interval": false
+   }
+  ]
+ },
+ {
+  "cell": "cruise=True|after=large effect",
+  "pair": "syn_00432 S0 p1",
+  "stl": "F[43.75,50] (speed > 63.7)",
+  "matches": 0,
+  "exact_interval_and_op": [],
+  "examples": []
+ },
+ {
+  "cell": "cruise=True|after=large effect",
+  "pair": "syn_00432 S3 p1",
+  "stl": "G[18.75,25] (speed < 43.3)",
+  "matches": 4,
+  "exact_interval_and_op": [],
+  "examples": [
+   {
+    "pair": "syn_00223 S0 p0",
+    "stl": "G[25,37.5] (v_mph > 49.5)",
+    "same_op": false,
+    "interval_diff": "[18.75,25] vs [25,37.5]",
+    "same_interval": false
+   },
+   {
+    "pair": "syn_00362 S3 p0",
+    "stl": "G[25,37.5] (speed < 83.9)",
+    "same_op": true,
+    "interval_diff": "[18.75,25] vs [25,37.5]",
+    "same_interval": false
+   },
+   {
+    "pair": "syn_00499 S2 p0",
+    "stl": "G[25,37.5] (speed > 18)",
+    "same_op": false,
+    "interval_diff": "[18.75,25] vs [25,37.5]",
+    "same_interval": false
+   }
+  ]
+ },
+ {
+  "cell": "cruise=True|after=large effect",
+  "pair": "syn_00395 S2 p0",
+  "stl": "G[25,50] (rpm < 3050)",
+  "matches": 16,
+  "exact_interval_and_op": [
+   "syn_00360 S2 p0",
+   "syn_00045 S3 p0"
+  ],
+  "examples": [
+   {
+    "pair": "syn_00112 S3 p0",
+    "stl": "G[43.75,50] (rpm < 5120)",
+    "same_op": true,
+    "interval_diff": "[25,50] vs [43.75,50]",
+    "same_interval": false
+   },
+   {
+    "pair": "syn_00094 S1 p0",
+    "stl": "G[0,25] (n_eng < 2500)",
+    "same_op": true,
+    "interval_diff": "[25,50] vs [0,25]",
+    "same_interval": false
+   },
+   {
+    "pair": "syn_00360 S2 p0",
+    "stl": "G[25,50] (n_eng < 1350)",
+    "same_op": true,
+    "interval_diff": "[25,50] vs [25,50]",
+    "same_interval": true
+   }
+  ]
+ },
+ {
+  "cell": "cruise=True|after=large effect",
+  "pair": "syn_00395 S1 p0",
+  "stl": "G[25,50] (rpm < 2860)",
+  "matches": 16,
+  "exact_interval_and_op": [
+   "syn_00360 S2 p0",
+   "syn_00045 S3 p0"
+  ],
+  "examples": [
+   {
+    "pair": "syn_00112 S3 p0",
+    "stl": "G[43.75,50] (rpm < 5120)",
+    "same_op": true,
+    "interval_diff": "[25,50] vs [43.75,50]",
+    "same_interval": false
+   },
+   {
+    "pair": "syn_00094 S1 p0",
+    "stl": "G[0,25] (n_eng < 2500)",
+    "same_op": true,
+    "interval_diff": "[25,50] vs [0,25]",
+    "same_interval": false
+   },
+   {
+    "pair": "syn_00360 S2 p0",
+    "stl": "G[25,50] (n_eng < 1350)",
+    "same_op": true,
+    "interval_diff": "[25,50] vs [25,50]",
+    "same_interval": true
+   }
+  ]
+ },
+ {
+  "cell": "cruise=True|after=large effect",
+  "pair": "syn_00432 S1 p0",
+  "stl": "G[31.25,37.5] (rpm < 6970)",
+  "matches": 16,
+  "exact_interval_and_op": [
+   "syn_00023 S3 p0"
+  ],
+  "examples": [
+   {
+    "pair": "syn_00112 S3 p0",
+    "stl": "G[43.75,50] (rpm < 5120)",
+    "same_op": true,
+    "interval_diff": "[31.25,37.5] vs [43.75,50]",
+    "same_interval": false
+   },
+   {
+    "pair": "syn_00094 S1 p0",
+    "stl": "G[0,25] (n_eng < 2500)",
+    "same_op": true,
+    "interval_diff": "[31.25,37.5] vs [0,25]",
+    "same_interval": false
+   },
+   {
+    "pair": "syn_00360 S2 p0",
+    "stl": "G[25,50] (n_eng < 1350)",
+    "same_op": true,
+    "interval_diff": "[31.25,37.5] vs [25,50]",
+    "same_interval": false
+   }
+  ]
+ },
+ {
+  "cell": "cruise=True|after=large effect",
+  "pair": "syn_00432 S2 p0",
+  "stl": "G[0,25] (rpm < 5820)",
+  "matches": 16,
+  "exact_interval_and_op": [
+   "syn_00094 S1 p0",
+   "syn_00351 S1 p0",
+   "syn_00117 S0 p0"
+  ],
+  "examples": [
+   {
+    "pair": "syn_00112 S3 p0",
+    "stl": "G[43.75,50] (rpm < 5120)",
+    "same_op": true,
+    "interval_diff": "[0,25] vs [43.75,50]",
+    "same_interval": false
+   },
+   {
+    "pair": "syn_00094 S1 p0",
+    "stl": "G[0,25] (n_eng < 2500)",
+    "same_op": true,
+    "interval_diff": "[0,25] vs [0,25]",
+    "same_interval": true
+   },
+   {
+    "pair": "syn_00360 S2 p0",
+    "stl": "G[25,50] (n_eng < 1350)",
+    "same_op": true,
+    "interval_diff": "[0,25] vs [25,50]",
+    "same_interval": false
+   }
+  ]
+ },
+ {
+  "cell": "cruise=True|after=large effect",
+  "pair": "syn_00432 S2 p1",
+  "stl": "G[25,50] (speed < 90.1)",
+  "matches": 4,
+  "exact_interval_and_op": [],
+  "examples": [
+   {
+    "pair": "syn_00223 S0 p0",
+    "stl": "G[25,37.5] (v_mph > 49.5)",
+    "same_op": false,
+    "interval_diff": "[25,50] vs [25,37.5]",
+    "same_interval": false
+   },
+   {
+    "pair": "syn_00362 S3 p0",
+    "stl": "G[25,37.5] (speed < 83.9)",
+    "same_op": true,
+    "interval_diff": "[25,50] vs [25,37.5]",
+    "same_interval": false
+   },
+   {
+    "pair": "syn_00499 S2 p0",
+    "stl": "G[25,37.5] (speed > 18)",
+    "same_op": false,
+    "interval_diff": "[25,50] vs [25,37.5]",
+    "same_interval": false
+   }
+  ]
+ },
+ {
+  "cell": "cruise=True|after=large effect",
+  "pair": "syn_00432 S1 p1",
+  "stl": "G[31.25,37.5] (speed < 78.1)",
+  "matches": 4,
+  "exact_interval_and_op": [],
+  "examples": [
+   {
+    "pair": "syn_00223 S0 p0",
+    "stl": "G[25,37.5] (v_mph > 49.5)",
+    "same_op": false,
+    "interval_diff": "[31.25,37.5] vs [25,37.5]",
+    "same_interval": false
+   },
+   {
+    "pair": "syn_00362 S3 p0",
+    "stl": "G[25,37.5] (speed < 83.9)",
+    "same_op": true,
+    "interval_diff": "[31.25,37.5] vs [25,37.5]",
+    "same_interval": false
+   },
+   {
+    "pair": "syn_00499 S2 p0",
+    "stl": "G[25,37.5] (speed > 18)",
+    "same_op": false,
+    "interval_diff": "[31.25,37.5] vs [25,37.5]",
+    "same_interval": false
+   }
+  ]
+ },
+ {
+  "cell": "cruise=True|after=large effect",
+  "pair": "syn_00395 S1 p1",
+  "stl": "G[25,50] (rpm < 2520)",
+  "matches": 16,
+  "exact_interval_and_op": [
+   "syn_00360 S2 p0",
+   "syn_00045 S3 p0"
+  ],
+  "examples": [
+   {
+    "pair": "syn_00112 S3 p0",
+    "stl": "G[43.75,50] (rpm < 5120)",
+    "same_op": true,
+    "interval_diff": "[25,50] vs [43.75,50]",
+    "same_interval": false
+   },
+   {
+    "pair": "syn_00094 S1 p0",
+    "stl": "G[0,25] (n_eng < 2500)",
+    "same_op": true,
+    "interval_diff": "[25,50] vs [0,25]",
+    "same_interval": false
+   },
+   {
+    "pair": "syn_00360 S2 p0",
+    "stl": "G[25,50] (n_eng < 1350)",
+    "same_op": true,
+    "interval_diff": "[25,50] vs [25,50]",
+    "same_interval": true
+   }
+  ]
+ },
+ {
+  "cell": "cruise=True|after=large effect",
+  "pair": "syn_00221 S0 p1",
+  "stl": "G[25,31.25] (velocity < 48)",
+  "matches": 4,
+  "exact_interval_and_op": [],
+  "examples": [
+   {
+    "pair": "syn_00223 S0 p0",
+    "stl": "G[25,37.5] (v_mph > 49.5)",
+    "same_op": false,
+    "interval_diff": "[25,31.25] vs [25,37.5]",
+    "same_interval": false
+   },
+   {
+    "pair": "syn_00362 S3 p0",
+    "stl": "G[25,37.5] (speed < 83.9)",
+    "same_op": true,
+    "interval_diff": "[25,31.25] vs [25,37.5]",
+    "same_interval": false
+   },
+   {
+    "pair": "syn_00499 S2 p0",
+    "stl": "G[25,37.5] (speed > 18)",
+    "same_op": false,
+    "interval_diff": "[25,31.25] vs [25,37.5]",
+    "same_interval": false
+   }
+  ]
+ },
+ {
+  "cell": "cruise=False|after=no effect",
+  "pair": "syn_00396 S3 p0",
+  "stl": "G[0,50] (engine_rpm < 2730)",
+  "matches": 2,
+  "exact_interval_and_op": [],
+  "examples": [
+   {
+    "pair": "syn_00260 S2 p0",
+    "stl": "G[43.75,50] (rpm < 2140)",
+    "same_op": true,
+    "interval_diff": "[0,50] vs [43.75,50]",
+    "same_interval": false
+   },
+   {
+    "pair": "syn_00396 S3 p1",
+    "stl": "G[25,50] (engine_rpm < 2550)",
+    "same_op": true,
+    "interval_diff": "[0,50] vs [25,50]",
+    "same_interval": false
+   }
+  ]
+ },
+ {
+  "cell": "cruise=False|after=no effect",
+  "pair": "syn_00288 S1 p0",
+  "stl": "G[25,50] (revs > 8.04)",
+  "matches": 2,
+  "exact_interval_and_op": [],
+  "examples": [
+   {
+    "pair": "syn_00260 S2 p0",
+    "stl": "G[43.75,50] (rpm < 2140)",
+    "same_op": false,
+    "interval_diff": "[25,50] vs [43.75,50]",
+    "same_interval": false
+   },
+   {
+    "pair": "syn_00396 S3 p1",
+    "stl": "G[25,50] (engine_rpm < 2550)",
+    "same_op": false,
+    "interval_diff": "[25,50] vs [25,50]",
+    "same_interval": true
+   }
+  ]
+ },
+ {
+  "cell": "cruise=False|after=no effect",
+  "pair": "syn_00414 S0 p0",
+  "stl": "G[31.25,37.5] (velocity < 43)",
+  "matches": 2,
+  "exact_interval_and_op": [],
+  "examples": [
+   {
+    "pair": "syn_00288 S2 p0",
+    "stl": "G[12.5,25] (speed < 18.7)",
+    "same_op": true,
+    "interval_diff": "[31.25,37.5] vs [12.5,25]",
+    "same_interval": false
+   },
+   {
+    "pair": "syn_00016 S1 p0",
+    "stl": "G[25,37.5] (velocity < 56.9)",
+    "same_op": true,
+    "interval_diff": "[31.25,37.5] vs [25,37.5]",
+    "same_interval": false
+   }
+  ]
+ },
+ {
+  "cell": "cruise=False|after=no effect",
+  "pair": "syn_00414 S1 p0",
+  "stl": "F[12.5,25] (velocity > 0.369)",
+  "matches": 2,
+  "exact_interval_and_op": [],
+  "examples": [
+   {
+    "pair": "syn_00414 S2 p0",
+    "stl": "F[37.5,50] (velocity > 0.213)",
+    "same_op": true,
+    "interval_diff": "[12.5,25] vs [37.5,50]",
+    "same_interval": false
+   },
+   {
+    "pair": "syn_00126 S2 p1",
+    "stl": "F[18.75,25] (veh_speed > 5.32)",
+    "same_op": true,
+    "interval_diff": "[12.5,25] vs [18.75,25]",
+    "same_interval": false
+   }
+  ]
+ },
+ {
+  "cell": "cruise=False|after=no effect",
+  "pair": "syn_00016 S3 p0",
+  "stl": "G[37.5,50] (gear < 2)",
+  "matches": 0,
+  "exact_interval_and_op": [],
+  "examples": []
+ }
+]

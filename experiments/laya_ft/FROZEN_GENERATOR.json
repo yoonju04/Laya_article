@@ -1,0 +1,15 @@
+{
+ "generator_version": "v2.1",
+ "frozen": "2026-11-22 (PST); v2.1 exporter-only fix 2026-11-22 23:30 PST",
+ "files": {
+  "experiments/laya_ft/generator.py": "d76973738bcbc51fa99d5aae6eba28c003aebb5ffd32236cd562cab88e3bb25a",
+  "experiments/laya_ft/blocks.py": "d02b9792c058f7cadb91a8131d91fe4b4dff6572e5071197981d7723539fcfcd",
+  "experiments/laya_ft/graph.py": "08040a9b2077ccae70de76259cb33b57433e295de431dc11c4d1824b75017e48",
+  "experiments/laya_ft/structures.yaml": "0126a8d29fd0580ae6607933c93558d53ebb250478abe8b936c4344a54ed395d"
+ },
+ "combined_sha256": "ae433889736c14eba6527800db6b9372cfe8355ae69fe135091d384bfac5caf1",
+ "input_distribution": "generator.design: 300 scrambled-Sobol runs (seed 31000+model seed), throttle 7 cp + brake 3 cp on [0,100], PCHIP, 50 s; brake identically 0 on run indices 0..149 (exactly 150/300), brake sampled as before on 150..299",
+ "pi_variant": "crc32('pi_aw|<seed>') even -> back-calculation anti-windup (kb=min(ki/kp,10)), odd -> masked (v1 integrator)",
+ "v2_combined_sha256": "250b5330253767fb1ba7d6fabd5902cdaf9cfff5ade4c964de97af4902ef44ac",
+ "v2_1_change": "Simulink export only: every Block declares Ports [nin, nout]; RelationalOperator drops OutDataTypeStr \"double\"; Model sets BooleanDataType off. Python simulate(), rng draws, input design unchanged (corpus scores, labels and NPZ byte-identical to v2)."
+}

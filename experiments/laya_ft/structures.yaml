@@ -1,0 +1,217 @@
+# Powertrain / vehicle structure families for Laya fine-tuning stage 1 (synthetic systems).
+# General textbook level (vehicle dynamics / powertrain / control courses). No numbers copied from any benchmark model.
+# Principles taught: P1 connection tracing, P2 timing/lag/integration, P3 spec logic/direction, P4 automotive domain.
+version: 1
+sources_generic:
+  - "Introductory vehicle dynamics texts (longitudinal dynamics, road-load equation, tractive force)"
+  - "Introductory automotive powertrain / drivetrain texts (engine maps, torque converter, gearbox, final drive)"
+  - "Introductory control texts (first-order lag, PI control, saturation/anti-windup, hysteresis, delay)"
+  - "Introductory electric-drive texts (DC/PMSM motor torque-speed envelope, battery as source)"
+block_types_allowed: [Inport, Outport, Gain, Sum, Product, Integrator, TransferFcn, UnitDelay, TransportDelay, Saturation, Lookup, Lookup2D, Fcn, Constant, Switch, RelationalOperator, Signum, Abs, MinMax, Backlash, DeadZone, RateLimiter, SubSystem, StateflowChart]
+conventions:
+  signal_ranges: {throttle: [0, 100], brake: [0, 100], speed_mph: [0, 160]}
+  note: "Names are drawn from a vocabulary pool per role (with synonyms and neutral ids) so that naming is not a shortcut; see generator."
+  param_ranges_are_generic: true
+families:
+  - id: driver_input_shaping
+    description: "Pedal command passes through dead zone, rate limit, optional first-order lag before the plant."
+    principles: [P1, P2]
+    blocks: [{t: Inport, role: pedal}, {t: DeadZone, role: pedal_dz}, {t: RateLimiter, role: pedal_rl}, {t: TransferFcn, role: pedal_lag, form: "1/(tau s+1)"}, {t: Outport, role: shaped_cmd}]
+    edges: [[pedal, pedal_dz], [pedal_dz, pedal_rl], [pedal_rl, pedal_lag], [pedal_lag, shaped_cmd]]
+    params: {dead_zone_width: [0, 8], rate_limit_per_s: [20, 400], tau_s: [0.05, 1.0]}
+    behavior: "Output tracks input with delay ~tau and slope bound; monotone in input."
+  - id: engine_torque_map
+    description: "Static 2-D torque map of throttle and engine speed; net torque minus load drives engine speed through an integrator."
+    principles: [P1, P2, P4]
+    blocks: [{t: Inport, role: throttle}, {t: Inport, role: load_torque}, {t: Lookup2D, role: torque_map}, {t: Sum, role: net_torque, signs: "+-"}, {t: Gain, role: inv_inertia}, {t: Integrator, role: engine_speed, limits: true}, {t: Outport, role: rpm}]
+    edges: [[throttle, torque_map], [engine_speed, torque_map], [torque_map, net_torque], [load_torque, net_torque], [net_torque, inv_inertia], [inv_inertia, engine_speed], [engine_speed, rpm]]
+    params: {inertia_kgm2: [0.1, 0.6], idle_rpm: [600, 1000], max_rpm: [4500, 7500], peak_torque_Nm: [120, 450], map_shape: "concave in rpm, monotone increasing in throttle"}
+    behavior: "Loop with integrator: speed lags throttle; load torque lowers rpm."
+  - id: engine_first_order
+    description: "Simplified engine: throttle -> torque gain -> first-order lag -> speed-dependent derate."
+    principles: [P2, P4]
+    blocks: [{t: Inport, role: throttle}, {t: Gain, role: torque_gain}, {t: TransferFcn, role: torque_lag}, {t: Lookup, role: rpm_derate}, {t: Product, role: derated}, {t: Outport, role: torque}]
+    edges: [[throttle, torque_gain], [torque_gain, torque_lag], [torque_lag, derated], [rpm_derate, derated], [derated, torque]]
+    params: {gain_Nm_per_pct: [1.5, 4.5], tau_s: [0.1, 0.8]}
+    behavior: "Torque rises with throttle after a lag."
+  - id: engine_with_delay
+    description: "Intake/torque production transport delay between pedal and torque."
+    principles: [P2]
+    blocks: [{t: Inport, role: throttle}, {t: TransportDelay, role: delay}, {t: Gain, role: gain}, {t: Outport, role: torque}]
+    edges: [[throttle, delay], [delay, gain], [gain, torque]]
+    params: {delay_s: [0.05, 1.5]}
+    behavior: "Pure delay: effect appears later than cause."
+  - id: torque_converter
+    description: "Fluid coupling: speed ratio -> K-factor and torque-ratio lookups; impeller torque ~ (Ne/K)^2, turbine torque = ratio * impeller torque."
+    principles: [P1, P4]
+    blocks: [{t: Inport, role: engine_rpm}, {t: Inport, role: turbine_rpm}, {t: Product, role: speed_ratio, inputs: "*/"}, {t: Lookup, role: k_factor}, {t: Lookup, role: torque_ratio}, {t: Product, role: quotient, inputs: "*/"}, {t: Fcn, role: square, expr: "u^2"}, {t: Product, role: turbine_torque}, {t: Outport, role: impeller_torque}, {t: Outport, role: turbine_torque_out}]
+    edges: [[turbine_rpm, speed_ratio], [engine_rpm, speed_ratio], [speed_ratio, k_factor], [speed_ratio, torque_ratio], [engine_rpm, quotient], [k_factor, quotient], [quotient, square], [square, turbine_torque], [torque_ratio, turbine_torque], [square, impeller_torque], [turbine_torque, turbine_torque_out]]
+    params: {k_factor_range: [60, 220], torque_ratio_at_stall: [1.6, 2.6], curve: "K roughly flat then rising; ratio decreasing to 1 at coupling point"}
+    behavior: "Algebraic loop with engine/gearbox; slip at low speed."
+  - id: lockup_clutch
+    description: "Friction clutch / lock-up: transmitted torque = min(command capacity, input torque) engaged by a command with slew."
+    principles: [P1, P3]
+    blocks: [{t: Inport, role: engage_cmd}, {t: Inport, role: input_torque}, {t: RateLimiter, role: engage_slew}, {t: Gain, role: capacity}, {t: MinMax, role: min_torque, op: min}, {t: Outport, role: transmitted}]
+    edges: [[engage_cmd, engage_slew], [engage_slew, capacity], [capacity, min_torque], [input_torque, min_torque], [min_torque, transmitted]]
+    params: {capacity_Nm: [200, 600], slew_per_s: [1, 10]}
+    behavior: "Output saturates at capacity; zero when disengaged."
+  - id: fixed_ratio_gearbox
+    description: "Single fixed reduction (final drive): speed divided, torque multiplied."
+    principles: [P1, P4]
+    blocks: [{t: Inport, role: torque_in}, {t: Inport, role: wheel_rpm}, {t: Gain, role: ratio_torque}, {t: Gain, role: ratio_speed}, {t: Outport, role: torque_out}, {t: Outport, role: rpm_in}]
+    edges: [[torque_in, ratio_torque], [ratio_torque, torque_out], [wheel_rpm, ratio_speed], [ratio_speed, rpm_in]]
+    params: {ratio: [2.5, 5.0]}
+    behavior: "Linear scaling; torque and speed ratios are reciprocal."
+  - id: multi_ratio_gearbox
+    description: "N-speed gearbox: gear index selects a ratio via lookup; input torque times ratio, output speed times ratio."
+    principles: [P1, P3, P4]
+    blocks: [{t: Inport, role: torque_in}, {t: Inport, role: gear}, {t: Inport, role: output_rpm}, {t: Lookup, role: ratio_table}, {t: Product, role: torque_mult}, {t: Product, role: speed_mult}, {t: Outport, role: torque_out}, {t: Outport, role: rpm_in}]
+    edges: [[gear, ratio_table], [ratio_table, torque_mult], [torque_in, torque_mult], [ratio_table, speed_mult], [output_rpm, speed_mult], [torque_mult, torque_out], [speed_mult, rpm_in]]
+    params: {n_gears: [2, 8], ratio_first: [2.8, 5.2], ratio_top: [0.55, 1.1], monotone_decreasing: true}
+    behavior: "Higher gear index lowers engine rpm for same road speed."
+  - id: shift_logic_statemachine
+    description: "Stateflow-style gear selector: steady/upshifting/downshifting with speed-vs-threshold guards, hysteresis band (down < up) and an after(wait) debounce; entry actions set gear."
+    principles: [P2, P3, P4]
+    blocks: [{t: Inport, role: speed}, {t: Inport, role: up_threshold}, {t: Inport, role: down_threshold}, {t: StateflowChart, role: selector}, {t: Outport, role: gear}]
+    edges: [[speed, selector], [up_threshold, selector], [down_threshold, selector], [selector, gear]]
+    states_template: "gear states 1..N chain with UP/DOWN transitions; selection states {steady, upshifting, downshifting}; guards [speed > up_th], [speed < down_th]; optional after(T_wait, tick)"
+    params: {n_gears: [2, 6], wait_ticks: [0, 5], hysteresis: "up_th > down_th by margin 3-20% of range"}
+    behavior: "Gear changes only after threshold crossing + wait; hysteresis prevents chatter."
+  - id: shift_logic_lookup_thresholds
+    description: "Shift thresholds as 2-D lookup of throttle and current gear, feeding the state machine."
+    principles: [P1, P3]
+    blocks: [{t: Inport, role: throttle}, {t: Inport, role: gear}, {t: Lookup2D, role: up_table}, {t: Lookup2D, role: down_table}, {t: Outport, role: up_th}, {t: Outport, role: down_th}]
+    edges: [[throttle, up_table], [gear, up_table], [throttle, down_table], [gear, down_table], [up_table, up_th], [down_table, down_th]]
+    params: {table_rows: [4, 8], thresholds: "monotone increasing in throttle; up above down", values_drawn_randomly_in: [0, 120]}
+    behavior: "Harder throttle delays upshift."
+  - id: shift_logic_simple_comparator
+    description: "Memoryless gear schedule: gear = sum of RelationalOperator(speed > breakpoint_k), no state machine."
+    principles: [P3]
+    blocks: [{t: Inport, role: speed}, {t: RelationalOperator, role: cmp_k, repeat: "N-1"}, {t: Sum, role: count}, {t: Outport, role: gear}]
+    edges: [[speed, cmp_k], [cmp_k, count], [count, gear]]
+    params: {n_gears: [2, 6], breakpoints: "increasing within speed range"}
+    behavior: "Monotone staircase; no hysteresis."
+  - id: vehicle_longitudinal
+    description: "Newton's second law at the wheels: tractive force minus road load minus brake, integrated into speed; unit conversion to mph."
+    principles: [P1, P2, P4]
+    blocks: [{t: Inport, role: drive_torque}, {t: Inport, role: brake_torque}, {t: Gain, role: to_force}, {t: Sum, role: net_force, signs: "+--"}, {t: Gain, role: inv_mass}, {t: Integrator, role: speed_state}, {t: Gain, role: unit_conv}, {t: Outport, role: speed}]
+    external_ports: [road_load]
+    edges: [[drive_torque, to_force], [to_force, net_force], [brake_torque, net_force], [road_load, net_force], [net_force, inv_mass], [inv_mass, speed_state], [speed_state, unit_conv], [unit_conv, speed]]
+    params: {mass_kg: [900, 2500], wheel_radius_m: [0.28, 0.40], brake_gain: [1, 4]}
+    behavior: "Speed integrates net force: effect of inputs accumulates over time."
+  - id: road_load
+    description: "Drag and rolling resistance: F = c0 + c2 v^2 (sign follows motion direction), optional grade term."
+    principles: [P1, P4]
+    blocks: [{t: Inport, role: speed}, {t: Fcn, role: poly, expr: "c0 + c2*u^2"}, {t: Signum, role: direction}, {t: Product, role: signed_load}, {t: Outport, role: load}]
+    edges: [[speed, poly], [speed, direction], [poly, signed_load], [direction, signed_load], [signed_load, load]]
+    params: {c0: [50, 400], c2: [0.2, 0.8], grade_percent: [-6, 8]}
+    behavior: "Load grows quadratically with speed; opposes motion."
+  - id: brake_system
+    description: "Brake pedal -> hydraulic lag -> torque gain -> saturation -> optional ABS-like limiter."
+    principles: [P2, P3, P4]
+    blocks: [{t: Inport, role: brake_pedal}, {t: TransferFcn, role: hydraulic_lag}, {t: Gain, role: brake_gain}, {t: Saturation, role: max_torque}, {t: Outport, role: brake_torque}]
+    edges: [[brake_pedal, hydraulic_lag], [hydraulic_lag, brake_gain], [brake_gain, max_torque], [max_torque, brake_torque]]
+    params: {tau_s: [0.05, 0.4], max_torque_Nm: [800, 4000]}
+    behavior: "Braking lowers speed; throttle and brake have opposite sign of effect on speed."
+  - id: throttle_brake_interlock
+    description: "Brake overrides throttle: throttle_eff = Switch(brake > thr, 0, throttle)."
+    principles: [P3]
+    blocks: [{t: Inport, role: throttle}, {t: Inport, role: brake}, {t: RelationalOperator, role: brake_on}, {t: Constant, role: zero}, {t: Switch, role: gate}, {t: Outport, role: throttle_eff}]
+    edges: [[brake, brake_on], [brake_on, gate], [zero, gate], [throttle, gate], [gate, throttle_eff]]
+    params: {brake_threshold: [1, 10]}
+    behavior: "Premise (brake pressed) kills the effect of throttle: implication-like masking."
+  - id: wheel_slip_traction_limit
+    description: "Tractive force limited by friction: min(F_drive, mu*m*g)."
+    principles: [P3, P4]
+    blocks: [{t: Inport, role: force_cmd}, {t: Constant, role: mu_mg}, {t: MinMax, role: limit, op: min}, {t: Outport, role: force}]
+    edges: [[force_cmd, limit], [mu_mg, limit], [limit, force]]
+    params: {mu: [0.3, 1.0]}
+    behavior: "Saturating response: more throttle stops helping."
+  - id: driveline_compliance
+    description: "Shaft with spring/damper approximated by a second-order transfer function between motor side and wheel side."
+    principles: [P2]
+    blocks: [{t: Inport, role: torque_in}, {t: TransferFcn, role: shaft, form: "wn^2/(s^2+2 z wn s+wn^2)"}, {t: Outport, role: torque_out}]
+    edges: [[torque_in, shaft], [shaft, torque_out]]
+    params: {wn_rad_s: [8, 60], zeta: [0.1, 0.9]}
+    behavior: "Oscillatory lag."
+  - id: first_order_lag_sensor
+    description: "Measurement/filter lag on any signal (speed sensor, rpm filter)."
+    principles: [P2]
+    blocks: [{t: Inport, role: signal}, {t: TransferFcn, role: lag}, {t: Outport, role: filtered}]
+    edges: [[signal, lag], [lag, filtered]]
+    params: {tau_s: [0.02, 1.5]}
+    behavior: "Filtered signal lags and attenuates fast changes."
+  - id: unit_delay_sampling
+    description: "Discrete controller sampling: UnitDelay on feedback path."
+    principles: [P2]
+    blocks: [{t: Inport, role: signal}, {t: UnitDelay, role: z1}, {t: Outport, role: delayed}]
+    edges: [[signal, z1], [z1, delayed]]
+    params: {sample_time_s: [0.005, 0.1]}
+    behavior: "One-sample delay."
+  - id: cruise_pi_controller
+    description: "Speed controller: error = ref - speed; PI with saturation/anti-windup produces throttle command; brake on large overspeed."
+    principles: [P1, P2, P3, P4]
+    blocks: [{t: Inport, role: speed_ref}, {t: Inport, role: speed}, {t: Sum, role: error, signs: "+-"}, {t: Gain, role: kp}, {t: Integrator, role: integ, limits: true}, {t: Gain, role: ki}, {t: Sum, role: pi_sum}, {t: Saturation, role: throttle_sat}, {t: Outport, role: throttle_cmd}]
+    edges: [[speed_ref, error], [speed, error], [error, kp], [error, integ], [integ, ki], [kp, pi_sum], [ki, pi_sum], [pi_sum, throttle_sat], [throttle_sat, throttle_cmd]]
+    params: {kp: [0.5, 8], ki: [0.05, 2], sat: [0, 100]}
+    behavior: "Closed loop: speed approaches reference; windup if saturated."
+  - id: cruise_bangbang
+    description: "On/off speed controller with hysteresis around reference."
+    principles: [P2, P3]
+    blocks: [{t: Inport, role: speed_ref}, {t: Inport, role: speed}, {t: Sum, role: error, signs: "+-"}, {t: Switch, role: relay}, {t: Constant, role: full_throttle}, {t: Constant, role: zero}, {t: Outport, role: throttle_cmd}]
+    edges: [[speed_ref, error], [speed, error], [error, relay], [full_throttle, relay], [zero, relay], [relay, throttle_cmd]]
+    params: {band: [1, 6]}
+    behavior: "Chattering within band."
+  - id: electric_motor_drive
+    description: "Electric motor: torque command -> current-loop lag -> torque limited by constant-torque / constant-power envelope vs speed; regenerative sign on negative command."
+    principles: [P1, P2, P3, P4]
+    blocks: [{t: Inport, role: pedal}, {t: Gain, role: cmd_scale}, {t: TransferFcn, role: current_lag}, {t: Lookup, role: envelope}, {t: MinMax, role: limiter, op: min}, {t: Outport, role: motor_torque}, {t: Inport, role: motor_rpm}]
+    edges: [[pedal, cmd_scale], [cmd_scale, current_lag], [motor_rpm, envelope], [envelope, limiter], [current_lag, limiter], [limiter, motor_torque]]
+    params: {peak_torque_Nm: [150, 450], base_rpm: [2500, 6000], tau_s: [0.01, 0.1]}
+    behavior: "Torque flat to base speed then falls ~1/rpm; response fast."
+  - id: battery_power_limit
+    description: "Battery state-of-charge integrator and power limit on motor torque."
+    principles: [P2, P3]
+    blocks: [{t: Inport, role: power}, {t: Gain, role: inv_capacity}, {t: Integrator, role: soc, limits: true}, {t: Lookup, role: derate}, {t: Product, role: limited_power}, {t: Outport, role: soc_out}, {t: Outport, role: power_out}]
+    edges: [[power, inv_capacity], [inv_capacity, soc], [soc, derate], [derate, limited_power], [power, limited_power], [soc, soc_out], [limited_power, power_out]]
+    params: {capacity_kWh: [20, 100]}
+    behavior: "Slow integration of power; low SOC derates."
+  - id: cvt_ratio_control
+    description: "Continuously variable ratio: ratio = clip(a / speed ratio), first-order ratio slew."
+    principles: [P2, P4]
+    blocks: [{t: Inport, role: throttle}, {t: Inport, role: speed}, {t: Lookup2D, role: ratio_map}, {t: RateLimiter, role: ratio_slew}, {t: Saturation, role: ratio_sat}, {t: Outport, role: ratio}]
+    edges: [[throttle, ratio_map], [speed, ratio_map], [ratio_map, ratio_slew], [ratio_slew, ratio_sat], [ratio_sat, ratio]]
+    params: {ratio_range: [0.4, 2.8], slew_per_s: [0.5, 4]}
+    behavior: "Smooth ratio changes instead of discrete steps."
+  - id: engine_start_stop_fsm
+    description: "Idle/run/stop state machine driven by pedal and speed thresholds."
+    principles: [P3, P2]
+    blocks: [{t: Inport, role: speed}, {t: Inport, role: pedal}, {t: StateflowChart, role: fsm}, {t: Outport, role: engine_on}]
+    edges: [[speed, fsm], [pedal, fsm], [fsm, engine_on]]
+    states_template: "off, cranking, running; guards on pedal>x, speed<y; after(t)"
+    params: {crank_ticks: [1, 5]}
+    behavior: "Mode depends on latched state."
+  - id: derived_signal_filters
+    description: "Windowed-property helpers used by specs: running max/min/mean of a signal via discrete integrators/MinMax."
+    principles: [P2, P3]
+    blocks: [{t: Inport, role: signal}, {t: MinMax, role: running_extreme}, {t: UnitDelay, role: memory}, {t: Outport, role: extreme}]
+    edges: [[signal, running_extreme], [memory, running_extreme], [running_extreme, memory], [running_extreme, extreme]]
+    params: {}
+    behavior: "Temporal aggregation over windows."
+compositions:
+  note: "A synthetic system = one 'plant spine' (input shaping -> source (engine or motor) -> coupling -> gearbox -> vehicle) plus 0-3 optional modifiers and 0-1 controller. The generator draws 1 option per slot."
+  slots:
+    input: [driver_input_shaping, throttle_brake_interlock, none]
+    source: [engine_torque_map, engine_first_order, engine_with_delay, electric_motor_drive]
+    coupling: [torque_converter, lockup_clutch, driveline_compliance, none]
+    gearbox: [fixed_ratio_gearbox, multi_ratio_gearbox, cvt_ratio_control]
+    shift: [shift_logic_statemachine, shift_logic_lookup_thresholds, shift_logic_simple_comparator, none]
+    vehicle: [vehicle_longitudinal]
+    load: [road_load, wheel_slip_traction_limit]
+    brake: [brake_system, none]
+    modifiers: [first_order_lag_sensor, unit_delay_sampling, battery_power_limit, derived_signal_filters, engine_start_stop_fsm]
+    controller: [cruise_pi_controller, cruise_bangbang, none]
+  constraints:
+    - "shift slot must be none when gearbox in {fixed_ratio_gearbox, cvt_ratio_control}; otherwise shift in {statemachine, lookup, comparator}"
+    - "gearbox multi_ratio + shift statemachine + torque_converter + engine_torque_map + vehicle_longitudinal in one system is the AT-like combination; it is capped by the similarity rule (see at_similarity.py) rather than forbidden outright."
+    - "battery_power_limit only with electric_motor_drive"

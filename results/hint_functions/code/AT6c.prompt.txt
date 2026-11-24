@@ -1,0 +1,220 @@
+You are helping a simulation-based falsification tool find an input signal that makes a Simulink model
+violate a requirement. Simulations are expensive. A cheap surrogate model will be trained on numeric FEATURES of the
+candidate input signal (computed WITHOUT simulating). Your job: write 8 Python feature functions whose values you
+expect to be informative about whether / how strongly the requirement gets violated for a candidate input.
+
+Each function receives ONE argument `sig`, a dict:
+  sig["t"]      numpy array of time stamps in seconds (uniform grid, ~0.05 s, from 0 to the horizon)
+  sig["T"]      horizon in seconds (float)
+  sig["throttle"]  numpy array, input "throttle" in physical units, range [0, 100]
+  sig["brake"]  numpy array, input "brake" in physical units, range [0, 325]
+  sig["cp"]     dict name -> {"times": array, "values": array} with the raw control points of each input
+and must return ONE finite Python float. Use only numpy (import numpy as np) and math. No file, network or OS access,
+no randomness, no global state. Each call must be fast (well under 5 ms). You may implement crude approximations of
+the system dynamics if you think they help, using only the information given below.
+
+Return exactly one ```python code block defining the functions and a module-level list
+
+FEATURES = [
+    {"name": "short_snake_case_name", "fn": function_object, "description": "one sentence: what it measures and why it matters for violating the requirement"},
+    ...
+]
+
+with exactly 8 entries.
+
+REQUIREMENT AND INTERFACE:
+Requirement (STL, discrete time 0.01 s): (G[0,30] (rpm < 3000)) -> (G[0,20] (speed < 65)). Outer time window [0, 30] s. The requirement is VIOLATED (falsified) when its robustness is negative. Model outputs: speed (mph), rpm, gear. Inputs: throttle in [0, 100] given by 7 control points equally spaced on [0, 50] s, pchip-interpolated; brake in [0, 325] given by 3 control points equally spaced on [0, 50] s, pchip-interpolated. Simulation horizon 50 s.
+
+MODEL SOURCE (mechanical rendering of the Simulink .mdl: every block with its parameters, every signal line, every Stateflow chart, and every workspace variable it references; the root Inports receive the inputs in the order listed above):
+SYSTEM Autotrans_shift
+  [Inport] throttle
+  [Inport] brake | Port=2
+  [SubSystem] Engine | Ports=[2, 1]
+  [Scope] Scope | Ports=[3]
+  [Scope] Scope2 | Ports=[2]
+  [SubSystem] ShiftLogic | Ports=[3, 2]
+  [SubSystem] ThresholdCalculation | Ports=[2, 2, 0, 1]
+  [SubSystem] Transmission | Ports=[3, 2]
+  [SubSystem] Vehicle | Ports=[2, 2], mask{Rfd=vehicledata(1), rload0=vehicledata(2), rload2=vehicledata(3), Rw=vehicledata(4), Iv=vehicledata(5), N20=vehicledata(6)/vehicledata(4)*vehicledata(1)}
+  [Outport] speed
+  [Outport] RPM | Port=2
+  [Outport] gear | Port=3
+  [Scope] Scope1 | Ports=[]
+ lines:
+  Transmission:1 -> Engine:1
+  Engine:1 -> Transmission:1, RPM:1, Scope:2
+  Vehicle:2 -> Transmission:3
+  ThresholdCalculation:1 -> ShiftLogic:3
+  ThresholdCalculation:2 -> ShiftLogic:2
+  ShiftLogic:1 -> Transmission:2, ThresholdCalculation:1, gear:1, Scope:1
+  ShiftLogic:2 -> ThresholdCalculation:trigger
+  Vehicle:1 -> ShiftLogic:1, speed:1, Scope:3
+  throttle:1 -> Engine:2, ThresholdCalculation:2, Scope2:1
+  Transmission:2 -> Vehicle:1
+  brake:1 -> Vehicle:2, Scope2:2
+SYSTEM Autotrans_shift/Engine
+  [Inport] Ti
+  [Inport] Throttle | Port=2
+  [Lookup2D] EngineTorque | RowIndex=thvec[10x1: 0 20 30 40 50 60 70 80 90 100], ColumnIndex=nevec[1x11: 800 1200 1600 2000 2400 2800 3200 3600 4000 4400 4800], Table=emap[10x11: -40 -44 -49 -53 -57 -61 -65 -70 -74 -78 -82 215 117 85 66 44 29 10 -2 -13 -22 -32 245 208 178 148 122 104 85 66 48 33 18 264 260 241 219 193 167 152 133 119 96 85 264 279 282 275 260 238 223 208 189 171 152 267 290 293 297 290 275 260 256 234 212 193 267 297 305 305 305 301 293 282 267 249 226 267 301 308 312 319 323 319 316 297 279 253 267 301 312 319 327 327 327 327 312 293 267 267 301 312 319 327 334 334 334 319 305 275]
+  [Integrator] Integrator | Ports=[1, 1], InitialCondition=1000, UpperSaturationLimit=6000, LowerSaturationLimit=600, ZeroCross=off
+  [Sum] Sum | Ports=[2, 1], IconShape=rectangular, Inputs=-+
+  [Gain] engine + impeller inertia | Gain=1/Iei
+  [Outport] Ne
+ lines:
+  Ti:1 -> Sum:1
+  Throttle:1 -> EngineTorque:1
+  Integrator:1 -> EngineTorque:2, Ne:1
+  Sum:1 -> engine + impeller inertia:1
+  engine + impeller inertia:1 -> Integrator:1
+  EngineTorque:1 -> Sum:2
+SYSTEM Autotrans_shift/ShiftLogic
+  [Inport] speed
+  [Inport] up_th | Port=2
+  [Inport] down_th | Port=3
+  [Demux]  Demux  | Ports=[1, 1]
+  [S-Function]  SFunction  | Ports=[3, 2]
+  [Outport] gear
+  [Outport] CALC_TH() | Port=2
+ lines:
+  speed:1 ->  SFunction :1
+  up_th:1 ->  SFunction :2
+  down_th:1 ->  SFunction :3
+   SFunction :2 -> gear:1
+   Demux :1 -> CALC_TH():1
+   SFunction :1 ->  Demux :1
+SYSTEM Autotrans_shift/ThresholdCalculation
+  [Inport] gear
+  [Inport] throttle | Port=2
+  [TriggerPort] run | Ports=[], ZeroCross=off
+  [Lookup2D] interp_down | RowIndex=downth[6x1: 0 5 40 50 90 100], ColumnIndex=[1:4], Table=downtab[6x4: 0 5 20 35 0 5 20 35 0 5 25 40 0 5 30 50 0 30 50 80 0 30 50 80]
+  [Lookup2D] interp_up | RowIndex=upth[6x1: 0 25 35 50 90 100], ColumnIndex=[1:4], Table=uptab[6x4: 10 30 50 1e+06 10 30 50 1e+06 15 30 50 1e+06 23 41 60 1e+06 40 70 100 1e+06 40 70 100 1e+06]
+  [Outport] down_th
+  [Outport] up_th | Port=2
+ lines:
+  interp_up:1 -> up_th:1
+  interp_down:1 -> down_th:1
+  throttle:1 -> interp_up:1, interp_down:1
+  gear:1 -> interp_up:2, interp_down:2
+SYSTEM Autotrans_shift/Transmission
+  [Inport] Ne
+  [Inport] gear | Port=2
+  [Inport] Nout | Port=3
+  [SubSystem] TorqueConverter | Ports=[2, 2], mask{speedratio=converter_data(:,1), Kfactor=converter_data(:,2), Torkratio=converter_data(:,3)}
+  [SubSystem] TransmissionRatio | Ports=[3, 2]
+  [Outport] Ti
+  [Outport] Tout | Port=2
+ lines:
+  TransmissionRatio:1 -> Tout:1
+  TorqueConverter:1 -> Ti:1
+  Nout:1 -> TransmissionRatio:3
+  gear:1 -> TransmissionRatio:2
+  Ne:1 -> TorqueConverter:1
+  TransmissionRatio:2 -> TorqueConverter:2
+  TorqueConverter:2 -> TransmissionRatio:1
+SYSTEM Autotrans_shift/Transmission/TorqueConverter
+  [Inport] Ne
+  [Inport] Nin | Port=2
+  [Lookup] FactorK | InputValues=speedratio, Table=Kfactor
+  [Fcn] Impeller | Expr=u^2
+  [Product] Quotient | Ports=[2, 1], Inputs=*/
+  [Product] SpeedRatio | Ports=[2, 1], Inputs=*/
+  [Lookup] TorqueRatio | InputValues=speedratio, Table=Torkratio
+  [Product] Turbine | Ports=[2, 1]
+  [Outport] Ti
+  [Outport] Tt | Port=2
+ lines:
+  TorqueRatio:1 -> Turbine:2
+  Quotient:1 -> Impeller:1
+  FactorK:1 -> Quotient:2
+  SpeedRatio:1 -> TorqueRatio:1, FactorK:1
+  Impeller:1 -> Turbine:1, Ti:1
+  Turbine:1 -> Tt:1
+  Ne:1 -> SpeedRatio:2, Quotient:1
+  Nin:1 -> SpeedRatio:1
+SYSTEM Autotrans_shift/Transmission/TransmissionRatio
+  [Inport] Tin
+  [Inport] gear | Port=2
+  [Inport] Nout | Port=3
+  [Lookup] Look-Up Table | InputValues=[1 2 3 4], Table=[2.393 1.450 1.000 0.677]
+  [Product] Product | Ports=[2, 1]
+  [Product] Product1 | Ports=[2, 1]
+  [Outport] Tout
+  [Outport] Nin | Port=2
+ lines:
+  Look-Up Table:1 -> Product1:1, Product:2
+  Nout:1 -> Product1:2
+  Product1:1 -> Nin:1
+  Product:1 -> Tout:1
+  Tin:1 -> Product:1
+  gear:1 -> Look-Up Table:1
+SYSTEM Autotrans_shift/Vehicle
+  [Inport] OutputTorque
+  [Inport] BrakeTorque | Port=2
+  [Gain] Final Drive Ratio1 | Gain=Rfd
+  [Gain] FinalDriveRatio2 | Gain=Rfd
+  [Gain] LinearSpeed | Gain=2*pi*Rw
+  [Fcn] RoadLoad | Expr=rload0 + rload2*u^2
+  [Signum] Sign
+  [Product] SignedLoad | Ports=[2, 1]
+  [Sum] Sum | Ports=[2, 1], IconShape=rectangular, Inputs=+-
+  [Sum] Sum1 | Ports=[2, 1], IconShape=rectangular
+  [Gain] Vehicle Inertia | Gain=1/Iv
+  [Integrator] Wheel Speed | Ports=[1, 1], InitialCondition=N20/Rfd, ZeroCross=off
+  [Gain] mph | Gain=60/5280
+  [Outport] VehicleSpeed
+  [Outport] TransmissionRPM | Port=2
+ lines:
+  FinalDriveRatio2:1 -> TransmissionRPM:1
+  BrakeTorque:1 -> Sum1:2
+  Sum1:1 -> SignedLoad:2
+  RoadLoad:1 -> Sum1:1
+  Sign:1 -> SignedLoad:1
+  SignedLoad:1 -> Sum:2
+  OutputTorque:1 -> Final Drive Ratio1:1
+  Vehicle Inertia:1 -> Wheel Speed:1
+  Sum:1 -> Vehicle Inertia:1
+  mph:1 -> VehicleSpeed:1, Sign:1, RoadLoad:1
+  LinearSpeed:1 -> mph:1
+  Wheel Speed:1 -> LinearSpeed:1, FinalDriveRatio2:1
+  Final Drive Ratio1:1 -> Sum:1
+STATEFLOW CHART ShiftLogic
+  state: downshifting
+  state: gear_state
+  state: fourth entry: gear = 4;
+  state: second entry: gear = 2;
+  state: third entry: gear = 3;
+  state: first entry: gear = 1;
+  state: selection_state during: CALC_TH;
+  state: upshifting
+  state: steady_state
+  transition: (default) -> first : (no label)
+  transition: second -> third : UP
+  transition: first -> second : UP
+  transition: third -> fourth : UP
+  transition: second -> first : DOWN
+  transition: fourth -> third : DOWN
+  transition: third -> second : DOWN
+  transition: (default) -> steady_state : (no label)
+  transition: steady_state -> upshifting : [speed > up_th]
+  transition: steady_state -> downshifting : [speed < down_th]
+  transition: downshifting -> steady_state : [speed > down_th]
+  transition: downshifting -> steady_state : after(TWAIT,tick) [speed <= down_th] {gear_state.DOWN}
+  transition: upshifting -> steady_state : after(TWAIT,tick) [speed >= up_th] {gear_state.UP}
+  transition: upshifting -> steady_state : [speed < up_th]
+  data: input speed
+  data: output gear
+  data: parameter TWAIT
+  data: input up_th
+  data: input down_th
+MODEL WORKSPACE (.mat) VARIABLES REFERENCED BY THE MODEL:
+  converter_data=[21x3: 0 137.465 2.232 0.1 137.065 2.075 0.2 135.864 1.975 0.3 135.664 1.846 0.4 137.565 1.72 0.5 140.367 1.564 0.6 145.269 1.409 0.7 152.873 1.254 0.8 162.977 1.096 0.81 164.278 1.08 0.82 166.179 1.061 0.83 167.98 1.043 0.84 170.081 1.028 0.85 172.782 1.012 0.86 175.383 1.002 0.87 179.585 1.002 0.88 183.587 1.001 0.89 189.89 0.998 0.9 197.694 0.999 0.92 215.902 1.001 0.94 244.516 1.002]
+  vehicledata=[6x1: 3.23 40 0.02 1 12.0941 0]
+  thvec=[10x1: 0 20 30 40 50 60 70 80 90 100]
+  nevec=[1x11: 800 1200 1600 2000 2400 2800 3200 3600 4000 4400 4800]
+  emap=[10x11: -40 -44 -49 -53 -57 -61 -65 -70 -74 -78 -82 215 117 85 66 44 29 10 -2 -13 -22 -32 245 208 178 148 122 104 85 66 48 33 18 264 260 241 219 193 167 152 133 119 96 85 264 279 282 275 260 238 223 208 189 171 152 267 290 293 297 290 275 260 256 234 212 193 267 297 305 305 305 301 293 282 267 249 226 267 301 308 312 319 323 319 316 297 279 253 267 301 312 319 327 327 327 327 312 293 267 267 301 312 319 327 334 334 334 319 305 275]
+  Iei=[1x1: 0.0219915]
+  upth=[6x1: 0 25 35 50 90 100]
+  uptab=[6x4: 10 30 50 1e+06 10 30 50 1e+06 15 30 50 1e+06 23 41 60 1e+06 40 70 100 1e+06 40 70 100 1e+06]
+  downth=[6x1: 0 5 40 50 90 100]
+  downtab=[6x4: 0 5 20 35 0 5 20 35 0 5 25 40 0 5 30 50 0 30 50 80 0 30 50 80]
+  TWAIT=[1x1: 2]

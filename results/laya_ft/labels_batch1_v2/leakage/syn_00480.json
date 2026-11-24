@@ -1,0 +1,56 @@
+{
+ "round_id": "labels_batch1_v2",
+ "generator_version": "v2",
+ "pi_variant": null,
+ "system_id": "syn_00480",
+ "source": "synthetic",
+ "seed": 480,
+ "split": "train",
+ "model_file_sha256": "70780641b186663138af0d911ca0b75424634567c218432ecf01aaf8d13d0c5e",
+ "model_text_sha256": null,
+ "model_text_note": "encoder (exp-laya-ft-enc) not merged; filled at row building",
+ "model_struct_hash": "8ec1447a0b827d5ca86fb3772adb9b4a",
+ "networkx": "3.7",
+ "at_similarity": 0.151,
+ "at_name_score": 0.0,
+ "at_similarity_threshold": {
+  "struct": 0.8,
+  "name": 0.3
+ },
+ "specs": [
+  {
+   "spec": "S0",
+   "stl": "(G[12.5,18.75] (v_mph < 23.3)) -> (G[0,25] (n_eng < 492))",
+   "template": "T4",
+   "spec_sha256": "4d2ba2387fcd5d81e02ac9f1aef4d966f22160e589690ea21bfdb37169d23328",
+   "spec_template_sha256": "e1305950eb126feed6935cfee6cdf2f3df97bdc4fcd9519273ff95afe9031332"
+  },
+  {
+   "spec": "S1",
+   "stl": "(G[0,50] (v_mph < 29.5)) -> (G[25,50] (n_eng < 0))",
+   "template": "T4",
+   "spec_sha256": "3eab29655ae5c37f59c90d8a6d4b96f4126ea000d8cb127a07dd4bca4a63f907",
+   "spec_template_sha256": "e1305950eb126feed6935cfee6cdf2f3df97bdc4fcd9519273ff95afe9031332"
+  },
+  {
+   "spec": "S2",
+   "stl": "(G[6.25,12.5] (n_eng < 636)) -> (G[0,12.5] (gear < 1))",
+   "template": "T4",
+   "spec_sha256": "0ea49aeadc372e984a5b06522f0ecf18f757848d42985a2e0de59a4d356eff6d",
+   "spec_template_sha256": "e1305950eb126feed6935cfee6cdf2f3df97bdc4fcd9519273ff95afe9031332"
+  },
+  {
+   "spec": "S3",
+   "stl": "G[25,31.25] (v_mph < 39.4)",
+   "template": "T1",
+   "spec_sha256": "657eda5b67e65b936983fd5e20edc10d910d0d7617ae4021c6eccfad82dd1197",
+   "spec_template_sha256": "0c93d1cf90334a6bc6a52517074bfa5e178e4ebfb02830bdccad269b004e01ff"
+  }
+ ],
+ "n_specs_blocked_at_form": 0,
+ "traj_set_root": "426a4c9267d1299ae95c0251a3285ca6506b1b82823580da2ff1560caead14ad",
+ "n_traj": 300,
+ "label_sha256": "3be91a173c5ef09165d551a5e80945e6a870ef555e08b7bb889207bb97803f9d",
+ "blocked": false,
+ "block_reason": null
+}

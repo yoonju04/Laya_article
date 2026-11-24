@@ -1,0 +1,82 @@
+{
+ "spec": "CC4",
+ "variant": "code",
+ "static_errors": [],
+ "n_defined": 8,
+ "n_valid": 8,
+ "report": [
+  {
+   "name": "mean_throttle_first_30s",
+   "source": "code",
+   "ms_per_call": 0.013,
+   "finite": true,
+   "deterministic": true,
+   "std": 0.16692296282673433,
+   "ok": true
+  },
+  {
+   "name": "mean_brake_first_30s",
+   "source": "code",
+   "ms_per_call": 0.01,
+   "finite": true,
+   "deterministic": true,
+   "std": 0.16697225781222247,
+   "ok": true
+  },
+  {
+   "name": "max_brake",
+   "source": "code",
+   "ms_per_call": 0.004,
+   "finite": true,
+   "deterministic": true,
+   "std": 0.0830233375063463,
+   "ok": true
+  },
+  {
+   "name": "max_throttle_slope",
+   "source": "code",
+   "ms_per_call": 0.014,
+   "finite": true,
+   "deterministic": true,
+   "std": 0.02346431801128145,
+   "ok": true
+  },
+  {
+   "name": "throttle_second_diff_energy",
+   "source": "code",
+   "ms_per_call": 0.009,
+   "finite": true,
+   "deterministic": true,
+   "std": 3.274611851291901e-10,
+   "ok": true
+  },
+  {
+   "name": "brake_pulse_count",
+   "source": "code",
+   "ms_per_call": 0.008,
+   "finite": true,
+   "deterministic": true,
+   "std": 0.82915619758885,
+   "ok": true
+  },
+  {
+   "name": "throttle_cp_range",
+   "source": "code",
+   "ms_per_call": 0.004,
+   "finite": true,
+   "deterministic": true,
+   "std": 0.1102044558777514,
+   "ok": true
+  },
+  {
+   "name": "approx_min_gap_45",
+   "source": "code",
+   "ms_per_call": 3.248,
+   "finite": true,
+   "deterministic": true,
+   "std": 0.6227391854117157,
+   "ok": true
+  }
+ ],
+ "validated_on": "1024-row Sobol pool INPUTS (no outputs)"
+}

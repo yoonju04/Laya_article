@@ -1,0 +1,56 @@
+{
+ "round_id": "labels_batch1_v2_1",
+ "generator_version": "v2.1",
+ "pi_variant": null,
+ "system_id": "syn_00396",
+ "source": "synthetic",
+ "seed": 396,
+ "split": "train",
+ "model_file_sha256": "2075e3056f51ee410f280024fdea8aacb881565a3ae3743b49960449a94a1eeb",
+ "model_text_sha256": null,
+ "model_text_note": "encoder (exp-laya-ft-enc) not merged; filled at row building",
+ "model_struct_hash": "447bc154de5cf2ec4f9c941befa4b8fc",
+ "networkx": "3.7",
+ "at_similarity": 0.259,
+ "at_name_score": 0.0,
+ "at_similarity_threshold": {
+  "struct": 0.8,
+  "name": 0.3
+ },
+ "specs": [
+  {
+   "spec": "S0",
+   "stl": "G[25,37.5] (speed > 0.561)",
+   "template": "T2",
+   "spec_sha256": "4b910ad2fc3ac3f93b737325fda1a604468ed3393b9eb0fc0159e0569a5ac7ee",
+   "spec_template_sha256": "fb77e21c0a57c8696575e06f62fcf40021aa210c9bd43acd323349cf926667fa"
+  },
+  {
+   "spec": "S1",
+   "stl": "G[6.25,12.5] (speed > 0.665)",
+   "template": "T2",
+   "spec_sha256": "438e02262dc775417070f72836f3162a755dc957284789106e9699d6794fb9bc",
+   "spec_template_sha256": "fb77e21c0a57c8696575e06f62fcf40021aa210c9bd43acd323349cf926667fa"
+  },
+  {
+   "spec": "S2",
+   "stl": "(G[12.5,18.75] (engine_rpm < 2460)) -> (G[0,6.25] (engine_rpm < 888))",
+   "template": "T4",
+   "spec_sha256": "2cafed63f895e50b541591bf4131b7315577d28843b8f4f98a01d02ad470775d",
+   "spec_template_sha256": "fee5e51d15d426be64f3beae2b2f9318bc5356e4a4f89e72dd19e76b8e0db939"
+  },
+  {
+   "spec": "S3",
+   "stl": "(G[0,50] (engine_rpm < 2730)) -> (G[25,50] (engine_rpm < 2550))",
+   "template": "T4",
+   "spec_sha256": "446e99db7a840ff7477b5c87ec0037260aac9bc01e31576242db6eb47bc31e38",
+   "spec_template_sha256": "fee5e51d15d426be64f3beae2b2f9318bc5356e4a4f89e72dd19e76b8e0db939"
+  }
+ ],
+ "n_specs_blocked_at_form": 0,
+ "traj_set_root": "2f8449f39eb1bec5e5a427040f39bcac28c1ae361eca0194168ed05b3b9e78fa",
+ "n_traj": 300,
+ "label_sha256": "67d5f4bebbf4a91421a4d7943cfa82a7dc3f0e6823b9cd3aa5cce85aaef26970",
+ "blocked": false,
+ "block_reason": null
+}

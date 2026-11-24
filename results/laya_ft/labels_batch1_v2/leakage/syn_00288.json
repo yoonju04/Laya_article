@@ -1,0 +1,56 @@
+{
+ "round_id": "labels_batch1_v2",
+ "generator_version": "v2",
+ "pi_variant": null,
+ "system_id": "syn_00288",
+ "source": "synthetic",
+ "seed": 288,
+ "split": "train",
+ "model_file_sha256": "58ca657733acdfe515819336ebdbc5f67607ace49b5591a96a2b2cb019d959bd",
+ "model_text_sha256": null,
+ "model_text_note": "encoder (exp-laya-ft-enc) not merged; filled at row building",
+ "model_struct_hash": "14f598b50d2b48996d3257022a853385",
+ "networkx": "3.7",
+ "at_similarity": 0.3651,
+ "at_name_score": 0.0,
+ "at_similarity_threshold": {
+  "struct": 0.8,
+  "name": 0.3
+ },
+ "specs": [
+  {
+   "spec": "S0",
+   "stl": "(G[25,50] (revs < 1910)) -> (G[37.5,50] (speed < 0.964))",
+   "template": "T4",
+   "spec_sha256": "e1117bfc3487e1d0ffc6e5b921f0a21fc3309510925617e930a127dd10cbabb5",
+   "spec_template_sha256": "e1305950eb126feed6935cfee6cdf2f3df97bdc4fcd9519273ff95afe9031332"
+  },
+  {
+   "spec": "S1",
+   "stl": "G[25,50] (revs > 8.04)",
+   "template": "T2",
+   "spec_sha256": "9d4841de2fe32ca1c2ead2836f1469014d21830d5feb39329f17fb24534b32d2",
+   "spec_template_sha256": "fb77e21c0a57c8696575e06f62fcf40021aa210c9bd43acd323349cf926667fa"
+  },
+  {
+   "spec": "S2",
+   "stl": "(G[12.5,25] (speed < 18.7)) -> (G[25,50] (speed < 0.351))",
+   "template": "T4",
+   "spec_sha256": "1fadf217f2777c2fb0aa2ce07ee4894b205328239d3a6589c42ba45175b87c3a",
+   "spec_template_sha256": "fee5e51d15d426be64f3beae2b2f9318bc5356e4a4f89e72dd19e76b8e0db939"
+  },
+  {
+   "spec": "S3",
+   "stl": "(G[25,50] (revs < 1780)) -> (G[43.75,50] (speed < 46.5))",
+   "template": "T4",
+   "spec_sha256": "c01150b1d07ef4f72099c540ba388e88dbd299d4e8d7ad8c0e0f768778715e2d",
+   "spec_template_sha256": "e1305950eb126feed6935cfee6cdf2f3df97bdc4fcd9519273ff95afe9031332"
+  }
+ ],
+ "n_specs_blocked_at_form": 0,
+ "traj_set_root": "6f03df9770ee8cf890b0aa79c02e6fd4d961b73b3378d20653f39372cfb437ee",
+ "n_traj": 300,
+ "label_sha256": "50740622ee2c3938caccbd0a85392847d35361f1bbce9a4e2e9b6e04251c9c7e",
+ "blocked": false,
+ "block_reason": null
+}

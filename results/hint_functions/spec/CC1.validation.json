@@ -1,0 +1,82 @@
+{
+ "spec": "CC1",
+ "variant": "spec",
+ "static_errors": [],
+ "n_defined": 8,
+ "n_valid": 8,
+ "report": [
+  {
+   "name": "mean_net_throttle_minus_brake",
+   "source": "spec",
+   "ms_per_call": 0.01,
+   "finite": true,
+   "deterministic": true,
+   "std": 0.13489401056419797,
+   "ok": true
+  },
+  {
+   "name": "max_net_throttle_minus_brake",
+   "source": "spec",
+   "ms_per_call": 0.006,
+   "finite": true,
+   "deterministic": true,
+   "std": 0.18441105569210664,
+   "ok": true
+  },
+  {
+   "name": "integral_net_input",
+   "source": "spec",
+   "ms_per_call": 0.013,
+   "finite": true,
+   "deterministic": true,
+   "std": 0.1349357807254229,
+   "ok": true
+  },
+  {
+   "name": "late_minus_early_net",
+   "source": "spec",
+   "ms_per_call": 0.017,
+   "finite": true,
+   "deterministic": true,
+   "std": 0.25964699562296084,
+   "ok": true
+  },
+  {
+   "name": "longest_high_throttle_span",
+   "source": "spec",
+   "ms_per_call": 0.014,
+   "finite": true,
+   "deterministic": true,
+   "std": 0.05290942466796145,
+   "ok": true
+  },
+  {
+   "name": "control_derivative_std",
+   "source": "spec",
+   "ms_per_call": 0.08,
+   "finite": true,
+   "deterministic": true,
+   "std": 0.004110232974698267,
+   "ok": true
+  },
+  {
+   "name": "cp_max_slope",
+   "source": "spec",
+   "ms_per_call": 0.018,
+   "finite": true,
+   "deterministic": true,
+   "std": 0.009819754966834566,
+   "ok": true
+  },
+  {
+   "name": "est_final_gap_kine",
+   "source": "spec",
+   "ms_per_call": 0.026,
+   "finite": true,
+   "deterministic": true,
+   "std": 3661.662045807323,
+   "ok": true
+  }
+ ],
+ "validated_on": "1024-row Sobol pool INPUTS (no outputs)"
+}

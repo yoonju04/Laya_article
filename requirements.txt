@@ -1,0 +1,12 @@
+# Surrogate-falsification / Laya research stack (see research/environment.md).
+# MATLAB Engine for Python and the Laya package are installed separately.
+numpy>=1.26
+scipy>=1.11
+scikit-learn>=1.3
+pyyaml>=6
+pytest>=7
+# optional, depending on the arm:
+# torch
+# gpytorch
+# cma
+# laya==0.4.17

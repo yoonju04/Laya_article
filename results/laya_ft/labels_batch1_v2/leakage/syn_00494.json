@@ -1,0 +1,56 @@
+{
+ "round_id": "labels_batch1_v2",
+ "generator_version": "v2",
+ "pi_variant": "antiwindup",
+ "system_id": "syn_00494",
+ "source": "synthetic",
+ "seed": 494,
+ "split": "train",
+ "model_file_sha256": "3a0de44dc9c81e109d0881d697c04ac5d85c2afc6ce18176557feb659057afe5",
+ "model_text_sha256": null,
+ "model_text_note": "encoder (exp-laya-ft-enc) not merged; filled at row building",
+ "model_struct_hash": "920344542ccb1238c1cc1d9f65e5afc4",
+ "networkx": "3.7",
+ "at_similarity": 0.1767,
+ "at_name_score": 0.1111,
+ "at_similarity_threshold": {
+  "struct": 0.8,
+  "name": 0.3
+ },
+ "specs": [
+  {
+   "spec": "S0",
+   "stl": "(G[0,50] (gear < 4)) -> (G[6.25,12.5] (speed < 21.2))",
+   "template": "T4",
+   "spec_sha256": "dac37b1d94bf81cf1479f60a0d2d05cf0ad0207da6133ae2e3f9efbf286663d6",
+   "spec_template_sha256": "e1305950eb126feed6935cfee6cdf2f3df97bdc4fcd9519273ff95afe9031332"
+  },
+  {
+   "spec": "S1",
+   "stl": "(G[43.75,50] (engine_rpm < 2730)) -> (G[6.25,12.5] (speed < 25.7))",
+   "template": "T4",
+   "spec_sha256": "302ed14cc003c2871d6ad9a9858366f6523eef5666e5655f6defd399409543dc",
+   "spec_template_sha256": "e1305950eb126feed6935cfee6cdf2f3df97bdc4fcd9519273ff95afe9031332"
+  },
+  {
+   "spec": "S2",
+   "stl": "G[37.5,43.75] (engine_rpm > 2650)",
+   "template": "T2",
+   "spec_sha256": "9b1ea69a05e7fd26827eb86bade8db9bdcd656201c3d6bdaa4d2df5f78f808a7",
+   "spec_template_sha256": "fb77e21c0a57c8696575e06f62fcf40021aa210c9bd43acd323349cf926667fa"
+  },
+  {
+   "spec": "S3",
+   "stl": "F[0,50] (gear > 4)",
+   "template": "T3",
+   "spec_sha256": "ea49e43d789b7648abe51bc8d7b8d8e8031872107a6fb0d4e634c9d17d1ae22f",
+   "spec_template_sha256": "25b9988c779967243524ed73661333391bfcd28ccffc6c81d61161aeb72b927b"
+  }
+ ],
+ "n_specs_blocked_at_form": 0,
+ "traj_set_root": "4882e4d4ab6fe559699e3a9a537f5fce521222477de3ac0c53d7996a346711fc",
+ "n_traj": 300,
+ "label_sha256": "60c694ed6de9e6a15dd041edd414ed5499b808f5a20c612744bf6f0f38eae983",
+ "blocked": false,
+ "block_reason": null
+}

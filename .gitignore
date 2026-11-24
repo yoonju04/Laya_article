@@ -1,0 +1,31 @@
+# secrets
+.env
+.env.*
+!.env.example
+
+# caches and logs
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+*.log
+logs/
+
+# model checkpoints (Laya fine-tunes live on the training machine)
+*.safetensors
+*.pt
+*.bin
+*.ckpt
+experiments/laya_v5/ckpt_*/
+experiments/laya_ft/pc/ckpt_*/
+
+# third-party ARCH Simulink models (place locally; see experiments/models/README.md)
+experiments/models/*.mdl
+experiments/models/*.mat
+experiments/models/*.slx*
+
+# local run outputs (committed result summaries stay tracked)
+outputs/
+
+.DS_Store

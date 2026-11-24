@@ -1,0 +1,269 @@
+{
+ "spec": "AT6c",
+ "phase": "direction",
+ "features": [
+  {
+   "name": "tpl_first_cross_time_throttle_33.3_0_30",
+   "template": "first_cross_time",
+   "X": "throttle",
+   "W": [
+    0.0,
+    30.0
+   ],
+   "theta": 33.3,
+   "p_dir": {
+    "increases": 0.19391111111111112,
+    "decreases": 0.2905111111111111,
+    "unrelated": 0.5156
+   },
+   "picked": "unrelated",
+   "gt": "increases",
+   "correct": false,
+   "option_order": [
+    "increases",
+    "decreases",
+    "unrelated"
+   ]
+  },
+  {
+   "name": "tpl_time_above_throttle_21_0_30",
+   "template": "time_above",
+   "X": "throttle",
+   "W": [
+    0.0,
+    30.0
+   ],
+   "theta": 21.0,
+   "p_dir": {
+    "decreases": 0.2798888888888889,
+    "increases": 0.21663333333333334,
+    "unrelated": 0.5035222222222222
+   },
+   "picked": "unrelated",
+   "gt": "decreases",
+   "correct": false,
+   "option_order": [
+    "decreases",
+    "increases",
+    "unrelated"
+   ]
+  },
+  {
+   "name": "tpl_max_value_throttle_0_30",
+   "template": "max_value",
+   "X": "throttle",
+   "W": [
+    0.0,
+    30.0
+   ],
+   "theta": null,
+   "p_dir": {
+    "increases": 0.19836666666666666,
+    "decreases": 0.30499999999999994,
+    "unrelated": 0.4966444444444444
+   },
+   "picked": "unrelated",
+   "gt": "decreases",
+   "correct": false,
+   "option_order": [
+    "increases",
+    "decreases",
+    "unrelated"
+   ]
+  },
+  {
+   "name": "tpl_min_value_throttle_0_30",
+   "template": "min_value",
+   "X": "throttle",
+   "W": [
+    0.0,
+    30.0
+   ],
+   "theta": null,
+   "p_dir": {
+    "increases": 0.18658888888888892,
+    "unrelated": 0.5083,
+    "decreases": 0.3050888888888889
+   },
+   "picked": "unrelated",
+   "gt": "decreases",
+   "correct": false,
+   "option_order": [
+    "increases",
+    "unrelated",
+    "decreases"
+   ]
+  },
+  {
+   "name": "tpl_max_rate_throttle_0_30",
+   "template": "max_rate",
+   "X": "throttle",
+   "W": [
+    0.0,
+    30.0
+   ],
+   "theta": null,
+   "p_dir": {
+    "increases": 0.20602222222222222,
+    "decreases": 0.30539999999999995,
+    "unrelated": 0.4885777777777778
+   },
+   "picked": "unrelated",
+   "gt": null,
+   "correct": null,
+   "option_order": [
+    "increases",
+    "decreases",
+    "unrelated"
+   ]
+  },
+  {
+   "name": "tpl_longest_above_throttle_4_0_30",
+   "template": "longest_above",
+   "X": "throttle",
+   "W": [
+    0.0,
+    30.0
+   ],
+   "theta": 4.0,
+   "p_dir": {
+    "unrelated": 0.5302777777777777,
+    "decreases": 0.2826,
+    "increases": 0.18712222222222225
+   },
+   "picked": "unrelated",
+   "gt": "decreases",
+   "correct": false,
+   "option_order": [
+    "unrelated",
+    "decreases",
+    "increases"
+   ]
+  },
+  {
+   "name": "tpl_time_at_max_throttle_0_30",
+   "template": "time_at_max",
+   "X": "throttle",
+   "W": [
+    0.0,
+    30.0
+   ],
+   "theta": null,
+   "p_dir": {
+    "unrelated": 0.47037777777777773,
+    "increases": 0.23515555555555556,
+    "decreases": 0.29444444444444445
+   },
+   "picked": "unrelated",
+   "gt": "decreases",
+   "correct": false,
+   "option_order": [
+    "unrelated",
+    "increases",
+    "decreases"
+   ]
+  },
+  {
+   "name": "tpl_time_at_min_throttle_0_30",
+   "template": "time_at_min",
+   "X": "throttle",
+   "W": [
+    0.0,
+    30.0
+   ],
+   "theta": null,
+   "p_dir": {
+    "unrelated": 0.5273111111111111,
+    "decreases": 0.28705555555555556,
+    "increases": 0.18564444444444445
+   },
+   "picked": "unrelated",
+   "gt": "increases",
+   "correct": false,
+   "option_order": [
+    "unrelated",
+    "decreases",
+    "increases"
+   ]
+  }
+ ],
+ "calls": 11,
+ "inputs_used": "code_context + spec text + feature description only (no candidate, no simulation, no robustness)",
+ "input_tokens": 72933,
+ "wall_s": 33.5,
+ "sections": 9,
+ "questions": {
+  "d0": {
+   "type": "choice",
+   "instructions": "Candidate-input feature: 'time from the window start until input throttle first reaches 33.3 within [0, 30] s'. Requirement (G[0,30] (rpm < 3000)) -> (G[0,20] (speed < 65)) (violated when its robustness is negative). As this feature grows, what happens to the robustness of the requirement?",
+   "criteria": {
+    "increases": "as this feature grows, the robustness increases (a violation becomes less likely)",
+    "decreases": "as this feature grows, the robustness decreases (a violation becomes more likely)",
+    "unrelated": "this feature is unrelated to the robustness"
+   }
+  },
+  "d1": {
+   "type": "choice",
+   "instructions": "Candidate-input feature: 'total time input throttle stays above 21 within [0, 30] s'. Requirement (G[0,30] (rpm < 3000)) -> (G[0,20] (speed < 65)) (violated when its robustness is negative). As this feature grows, what happens to the robustness of the requirement?",
+   "criteria": {
+    "decreases": "as this feature grows, the robustness decreases (a violation becomes more likely)",
+    "increases": "as this feature grows, the robustness increases (a violation becomes less likely)",
+    "unrelated": "this feature is unrelated to the robustness"
+   }
+  },
+  "d2": {
+   "type": "choice",
+   "instructions": "Candidate-input feature: 'maximum of input throttle within [0, 30] s'. Requirement (G[0,30] (rpm < 3000)) -> (G[0,20] (speed < 65)) (violated when its robustness is negative). As this feature grows, what happens to the robustness of the requirement?",
+   "criteria": {
+    "increases": "as this feature grows, the robustness increases (a violation becomes less likely)",
+    "decreases": "as this feature grows, the robustness decreases (a violation becomes more likely)",
+    "unrelated": "this feature is unrelated to the robustness"
+   }
+  },
+  "d3": {
+   "type": "choice",
+   "instructions": "Candidate-input feature: 'minimum of input throttle within [0, 30] s'. Requirement (G[0,30] (rpm < 3000)) -> (G[0,20] (speed < 65)) (violated when its robustness is negative). As this feature grows, what happens to the robustness of the requirement?",
+   "criteria": {
+    "increases": "as this feature grows, the robustness increases (a violation becomes less likely)",
+    "unrelated": "this feature is unrelated to the robustness",
+    "decreases": "as this feature grows, the robustness decreases (a violation becomes more likely)"
+   }
+  },
+  "d4": {
+   "type": "choice",
+   "instructions": "Candidate-input feature: 'largest rate of change |dthrottle/dt| within [0, 30] s'. Requirement (G[0,30] (rpm < 3000)) -> (G[0,20] (speed < 65)) (violated when its robustness is negative). As this feature grows, what happens to the robustness of the requirement?",
+   "criteria": {
+    "increases": "as this feature grows, the robustness increases (a violation becomes less likely)",
+    "decreases": "as this feature grows, the robustness decreases (a violation becomes more likely)",
+    "unrelated": "this feature is unrelated to the robustness"
+   }
+  },
+  "d5": {
+   "type": "choice",
+   "instructions": "Candidate-input feature: 'longest continuous time input throttle stays above 4 within [0, 30] s'. Requirement (G[0,30] (rpm < 3000)) -> (G[0,20] (speed < 65)) (violated when its robustness is negative). As this feature grows, what happens to the robustness of the requirement?",
+   "criteria": {
+    "unrelated": "this feature is unrelated to the robustness",
+    "decreases": "as this feature grows, the robustness decreases (a violation becomes more likely)",
+    "increases": "as this feature grows, the robustness increases (a violation becomes less likely)"
+   }
+  },
+  "d6": {
+   "type": "choice",
+   "instructions": "Candidate-input feature: 'time input throttle stays at its upper saturation limit within [0, 30] s'. Requirement (G[0,30] (rpm < 3000)) -> (G[0,20] (speed < 65)) (violated when its robustness is negative). As this feature grows, what happens to the robustness of the requirement?",
+   "criteria": {
+    "unrelated": "this feature is unrelated to the robustness",
+    "increases": "as this feature grows, the robustness increases (a violation becomes less likely)",
+    "decreases": "as this feature grows, the robustness decreases (a violation becomes more likely)"
+   }
+  },
+  "d7": {
+   "type": "choice",
+   "instructions": "Candidate-input feature: 'time input throttle stays at its lower saturation limit within [0, 30] s'. Requirement (G[0,30] (rpm < 3000)) -> (G[0,20] (speed < 65)) (violated when its robustness is negative). As this feature grows, what happens to the robustness of the requirement?",
+   "criteria": {
+    "unrelated": "this feature is unrelated to the robustness",
+    "decreases": "as this feature grows, the robustness decreases (a violation becomes more likely)",
+    "increases": "as this feature grows, the robustness increases (a violation becomes less likely)"
+   }
+  }
+ }
+}

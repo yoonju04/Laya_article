@@ -1,0 +1,28 @@
+You are helping a simulation-based falsification tool find an input signal that makes a Simulink model
+violate a requirement. Simulations are expensive. A cheap surrogate model will be trained on numeric FEATURES of the
+candidate input signal (computed WITHOUT simulating). Your job: write 8 Python feature functions whose values you
+expect to be informative about whether / how strongly the requirement gets violated for a candidate input.
+
+Each function receives ONE argument `sig`, a dict:
+  sig["t"]      numpy array of time stamps in seconds (uniform grid, ~0.05 s, from 0 to the horizon)
+  sig["T"]      horizon in seconds (float)
+  sig["throttle"]  numpy array, input "throttle" in physical units, range [0, 1]
+  sig["brake"]  numpy array, input "brake" in physical units, range [0, 1]
+  sig["cp"]     dict name -> {"times": array, "values": array} with the raw control points of each input
+and must return ONE finite Python float. Use only numpy (import numpy as np) and math. No file, network or OS access,
+no randomness, no global state. Each call must be fast (well under 5 ms). You may implement crude approximations of
+the system dynamics if you think they help, using only the information given below.
+
+Return exactly one ```python code block defining the functions and a module-level list
+
+FEATURES = [
+    {"name": "short_snake_case_name", "fn": function_object, "description": "one sentence: what it measures and why it matters for violating the requirement"},
+    ...
+]
+
+with exactly 8 entries.
+
+REQUIREMENT AND INTERFACE:
+Requirement (STL, discrete time 0.01 s): G[0,100] (y5 - y4 <= 40). Outer time window [0, 100] s. The requirement is VIOLATED (falsified) when its robustness is negative. Model outputs: positions y1..y5 of five cars. Inputs: throttle in [0, 1] given by 10 control points equally spaced on [0, 100] s, pchip-interpolated; brake in [0, 1] given by 10 control points equally spaced on [0, 100] s, pchip-interpolated. Simulation horizon 100 s.
+
+(No model source is available; use only the requirement and interface above.)

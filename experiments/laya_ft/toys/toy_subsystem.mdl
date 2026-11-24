@@ -1,0 +1,58 @@
+Model {
+  Name "toy_sub"
+  System {
+    Name "toy_sub"
+    Block {
+      BlockType "Inport"
+      Name "throttle"
+    }
+    Block {
+      BlockType "Outport"
+      Name "speed"
+    }
+    Block {
+      BlockType "SubSystem"
+      Name "Plant"
+      System {
+        Name "Plant"
+        Block {
+          BlockType "Inport"
+          Name "u_in"
+        }
+        Block {
+          BlockType "Gain"
+          Name "G1"
+          Gain "3"
+        }
+        Block {
+          BlockType "Outport"
+          Name "y_out"
+        }
+        Line {
+          SrcBlock "u_in"
+          SrcPort 1
+          DstBlock "G1"
+          DstPort 1
+        }
+        Line {
+          SrcBlock "G1"
+          SrcPort 1
+          DstBlock "y_out"
+          DstPort 1
+        }
+      }
+    }
+    Line {
+      SrcBlock "throttle"
+      SrcPort 1
+      DstBlock "Plant"
+      DstPort 1
+    }
+    Line {
+      SrcBlock "Plant"
+      SrcPort 1
+      DstBlock "speed"
+      DstPort 1
+    }
+  }
+}

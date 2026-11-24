@@ -1,0 +1,166 @@
+You are helping a simulation-based falsification tool find an input signal that makes a Simulink model
+violate a requirement. Simulations are expensive. A cheap surrogate model will be trained on numeric FEATURES of the
+candidate input signal (computed WITHOUT simulating). Your job: write 8 Python feature functions whose values you
+expect to be informative about whether / how strongly the requirement gets violated for a candidate input.
+
+Each function receives ONE argument `sig`, a dict:
+  sig["t"]      numpy array of time stamps in seconds (uniform grid, ~0.05 s, from 0 to the horizon)
+  sig["T"]      horizon in seconds (float)
+  sig["throttle"]  numpy array, input "throttle" in physical units, range [0, 1]
+  sig["brake"]  numpy array, input "brake" in physical units, range [0, 1]
+  sig["cp"]     dict name -> {"times": array, "values": array} with the raw control points of each input
+and must return ONE finite Python float. Use only numpy (import numpy as np) and math. No file, network or OS access,
+no randomness, no global state. Each call must be fast (well under 5 ms). You may implement crude approximations of
+the system dynamics if you think they help, using only the information given below.
+
+Return exactly one ```python code block defining the functions and a module-level list
+
+FEATURES = [
+    {"name": "short_snake_case_name", "fn": function_object, "description": "one sentence: what it measures and why it matters for violating the requirement"},
+    ...
+]
+
+with exactly 8 entries.
+
+REQUIREMENT AND INTERFACE:
+Requirement (STL, discrete time 0.01 s): G[0,72] F[0,8] ((G[0,5] (y2 - y1 >= 9)) -> (G[5,20] (y5 - y4 >= 9))). Outer time window [0, 72] s. The requirement is VIOLATED (falsified) when its robustness is negative. Model outputs: positions y1..y5 of five cars. Inputs: throttle in [0, 1] given by 10 control points equally spaced on [0, 100] s, pchip-interpolated; brake in [0, 1] given by 10 control points equally spaced on [0, 100] s, pchip-interpolated. Simulation horizon 100 s.
+
+MODEL SOURCE (mechanical rendering of the Simulink .mdl: every block with its parameters, every signal line, every Stateflow chart, and every workspace variable it references; the root Inports receive the inputs in the order listed above):
+SYSTEM cars
+  [Inport] In1
+  [Inport] In2 | Port=2
+  [SubSystem] Car 1 | Ports=[2, 1]
+  [SubSystem] Car 2 | Ports=[1, 1]
+  [SubSystem] Car 3 | Ports=[1, 1]
+  [SubSystem] Car 4 | Ports=[1, 1]
+  [SubSystem] Car 5 | Ports=[1, 1]
+  [Outport] Out1
+  [Outport] Out2 | Port=2
+  [Outport] Out3 | Port=3
+  [Outport] Out4 | Port=4
+  [Outport] Out5 | Port=5
+ lines:
+  Car 5:1 -> Out5:1
+  Car 1:1 -> Out1:1, Car 2:1
+  Car 2:1 -> Out2:1, Car 3:1
+  Car 3:1 -> Out3:1, Car 4:1
+  Car 4:1 -> Car 5:1, Out4:1
+  In1:1 -> Car 1:1
+  In2:1 -> Car 1:2
+SYSTEM cars/Car 1
+  [Inport] Throttle
+  [Inport] Brake | Port=2
+  [Demux]  Demux  | Ports=[1, 1]
+  [S-Function]  SFunction  | Ports=[2, 2]
+  [Terminator]  Terminator 
+  [Outport] y_out
+ lines:
+  Throttle:1 ->  SFunction :1
+  Brake:1 ->  SFunction :2
+   SFunction :2 -> y_out:1
+   Demux :1 ->  Terminator :1
+   SFunction :1 ->  Demux :1
+SYSTEM cars/Car 2
+  [Inport] y_in
+  [Demux]  Demux  | Ports=[1, 1]
+  [S-Function]  SFunction  | Ports=[1, 2]
+  [Terminator]  Terminator 
+  [Outport] y_out
+ lines:
+  y_in:1 ->  SFunction :1
+   SFunction :2 -> y_out:1
+   Demux :1 ->  Terminator :1
+   SFunction :1 ->  Demux :1
+SYSTEM cars/Car 3
+  [Inport] y_in
+  [Demux]  Demux  | Ports=[1, 1]
+  [S-Function]  SFunction  | Ports=[1, 2]
+  [Terminator]  Terminator 
+  [Outport] y_out
+ lines:
+  y_in:1 ->  SFunction :1
+   SFunction :2 -> y_out:1
+   Demux :1 ->  Terminator :1
+   SFunction :1 ->  Demux :1
+SYSTEM cars/Car 4
+  [Inport] y_in
+  [Demux]  Demux  | Ports=[1, 1]
+  [S-Function]  SFunction  | Ports=[1, 2]
+  [Terminator]  Terminator 
+  [Outport] y_out
+ lines:
+  y_in:1 ->  SFunction :1
+   SFunction :2 -> y_out:1
+   Demux :1 ->  Terminator :1
+   SFunction :1 ->  Demux :1
+SYSTEM cars/Car 5
+  [Inport] y_in
+  [Demux]  Demux  | Ports=[1, 1]
+  [S-Function]  SFunction  | Ports=[1, 2]
+  [Terminator]  Terminator 
+  [Outport] y_out
+ lines:
+  y_in:1 ->  SFunction :1
+   SFunction :2 -> y_out:1
+   Demux :1 ->  Terminator :1
+   SFunction :1 ->  Demux :1
+STATEFLOW CHART Car 1
+  state: Run during: v_dot = -Throttle - Brake * v; y_dot = v; y_out = y;
+  transition: (default) -> Run : (no label)
+  data: input Throttle
+  data: input Brake
+  data: local y init=0
+  data: output y_out
+  data: local v init=0
+STATEFLOW CHART Car 3
+  state: Chasing during: v_dot = 1; y_dot = -v; y_out = y;
+  state: Keeping during: y_dot = v; y_out = y;
+  state: Braking during: v_dot = -v; y_dot = -v; y_out = y;
+  transition: (default) -> Keeping : (no label)
+  transition: Chasing -> Keeping : [y - y_in <= 10] % [transition condition]{action}
+  transition: Keeping -> Chasing : [y - y_in >=15]
+  transition: Braking -> Chasing : [y - y_in >= 20]
+  transition: Keeping -> Braking : [y - y_in <=5]
+  data: output y_out
+  data: local y init=20
+  data: local v init=0
+  data: input y_in
+STATEFLOW CHART Car 2
+  state: Chasing during: v_dot = 1; y_dot = -v; y_out = y;
+  state: Keeping during: y_dot = v; y_out = y;
+  state: Braking during: v_dot = -v; y_dot = -v; y_out = y;
+  transition: (default) -> Keeping : (no label)
+  transition: Chasing -> Keeping : [y - y_in <= 10]
+  transition: Keeping -> Chasing : [y - y_in >=15]
+  transition: Braking -> Chasing : [y - y_in >= 20]
+  transition: Keeping -> Braking : [y - y_in <=5]
+  data: output y_out
+  data: local y init=10
+  data: local v init=0
+  data: input y_in
+STATEFLOW CHART Car 4
+  state: Chasing during: v_dot = 1; y_dot = -v; y_out = y;
+  state: Keeping during: y_dot = v; y_out = y;
+  state: Braking during: v_dot = -v; y_dot = -v; y_out = y;
+  transition: (default) -> Keeping : (no label)
+  transition: Chasing -> Keeping : [y - y_in <= 10] % [transition condition]{action}
+  transition: Keeping -> Chasing : [y - y_in >=15]
+  transition: Braking -> Chasing : [y - y_in >= 20]
+  transition: Keeping -> Braking : [y - y_in <=5]
+  data: local y init=30
+  data: local v init=0
+  data: input y_in
+  data: output y_out
+STATEFLOW CHART Car 5
+  state: Keeping during: y_dot = v; y_out = y;
+  state: Chasing during: v_dot = 1; y_dot = -v; y_out = y;
+  state: Braking during: v_dot = -v; y_dot = -v; y_out = y;
+  transition: (default) -> Keeping : (no label)
+  transition: Chasing -> Keeping : [y - y_in <= 10] % [transition condition]{action}
+  transition: Keeping -> Chasing : [y - y_in >=15]
+  transition: Braking -> Chasing : [y - y_in >= 20]
+  transition: Keeping -> Braking : [y - y_in <=5]
+  data: output y_out
+  data: local y init=40
+  data: local v init=0
+  data: input y_in

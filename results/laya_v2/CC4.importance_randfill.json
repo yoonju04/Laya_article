@@ -1,0 +1,53 @@
+{
+ "spec": "CC4",
+ "phase": "importance",
+ "laya_version": "0.4.17",
+ "router_model": "multilingual",
+ "max_len": 1024,
+ "sections": 4,
+ "calls": 4,
+ "input_tokens": 6116,
+ "wall_s": 2.2,
+ "n_features": 1,
+ "features": [
+  {
+   "index": 0,
+   "name": "tpl_longest_above_brake_0.35_0_100",
+   "source": "template",
+   "description": "longest continuous time input brake stays above 0.35 within [0, 100] s",
+   "p_imp": {
+    "essential": 0.335825,
+    "useful": 0.4752,
+    "irrelevant": 0.188975
+   },
+   "p_dir": {
+    "more_likely": 0.166075,
+    "less_likely": 0.3427,
+    "no_effect": 0.49122499999999997
+   },
+   "importance": 0.573425,
+   "direction": -0.176625
+  }
+ ],
+ "questions": {
+  "f0.imp": {
+   "type": "choice",
+   "instructions": "Candidate-input feature: 'longest continuous time input brake stays above 0.35 within [0, 100] s'. To find inputs that violate the requirement G[0,65] F[0,30] G[0,5] (y5 - y4 >= 8) (window [0, 65] s, violated when robustness < 0), how important is this feature?",
+   "criteria": {
+    "essential": "it largely decides whether the requirement is violated",
+    "useful": "it has some influence on violating the requirement",
+    "irrelevant": "it has no influence on violating the requirement"
+   }
+  },
+  "f0.dir": {
+   "type": "choice",
+   "instructions": "Candidate-input feature: 'longest continuous time input brake stays above 0.35 within [0, 100] s'. Requirement G[0,65] F[0,30] G[0,5] (y5 - y4 >= 8) (window [0, 65] s). Do LARGER values of this feature make a violation more or less likely?",
+   "criteria": {
+    "more_likely": "larger values make a violation more likely",
+    "less_likely": "larger values make a violation less likely",
+    "no_effect": "the value does not change the chance of a violation"
+   }
+  }
+ },
+ "inputs_used": "code_context + spec text + feature descriptions only (no candidate, no simulation, no robustness)"
+}

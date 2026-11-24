@@ -1,0 +1,89 @@
+{
+ "spec": "AT6c",
+ "phase": "importance",
+ "laya_version": "0.4.17",
+ "router_model": "multilingual",
+ "max_len": 1024,
+ "sections": 9,
+ "calls": 11,
+ "input_tokens": 36300,
+ "wall_s": 12.9,
+ "n_features": 2,
+ "features": [
+  {
+   "index": 0,
+   "name": "tpl_integral_brake_0_30",
+   "source": "template",
+   "description": "cumulative amount (time integral) of input brake over [0, 30] s",
+   "p_imp": {
+    "essential": 0.3573777777777778,
+    "useful": 0.4774111111111112,
+    "irrelevant": 0.16522222222222221
+   },
+   "p_dir": {
+    "more_likely": 0.1597222222222222,
+    "less_likely": 0.2603111111111111,
+    "no_effect": 0.5799555555555556
+   },
+   "importance": 0.5960833333333334,
+   "direction": -0.1005888888888889
+  },
+  {
+   "index": 1,
+   "name": "tpl_time_at_min_brake_0_50",
+   "source": "template",
+   "description": "time input brake stays at its lower saturation limit within [0, 50] s",
+   "p_imp": {
+    "essential": 0.3703444444444444,
+    "useful": 0.47351111111111105,
+    "irrelevant": 0.1561777777777778
+   },
+   "p_dir": {
+    "more_likely": 0.16147777777777778,
+    "less_likely": 0.2518,
+    "no_effect": 0.5867222222222223
+   },
+   "importance": 0.6071,
+   "direction": -0.09032222222222225
+  }
+ ],
+ "questions": {
+  "f0.imp": {
+   "type": "choice",
+   "instructions": "Candidate-input feature: 'cumulative amount (time integral) of input brake over [0, 30] s'. To find inputs that violate the requirement (G[0,30] (rpm < 3000)) -> (G[0,20] (speed < 65)) (window [0, 30] s, violated when robustness < 0), how important is this feature?",
+   "criteria": {
+    "essential": "it largely decides whether the requirement is violated",
+    "useful": "it has some influence on violating the requirement",
+    "irrelevant": "it has no influence on violating the requirement"
+   }
+  },
+  "f0.dir": {
+   "type": "choice",
+   "instructions": "Candidate-input feature: 'cumulative amount (time integral) of input brake over [0, 30] s'. Requirement (G[0,30] (rpm < 3000)) -> (G[0,20] (speed < 65)) (window [0, 30] s). Do LARGER values of this feature make a violation more or less likely?",
+   "criteria": {
+    "more_likely": "larger values make a violation more likely",
+    "less_likely": "larger values make a violation less likely",
+    "no_effect": "the value does not change the chance of a violation"
+   }
+  },
+  "f1.imp": {
+   "type": "choice",
+   "instructions": "Candidate-input feature: 'time input brake stays at its lower saturation limit within [0, 50] s'. To find inputs that violate the requirement (G[0,30] (rpm < 3000)) -> (G[0,20] (speed < 65)) (window [0, 30] s, violated when robustness < 0), how important is this feature?",
+   "criteria": {
+    "essential": "it largely decides whether the requirement is violated",
+    "useful": "it has some influence on violating the requirement",
+    "irrelevant": "it has no influence on violating the requirement"
+   }
+  },
+  "f1.dir": {
+   "type": "choice",
+   "instructions": "Candidate-input feature: 'time input brake stays at its lower saturation limit within [0, 50] s'. Requirement (G[0,30] (rpm < 3000)) -> (G[0,20] (speed < 65)) (window [0, 30] s). Do LARGER values of this feature make a violation more or less likely?",
+   "criteria": {
+    "more_likely": "larger values make a violation more likely",
+    "less_likely": "larger values make a violation less likely",
+    "no_effect": "the value does not change the chance of a violation"
+   }
+  }
+ },
+ "inputs_used": "code_context + spec text + feature descriptions only (no candidate, no simulation, no robustness)"
+}

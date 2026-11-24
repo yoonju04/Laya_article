@@ -1,0 +1,272 @@
+{
+ "names": {
+  "AT6b": {
+   "max_over_mean": 4.406,
+   "max_over_mean_minmax": 4.503,
+   "signal_share_input1": 0.92,
+   "window_maxprob": [
+    0.109,
+    0.124
+   ],
+   "window_perm_sd": [
+    0.038,
+    0.04
+   ],
+   "calls": 5,
+   "wall_s": 15.8,
+   "sec_per_call": 3.16
+  },
+  "AT6c": {
+   "max_over_mean": 5.549,
+   "max_over_mean_minmax": 5.655,
+   "signal_share_input1": 0.898,
+   "window_maxprob": [
+    0.113,
+    0.15
+   ],
+   "window_perm_sd": [
+    0.034,
+    0.041
+   ],
+   "calls": 5,
+   "wall_s": 5.0,
+   "sec_per_call": 1.0
+  },
+  "AT6b_thr": {
+   "max_over_mean": 6.087,
+   "max_over_mean_minmax": 6.296,
+   "signal_share_input1": 0.902,
+   "window_maxprob": [
+    0.109,
+    0.17
+   ],
+   "window_perm_sd": [
+    0.05,
+    0.048
+   ],
+   "calls": 5,
+   "wall_s": 4.6,
+   "sec_per_call": 0.92
+  },
+  "AT6c_thr": {
+   "max_over_mean": 5.759,
+   "max_over_mean_minmax": 5.891,
+   "signal_share_input1": 0.887,
+   "window_maxprob": [
+    0.117,
+    0.117
+   ],
+   "window_perm_sd": [
+    0.037,
+    0.04
+   ],
+   "calls": 5,
+   "wall_s": 3.9,
+   "sec_per_call": 0.78
+  },
+  "AT6b_ren": {
+   "max_over_mean": 3.469,
+   "max_over_mean_minmax": 3.74,
+   "signal_share_input1": 0.403,
+   "window_maxprob": [
+    0.127,
+    0.114
+   ],
+   "window_perm_sd": [
+    0.041,
+    0.041
+   ],
+   "calls": 5,
+   "wall_s": 4.2,
+   "sec_per_call": 0.84
+  },
+  "AT6c_ren": {
+   "max_over_mean": 4.179,
+   "max_over_mean_minmax": 4.577,
+   "signal_share_input1": 0.436,
+   "window_maxprob": [
+    0.152,
+    0.111
+   ],
+   "window_perm_sd": [
+    0.042,
+    0.038
+   ],
+   "calls": 5,
+   "wall_s": 3.8,
+   "sec_per_call": 0.75
+  },
+  "spearman(AT6b,AT6b_thr)": 0.951,
+  "spearman(AT6b,AT6b_ren)": 0.195,
+  "spearman(AT6c,AT6c_thr)": 0.98,
+  "spearman(AT6c,AT6c_ren)": 0.295
+ },
+ "v2ctx": {
+  "AT6b": {
+   "max_over_mean": 2.992,
+   "max_over_mean_minmax": 3.628,
+   "signal_share_input1": 0.73,
+   "window_maxprob": [
+    0.116,
+    0.132
+   ],
+   "window_perm_sd": [
+    0.022,
+    0.022
+   ],
+   "calls": 75,
+   "wall_s": 175.4,
+   "sec_per_call": 2.17
+  },
+  "AT6c": {
+   "max_over_mean": 3.203,
+   "max_over_mean_minmax": 3.667,
+   "signal_share_input1": 0.778,
+   "window_maxprob": [
+    0.087,
+    0.102
+   ],
+   "window_perm_sd": [
+    0.02,
+    0.02
+   ],
+   "calls": 75,
+   "wall_s": 177.5,
+   "sec_per_call": 2.17
+  },
+  "AT6b_thr": {
+   "max_over_mean": 4.105,
+   "max_over_mean_minmax": 4.824,
+   "signal_share_input1": 0.798,
+   "window_maxprob": [
+    0.11,
+    0.115
+   ],
+   "window_perm_sd": [
+    0.028,
+    0.027
+   ],
+   "calls": 75,
+   "wall_s": 219.4,
+   "sec_per_call": 2.83
+  },
+  "AT6c_thr": {
+   "max_over_mean": 3.931,
+   "max_over_mean_minmax": 4.45,
+   "signal_share_input1": 0.805,
+   "window_maxprob": [
+    0.098,
+    0.123
+   ],
+   "window_perm_sd": [
+    0.021,
+    0.026
+   ],
+   "calls": 75,
+   "wall_s": 346.3,
+   "sec_per_call": 5.02
+  },
+  "AT6b_ren": {
+   "max_over_mean": 2.422,
+   "max_over_mean_minmax": 3.559,
+   "signal_share_input1": 0.509,
+   "window_maxprob": [
+    0.133,
+    0.11
+   ],
+   "window_perm_sd": [
+    0.026,
+    0.021
+   ],
+   "calls": 80,
+   "wall_s": 415.0,
+   "sec_per_call": 6.03
+  },
+  "AT6c_ren": {
+   "max_over_mean": 2.563,
+   "max_over_mean_minmax": 3.564,
+   "signal_share_input1": 0.569,
+   "window_maxprob": [
+    0.105,
+    0.096
+   ],
+   "window_perm_sd": [
+    0.026,
+    0.022
+   ],
+   "calls": 80,
+   "wall_s": 210.2,
+   "sec_per_call": 2.41
+  },
+  "spearman(AT6b,AT6b_thr)": 0.928,
+  "spearman(AT6b,AT6b_ren)": 0.546,
+  "spearman(AT6c,AT6c_thr)": 0.984,
+  "spearman(AT6c,AT6c_ren)": 0.691
+ },
+ "z7": {
+  "wall_s_per_sim_v3": 1.18,
+  "mean_attempted_v3": 60.6,
+  "trackA_campaigns": 600,
+  "trackA_sims_max": 60000,
+  "trackA_lane_h_est": 11.9,
+  "trackB_extra_campaigns_if_gate": 120,
+  "trackC_sims_max_per_candidate": 1000,
+  "fb_campaigns": 180,
+  "names": {
+   "sec_per_call": 1.24,
+   "calls_per_ask": 1.0,
+   "prior_maps_h": 0.01,
+   "fb": [
+    {
+     "rule": "as briefed (every 10 sims, 5 perms)",
+     "recalls_per_campaign_max": 8,
+     "laya_calls_max": 7200,
+     "laya_h_max": 2.5,
+     "laya_h_at_v3_mean_length": 1.2
+    },
+    {
+     "rule": "fallback 1 (every 20)",
+     "recalls_per_campaign_max": 4,
+     "laya_calls_max": 3600,
+     "laya_h_max": 1.2,
+     "laya_h_at_v3_mean_length": 0.6
+    },
+    {
+     "rule": "fallback 1+2 (every 20, 2 perms)",
+     "recalls_per_campaign_max": 4,
+     "laya_calls_max": 1440,
+     "laya_h_max": 0.5,
+     "laya_h_at_v3_mean_length": 0.2
+    }
+   ]
+  },
+  "v2ctx": {
+   "sec_per_call": 3.44,
+   "calls_per_ask": 15.3,
+   "prior_maps_h": 0.43,
+   "fb": [
+    {
+     "rule": "as briefed (every 10 sims, 5 perms)",
+     "recalls_per_campaign_max": 8,
+     "laya_calls_max": 110400,
+     "laya_h_max": 105.4,
+     "laya_h_at_v3_mean_length": 52.7
+    },
+    {
+     "rule": "fallback 1 (every 20)",
+     "recalls_per_campaign_max": 4,
+     "laya_calls_max": 55200,
+     "laya_h_max": 52.7,
+     "laya_h_at_v3_mean_length": 26.4
+    },
+    {
+     "rule": "fallback 1+2 (every 20, 2 perms)",
+     "recalls_per_campaign_max": 4,
+     "laya_calls_max": 22080,
+     "laya_h_max": 21.1,
+     "laya_h_at_v3_mean_length": 10.5
+    }
+   ]
+  }
+ }
+}

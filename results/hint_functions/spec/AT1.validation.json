@@ -1,0 +1,82 @@
+{
+ "spec": "AT1",
+ "variant": "spec",
+ "static_errors": [],
+ "n_defined": 8,
+ "n_valid": 8,
+ "report": [
+  {
+   "name": "max_throttle_0_20",
+   "source": "spec",
+   "ms_per_call": 0.019,
+   "finite": true,
+   "deterministic": true,
+   "std": 18.211922993341297,
+   "ok": true
+  },
+  {
+   "name": "mean_throttle_0_20",
+   "source": "spec",
+   "ms_per_call": 0.019,
+   "finite": true,
+   "deterministic": true,
+   "std": 17.695862969066646,
+   "ok": true
+  },
+  {
+   "name": "throttle_area_0_20",
+   "source": "spec",
+   "ms_per_call": 0.022,
+   "finite": true,
+   "deterministic": true,
+   "std": 354.36210804778585,
+   "ok": true
+  },
+  {
+   "name": "frac_time_throttle_above_80",
+   "source": "spec",
+   "ms_per_call": 0.02,
+   "finite": true,
+   "deterministic": true,
+   "std": 0.21192650700480517,
+   "ok": true
+  },
+  {
+   "name": "mean_brake_0_20",
+   "source": "spec",
+   "ms_per_call": 0.017,
+   "finite": true,
+   "deterministic": true,
+   "std": 70.41252671571654,
+   "ok": true
+  },
+  {
+   "name": "predicted_peak_speed_0_20",
+   "source": "spec",
+   "ms_per_call": 0.104,
+   "finite": true,
+   "deterministic": true,
+   "std": 15.425727763237896,
+   "ok": true
+  },
+  {
+   "name": "max_throttle_rise_0_20",
+   "source": "spec",
+   "ms_per_call": 0.078,
+   "finite": true,
+   "deterministic": true,
+   "std": 4.593221570103606,
+   "ok": true
+  },
+  {
+   "name": "longest_high_throttle_duration_0_20",
+   "source": "spec",
+   "ms_per_call": 0.126,
+   "finite": true,
+   "deterministic": true,
+   "std": 4.204693866329413,
+   "ok": true
+  }
+ ],
+ "validated_on": "1024-row Sobol pool INPUTS (no outputs)"
+}

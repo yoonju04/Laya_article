@@ -1,0 +1,305 @@
+{
+ "spec": "AT6b_ren",
+ "phase": "importance",
+ "laya_version": "0.4.17",
+ "router_model": "multilingual",
+ "max_len": 1024,
+ "sections": 11,
+ "calls": 16,
+ "input_tokens": 216926,
+ "wall_s": 240.4,
+ "n_features": 8,
+ "features": [
+  {
+   "index": 0,
+   "name": "mean_sig02_0_8",
+   "source": "code",
+   "description": "Average of sig02 on [0,8] s; higher early forcing (throttle/brake) strongly affects short-term acceleration and the chance that sig03 exceeds 50.",
+   "p_imp": {
+    "essential": 0.4628272727272727,
+    "useful": 0.33785454545454546,
+    "irrelevant": 0.19932727272727274
+   },
+   "p_dir": {
+    "more_likely": 0.11084545454545455,
+    "less_likely": 0.2799454545454545,
+    "no_effect": 0.6092
+   },
+   "importance": 0.6317545454545455,
+   "direction": -0.16909999999999994
+  },
+  {
+   "index": 1,
+   "name": "max_sig02_0_8",
+   "source": "code",
+   "description": "Maximum of sig02 on [0,8] s; early peaks can trigger fast transient responses that cause sig03 to overshoot the 50 threshold.",
+   "p_imp": {
+    "essential": 0.46674545454545463,
+    "useful": 0.3553,
+    "irrelevant": 0.1779636363636364
+   },
+   "p_dir": {
+    "more_likely": 0.09069999999999999,
+    "less_likely": 0.24541818181818184,
+    "no_effect": 0.6638818181818182
+   },
+   "importance": 0.6443954545454547,
+   "direction": -0.15471818181818187
+  },
+  {
+   "index": 2,
+   "name": "initial_slope_sig02",
+   "source": "code",
+   "description": "Average initial slope of sig02 over the first 0.5 s; fast rises indicate impulsive commands likely to produce transient violations of sig03<50 in the 0\u20138 s window.",
+   "p_imp": {
+    "essential": 0.49190909090909096,
+    "useful": 0.29513636363636364,
+    "irrelevant": 0.21295454545454548
+   },
+   "p_dir": {
+    "more_likely": 0.12631818181818183,
+    "less_likely": 0.2529545454545455,
+    "no_effect": 0.6207363636363636
+   },
+   "importance": 0.6394772727272728,
+   "direction": -0.12663636363636366
+  },
+  {
+   "index": 3,
+   "name": "mean_sig01_0_30",
+   "source": "code",
+   "description": "Mean of sig01 on [0,30] s; sig01 feeds lookup tables that drive sig04, so large sustained values tend to push sig04 upward and affect whether the antecedent (sig04<3000) holds.",
+   "p_imp": {
+    "essential": 0.4349636363636363,
+    "useful": 0.36595454545454537,
+    "irrelevant": 0.19905454545454546
+   },
+   "p_dir": {
+    "more_likely": 0.10584545454545453,
+    "less_likely": 0.29778181818181815,
+    "no_effect": 0.5963727272727273
+   },
+   "importance": 0.6179409090909089,
+   "direction": -0.19193636363636363
+  },
+  {
+   "index": 4,
+   "name": "max_sig01_0_30",
+   "source": "code",
+   "description": "Maximum of sig01 on [0,30] s; peak input levels increase the risk that sig04 will approach or exceed 3000 and thus change the applicability of the implication.",
+   "p_imp": {
+    "essential": 0.4607818181818181,
+    "useful": 0.33862727272727267,
+    "irrelevant": 0.2005909090909091
+   },
+   "p_dir": {
+    "more_likely": 0.10637272727272729,
+    "less_likely": 0.22985454545454545,
+    "no_effect": 0.6637727272727273
+   },
+   "importance": 0.6300954545454545,
+   "direction": -0.12348181818181816
+  },
+  {
+   "index": 5,
+   "name": "first_cp_sig01",
+   "source": "code",
+   "description": "First control-point value of sig01 (at t=0); the early offset of sig01 strongly influences initial closed-loop behavior affecting both sig03 and sig04.",
+   "p_imp": {
+    "essential": 0.45705454545454544,
+    "useful": 0.34220909090909085,
+    "irrelevant": 0.20076363636363637
+   },
+   "p_dir": {
+    "more_likely": 0.10713636363636363,
+    "less_likely": 0.2937181818181818,
+    "no_effect": 0.5991363636363636
+   },
+   "importance": 0.6281590909090908,
+   "direction": -0.18658181818181818
+  },
+  {
+   "index": 6,
+   "name": "first_cp_sig02",
+   "source": "code",
+   "description": "First control-point value of sig02 (at t=0); the initial sig02 command often determines whether sig03 climbs above 50 within the first 8 seconds.",
+   "p_imp": {
+    "essential": 0.4866454545454546,
+    "useful": 0.31374545454545455,
+    "irrelevant": 0.19963636363636364
+   },
+   "p_dir": {
+    "more_likely": 0.09915454545454545,
+    "less_likely": 0.2883,
+    "no_effect": 0.6125545454545455
+   },
+   "importance": 0.6435181818181819,
+   "direction": -0.18914545454545456
+  },
+  {
+   "index": 7,
+   "name": "early_sig02_over_sig01_ratio",
+   "source": "code",
+   "description": "Ratio of mean(sig02) to mean(sig01) over [0,8] s; captures the relative strength of the two inputs early on and helps separate cases that drive sig03 high while keeping sig04 low.",
+   "p_imp": {
+    "essential": 0.4389727272727273,
+    "useful": 0.3557545454545455,
+    "irrelevant": 0.20526363636363634
+   },
+   "p_dir": {
+    "more_likely": 0.10495454545454547,
+    "less_likely": 0.31622727272727263,
+    "no_effect": 0.5788181818181818
+   },
+   "importance": 0.61685,
+   "direction": -0.21127272727272717
+  }
+ ],
+ "questions": {
+  "f0.imp": {
+   "type": "choice",
+   "instructions": "Candidate-input feature: 'Average of sig02 on [0,8] s; higher early forcing (throttle/brake) strongly affects short-term acceleration and the chance that sig03 exceeds 50.'. To find inputs that violate the requirement (G[0,30] (sig04 < 3000)) -> (G[0,8] (sig03 < 50)) (window [0, 30] s, violated when robustness < 0), how important is this feature?",
+   "criteria": {
+    "essential": "it largely decides whether the requirement is violated",
+    "useful": "it has some influence on violating the requirement",
+    "irrelevant": "it has no influence on violating the requirement"
+   }
+  },
+  "f0.dir": {
+   "type": "choice",
+   "instructions": "Candidate-input feature: 'Average of sig02 on [0,8] s; higher early forcing (throttle/brake) strongly affects short-term acceleration and the chance that sig03 exceeds 50.'. Requirement (G[0,30] (sig04 < 3000)) -> (G[0,8] (sig03 < 50)) (window [0, 30] s). Do LARGER values of this feature make a violation more or less likely?",
+   "criteria": {
+    "more_likely": "larger values make a violation more likely",
+    "less_likely": "larger values make a violation less likely",
+    "no_effect": "the value does not change the chance of a violation"
+   }
+  },
+  "f1.imp": {
+   "type": "choice",
+   "instructions": "Candidate-input feature: 'Maximum of sig02 on [0,8] s; early peaks can trigger fast transient responses that cause sig03 to overshoot the 50 threshold.'. To find inputs that violate the requirement (G[0,30] (sig04 < 3000)) -> (G[0,8] (sig03 < 50)) (window [0, 30] s, violated when robustness < 0), how important is this feature?",
+   "criteria": {
+    "essential": "it largely decides whether the requirement is violated",
+    "useful": "it has some influence on violating the requirement",
+    "irrelevant": "it has no influence on violating the requirement"
+   }
+  },
+  "f1.dir": {
+   "type": "choice",
+   "instructions": "Candidate-input feature: 'Maximum of sig02 on [0,8] s; early peaks can trigger fast transient responses that cause sig03 to overshoot the 50 threshold.'. Requirement (G[0,30] (sig04 < 3000)) -> (G[0,8] (sig03 < 50)) (window [0, 30] s). Do LARGER values of this feature make a violation more or less likely?",
+   "criteria": {
+    "more_likely": "larger values make a violation more likely",
+    "less_likely": "larger values make a violation less likely",
+    "no_effect": "the value does not change the chance of a violation"
+   }
+  },
+  "f2.imp": {
+   "type": "choice",
+   "instructions": "Candidate-input feature: 'Average initial slope of sig02 over the first 0.5 s; fast rises indicate impulsive commands likely to produce transient violations of sig03<50 in the 0\u20138 s window.'. To find inputs that violate the requirement (G[0,30] (sig04 < 3000)) -> (G[0,8] (sig03 < 50)) (window [0, 30] s, violated when robustness < 0), how important is this feature?",
+   "criteria": {
+    "essential": "it largely decides whether the requirement is violated",
+    "useful": "it has some influence on violating the requirement",
+    "irrelevant": "it has no influence on violating the requirement"
+   }
+  },
+  "f2.dir": {
+   "type": "choice",
+   "instructions": "Candidate-input feature: 'Average initial slope of sig02 over the first 0.5 s; fast rises indicate impulsive commands likely to produce transient violations of sig03<50 in the 0\u20138 s window.'. Requirement (G[0,30] (sig04 < 3000)) -> (G[0,8] (sig03 < 50)) (window [0, 30] s). Do LARGER values of this feature make a violation more or less likely?",
+   "criteria": {
+    "more_likely": "larger values make a violation more likely",
+    "less_likely": "larger values make a violation less likely",
+    "no_effect": "the value does not change the chance of a violation"
+   }
+  },
+  "f3.imp": {
+   "type": "choice",
+   "instructions": "Candidate-input feature: 'Mean of sig01 on [0,30] s; sig01 feeds lookup tables that drive sig04, so large sustained values tend to push sig04 upward and affect whether the antecedent (sig04<3000) holds.'. To find inputs that violate the requirement (G[0,30] (sig04 < 3000)) -> (G[0,8] (sig03 < 50)) (window [0, 30] s, violated when robustness < 0), how important is this feature?",
+   "criteria": {
+    "essential": "it largely decides whether the requirement is violated",
+    "useful": "it has some influence on violating the requirement",
+    "irrelevant": "it has no influence on violating the requirement"
+   }
+  },
+  "f3.dir": {
+   "type": "choice",
+   "instructions": "Candidate-input feature: 'Mean of sig01 on [0,30] s; sig01 feeds lookup tables that drive sig04, so large sustained values tend to push sig04 upward and affect whether the antecedent (sig04<3000) holds.'. Requirement (G[0,30] (sig04 < 3000)) -> (G[0,8] (sig03 < 50)) (window [0, 30] s). Do LARGER values of this feature make a violation more or less likely?",
+   "criteria": {
+    "more_likely": "larger values make a violation more likely",
+    "less_likely": "larger values make a violation less likely",
+    "no_effect": "the value does not change the chance of a violation"
+   }
+  },
+  "f4.imp": {
+   "type": "choice",
+   "instructions": "Candidate-input feature: 'Maximum of sig01 on [0,30] s; peak input levels increase the risk that sig04 will approach or exceed 3000 and thus change the applicability of the implication.'. To find inputs that violate the requirement (G[0,30] (sig04 < 3000)) -> (G[0,8] (sig03 < 50)) (window [0, 30] s, violated when robustness < 0), how important is this feature?",
+   "criteria": {
+    "essential": "it largely decides whether the requirement is violated",
+    "useful": "it has some influence on violating the requirement",
+    "irrelevant": "it has no influence on violating the requirement"
+   }
+  },
+  "f4.dir": {
+   "type": "choice",
+   "instructions": "Candidate-input feature: 'Maximum of sig01 on [0,30] s; peak input levels increase the risk that sig04 will approach or exceed 3000 and thus change the applicability of the implication.'. Requirement (G[0,30] (sig04 < 3000)) -> (G[0,8] (sig03 < 50)) (window [0, 30] s). Do LARGER values of this feature make a violation more or less likely?",
+   "criteria": {
+    "more_likely": "larger values make a violation more likely",
+    "less_likely": "larger values make a violation less likely",
+    "no_effect": "the value does not change the chance of a violation"
+   }
+  },
+  "f5.imp": {
+   "type": "choice",
+   "instructions": "Candidate-input feature: 'First control-point value of sig01 (at t=0); the early offset of sig01 strongly influences initial closed-loop behavior affecting both sig03 and sig04.'. To find inputs that violate the requirement (G[0,30] (sig04 < 3000)) -> (G[0,8] (sig03 < 50)) (window [0, 30] s, violated when robustness < 0), how important is this feature?",
+   "criteria": {
+    "essential": "it largely decides whether the requirement is violated",
+    "useful": "it has some influence on violating the requirement",
+    "irrelevant": "it has no influence on violating the requirement"
+   }
+  },
+  "f5.dir": {
+   "type": "choice",
+   "instructions": "Candidate-input feature: 'First control-point value of sig01 (at t=0); the early offset of sig01 strongly influences initial closed-loop behavior affecting both sig03 and sig04.'. Requirement (G[0,30] (sig04 < 3000)) -> (G[0,8] (sig03 < 50)) (window [0, 30] s). Do LARGER values of this feature make a violation more or less likely?",
+   "criteria": {
+    "more_likely": "larger values make a violation more likely",
+    "less_likely": "larger values make a violation less likely",
+    "no_effect": "the value does not change the chance of a violation"
+   }
+  },
+  "f6.imp": {
+   "type": "choice",
+   "instructions": "Candidate-input feature: 'First control-point value of sig02 (at t=0); the initial sig02 command often determines whether sig03 climbs above 50 within the first 8 seconds.'. To find inputs that violate the requirement (G[0,30] (sig04 < 3000)) -> (G[0,8] (sig03 < 50)) (window [0, 30] s, violated when robustness < 0), how important is this feature?",
+   "criteria": {
+    "essential": "it largely decides whether the requirement is violated",
+    "useful": "it has some influence on violating the requirement",
+    "irrelevant": "it has no influence on violating the requirement"
+   }
+  },
+  "f6.dir": {
+   "type": "choice",
+   "instructions": "Candidate-input feature: 'First control-point value of sig02 (at t=0); the initial sig02 command often determines whether sig03 climbs above 50 within the first 8 seconds.'. Requirement (G[0,30] (sig04 < 3000)) -> (G[0,8] (sig03 < 50)) (window [0, 30] s). Do LARGER values of this feature make a violation more or less likely?",
+   "criteria": {
+    "more_likely": "larger values make a violation more likely",
+    "less_likely": "larger values make a violation less likely",
+    "no_effect": "the value does not change the chance of a violation"
+   }
+  },
+  "f7.imp": {
+   "type": "choice",
+   "instructions": "Candidate-input feature: 'Ratio of mean(sig02) to mean(sig01) over [0,8] s; captures the relative strength of the two inputs early on and helps separate cases that drive sig03 high while keeping sig04 low.'. To find inputs that violate the requirement (G[0,30] (sig04 < 3000)) -> (G[0,8] (sig03 < 50)) (window [0, 30] s, violated when robustness < 0), how important is this feature?",
+   "criteria": {
+    "essential": "it largely decides whether the requirement is violated",
+    "useful": "it has some influence on violating the requirement",
+    "irrelevant": "it has no influence on violating the requirement"
+   }
+  },
+  "f7.dir": {
+   "type": "choice",
+   "instructions": "Candidate-input feature: 'Ratio of mean(sig02) to mean(sig01) over [0,8] s; captures the relative strength of the two inputs early on and helps separate cases that drive sig03 high while keeping sig04 low.'. Requirement (G[0,30] (sig04 < 3000)) -> (G[0,8] (sig03 < 50)) (window [0, 30] s). Do LARGER values of this feature make a violation more or less likely?",
+   "criteria": {
+    "more_likely": "larger values make a violation more likely",
+    "less_likely": "larger values make a violation less likely",
+    "no_effect": "the value does not change the chance of a violation"
+   }
+  }
+ },
+ "inputs_used": "code_context + spec text + feature descriptions only (no candidate, no simulation, no robustness)"
+}

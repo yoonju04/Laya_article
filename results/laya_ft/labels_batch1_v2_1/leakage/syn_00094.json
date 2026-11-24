@@ -1,0 +1,56 @@
+{
+ "round_id": "labels_batch1_v2_1",
+ "generator_version": "v2.1",
+ "pi_variant": null,
+ "system_id": "syn_00094",
+ "source": "synthetic",
+ "seed": 94,
+ "split": "train",
+ "model_file_sha256": "87fafe4498b75a0a88a0fe7aaea22891c56e5a8e6e252a9eef017ba0e87e2343",
+ "model_text_sha256": null,
+ "model_text_note": "encoder (exp-laya-ft-enc) not merged; filled at row building",
+ "model_struct_hash": "076f50473ed80273783c0311dbd31b9f",
+ "networkx": "3.7",
+ "at_similarity": 0.3548,
+ "at_name_score": 0.0,
+ "at_similarity_threshold": {
+  "struct": 0.8,
+  "name": 0.3
+ },
+ "specs": [
+  {
+   "spec": "S0",
+   "stl": "G[43.75,50] (velocity < 93.9)",
+   "template": "T1",
+   "spec_sha256": "d5ab43a0be9a79ddef9f5ef31585929d53367b155eaea3e5a43896359e588cbd",
+   "spec_template_sha256": "0c93d1cf90334a6bc6a52517074bfa5e178e4ebfb02830bdccad269b004e01ff"
+  },
+  {
+   "spec": "S1",
+   "stl": "(G[0,25] (n_eng < 2500)) -> (F[25,31.25] (velocity > 0.809))",
+   "template": "T5",
+   "spec_sha256": "2ccbc72ee357d511de0a642d376919beb33daf232929bf2c44495d3923094e37",
+   "spec_template_sha256": "aa13250ef5c3ceb506e441b5c51b3ce44cfd7e052286732acab40af6f0dfb930"
+  },
+  {
+   "spec": "S2",
+   "stl": "(G[25,37.5] (velocity < 78.1)) -> (G[12.5,18.75] (velocity < 0.863))",
+   "template": "T4",
+   "spec_sha256": "c39ca540df580beb19a0f3b7f148574a41187a37ca2e7c40948a8fe1fbfa84e7",
+   "spec_template_sha256": "fee5e51d15d426be64f3beae2b2f9318bc5356e4a4f89e72dd19e76b8e0db939"
+  },
+  {
+   "spec": "S3",
+   "stl": "G[37.5,50] (n_eng < 3810)",
+   "template": "T1",
+   "spec_sha256": "be95e6f6d215e4dc67108cc9a432d942ae96a7658d18ce97cd39940e62f3aee7",
+   "spec_template_sha256": "0c93d1cf90334a6bc6a52517074bfa5e178e4ebfb02830bdccad269b004e01ff"
+  }
+ ],
+ "n_specs_blocked_at_form": 0,
+ "traj_set_root": "78815afc684b524e294c38fd3c3b0ce31a0807c1ce9a1db6e705b6e00e04210c",
+ "n_traj": 300,
+ "label_sha256": "418019b70be1b12015043ac92eae9d0b5ab9d56903d6e779255f981e68eb0cb4",
+ "blocked": false,
+ "block_reason": null
+}

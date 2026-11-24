@@ -1,0 +1,56 @@
+{
+ "round_id": "labels_batch1_v2",
+ "generator_version": "v2",
+ "pi_variant": "antiwindup",
+ "system_id": "syn_00489",
+ "source": "synthetic",
+ "seed": 489,
+ "split": "train",
+ "model_file_sha256": "e3eca8c8ffc6797f78eeb794fa9494693334a36e1e6c6c2ce3bdad64e52f9955",
+ "model_text_sha256": null,
+ "model_text_note": "encoder (exp-laya-ft-enc) not merged; filled at row building",
+ "model_struct_hash": "a3a4cde1514be81ad2dcbb7a34843470",
+ "networkx": "3.7",
+ "at_similarity": 0.3107,
+ "at_name_score": 0.0,
+ "at_similarity_threshold": {
+  "struct": 0.8,
+  "name": 0.3
+ },
+ "specs": [
+  {
+   "spec": "S0",
+   "stl": "(G[37.5,50] (v_mph < 95.3)) -> (F[6.25,12.5] (engine_rpm > 1390))",
+   "template": "T5",
+   "spec_sha256": "44c94b424b15dbf35ba861b95b813e864acda35990c7743aa87e82abee553e13",
+   "spec_template_sha256": "aa13250ef5c3ceb506e441b5c51b3ce44cfd7e052286732acab40af6f0dfb930"
+  },
+  {
+   "spec": "S1",
+   "stl": "(G[31.25,37.5] (engine_rpm < 5230)) -> (F[0,50] (engine_rpm > 2500))",
+   "template": "T5",
+   "spec_sha256": "08c5c7ff967acc6bf041747d1608a8f76f36748d866591b8e064766ef63f8062",
+   "spec_template_sha256": "6d82cabbec2104661a36c062472d9c1b325e8a47c0a0afea264d5acaa3f87877"
+  },
+  {
+   "spec": "S2",
+   "stl": "(G[37.5,43.75] (v_mph < 83.4)) -> (G[31.25,37.5] (engine_rpm < 5030))",
+   "template": "T4",
+   "spec_sha256": "88ba5b1eac839bcdac90dcbfde645c760265f74a3c774920561877b858966cf5",
+   "spec_template_sha256": "e1305950eb126feed6935cfee6cdf2f3df97bdc4fcd9519273ff95afe9031332"
+  },
+  {
+   "spec": "S3",
+   "stl": "F[31.25,37.5] (engine_rpm > 1030)",
+   "template": "T3",
+   "spec_sha256": "ffd2e3ffa3752c0a505708cda0d22bde80d2b95f7d7b584bb5a05591aab707da",
+   "spec_template_sha256": "25b9988c779967243524ed73661333391bfcd28ccffc6c81d61161aeb72b927b"
+  }
+ ],
+ "n_specs_blocked_at_form": 0,
+ "traj_set_root": "49e9e8a94836ac86577e3d2c1c20b6a5ac8e111019d2a98811af9ca36090bad5",
+ "n_traj": 300,
+ "label_sha256": "3f50bd94f1b178ec03bfe87f3358b96a9301389e5c3279a98805d5662e5ce4f1",
+ "blocked": false,
+ "block_reason": null
+}

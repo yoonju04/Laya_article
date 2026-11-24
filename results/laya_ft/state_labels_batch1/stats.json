@@ -1,0 +1,196 @@
+{
+ "per_state": {
+  "braking": {
+   "comparisons": 3420,
+   "valid": 2692,
+   "valid_models": 50,
+   "invalid_reasons": {
+    "predicate window ends before perturbation": 728
+   },
+   "clipped_valid": 0
+  },
+  "post_release": {
+   "comparisons": 3420,
+   "valid": 2106,
+   "valid_models": 50,
+   "invalid_reasons": {
+    "predicate window ends before perturbation": 1314
+   },
+   "clipped_valid": 0
+  },
+  "braking_brake": {
+   "comparisons": 3420,
+   "valid": 2692,
+   "valid_models": 50,
+   "invalid_reasons": {
+    "predicate window ends before perturbation": 728
+   },
+   "clipped_valid": 0
+  }
+ },
+ "rows": {
+  "state_braking": 265,
+  "state_post_release": 215,
+  "state_rank_braking": 265
+ },
+ "rows_models": {
+  "state_braking": 50,
+  "state_post_release": 50,
+  "state_rank_braking": 50
+ },
+ "unmeasurable": {
+  "state_post_release": 70,
+  "state_braking": 20,
+  "state_rank_braking": 20
+ },
+ "answers": {
+  "state_braking": {
+   "no effect": 227,
+   "large effect": 23,
+   "small effect": 15
+  },
+  "state_post_release": {
+   "small effect": 29,
+   "large effect": 48,
+   "no effect": 138
+  },
+  "state_rank_braking": {
+   "brake": 126,
+   "throttle": 28,
+   "neither": 111
+  }
+ },
+ "by_group": {
+  "interlock=no|cruise=cruise_bangbang": {
+   "braking": {
+    "models": 12,
+    "n": 661,
+    "reached_engine": 0.592,
+    "affected": 0.269,
+    "median_effect": 0.0
+   },
+   "post_release": {
+    "models": 12,
+    "n": 494,
+    "reached_engine": 0.696,
+    "affected": 0.419,
+    "median_effect": 0.0002
+   }
+  },
+  "interlock=no|cruise=cruise_pi_controller(antiwindup)": {
+   "braking": {
+    "models": 8,
+    "n": 445,
+    "reached_engine": 0.438,
+    "affected": 0.225,
+    "median_effect": 0.0
+   },
+   "post_release": {
+    "models": 8,
+    "n": 343,
+    "reached_engine": 0.434,
+    "affected": 0.239,
+    "median_effect": 0.0
+   }
+  },
+  "interlock=no|cruise=cruise_pi_controller(masked)": {
+   "braking": {
+    "models": 4,
+    "n": 235,
+    "reached_engine": 0.413,
+    "affected": 0.226,
+    "median_effect": 0.0
+   },
+   "post_release": {
+    "models": 4,
+    "n": 195,
+    "reached_engine": 0.487,
+    "affected": 0.303,
+    "median_effect": 0.0
+   }
+  },
+  "interlock=no|cruise=none": {
+   "braking": {
+    "models": 8,
+    "n": 427,
+    "reached_engine": 1.0,
+    "affected": 0.349,
+    "median_effect": 0.0001
+   },
+   "post_release": {
+    "models": 8,
+    "n": 342,
+    "reached_engine": 1.0,
+    "affected": 0.652,
+    "median_effect": 0.0716
+   }
+  },
+  "interlock=yes|cruise=cruise_bangbang": {
+   "braking": {
+    "models": 7,
+    "n": 340,
+    "reached_engine": 0.0,
+    "affected": 0.0,
+    "median_effect": 0.0
+   },
+   "post_release": {
+    "models": 7,
+    "n": 269,
+    "reached_engine": 0.576,
+    "affected": 0.364,
+    "median_effect": 0.0
+   }
+  },
+  "interlock=yes|cruise=cruise_pi_controller(antiwindup)": {
+   "braking": {
+    "models": 5,
+    "n": 270,
+    "reached_engine": 0.0,
+    "affected": 0.0,
+    "median_effect": 0.0
+   },
+   "post_release": {
+    "models": 5,
+    "n": 217,
+    "reached_engine": 0.373,
+    "affected": 0.267,
+    "median_effect": 0.0
+   }
+  },
+  "interlock=yes|cruise=cruise_pi_controller(masked)": {
+   "braking": {
+    "models": 5,
+    "n": 253,
+    "reached_engine": 0.0,
+    "affected": 0.0,
+    "median_effect": 0.0
+   },
+   "post_release": {
+    "models": 5,
+    "n": 206,
+    "reached_engine": 0.141,
+    "affected": 0.073,
+    "median_effect": 0.0
+   }
+  },
+  "interlock=yes|cruise=none": {
+   "braking": {
+    "models": 1,
+    "n": 61,
+    "reached_engine": 0.0,
+    "affected": 0.0,
+    "median_effect": 0.0
+   },
+   "post_release": {
+    "models": 1,
+    "n": 40,
+    "reached_engine": 1.0,
+    "affected": 0.825,
+    "median_effect": 0.0741
+   }
+  }
+ },
+ "brake_vs_post_differ": 63,
+ "brake_vs_post_both": 215,
+ "full_low_state_large": 10
+}

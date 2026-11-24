@@ -1,0 +1,11 @@
+spec,rule,fires
+AT6b,R1 B1-cont <= B1-pool -> suspect optimiser first,True
+AT6b,R2 O3-cont significantly better than BOTH B1-cont and O3-shuffle-cont,True
+AT6b,R3 O3-cont ~ B1-cont,False
+AT6b,R4 O3-cont ~ O3-shuffle-cont,False
+AT6b,R5 O3-cont does not beat B0g,True
+AT6c,R1 B1-cont <= B1-pool -> suspect optimiser first,True
+AT6c,R2 O3-cont significantly better than BOTH B1-cont and O3-shuffle-cont,False
+AT6c,R3 O3-cont ~ B1-cont,True
+AT6c,R4 O3-cont ~ O3-shuffle-cont,True
+AT6c,R5 O3-cont does not beat B0g,True

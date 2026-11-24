@@ -1,0 +1,104 @@
+{
+ "spec": "CC4",
+ "kind": "fill_random",
+ "seed": [
+  20261122,
+  "sum(ord(spec))"
+ ],
+ "instances": [
+  {
+   "template": "first_cross_time",
+   "X": "Out4",
+   "W": [
+    0.0,
+    30.0
+   ],
+   "computable": false,
+   "theta": null
+  },
+  {
+   "template": "integral",
+   "X": "Out2",
+   "W": [
+    0.0,
+    65.0
+   ],
+   "computable": false
+  },
+  {
+   "template": "time_above",
+   "X": "Out3",
+   "W": [
+    0.0,
+    50.0
+   ],
+   "computable": false,
+   "theta": null
+  },
+  {
+   "template": "max_value",
+   "X": "In2",
+   "W": [
+    0.0,
+    30.0
+   ],
+   "computable": false
+  },
+  {
+   "template": "min_value",
+   "X": "Out4",
+   "W": [
+    0.0,
+    30.0
+   ],
+   "computable": false
+  },
+  {
+   "template": "n_crossings",
+   "X": "Out3",
+   "W": [
+    0.0,
+    5.0
+   ],
+   "computable": false,
+   "theta": null
+  },
+  {
+   "template": "max_rate",
+   "X": "y_out",
+   "W": [
+    0.0,
+    5.0
+   ],
+   "computable": false
+  },
+  {
+   "template": "longest_above",
+   "X": "brake",
+   "W": [
+    0.0,
+    100.0
+   ],
+   "computable": true,
+   "theta": 0.35
+  },
+  {
+   "template": "time_at_max",
+   "X": "In2",
+   "W": [
+    0.0,
+    50.0
+   ],
+   "computable": false
+  },
+  {
+   "template": "time_at_min",
+   "X": "Out2",
+   "W": [
+    0.0,
+    30.0
+   ],
+   "computable": false
+  }
+ ]
+}

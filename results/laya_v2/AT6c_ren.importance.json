@@ -1,0 +1,269 @@
+{
+ "spec": "AT6c_ren",
+ "phase": "importance",
+ "laya_version": "0.4.17",
+ "router_model": "multilingual",
+ "max_len": 1024,
+ "sections": 11,
+ "calls": 16,
+ "input_tokens": 188443,
+ "wall_s": 100.2,
+ "n_features": 7,
+ "features": [
+  {
+   "index": 0,
+   "name": "mean_sig01_0_20",
+   "source": "code",
+   "description": "Mean of sig01 over [0,20] s \u2014 higher sustained sig01 often drives sig03 and sig04 upward, increasing falsification risk.",
+   "p_imp": {
+    "essential": 0.4878,
+    "useful": 0.3259181818181819,
+    "irrelevant": 0.18627272727272726
+   },
+   "p_dir": {
+    "more_likely": 0.14084545454545455,
+    "less_likely": 0.2692818181818182,
+    "no_effect": 0.5898818181818182
+   },
+   "importance": 0.650759090909091,
+   "direction": -0.12843636363636363
+  },
+  {
+   "index": 1,
+   "name": "max_sig01_0_20",
+   "source": "code",
+   "description": "Maximum of sig01 on [0,20] s \u2014 transient peaks can push sig03 above 65 during the critical window.",
+   "p_imp": {
+    "essential": 0.4687454545454546,
+    "useful": 0.3474272727272728,
+    "irrelevant": 0.18380909090909092
+   },
+   "p_dir": {
+    "more_likely": 0.09661818181818181,
+    "less_likely": 0.2731454545454545,
+    "no_effect": 0.6302363636363636
+   },
+   "importance": 0.642459090909091,
+   "direction": -0.1765272727272727
+  },
+  {
+   "index": 2,
+   "name": "max_slope_sig01_0_20",
+   "source": "code",
+   "description": "Maximum absolute slope of sig01 on [0,20] s \u2014 steep ramps can create transient overshoots in sig03 (important for falsification).",
+   "p_imp": {
+    "essential": 0.48894545454545457,
+    "useful": 0.3147,
+    "irrelevant": 0.19633636363636364
+   },
+   "p_dir": {
+    "more_likely": 0.11853636363636365,
+    "less_likely": 0.2589454545454546,
+    "no_effect": 0.6225272727272727
+   },
+   "importance": 0.6462954545454546,
+   "direction": -0.14040909090909093
+  },
+  {
+   "index": 3,
+   "name": "mean_sig02_0_20",
+   "source": "code",
+   "description": "Mean of sig02 over [0,20] s \u2014 sig02 enters nonlinear blocks that influence sig03; larger means can increase sig03.",
+   "p_imp": {
+    "essential": 0.4711,
+    "useful": 0.34616363636363634,
+    "irrelevant": 0.18274545454545452
+   },
+   "p_dir": {
+    "more_likely": 0.09425454545454547,
+    "less_likely": 0.24730000000000005,
+    "no_effect": 0.6584818181818182
+   },
+   "importance": 0.6441818181818182,
+   "direction": -0.1530454545454546
+  },
+  {
+   "index": 4,
+   "name": "max_slope_sig02_0_20",
+   "source": "code",
+   "description": "Maximum absolute slope of sig02 on [0,20] s \u2014 sudden changes in sig02 can transiently raise sig03.",
+   "p_imp": {
+    "essential": 0.45899999999999996,
+    "useful": 0.3590909090909091,
+    "irrelevant": 0.18192727272727272
+   },
+   "p_dir": {
+    "more_likely": 0.10810909090909092,
+    "less_likely": 0.23732727272727272,
+    "no_effect": 0.6545545454545454
+   },
+   "importance": 0.6385454545454545,
+   "direction": -0.1292181818181818
+  },
+  {
+   "index": 5,
+   "name": "cp01_initial_slope",
+   "source": "code",
+   "description": "Initial slope of sig01 control points \u2014 captures early input ramps that are likely to raise sig03 while sig04 may still be low.",
+   "p_imp": {
+    "essential": 0.46927272727272734,
+    "useful": 0.33734545454545456,
+    "irrelevant": 0.1933818181818182
+   },
+   "p_dir": {
+    "more_likely": 0.10273636363636364,
+    "less_likely": 0.2723818181818181,
+    "no_effect": 0.624890909090909
+   },
+   "importance": 0.6379454545454546,
+   "direction": -0.1696454545454545
+  },
+  {
+   "index": 6,
+   "name": "cp02_range",
+   "source": "code",
+   "description": "Range (max-min) of sig02 control points \u2014 overall amplitude of sig02 excitation which modulates sig03 dynamics.",
+   "p_imp": {
+    "essential": 0.4622363636363636,
+    "useful": 0.34808181818181816,
+    "irrelevant": 0.18965454545454544
+   },
+   "p_dir": {
+    "more_likely": 0.09198181818181818,
+    "less_likely": 0.24760000000000001,
+    "no_effect": 0.6603909090909091
+   },
+   "importance": 0.6362772727272727,
+   "direction": -0.15561818181818182
+  }
+ ],
+ "questions": {
+  "f0.imp": {
+   "type": "choice",
+   "instructions": "Candidate-input feature: 'Mean of sig01 over [0,20] s \u2014 higher sustained sig01 often drives sig03 and sig04 upward, increasing falsification risk.'. To find inputs that violate the requirement (G[0,30] (sig04 < 3000)) -> (G[0,20] (sig03 < 65)) (window [0, 30] s, violated when robustness < 0), how important is this feature?",
+   "criteria": {
+    "essential": "it largely decides whether the requirement is violated",
+    "useful": "it has some influence on violating the requirement",
+    "irrelevant": "it has no influence on violating the requirement"
+   }
+  },
+  "f0.dir": {
+   "type": "choice",
+   "instructions": "Candidate-input feature: 'Mean of sig01 over [0,20] s \u2014 higher sustained sig01 often drives sig03 and sig04 upward, increasing falsification risk.'. Requirement (G[0,30] (sig04 < 3000)) -> (G[0,20] (sig03 < 65)) (window [0, 30] s). Do LARGER values of this feature make a violation more or less likely?",
+   "criteria": {
+    "more_likely": "larger values make a violation more likely",
+    "less_likely": "larger values make a violation less likely",
+    "no_effect": "the value does not change the chance of a violation"
+   }
+  },
+  "f1.imp": {
+   "type": "choice",
+   "instructions": "Candidate-input feature: 'Maximum of sig01 on [0,20] s \u2014 transient peaks can push sig03 above 65 during the critical window.'. To find inputs that violate the requirement (G[0,30] (sig04 < 3000)) -> (G[0,20] (sig03 < 65)) (window [0, 30] s, violated when robustness < 0), how important is this feature?",
+   "criteria": {
+    "essential": "it largely decides whether the requirement is violated",
+    "useful": "it has some influence on violating the requirement",
+    "irrelevant": "it has no influence on violating the requirement"
+   }
+  },
+  "f1.dir": {
+   "type": "choice",
+   "instructions": "Candidate-input feature: 'Maximum of sig01 on [0,20] s \u2014 transient peaks can push sig03 above 65 during the critical window.'. Requirement (G[0,30] (sig04 < 3000)) -> (G[0,20] (sig03 < 65)) (window [0, 30] s). Do LARGER values of this feature make a violation more or less likely?",
+   "criteria": {
+    "more_likely": "larger values make a violation more likely",
+    "less_likely": "larger values make a violation less likely",
+    "no_effect": "the value does not change the chance of a violation"
+   }
+  },
+  "f2.imp": {
+   "type": "choice",
+   "instructions": "Candidate-input feature: 'Maximum absolute slope of sig01 on [0,20] s \u2014 steep ramps can create transient overshoots in sig03 (important for falsification).'. To find inputs that violate the requirement (G[0,30] (sig04 < 3000)) -> (G[0,20] (sig03 < 65)) (window [0, 30] s, violated when robustness < 0), how important is this feature?",
+   "criteria": {
+    "essential": "it largely decides whether the requirement is violated",
+    "useful": "it has some influence on violating the requirement",
+    "irrelevant": "it has no influence on violating the requirement"
+   }
+  },
+  "f2.dir": {
+   "type": "choice",
+   "instructions": "Candidate-input feature: 'Maximum absolute slope of sig01 on [0,20] s \u2014 steep ramps can create transient overshoots in sig03 (important for falsification).'. Requirement (G[0,30] (sig04 < 3000)) -> (G[0,20] (sig03 < 65)) (window [0, 30] s). Do LARGER values of this feature make a violation more or less likely?",
+   "criteria": {
+    "more_likely": "larger values make a violation more likely",
+    "less_likely": "larger values make a violation less likely",
+    "no_effect": "the value does not change the chance of a violation"
+   }
+  },
+  "f3.imp": {
+   "type": "choice",
+   "instructions": "Candidate-input feature: 'Mean of sig02 over [0,20] s \u2014 sig02 enters nonlinear blocks that influence sig03; larger means can increase sig03.'. To find inputs that violate the requirement (G[0,30] (sig04 < 3000)) -> (G[0,20] (sig03 < 65)) (window [0, 30] s, violated when robustness < 0), how important is this feature?",
+   "criteria": {
+    "essential": "it largely decides whether the requirement is violated",
+    "useful": "it has some influence on violating the requirement",
+    "irrelevant": "it has no influence on violating the requirement"
+   }
+  },
+  "f3.dir": {
+   "type": "choice",
+   "instructions": "Candidate-input feature: 'Mean of sig02 over [0,20] s \u2014 sig02 enters nonlinear blocks that influence sig03; larger means can increase sig03.'. Requirement (G[0,30] (sig04 < 3000)) -> (G[0,20] (sig03 < 65)) (window [0, 30] s). Do LARGER values of this feature make a violation more or less likely?",
+   "criteria": {
+    "more_likely": "larger values make a violation more likely",
+    "less_likely": "larger values make a violation less likely",
+    "no_effect": "the value does not change the chance of a violation"
+   }
+  },
+  "f4.imp": {
+   "type": "choice",
+   "instructions": "Candidate-input feature: 'Maximum absolute slope of sig02 on [0,20] s \u2014 sudden changes in sig02 can transiently raise sig03.'. To find inputs that violate the requirement (G[0,30] (sig04 < 3000)) -> (G[0,20] (sig03 < 65)) (window [0, 30] s, violated when robustness < 0), how important is this feature?",
+   "criteria": {
+    "essential": "it largely decides whether the requirement is violated",
+    "useful": "it has some influence on violating the requirement",
+    "irrelevant": "it has no influence on violating the requirement"
+   }
+  },
+  "f4.dir": {
+   "type": "choice",
+   "instructions": "Candidate-input feature: 'Maximum absolute slope of sig02 on [0,20] s \u2014 sudden changes in sig02 can transiently raise sig03.'. Requirement (G[0,30] (sig04 < 3000)) -> (G[0,20] (sig03 < 65)) (window [0, 30] s). Do LARGER values of this feature make a violation more or less likely?",
+   "criteria": {
+    "more_likely": "larger values make a violation more likely",
+    "less_likely": "larger values make a violation less likely",
+    "no_effect": "the value does not change the chance of a violation"
+   }
+  },
+  "f5.imp": {
+   "type": "choice",
+   "instructions": "Candidate-input feature: 'Initial slope of sig01 control points \u2014 captures early input ramps that are likely to raise sig03 while sig04 may still be low.'. To find inputs that violate the requirement (G[0,30] (sig04 < 3000)) -> (G[0,20] (sig03 < 65)) (window [0, 30] s, violated when robustness < 0), how important is this feature?",
+   "criteria": {
+    "essential": "it largely decides whether the requirement is violated",
+    "useful": "it has some influence on violating the requirement",
+    "irrelevant": "it has no influence on violating the requirement"
+   }
+  },
+  "f5.dir": {
+   "type": "choice",
+   "instructions": "Candidate-input feature: 'Initial slope of sig01 control points \u2014 captures early input ramps that are likely to raise sig03 while sig04 may still be low.'. Requirement (G[0,30] (sig04 < 3000)) -> (G[0,20] (sig03 < 65)) (window [0, 30] s). Do LARGER values of this feature make a violation more or less likely?",
+   "criteria": {
+    "more_likely": "larger values make a violation more likely",
+    "less_likely": "larger values make a violation less likely",
+    "no_effect": "the value does not change the chance of a violation"
+   }
+  },
+  "f6.imp": {
+   "type": "choice",
+   "instructions": "Candidate-input feature: 'Range (max-min) of sig02 control points \u2014 overall amplitude of sig02 excitation which modulates sig03 dynamics.'. To find inputs that violate the requirement (G[0,30] (sig04 < 3000)) -> (G[0,20] (sig03 < 65)) (window [0, 30] s, violated when robustness < 0), how important is this feature?",
+   "criteria": {
+    "essential": "it largely decides whether the requirement is violated",
+    "useful": "it has some influence on violating the requirement",
+    "irrelevant": "it has no influence on violating the requirement"
+   }
+  },
+  "f6.dir": {
+   "type": "choice",
+   "instructions": "Candidate-input feature: 'Range (max-min) of sig02 control points \u2014 overall amplitude of sig02 excitation which modulates sig03 dynamics.'. Requirement (G[0,30] (sig04 < 3000)) -> (G[0,20] (sig03 < 65)) (window [0, 30] s). Do LARGER values of this feature make a violation more or less likely?",
+   "criteria": {
+    "more_likely": "larger values make a violation more likely",
+    "less_likely": "larger values make a violation less likely",
+    "no_effect": "the value does not change the chance of a violation"
+   }
+  }
+ },
+ "inputs_used": "code_context + spec text + feature descriptions only (no candidate, no simulation, no robustness)"
+}

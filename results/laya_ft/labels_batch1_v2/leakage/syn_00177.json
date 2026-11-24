@@ -1,0 +1,56 @@
+{
+ "round_id": "labels_batch1_v2",
+ "generator_version": "v2",
+ "pi_variant": null,
+ "system_id": "syn_00177",
+ "source": "synthetic",
+ "seed": 177,
+ "split": "train",
+ "model_file_sha256": "7cc0928f86887e4006e09e271e5112c3db9edb63313343f7ac1057a19d9032a5",
+ "model_text_sha256": null,
+ "model_text_note": "encoder (exp-laya-ft-enc) not merged; filled at row building",
+ "model_struct_hash": "fab02de0ce56f27e036dc6c65b691262",
+ "networkx": "3.7",
+ "at_similarity": 0.1728,
+ "at_name_score": 0.0,
+ "at_similarity_threshold": {
+  "struct": 0.8,
+  "name": 0.3
+ },
+ "specs": [
+  {
+   "spec": "S0",
+   "stl": "(G[0,6.25] (speed < 25.5)) -> (F[0,12.5] (speed > 24.7))",
+   "template": "T5",
+   "spec_sha256": "703c5a04dc5025fac4a8949488de0d3a96c3150758904f343eb521243d4bac93",
+   "spec_template_sha256": "6d82cabbec2104661a36c062472d9c1b325e8a47c0a0afea264d5acaa3f87877"
+  },
+  {
+   "spec": "S1",
+   "stl": "F[37.5,43.75] (speed > 39.1)",
+   "template": "T3",
+   "spec_sha256": "2bbd8437bf7fd067a07af82eeeb9a272216402e2878559645a772fc3254b0de8",
+   "spec_template_sha256": "25b9988c779967243524ed73661333391bfcd28ccffc6c81d61161aeb72b927b"
+  },
+  {
+   "spec": "S2",
+   "stl": "(G[0,6.25] (ratio_idx < 2)) -> (F[25,50] (speed > 33.4))",
+   "template": "T5",
+   "spec_sha256": "7ce4738e025f7845a9ee02f410861310534c2ccf6799ca247edc421e297f272d",
+   "spec_template_sha256": "aa13250ef5c3ceb506e441b5c51b3ce44cfd7e052286732acab40af6f0dfb930"
+  },
+  {
+   "spec": "S3",
+   "stl": "(G[12.5,25] (speed < 67.3)) -> (G[25,50] (rpm < 2500))",
+   "template": "T4",
+   "spec_sha256": "24dc2626c489f780c71e0193b3eece48afd6231c29ab3385c28c6e156330fc2c",
+   "spec_template_sha256": "e1305950eb126feed6935cfee6cdf2f3df97bdc4fcd9519273ff95afe9031332"
+  }
+ ],
+ "n_specs_blocked_at_form": 0,
+ "traj_set_root": "c19e0a4482004422e31243fa1332fa23559bbcb26dfa3055f20ade98cfc4f531",
+ "n_traj": 300,
+ "label_sha256": "a7a0a69143a712182100e40f60072daa84b47eb9313562ded4adc2f69325d010",
+ "blocked": false,
+ "block_reason": null
+}

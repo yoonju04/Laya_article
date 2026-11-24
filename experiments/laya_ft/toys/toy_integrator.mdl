@@ -1,0 +1,97 @@
+Model {
+  Name "toy_integrator"
+  System {
+    Name "toy_integrator"
+    Block {
+      BlockType "Inport"
+      Name "throttle"
+    }
+    Block {
+      BlockType "Inport"
+      Name "brake"
+      Port "2"
+    }
+    Block {
+      BlockType "Gain"
+      Name "Kthr"
+      Gain "2.5"
+    }
+    Block {
+      BlockType "Saturate"
+      Name "Sat"
+      UpperLimit "100"
+      LowerLimit "0"
+    }
+    Block {
+      BlockType "Sum"
+      Name "Net"
+      Inputs "+-"
+    }
+    Block {
+      BlockType "Integrator"
+      Name "Vel"
+      InitialCondition "0"
+    }
+    Block {
+      BlockType "Fcn"
+      Name "Drag"
+      Expr "0.01*u^2"
+    }
+    Block {
+      BlockType "Outport"
+      Name "speed"
+    }
+    Block {
+      BlockType "Scope"
+      Name "Scope"
+    }
+    Line {
+      SrcBlock "throttle"
+      SrcPort 1
+      DstBlock "Kthr"
+      DstPort 1
+    }
+    Line {
+      SrcBlock "Kthr"
+      SrcPort 1
+      DstBlock "Sat"
+      DstPort 1
+    }
+    Line {
+      SrcBlock "Sat"
+      SrcPort 1
+      DstBlock "Net"
+      DstPort 1
+    }
+    Line {
+      SrcBlock "brake"
+      SrcPort 1
+      DstBlock "Net"
+      DstPort 2
+    }
+    Line {
+      SrcBlock "Net"
+      SrcPort 1
+      DstBlock "Vel"
+      DstPort 1
+    }
+    Line {
+      SrcBlock "Vel"
+      SrcPort 1
+      DstBlock "Drag"
+      DstPort 1
+    }
+    Line {
+      SrcBlock "Vel"
+      SrcPort 1
+      DstBlock "speed"
+      DstPort 1
+    }
+    Line {
+      SrcBlock "Vel"
+      SrcPort 1
+      DstBlock "Scope"
+      DstPort 1
+    }
+  }
+}

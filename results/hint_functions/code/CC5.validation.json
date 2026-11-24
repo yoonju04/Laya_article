@@ -1,0 +1,82 @@
+{
+ "spec": "CC5",
+ "variant": "code",
+ "static_errors": [],
+ "n_defined": 8,
+ "n_valid": 8,
+ "report": [
+  {
+   "name": "mean_throttle_0_5",
+   "source": "code",
+   "ms_per_call": 0.023,
+   "finite": true,
+   "deterministic": true,
+   "std": 0.2232271312033457,
+   "ok": true
+  },
+  {
+   "name": "mean_throttle_5_25",
+   "source": "code",
+   "ms_per_call": 0.019,
+   "finite": true,
+   "deterministic": true,
+   "std": 0.19917324685339294,
+   "ok": true
+  },
+  {
+   "name": "delta_mean_throttle_5_25_minus_0_5",
+   "source": "code",
+   "ms_per_call": 0.033,
+   "finite": true,
+   "deterministic": true,
+   "std": 0.16142687044296944,
+   "ok": true
+  },
+  {
+   "name": "max_abs_throttle_slope",
+   "source": "code",
+   "ms_per_call": 0.038,
+   "finite": true,
+   "deterministic": true,
+   "std": 0.023464302360725154,
+   "ok": true
+  },
+  {
+   "name": "early_brake_energy_0_5",
+   "source": "code",
+   "ms_per_call": 0.018,
+   "finite": true,
+   "deterministic": true,
+   "std": 0.22933356064142466,
+   "ok": true
+  },
+  {
+   "name": "late_brake_energy_5_25",
+   "source": "code",
+   "ms_per_call": 0.018,
+   "finite": true,
+   "deterministic": true,
+   "std": 0.20407774039681875,
+   "ok": true
+  },
+  {
+   "name": "pred_min_gap_y2_y1_0_5",
+   "source": "code",
+   "ms_per_call": 0.048,
+   "finite": true,
+   "deterministic": true,
+   "std": 0.0007191379364754787,
+   "ok": true
+  },
+  {
+   "name": "count_brake_onsets_5_25",
+   "source": "code",
+   "ms_per_call": 0.014,
+   "finite": true,
+   "deterministic": true,
+   "std": 0.4783591501178428,
+   "ok": true
+  }
+ ],
+ "validated_on": "1024-row Sobol pool INPUTS (no outputs)"
+}

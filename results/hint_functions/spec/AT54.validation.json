@@ -1,0 +1,82 @@
+{
+ "spec": "AT54",
+ "variant": "spec",
+ "static_errors": [],
+ "n_defined": 8,
+ "n_valid": 8,
+ "report": [
+  {
+   "name": "mean_throttle_0_30",
+   "source": "spec",
+   "ms_per_call": 0.011,
+   "finite": true,
+   "deterministic": true,
+   "std": 14.676707197512583,
+   "ok": true
+  },
+  {
+   "name": "max_throttle_slope_0_30",
+   "source": "spec",
+   "ms_per_call": 0.033,
+   "finite": true,
+   "deterministic": true,
+   "std": 3.8920350432664534,
+   "ok": true
+  },
+  {
+   "name": "short_throttle_pulse_count",
+   "source": "spec",
+   "ms_per_call": 0.02,
+   "finite": true,
+   "deterministic": true,
+   "std": 0.480499514703575,
+   "ok": true
+  },
+  {
+   "name": "longest_throttle_high_block",
+   "source": "spec",
+   "ms_per_call": 0.035,
+   "finite": true,
+   "deterministic": true,
+   "std": 7.072537846334199,
+   "ok": true
+  },
+  {
+   "name": "throttle_brake_corr",
+   "source": "spec",
+   "ms_per_call": 0.025,
+   "finite": true,
+   "deterministic": true,
+   "std": 0.5755415277191317,
+   "ok": true
+  },
+  {
+   "name": "throttle_cp_std",
+   "source": "spec",
+   "ms_per_call": 0.007,
+   "finite": true,
+   "deterministic": true,
+   "std": 5.6173794880722765,
+   "ok": true
+  },
+  {
+   "name": "throttle_highfreq_energy",
+   "source": "spec",
+   "ms_per_call": 0.016,
+   "finite": true,
+   "deterministic": true,
+   "std": 19.92834652265565,
+   "ok": true
+  },
+  {
+   "name": "est_brief_gear4_fraction",
+   "source": "spec",
+   "ms_per_call": 0.026,
+   "finite": true,
+   "deterministic": true,
+   "std": 0.06970631708883954,
+   "ok": true
+  }
+ ],
+ "validated_on": "1024-row Sobol pool INPUTS (no outputs)"
+}

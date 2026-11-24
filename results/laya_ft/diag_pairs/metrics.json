@@ -1,0 +1,686 @@
+{
+ "diag@train32": {
+  "rows": 64,
+  "pairs": 32,
+  "top1": 0.938,
+  "per_state": {
+   "state_braking": "29/32",
+   "state_post_release": "31/32"
+  },
+  "pairs_both_right": 28,
+  "pairs_answered_differently": 29,
+  "mean_pred_TV_between_states": 0.3886,
+  "max_pred_TV": 0.9989,
+  "soft_CE": 0.751,
+  "pred_dist": {
+   "state_braking": {
+    "no effect": 28,
+    "small effect": 4
+   },
+   "state_post_release": {
+    "large effect": 13,
+    "small effect": 13,
+    "no effect": 6
+   }
+  },
+  "by_group": {
+   "chunked:False": "n=25 both_right=23 differ=23",
+   "chunked:True": "n=7 both_right=5 differ=6",
+   "cruise:False": "n=15 both_right=13 differ=14",
+   "cruise:True": "n=17 both_right=15 differ=15",
+   "interlock:False": "n=30 both_right=26 differ=27",
+   "interlock:True": "n=2 both_right=2 differ=2",
+   "pi:None": "n=26 both_right=23 differ=24",
+   "pi:antiwindup": "n=2 both_right=2 differ=2",
+   "pi:masked": "n=4 both_right=3 differ=3",
+   "size:L 66-75": "n=2 both_right=1 differ=2",
+   "size:M 56-65": "n=11 both_right=10 differ=10",
+   "size:S <=55 blocks": "n=18 both_right=16 differ=16",
+   "size:XL >=76": "n=1 both_right=1 differ=1"
+  },
+  "choice_not_argmax": 0,
+  "examples": [
+   {
+    "pair": "syn_00016 S1 p0",
+    "gold_braking": {
+     "no effect": 0.5833333333333334,
+     "small effect": 0.25,
+     "large effect": 0.16666666666666666
+    },
+    "pred_braking": {
+     "no effect": 0.6042,
+     "small effect": 0.2599,
+     "large effect": 0.1359
+    },
+    "gold_post": {
+     "no effect": 0.18181818181818182,
+     "small effect": 0.36363636363636365,
+     "large effect": 0.45454545454545453
+    },
+    "pred_post": {
+     "no effect": 0.1388,
+     "small effect": 0.3721,
+     "large effect": 0.4891
+    }
+   },
+   {
+    "pair": "syn_00016 S2 p0",
+    "gold_braking": {
+     "no effect": 0.5,
+     "small effect": 0.4166666666666667,
+     "large effect": 0.08333333333333333
+    },
+    "pred_braking": {
+     "no effect": 0.5043,
+     "small effect": 0.4382,
+     "large effect": 0.0575
+    },
+    "gold_post": {
+     "no effect": 0.08333333333333333,
+     "small effect": 0.5,
+     "large effect": 0.4166666666666667
+    },
+    "pred_post": {
+     "no effect": 0.0816,
+     "small effect": 0.4999,
+     "large effect": 0.4185
+    }
+   },
+   {
+    "pair": "syn_00016 S3 p1",
+    "gold_braking": {
+     "no effect": 0.5,
+     "small effect": 0.4166666666666667,
+     "large effect": 0.08333333333333333
+    },
+    "pred_braking": {
+     "no effect": 0.5216,
+     "small effect": 0.4062,
+     "large effect": 0.0723
+    },
+    "gold_post": {
+     "no effect": 0.08333333333333333,
+     "small effect": 0.5,
+     "large effect": 0.4166666666666667
+    },
+    "pred_post": {
+     "no effect": 0.0664,
+     "small effect": 0.4889,
+     "large effect": 0.4447
+    }
+   },
+   {
+    "pair": "syn_00094 S0 p0",
+    "gold_braking": {
+     "no effect": 0.5,
+     "small effect": 0.5,
+     "large effect": 0.0
+    },
+    "pred_braking": {
+     "no effect": 0.4922,
+     "small effect": 0.5078,
+     "large effect": 0.0001
+    },
+    "gold_post": {
+     "no effect": 0.5833333333333334,
+     "small effect": 0.4166666666666667,
+     "large effect": 0.0
+    },
+    "pred_post": {
+     "no effect": 0.6001,
+     "small effect": 0.3997,
+     "large effect": 0.0002
+    }
+   }
+  ]
+ },
+ "base@train32": {
+  "rows": 64,
+  "pairs": 32,
+  "top1": 0.219,
+  "per_state": {
+   "state_braking": "1/32",
+   "state_post_release": "13/32"
+  },
+  "pairs_both_right": 0,
+  "pairs_answered_differently": 0,
+  "mean_pred_TV_between_states": 0.0287,
+  "max_pred_TV": 0.0565,
+  "soft_CE": 1.742,
+  "pred_dist": {
+   "state_braking": {
+    "large effect": 31,
+    "small effect": 1
+   },
+   "state_post_release": {
+    "large effect": 31,
+    "small effect": 1
+   }
+  },
+  "by_group": {
+   "chunked:False": "n=25 both_right=0 differ=0",
+   "chunked:True": "n=7 both_right=0 differ=0",
+   "cruise:False": "n=15 both_right=0 differ=0",
+   "cruise:True": "n=17 both_right=0 differ=0",
+   "interlock:False": "n=30 both_right=0 differ=0",
+   "interlock:True": "n=2 both_right=0 differ=0",
+   "pi:None": "n=26 both_right=0 differ=0",
+   "pi:antiwindup": "n=2 both_right=0 differ=0",
+   "pi:masked": "n=4 both_right=0 differ=0",
+   "size:L 66-75": "n=2 both_right=0 differ=0",
+   "size:M 56-65": "n=11 both_right=0 differ=0",
+   "size:S <=55 blocks": "n=18 both_right=0 differ=0",
+   "size:XL >=76": "n=1 both_right=0 differ=0"
+  },
+  "choice_not_argmax": 0,
+  "examples": [
+   {
+    "pair": "syn_00016 S1 p0",
+    "gold_braking": {
+     "no effect": 0.5833333333333334,
+     "small effect": 0.25,
+     "large effect": 0.16666666666666666
+    },
+    "pred_braking": {
+     "no effect": 0.1359,
+     "small effect": 0.2921,
+     "large effect": 0.572
+    },
+    "gold_post": {
+     "no effect": 0.18181818181818182,
+     "small effect": 0.36363636363636365,
+     "large effect": 0.45454545454545453
+    },
+    "pred_post": {
+     "no effect": 0.113,
+     "small effect": 0.2668,
+     "large effect": 0.6203
+    }
+   },
+   {
+    "pair": "syn_00016 S2 p0",
+    "gold_braking": {
+     "no effect": 0.5,
+     "small effect": 0.4166666666666667,
+     "large effect": 0.08333333333333333
+    },
+    "pred_braking": {
+     "no effect": 0.1075,
+     "small effect": 0.3469,
+     "large effect": 0.5457
+    },
+    "gold_post": {
+     "no effect": 0.08333333333333333,
+     "small effect": 0.5,
+     "large effect": 0.4166666666666667
+    },
+    "pred_post": {
+     "no effect": 0.0934,
+     "small effect": 0.3161,
+     "large effect": 0.5905
+    }
+   },
+   {
+    "pair": "syn_00016 S3 p1",
+    "gold_braking": {
+     "no effect": 0.5,
+     "small effect": 0.4166666666666667,
+     "large effect": 0.08333333333333333
+    },
+    "pred_braking": {
+     "no effect": 0.1627,
+     "small effect": 0.3666,
+     "large effect": 0.4707
+    },
+    "gold_post": {
+     "no effect": 0.08333333333333333,
+     "small effect": 0.5,
+     "large effect": 0.4166666666666667
+    },
+    "pred_post": {
+     "no effect": 0.1376,
+     "small effect": 0.3352,
+     "large effect": 0.5273
+    }
+   },
+   {
+    "pair": "syn_00094 S0 p0",
+    "gold_braking": {
+     "no effect": 0.5,
+     "small effect": 0.5,
+     "large effect": 0.0
+    },
+    "pred_braking": {
+     "no effect": 0.1496,
+     "small effect": 0.4682,
+     "large effect": 0.3821
+    },
+    "gold_post": {
+     "no effect": 0.5833333333333334,
+     "small effect": 0.4166666666666667,
+     "large effect": 0.0
+    },
+    "pred_post": {
+     "no effect": 0.1454,
+     "small effect": 0.434,
+     "large effect": 0.4206
+    }
+   }
+  ]
+ },
+ "planB@train32": {
+  "rows": 64,
+  "pairs": 32,
+  "top1": 0.484,
+  "per_state": {
+   "state_braking": "23/32",
+   "state_post_release": "8/32"
+  },
+  "pairs_both_right": 0,
+  "pairs_answered_differently": 0,
+  "mean_pred_TV_between_states": 0.0218,
+  "max_pred_TV": 0.1036,
+  "soft_CE": 1.16,
+  "pred_dist": {
+   "state_braking": {
+    "no effect": 29,
+    "large effect": 3
+   },
+   "state_post_release": {
+    "no effect": 29,
+    "large effect": 3
+   }
+  },
+  "by_group": {
+   "chunked:False": "n=25 both_right=0 differ=0",
+   "chunked:True": "n=7 both_right=0 differ=0",
+   "cruise:False": "n=15 both_right=0 differ=0",
+   "cruise:True": "n=17 both_right=0 differ=0",
+   "interlock:False": "n=30 both_right=0 differ=0",
+   "interlock:True": "n=2 both_right=0 differ=0",
+   "pi:None": "n=26 both_right=0 differ=0",
+   "pi:antiwindup": "n=2 both_right=0 differ=0",
+   "pi:masked": "n=4 both_right=0 differ=0",
+   "size:L 66-75": "n=2 both_right=0 differ=0",
+   "size:M 56-65": "n=11 both_right=0 differ=0",
+   "size:S <=55 blocks": "n=18 both_right=0 differ=0",
+   "size:XL >=76": "n=1 both_right=0 differ=0"
+  },
+  "choice_not_argmax": 0,
+  "examples": [
+   {
+    "pair": "syn_00016 S1 p0",
+    "gold_braking": {
+     "no effect": 0.5833333333333334,
+     "small effect": 0.25,
+     "large effect": 0.16666666666666666
+    },
+    "pred_braking": {
+     "no effect": 0.6706,
+     "small effect": 0.1354,
+     "large effect": 0.1939
+    },
+    "gold_post": {
+     "no effect": 0.18181818181818182,
+     "small effect": 0.36363636363636365,
+     "large effect": 0.45454545454545453
+    },
+    "pred_post": {
+     "no effect": 0.6655,
+     "small effect": 0.1482,
+     "large effect": 0.1863
+    }
+   },
+   {
+    "pair": "syn_00016 S2 p0",
+    "gold_braking": {
+     "no effect": 0.5,
+     "small effect": 0.4166666666666667,
+     "large effect": 0.08333333333333333
+    },
+    "pred_braking": {
+     "no effect": 0.5766,
+     "small effect": 0.1512,
+     "large effect": 0.2721
+    },
+    "gold_post": {
+     "no effect": 0.08333333333333333,
+     "small effect": 0.5,
+     "large effect": 0.4166666666666667
+    },
+    "pred_post": {
+     "no effect": 0.5647,
+     "small effect": 0.1687,
+     "large effect": 0.2665
+    }
+   },
+   {
+    "pair": "syn_00016 S3 p1",
+    "gold_braking": {
+     "no effect": 0.5,
+     "small effect": 0.4166666666666667,
+     "large effect": 0.08333333333333333
+    },
+    "pred_braking": {
+     "no effect": 0.653,
+     "small effect": 0.1454,
+     "large effect": 0.2016
+    },
+    "gold_post": {
+     "no effect": 0.08333333333333333,
+     "small effect": 0.5,
+     "large effect": 0.4166666666666667
+    },
+    "pred_post": {
+     "no effect": 0.6239,
+     "small effect": 0.1636,
+     "large effect": 0.2124
+    }
+   },
+   {
+    "pair": "syn_00094 S0 p0",
+    "gold_braking": {
+     "no effect": 0.5,
+     "small effect": 0.5,
+     "large effect": 0.0
+    },
+    "pred_braking": {
+     "no effect": 0.6064,
+     "small effect": 0.2065,
+     "large effect": 0.1872
+    },
+    "gold_post": {
+     "no effect": 0.5833333333333334,
+     "small effect": 0.4166666666666667,
+     "large effect": 0.0
+    },
+    "pred_post": {
+     "no effect": 0.5987,
+     "small effect": 0.2072,
+     "large effect": 0.1941
+    }
+   }
+  ]
+ },
+ "diag@holdout18": {
+  "rows": 36,
+  "pairs": 18,
+  "top1": 0.556,
+  "per_state": {
+   "state_braking": "16/18",
+   "state_post_release": "4/18"
+  },
+  "pairs_both_right": 3,
+  "pairs_answered_differently": 11,
+  "mean_pred_TV_between_states": 0.3347,
+  "max_pred_TV": 0.5774,
+  "soft_CE": 1.007,
+  "pred_dist": {
+   "state_braking": {
+    "no effect": 17,
+    "small effect": 1
+   },
+   "state_post_release": {
+    "small effect": 10,
+    "no effect": 6,
+    "large effect": 2
+   }
+  },
+  "by_group": {
+   "chunked:False": "n=18 both_right=3 differ=11",
+   "cruise:False": "n=6 both_right=1 differ=5",
+   "cruise:True": "n=12 both_right=2 differ=6",
+   "interlock:False": "n=9 both_right=1 differ=7",
+   "interlock:True": "n=9 both_right=2 differ=4",
+   "pi:None": "n=15 both_right=2 differ=8",
+   "pi:antiwindup": "n=3 both_right=1 differ=3",
+   "size:M 56-65": "n=9 both_right=2 differ=7",
+   "size:S <=55 blocks": "n=9 both_right=1 differ=4"
+  },
+  "choice_not_argmax": 0,
+  "examples": [
+   {
+    "pair": "syn_00000 S0 p0",
+    "gold_braking": {
+     "no effect": 1.0,
+     "small effect": 0.0,
+     "large effect": 0.0
+    },
+    "pred_braking": {
+     "no effect": 0.7194,
+     "small effect": 0.241,
+     "large effect": 0.0396
+    },
+    "gold_post": {
+     "no effect": 0.16666666666666666,
+     "small effect": 0.8333333333333334,
+     "large effect": 0.0
+    },
+    "pred_post": {
+     "no effect": 0.3915,
+     "small effect": 0.495,
+     "large effect": 0.1135
+    }
+   },
+   {
+    "pair": "syn_00000 S0 p1",
+    "gold_braking": {
+     "no effect": 1.0,
+     "small effect": 0.0,
+     "large effect": 0.0
+    },
+    "pred_braking": {
+     "no effect": 0.6203,
+     "small effect": 0.3535,
+     "large effect": 0.0262
+    },
+    "gold_post": {
+     "no effect": 0.3333333333333333,
+     "small effect": 0.16666666666666666,
+     "large effect": 0.5
+    },
+    "pred_post": {
+     "no effect": 0.5461,
+     "small effect": 0.3638,
+     "large effect": 0.0901
+    }
+   },
+   {
+    "pair": "syn_00000 S1 p0",
+    "gold_braking": {
+     "no effect": 1.0,
+     "small effect": 0.0,
+     "large effect": 0.0
+    },
+    "pred_braking": {
+     "no effect": 0.564,
+     "small effect": 0.4191,
+     "large effect": 0.0169
+    },
+    "gold_post": {
+     "no effect": 0.1,
+     "small effect": 0.8,
+     "large effect": 0.1
+    },
+    "pred_post": {
+     "no effect": 0.51,
+     "small effect": 0.4501,
+     "large effect": 0.0399
+    }
+   },
+   {
+    "pair": "syn_00000 S1 p1",
+    "gold_braking": {
+     "no effect": 1.0,
+     "small effect": 0.0,
+     "large effect": 0.0
+    },
+    "pred_braking": {
+     "no effect": 0.7435,
+     "small effect": 0.2001,
+     "large effect": 0.0564
+    },
+    "gold_post": {
+     "no effect": 0.5,
+     "small effect": 0.0,
+     "large effect": 0.5
+    },
+    "pred_post": {
+     "no effect": 0.4453,
+     "small effect": 0.4118,
+     "large effect": 0.1429
+    }
+   }
+  ]
+ },
+ "base@holdout18": {
+  "rows": 36,
+  "pairs": 18,
+  "top1": 0.306,
+  "per_state": {
+   "state_braking": "0/18",
+   "state_post_release": "11/18"
+  },
+  "pairs_both_right": 0,
+  "pairs_answered_differently": 0,
+  "mean_pred_TV_between_states": 0.0234,
+  "max_pred_TV": 0.0674,
+  "soft_CE": 1.828,
+  "pred_dist": {
+   "state_braking": {
+    "large effect": 18
+   },
+   "state_post_release": {
+    "large effect": 18
+   }
+  },
+  "by_group": {
+   "chunked:False": "n=18 both_right=0 differ=0",
+   "cruise:False": "n=6 both_right=0 differ=0",
+   "cruise:True": "n=12 both_right=0 differ=0",
+   "interlock:False": "n=9 both_right=0 differ=0",
+   "interlock:True": "n=9 both_right=0 differ=0",
+   "pi:None": "n=15 both_right=0 differ=0",
+   "pi:antiwindup": "n=3 both_right=0 differ=0",
+   "size:M 56-65": "n=9 both_right=0 differ=0",
+   "size:S <=55 blocks": "n=9 both_right=0 differ=0"
+  },
+  "choice_not_argmax": 0,
+  "examples": [
+   {
+    "pair": "syn_00000 S0 p0",
+    "gold_braking": {
+     "no effect": 1.0,
+     "small effect": 0.0,
+     "large effect": 0.0
+    },
+    "pred_braking": {
+     "no effect": 0.1418,
+     "small effect": 0.2567,
+     "large effect": 0.6015
+    },
+    "gold_post": {
+     "no effect": 0.16666666666666666,
+     "small effect": 0.8333333333333334,
+     "large effect": 0.0
+    },
+    "pred_post": {
+     "no effect": 0.1264,
+     "small effect": 0.2218,
+     "large effect": 0.6519
+    }
+   },
+   {
+    "pair": "syn_00000 S0 p1",
+    "gold_braking": {
+     "no effect": 1.0,
+     "small effect": 0.0,
+     "large effect": 0.0
+    },
+    "pred_braking": {
+     "no effect": 0.1377,
+     "small effect": 0.2825,
+     "large effect": 0.5797
+    },
+    "gold_post": {
+     "no effect": 0.3333333333333333,
+     "small effect": 0.16666666666666666,
+     "large effect": 0.5
+    },
+    "pred_post": {
+     "no effect": 0.117,
+     "small effect": 0.2555,
+     "large effect": 0.6275
+    }
+   },
+   {
+    "pair": "syn_00000 S1 p0",
+    "gold_braking": {
+     "no effect": 1.0,
+     "small effect": 0.0,
+     "large effect": 0.0
+    },
+    "pred_braking": {
+     "no effect": 0.1316,
+     "small effect": 0.2921,
+     "large effect": 0.5763
+    },
+    "gold_post": {
+     "no effect": 0.1,
+     "small effect": 0.8,
+     "large effect": 0.1
+    },
+    "pred_post": {
+     "no effect": 0.1115,
+     "small effect": 0.276,
+     "large effect": 0.6124
+    }
+   },
+   {
+    "pair": "syn_00000 S1 p1",
+    "gold_braking": {
+     "no effect": 1.0,
+     "small effect": 0.0,
+     "large effect": 0.0
+    },
+    "pred_braking": {
+     "no effect": 0.1258,
+     "small effect": 0.2835,
+     "large effect": 0.5908
+    },
+    "gold_post": {
+     "no effect": 0.5,
+     "small effect": 0.0,
+     "large effect": 0.5
+    },
+    "pred_post": {
+     "no effect": 0.1268,
+     "small effect": 0.2684,
+     "large effect": 0.6048
+    }
+   }
+  ]
+ },
+ "gold_dist_train": {
+  "state_braking": {
+   "no effect": 25,
+   "small effect": 7
+  },
+  "state_post_release": {
+   "large effect": 13,
+   "small effect": 14,
+   "no effect": 5
+  }
+ },
+ "gold_dist_holdout": {
+  "state_braking": {
+   "no effect": 17,
+   "small effect": 1
+  },
+  "state_post_release": {
+   "small effect": 6,
+   "large effect": 11,
+   "no effect": 1
+  }
+ }
+}
