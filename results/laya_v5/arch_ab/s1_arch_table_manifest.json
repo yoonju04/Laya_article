@@ -1,0 +1,39 @@
+{
+ "table_path": "results/laya_v5/arch_ab/s1_arch_table.jsonl",
+ "table_sha256": "496c225c63ae7a0e98ec256bbb12336f694972149745dafe9618930381bd3a43",
+ "n_rows": 938,
+ "truncated": 0,
+ "source": "S1",
+ "checkpoints": {
+  "F1_Q1": {
+   "path": "C:\\Users\\omen\\sil_bench\\surrogate_falsif\\results\\laya_v5\\s1\\ckpt_F1_Q1\\model.safetensors",
+   "model_safetensors_sha256": "38F484CE4B96C682CFF03C3A3019D495A807118280C6AA4EA24116DF75DA36E3",
+   "pred_sha256": "2eb9e7dece6f8fd5d108132e61550957be42c40d276d4bf5a1ed6276bf97a369"
+  },
+  "F2_Q2": {
+   "path": "C:\\Users\\omen\\sil_bench\\surrogate_falsif\\results\\laya_v5\\s1\\ckpt_F2_Q2\\model.safetensors",
+   "model_safetensors_sha256": "B762B939A5F0F5590233BC880B38B4F814DB9892F59ED71A2D8F4C610401403B",
+   "pred_sha256": "4342b644fdb657643bddcc013bfeff4180ac570fb2f81802f1a279beaf83ef92"
+  },
+  "F3_Q345": {
+   "path": "C:\\Users\\omen\\sil_bench\\surrogate_falsif\\results\\laya_v5\\s1\\ckpt_F3_Q345\\model.safetensors",
+   "model_safetensors_sha256": "00239FD1F975B6710F55D48090E2BD33A6C34569630F117CAA096321C2F81DD0",
+   "pred_sha256": "b8ec7c50df28f7eea24cdc2ebf0c7e0a33f379c2895ac7ba5af9cd08f0a05dfb"
+  },
+  "F4_Q6": {
+   "path": "C:\\Users\\omen\\sil_bench\\surrogate_falsif\\results\\laya_v5\\s1\\ckpt_F4_Q6\\model.safetensors",
+   "model_safetensors_sha256": "6A21C63CED5BDDD558B4F98787E1F439861392688F78061E506465C2F19DE3DE",
+   "pred_sha256": "d2e89d6d130301c78faa7382e0d481f4da440bf2a2125e556904a5a49cb71a7e"
+  },
+  "F5_Q7": {
+   "path": "C:\\Users\\omen\\sil_bench\\surrogate_falsif\\results\\laya_v5\\s1\\ckpt_F5_Q7\\model.safetensors",
+   "model_safetensors_sha256": "204839677BBA7F4D84B3425933389F8C6D025EF1D8ADFBE0A3F4CD93BCECD856",
+   "pred_sha256": "810566ccbe99e25bbc9f58668019a77c854689386860239a09325bb3a7707d07"
+  },
+  "F6_state": {
+   "path": "C:\\Users\\omen\\sil_bench\\surrogate_falsif\\results\\laya_v5\\s1\\ckpt_F6_state\\model.safetensors",
+   "model_safetensors_sha256": "05DC572A68DBBDF7288CFD5B99C53B21A19229E4FFCC141C8581465A09908482",
+   "pred_sha256": "9887b1d81dc94dad935279885c035046d790dc21ccbc2ed58509168a4c7e70ad"
+  }
+ }
+}
