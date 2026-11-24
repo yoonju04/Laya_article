@@ -24,6 +24,7 @@ CARLA 데이터 생성 작업은 빼고, 대리 모델 반례 탐색·Laya 연�
 | `experiments/tests/` | 9 | 21 KB | Laya FT·라벨·생성기·ARCH SUT 검사 테스트 |
 | `experiments/models/` | 1 | 1 KB | 모델 파일은 넣지 않음. README만 있음 |
 | `research/` | 42 | 283 KB | 프로토콜, 사전등록(S1, ARCH A/B, v3), 관련 연구, 보고서, 벤치마크 기록 |
+| `diagrams/` | 5 | 약 60 KB | README 그림 4개(SVG)와 생성 스크립트. 초안 이후 추가 |
 | `results/` | 3869 | 125.7 MB | 요약 CSV/JSON, 그림, 힌트·라벨·캠페인 기록(작은 파일). 로그와 5 MB 초과 파일은 제외 |
 | `tests/` | 2 | 8 KB | `conftest.py`, `test_laya_v5_router_arch.py` (S1 라우터/A·B 경로) |
 
