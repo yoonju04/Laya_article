@@ -1,0 +1,264 @@
+{
+ "AT6b": {
+  "n_bases": 40,
+  "by_kind_stat": {
+   "corner|max": {
+    "effective": 150,
+    "no_change": 90
+   },
+   "corner|mean": {
+    "effective": 150,
+    "no_change": 90
+   },
+   "corner|min": {
+    "effective": 150,
+    "no_change": 90
+   },
+   "corner|slope": {
+    "effective": 225,
+    "no_change": 15
+   },
+   "sobol|max": {
+    "effective": 2123,
+    "no_change": 37
+   },
+   "sobol|mean": {
+    "effective": 2154,
+    "no_change": 6
+   },
+   "sobol|min": {
+    "effective": 2130,
+    "no_change": 30
+   },
+   "sobol|slope": {
+    "effective": 2137,
+    "no_change": 18,
+    "wrong_direction": 5
+   }
+  },
+  "input_table_vs_feature_extractor_sign_agreement": {
+   "agree": 9600
+  },
+  "example_first_half_mean_throttle": [
+   {
+    "base": "init seed1 #0",
+    "signal": "throttle",
+    "window": [
+     0.0,
+     25.0
+    ],
+    "stat": "mean",
+    "direction": 1,
+    "before": 46.7315,
+    "after": 66.9474
+   },
+   {
+    "base": "init seed1 #0",
+    "signal": "throttle",
+    "window": [
+     0.0,
+     25.0
+    ],
+    "stat": "mean",
+    "direction": -1,
+    "before": 46.7315,
+    "after": 26.5192
+   }
+  ]
+ },
+ "AT6c": {
+  "n_bases": 40,
+  "by_kind_stat": {
+   "corner|max": {
+    "effective": 150,
+    "no_change": 90
+   },
+   "corner|mean": {
+    "effective": 150,
+    "no_change": 90
+   },
+   "corner|min": {
+    "effective": 150,
+    "no_change": 90
+   },
+   "corner|slope": {
+    "effective": 225,
+    "no_change": 15
+   },
+   "sobol|max": {
+    "effective": 2123,
+    "no_change": 37
+   },
+   "sobol|mean": {
+    "effective": 2154,
+    "no_change": 6
+   },
+   "sobol|min": {
+    "effective": 2130,
+    "no_change": 30
+   },
+   "sobol|slope": {
+    "effective": 2137,
+    "no_change": 18,
+    "wrong_direction": 5
+   }
+  },
+  "input_table_vs_feature_extractor_sign_agreement": {
+   "agree": 9600
+  },
+  "example_first_half_mean_throttle": [
+   {
+    "base": "init seed1 #0",
+    "signal": "throttle",
+    "window": [
+     0.0,
+     25.0
+    ],
+    "stat": "mean",
+    "direction": 1,
+    "before": 46.7315,
+    "after": 66.9474
+   },
+   {
+    "base": "init seed1 #0",
+    "signal": "throttle",
+    "window": [
+     0.0,
+     25.0
+    ],
+    "stat": "mean",
+    "direction": -1,
+    "before": 46.7315,
+    "after": 26.5192
+   }
+  ]
+ },
+ "CC4": {
+  "n_bases": 40,
+  "by_kind_stat": {
+   "corner|max": {
+    "effective": 140,
+    "no_change": 100
+   },
+   "corner|mean": {
+    "effective": 150,
+    "no_change": 90
+   },
+   "corner|min": {
+    "effective": 140,
+    "no_change": 100
+   },
+   "corner|slope": {
+    "effective": 240
+   },
+   "sobol|max": {
+    "effective": 2026,
+    "no_change": 134
+   },
+   "sobol|mean": {
+    "effective": 2152,
+    "no_change": 8
+   },
+   "sobol|min": {
+    "effective": 2019,
+    "no_change": 141
+   },
+   "sobol|slope": {
+    "effective": 2160
+   }
+  },
+  "input_table_vs_feature_extractor_sign_agreement": {
+   "agree": 9600
+  },
+  "example_first_half_mean_throttle": [
+   {
+    "base": "init seed1 #0",
+    "signal": "throttle",
+    "window": [
+     0.0,
+     50.0
+    ],
+    "stat": "mean",
+    "direction": 1,
+    "before": 0.393,
+    "after": 0.5895
+   },
+   {
+    "base": "init seed1 #0",
+    "signal": "throttle",
+    "window": [
+     0.0,
+     50.0
+    ],
+    "stat": "mean",
+    "direction": -1,
+    "before": 0.393,
+    "after": 0.1962
+   }
+  ]
+ },
+ "CC5": {
+  "n_bases": 40,
+  "by_kind_stat": {
+   "corner|max": {
+    "effective": 140,
+    "no_change": 100
+   },
+   "corner|mean": {
+    "effective": 150,
+    "no_change": 90
+   },
+   "corner|min": {
+    "effective": 140,
+    "no_change": 100
+   },
+   "corner|slope": {
+    "effective": 240
+   },
+   "sobol|max": {
+    "effective": 2026,
+    "no_change": 134
+   },
+   "sobol|mean": {
+    "effective": 2152,
+    "no_change": 8
+   },
+   "sobol|min": {
+    "effective": 2019,
+    "no_change": 141
+   },
+   "sobol|slope": {
+    "effective": 2160
+   }
+  },
+  "input_table_vs_feature_extractor_sign_agreement": {
+   "agree": 9600
+  },
+  "example_first_half_mean_throttle": [
+   {
+    "base": "init seed1 #0",
+    "signal": "throttle",
+    "window": [
+     0.0,
+     50.0
+    ],
+    "stat": "mean",
+    "direction": 1,
+    "before": 0.393,
+    "after": 0.5895
+   },
+   {
+    "base": "init seed1 #0",
+    "signal": "throttle",
+    "window": [
+     0.0,
+     50.0
+    ],
+    "stat": "mean",
+    "direction": -1,
+    "before": 0.393,
+    "after": 0.1962
+   }
+  ]
+ }
+}
