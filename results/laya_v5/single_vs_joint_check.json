@@ -1,0 +1,86 @@
+[
+ {
+  "group": [
+   "syn_00079",
+   "S0"
+  ],
+  "ids": [
+   "p0.Q1",
+   "p0.Q2.throttle",
+   "p0.Q3.throttle.2",
+   "p0.Q4.throttle.4",
+   "p0.Q6.throttle",
+   "p0.Q2.decel_cmd",
+   "p0.Q3.decel_cmd.2",
+   "p0.Q4.decel_cmd.4"
+  ],
+  "maxdiff": 0.0,
+  "joint_s": 4.601241588592529,
+  "single_s": 4.081123113632202,
+  "state_tokens": 840,
+  "usage": {
+   "input_tokens": 7598,
+   "output_tokens": 0,
+   "state_tokens": 840,
+   "state_tokens_dropped": 0,
+   "truncated": false,
+   "truncated_questions": []
+  }
+ },
+ {
+  "group": [
+   "syn_00079",
+   "S3"
+  ],
+  "ids": [
+   "p0.Q1",
+   "p0.Q2.throttle",
+   "p0.Q3.throttle.2",
+   "p0.Q4.throttle.4",
+   "p0.Q6.throttle",
+   "p0.Q2.decel_cmd",
+   "p0.Q3.decel_cmd.2",
+   "p0.Q4.decel_cmd.4"
+  ],
+  "maxdiff": 0.0,
+  "joint_s": 3.7260096073150635,
+  "single_s": 3.9760475158691406,
+  "state_tokens": 839,
+  "usage": {
+   "input_tokens": 7582,
+   "output_tokens": 0,
+   "state_tokens": 839,
+   "state_tokens_dropped": 0,
+   "truncated": false,
+   "truncated_questions": []
+  }
+ },
+ {
+  "group": [
+   "syn_00486",
+   "S1"
+  ],
+  "ids": [
+   "p0.Q1",
+   "p0.Q2.throttle",
+   "p0.Q3.throttle.2",
+   "p0.Q4.throttle.4",
+   "p0.Q6.throttle",
+   "p0.Q2.brake",
+   "p0.Q3.brake.2",
+   "p0.Q4.brake.4"
+  ],
+  "maxdiff": 0.0,
+  "joint_s": 4.161892414093018,
+  "single_s": 3.82391357421875,
+  "state_tokens": 822,
+  "usage": {
+   "input_tokens": 7447,
+   "output_tokens": 0,
+   "state_tokens": 822,
+   "state_tokens_dropped": 0,
+   "truncated": false,
+   "truncated_questions": []
+  }
+ }
+]
