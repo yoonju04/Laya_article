@@ -1,0 +1,929 @@
+{
+ "table": {
+  "AT6b|ORBEST": {
+   "n": 10,
+   "succ": 10,
+   "succ_post_init": 9,
+   "opportunities": 9,
+   "ttff_success": {
+    "n": 10,
+    "mean": 28.3,
+    "median": 27.0
+   },
+   "ttff_censored": {
+    "n": 10,
+    "mean": 28.3,
+    "median": 27.0
+   },
+   "budget_sims": 283,
+   "oracle_sims": 2726,
+   "init_sims": 111,
+   "fb_sims": 0,
+   "total_matlab_sims": 2837,
+   "oracle_sim_s": 1633.71,
+   "wall_s": 7524.48,
+   "cap_exceeded": 0
+  },
+  "AT6b|A": {
+   "n": 10,
+   "succ": 5,
+   "succ_post_init": 4,
+   "opportunities": 9,
+   "ttff_success": {
+    "n": 5,
+    "mean": 44.4,
+    "median": 46.0
+   },
+   "ttff_censored": {
+    "n": 10,
+    "mean": 72.7,
+    "median": 94.5
+   },
+   "budget_sims": 722
+  },
+  "AT6b|U": {
+   "n": 10,
+   "succ": 5,
+   "succ_post_init": 4,
+   "opportunities": 9,
+   "ttff_success": {
+    "n": 5,
+    "mean": 47.0,
+    "median": 52.0
+   },
+   "ttff_censored": {
+    "n": 10,
+    "mean": 74.0,
+    "median": 93.5
+   },
+   "budget_sims": 735
+  },
+  "AT6c|ORBEST": {
+   "n": 10,
+   "succ": 10,
+   "succ_post_init": 9,
+   "opportunities": 9,
+   "ttff_success": {
+    "n": 10,
+    "mean": 24.5,
+    "median": 26.0
+   },
+   "ttff_censored": {
+    "n": 10,
+    "mean": 24.5,
+    "median": 26.0
+   },
+   "budget_sims": 245,
+   "oracle_sims": 2006,
+   "init_sims": 118,
+   "fb_sims": 0,
+   "total_matlab_sims": 2124,
+   "oracle_sim_s": 1481.95,
+   "wall_s": 4206.31,
+   "cap_exceeded": 0
+  },
+  "AT6c|A": {
+   "n": 10,
+   "succ": 9,
+   "succ_post_init": 8,
+   "opportunities": 9,
+   "ttff_success": {
+    "n": 9,
+    "mean": 52.89,
+    "median": 51.0
+   },
+   "ttff_censored": {
+    "n": 10,
+    "mean": 57.7,
+    "median": 53.5
+   },
+   "budget_sims": 576
+  },
+  "AT6c|U": {
+   "n": 10,
+   "succ": 6,
+   "succ_post_init": 5,
+   "opportunities": 9,
+   "ttff_success": {
+    "n": 6,
+    "mean": 65.5,
+    "median": 86.5
+   },
+   "ttff_censored": {
+    "n": 10,
+    "mean": 79.7,
+    "median": 92.0
+   },
+   "budget_sims": 793
+  },
+  "pooled|ORBEST": {
+   "n": 20,
+   "succ": 20,
+   "succ_post_init": 18,
+   "opportunities": 18,
+   "ttff_success": {
+    "n": 20,
+    "mean": 26.4,
+    "median": 27.0
+   },
+   "ttff_censored": {
+    "n": 20,
+    "mean": 26.4,
+    "median": 27.0
+   },
+   "budget_sims": 528,
+   "oracle_sims": 4732,
+   "init_sims": 229,
+   "fb_sims": 0,
+   "total_matlab_sims": 4961,
+   "oracle_sim_s": 3115.66,
+   "wall_s": 11730.79,
+   "cap_exceeded": 0
+  },
+  "pooled|A": {
+   "n": 20,
+   "succ": 14,
+   "succ_post_init": 12,
+   "opportunities": 18,
+   "ttff_success": {
+    "n": 14,
+    "mean": 49.86,
+    "median": 48.5
+   },
+   "ttff_censored": {
+    "n": 20,
+    "mean": 65.2,
+    "median": 65.5
+   },
+   "budget_sims": 1298
+  },
+  "pooled|U": {
+   "n": 20,
+   "succ": 11,
+   "succ_post_init": 9,
+   "opportunities": 18,
+   "ttff_success": {
+    "n": 11,
+    "mean": 57.09,
+    "median": 65.0
+   },
+   "ttff_censored": {
+    "n": 20,
+    "mean": 76.85,
+    "median": 92.0
+   },
+   "budget_sims": 1528
+  }
+ },
+ "pairs": {
+  "AT6b|ORBEST_vs_A": {
+   "faster": 8,
+   "slower": 0,
+   "tie": 2,
+   "p": 0.0078
+  },
+  "AT6b|ORBEST_vs_U": {
+   "faster": 9,
+   "slower": 0,
+   "tie": 1,
+   "p": 0.0039
+  },
+  "AT6c|ORBEST_vs_A": {
+   "faster": 8,
+   "slower": 1,
+   "tie": 1,
+   "p": 0.0391
+  },
+  "AT6c|ORBEST_vs_U": {
+   "faster": 9,
+   "slower": 0,
+   "tie": 1,
+   "p": 0.0039
+  },
+  "pooled|ORBEST_vs_A": {
+   "faster": 16,
+   "slower": 1,
+   "tie": 3,
+   "p": 0.0003
+  },
+  "pooled|ORBEST_vs_U": {
+   "faster": 18,
+   "slower": 0,
+   "tie": 2,
+   "p": 0.0
+  }
+ },
+ "diagnostics": {
+  "AT6b": {
+   "n_edit": 172,
+   "n_throttle": 141,
+   "n_brake": 31,
+   "throttle_share": 0.8198,
+   "best_cand_throttle_share": 0.8198,
+   "n_fallback": 0,
+   "drho_mean": 160.7642,
+   "drho_median": 5.9199,
+   "drho_pos_frac": 1.0,
+   "drho_throttle_mean": 195.7255,
+   "drho_brake_mean": 1.7467
+  },
+  "AT6c": {
+   "n_edit": 127,
+   "n_throttle": 79,
+   "n_brake": 48,
+   "throttle_share": 0.622,
+   "best_cand_throttle_share": 0.622,
+   "n_fallback": 0,
+   "drho_mean": 169.0207,
+   "drho_median": 12.4594,
+   "drho_pos_frac": 0.9449,
+   "drho_throttle_mean": 270.418,
+   "drho_brake_mean": 2.1376
+  },
+  "pooled": {
+   "n_edit": 299,
+   "n_throttle": 220,
+   "n_brake": 79,
+   "throttle_share": 0.7358,
+   "best_cand_throttle_share": 0.7358,
+   "n_fallback": 0,
+   "drho_mean": 164.2712,
+   "drho_median": 10.4507,
+   "drho_pos_frac": 0.9766,
+   "drho_throttle_mean": 222.5469,
+   "drho_brake_mean": 1.9842
+  }
+ },
+ "verdict": "upper_bound_gt_gp",
+ "stage2_cost_reestimate": {
+  "observed_sec_per_sim": 2.365,
+  "or_pedal_sims_min_if_same_steps": 4784,
+  "or_pedal_sims_max_budget_exhausted": 28160,
+  "or_within_sims_min_if_same_steps": 2392,
+  "or_within_sims_max_budget_exhausted": 14080,
+  "est_total_wall_3_lanes_min_hours": 1.68,
+  "est_total_wall_3_lanes_max_hours": 9.35
+ },
+ "per_campaign": {
+  "AT6b|A|1": {
+   "falsified": true,
+   "ttff": 70,
+   "ttff_c": 70,
+   "sims": 70,
+   "init_falsified": false,
+   "sim_s": 51.86714148521423,
+   "wall_s": 53.273,
+   "search_s": 1.316
+  },
+  "AT6b|U|1": {
+   "falsified": false,
+   "ttff": null,
+   "ttff_c": 101,
+   "sims": 100,
+   "init_falsified": false,
+   "sim_s": 152.14697933197021,
+   "wall_s": 153.882
+  },
+  "AT6b|ORBEST|1": {
+   "falsified": true,
+   "ttff": 50,
+   "ttff_c": 50,
+   "sims": 50,
+   "init_falsified": false,
+   "sim_s": 2643.577024459839,
+   "wall_s": 3019.15,
+   "outcome": "falsified",
+   "oracle_sims": 590,
+   "oracle_sim_s": 390.0,
+   "init_sims": 12,
+   "fb_sims": 0
+  },
+  "AT6b|A|2": {
+   "falsified": true,
+   "ttff": 88,
+   "ttff_c": 88,
+   "sims": 88,
+   "init_falsified": false,
+   "sim_s": 43.27452230453491,
+   "wall_s": 44.846,
+   "search_s": 1.4989999999999999
+  },
+  "AT6b|U|2": {
+   "falsified": false,
+   "ttff": null,
+   "ttff_c": 101,
+   "sims": 100,
+   "init_falsified": false,
+   "sim_s": 119.33997011184692,
+   "wall_s": 121.478
+  },
+  "AT6b|ORBEST|2": {
+   "falsified": true,
+   "ttff": 37,
+   "ttff_c": 37,
+   "sims": 37,
+   "init_falsified": false,
+   "sim_s": 301.93021607398987,
+   "wall_s": 492.26,
+   "outcome": "falsified",
+   "oracle_sims": 400,
+   "oracle_sim_s": 199.0,
+   "init_sims": 12,
+   "fb_sims": 0
+  },
+  "AT6b|A|3": {
+   "falsified": true,
+   "ttff": 15,
+   "ttff_c": 15,
+   "sims": 15,
+   "init_falsified": false,
+   "sim_s": 7.225424766540527,
+   "wall_s": 7.344,
+   "search_s": 0.106
+  },
+  "AT6b|U|3": {
+   "falsified": true,
+   "ttff": 52,
+   "ttff_c": 52,
+   "sims": 52,
+   "init_falsified": false,
+   "sim_s": 30.705040454864502,
+   "wall_s": 31.255
+  },
+  "AT6b|ORBEST|3": {
+   "falsified": true,
+   "ttff": 15,
+   "ttff_c": 15,
+   "sims": 15,
+   "init_falsified": false,
+   "sim_s": 9.493900060653687,
+   "wall_s": 36.58,
+   "outcome": "falsified",
+   "oracle_sims": 48,
+   "oracle_sim_s": 28.18,
+   "init_sims": 12,
+   "fb_sims": 0
+  },
+  "AT6b|A|4": {
+   "falsified": false,
+   "ttff": null,
+   "ttff_c": 101,
+   "sims": 100,
+   "init_falsified": false,
+   "sim_s": 3964.8132581710815,
+   "wall_s": 3966.694,
+   "search_s": 1.778
+  },
+  "AT6b|U|4": {
+   "falsified": false,
+   "ttff": null,
+   "ttff_c": 101,
+   "sims": 100,
+   "init_falsified": false,
+   "sim_s": 65.58023309707642,
+   "wall_s": 66.816
+  },
+  "AT6b|ORBEST|4": {
+   "falsified": true,
+   "ttff": 27,
+   "ttff_c": 27,
+   "sims": 27,
+   "init_falsified": false,
+   "sim_s": 14.10770320892334,
+   "wall_s": 138.97,
+   "outcome": "falsified",
+   "oracle_sims": 240,
+   "oracle_sim_s": 130.69,
+   "init_sims": 12,
+   "fb_sims": 0
+  },
+  "AT6b|A|5": {
+   "falsified": false,
+   "ttff": null,
+   "ttff_c": 101,
+   "sims": 100,
+   "init_falsified": false,
+   "sim_s": 53.04983711242676,
+   "wall_s": 54.587,
+   "search_s": 1.44
+  },
+  "AT6b|U|5": {
+   "falsified": false,
+   "ttff": null,
+   "ttff_c": 101,
+   "sims": 100,
+   "init_falsified": false,
+   "sim_s": 66.19824123382568,
+   "wall_s": 67.363
+  },
+  "AT6b|ORBEST|5": {
+   "falsified": true,
+   "ttff": 38,
+   "ttff_c": 38,
+   "sims": 38,
+   "init_falsified": false,
+   "sim_s": 22.712522506713867,
+   "wall_s": 264.09,
+   "outcome": "falsified",
+   "oracle_sims": 416,
+   "oracle_sim_s": 253.15,
+   "init_sims": 12,
+   "fb_sims": 0
+  },
+  "AT6b|A|6": {
+   "falsified": true,
+   "ttff": 46,
+   "ttff_c": 46,
+   "sims": 46,
+   "init_falsified": false,
+   "sim_s": 24.633365154266357,
+   "wall_s": 25.151,
+   "search_s": 0.474
+  },
+  "AT6b|U|6": {
+   "falsified": true,
+   "ttff": 29,
+   "ttff_c": 29,
+   "sims": 29,
+   "init_falsified": false,
+   "sim_s": 19.663729429244995,
+   "wall_s": 20.006
+  },
+  "AT6b|ORBEST|6": {
+   "falsified": true,
+   "ttff": 25,
+   "ttff_c": 25,
+   "sims": 25,
+   "init_falsified": false,
+   "sim_s": 16.732876777648926,
+   "wall_s": 145.31,
+   "outcome": "falsified",
+   "oracle_sims": 208,
+   "oracle_sim_s": 134.6,
+   "init_sims": 12,
+   "fb_sims": 0
+  },
+  "AT6b|A|7": {
+   "falsified": true,
+   "ttff": 3,
+   "ttff_c": 3,
+   "sims": 3,
+   "init_falsified": true,
+   "sim_s": 2.2305893898010254,
+   "wall_s": 2.236,
+   "search_s": 0.0
+  },
+  "AT6b|U|7": {
+   "falsified": true,
+   "ttff": 3,
+   "ttff_c": 3,
+   "sims": 3,
+   "init_falsified": true,
+   "sim_s": 1.920722246170044,
+   "wall_s": 1.951
+  },
+  "AT6b|ORBEST|7": {
+   "falsified": true,
+   "ttff": 3,
+   "ttff_c": 3,
+   "sims": 3,
+   "init_falsified": true,
+   "sim_s": 1.871009349822998,
+   "wall_s": 1.9,
+   "outcome": "falsified",
+   "oracle_sims": 0,
+   "oracle_sim_s": 0.0,
+   "init_sims": 3,
+   "fb_sims": 0
+  },
+  "AT6b|A|8": {
+   "falsified": false,
+   "ttff": null,
+   "ttff_c": 101,
+   "sims": 100,
+   "init_falsified": false,
+   "sim_s": 75.88783311843872,
+   "wall_s": 79.034,
+   "search_s": 3.0140000000000002
+  },
+  "AT6b|U|8": {
+   "falsified": true,
+   "ttff": 86,
+   "ttff_c": 86,
+   "sims": 86,
+   "init_falsified": false,
+   "sim_s": 188.60067653656006,
+   "wall_s": 191.01
+  },
+  "AT6b|ORBEST|8": {
+   "falsified": true,
+   "ttff": 37,
+   "ttff_c": 37,
+   "sims": 37,
+   "init_falsified": false,
+   "sim_s": 2635.1781482696533,
+   "wall_s": 2812.38,
+   "outcome": "falsified",
+   "oracle_sims": 398,
+   "oracle_sim_s": 185.51,
+   "init_sims": 12,
+   "fb_sims": 0
+  },
+  "AT6b|A|9": {
+   "falsified": false,
+   "ttff": null,
+   "ttff_c": 101,
+   "sims": 100,
+   "init_falsified": false,
+   "sim_s": 54.735515832901,
+   "wall_s": 56.725,
+   "search_s": 1.8980000000000001
+  },
+  "AT6b|U|9": {
+   "falsified": true,
+   "ttff": 65,
+   "ttff_c": 65,
+   "sims": 65,
+   "init_falsified": false,
+   "sim_s": 47.369383573532104,
+   "wall_s": 48.183
+  },
+  "AT6b|ORBEST|9": {
+   "falsified": true,
+   "ttff": 24,
+   "ttff_c": 24,
+   "sims": 24,
+   "init_falsified": false,
+   "sim_s": 16.581061601638794,
+   "wall_s": 208.56,
+   "outcome": "falsified",
+   "oracle_sims": 186,
+   "oracle_sim_s": 199.97,
+   "init_sims": 12,
+   "fb_sims": 0
+  },
+  "AT6b|A|10": {
+   "falsified": false,
+   "ttff": null,
+   "ttff_c": 101,
+   "sims": 100,
+   "init_falsified": false,
+   "sim_s": 46.07102870941162,
+   "wall_s": 48.097,
+   "search_s": 1.931
+  },
+  "AT6b|U|10": {
+   "falsified": false,
+   "ttff": null,
+   "ttff_c": 101,
+   "sims": 100,
+   "init_falsified": false,
+   "sim_s": 59.28327703475952,
+   "wall_s": 60.346
+  },
+  "AT6b|ORBEST|10": {
+   "falsified": true,
+   "ttff": 27,
+   "ttff_c": 27,
+   "sims": 27,
+   "init_falsified": false,
+   "sim_s": 297.61961698532104,
+   "wall_s": 405.28,
+   "outcome": "falsified",
+   "oracle_sims": 240,
+   "oracle_sim_s": 112.61,
+   "init_sims": 12,
+   "fb_sims": 0
+  },
+  "AT6c|A|1": {
+   "falsified": true,
+   "ttff": 45,
+   "ttff_c": 45,
+   "sims": 45,
+   "init_falsified": false,
+   "sim_s": 38.12980389595032,
+   "wall_s": 39.102,
+   "search_s": 0.912
+  },
+  "AT6c|U|1": {
+   "falsified": false,
+   "ttff": null,
+   "ttff_c": 101,
+   "sims": 100,
+   "init_falsified": false,
+   "sim_s": 215.0482075214386,
+   "wall_s": 218.387
+  },
+  "AT6c|ORBEST|1": {
+   "falsified": true,
+   "ttff": 31,
+   "ttff_c": 31,
+   "sims": 31,
+   "init_falsified": false,
+   "sim_s": 34.843039989471436,
+   "wall_s": 205.36,
+   "outcome": "falsified",
+   "oracle_sims": 304,
+   "oracle_sim_s": 178.04,
+   "init_sims": 12,
+   "fb_sims": 0
+  },
+  "AT6c|A|2": {
+   "falsified": false,
+   "ttff": null,
+   "ttff_c": 101,
+   "sims": 100,
+   "init_falsified": false,
+   "sim_s": 49.25774049758911,
+   "wall_s": 51.405,
+   "search_s": 2.048
+  },
+  "AT6c|U|2": {
+   "falsified": false,
+   "ttff": null,
+   "ttff_c": 101,
+   "sims": 100,
+   "init_falsified": false,
+   "sim_s": 73.6674873828888,
+   "wall_s": 75.071
+  },
+  "AT6c|ORBEST|2": {
+   "falsified": true,
+   "ttff": 33,
+   "ttff_c": 33,
+   "sims": 33,
+   "init_falsified": false,
+   "sim_s": 17.052382230758667,
+   "wall_s": 198.67,
+   "outcome": "falsified",
+   "oracle_sims": 336,
+   "oracle_sim_s": 189.89,
+   "init_sims": 12,
+   "fb_sims": 0
+  },
+  "AT6c|A|3": {
+   "falsified": true,
+   "ttff": 10,
+   "ttff_c": 10,
+   "sims": 10,
+   "init_falsified": true,
+   "sim_s": 5.074927091598511,
+   "wall_s": 5.091,
+   "search_s": 0.0
+  },
+  "AT6c|U|3": {
+   "falsified": true,
+   "ttff": 10,
+   "ttff_c": 10,
+   "sims": 10,
+   "init_falsified": true,
+   "sim_s": 5.6369194984436035,
+   "wall_s": 5.73
+  },
+  "AT6c|ORBEST|3": {
+   "falsified": true,
+   "ttff": 10,
+   "ttff_c": 10,
+   "sims": 10,
+   "init_falsified": true,
+   "sim_s": 6.957017660140991,
+   "wall_s": 7.08,
+   "outcome": "falsified",
+   "oracle_sims": 0,
+   "oracle_sim_s": 0.0,
+   "init_sims": 10,
+   "fb_sims": 0
+  },
+  "AT6c|A|4": {
+   "falsified": true,
+   "ttff": 86,
+   "ttff_c": 86,
+   "sims": 86,
+   "init_falsified": false,
+   "sim_s": 10051.63784456253,
+   "wall_s": 10053.065,
+   "search_s": 1.307
+  },
+  "AT6c|U|4": {
+   "falsified": false,
+   "ttff": null,
+   "ttff_c": 101,
+   "sims": 100,
+   "init_falsified": false,
+   "sim_s": 66.80553722381592,
+   "wall_s": 68.175
+  },
+  "AT6c|ORBEST|4": {
+   "falsified": true,
+   "ttff": 29,
+   "ttff_c": 29,
+   "sims": 29,
+   "init_falsified": false,
+   "sim_s": 19.506824493408203,
+   "wall_s": 188.92,
+   "outcome": "falsified",
+   "oracle_sims": 272,
+   "oracle_sim_s": 176.86,
+   "init_sims": 12,
+   "fb_sims": 0
+  },
+  "AT6c|A|5": {
+   "falsified": true,
+   "ttff": 93,
+   "ttff_c": 93,
+   "sims": 93,
+   "init_falsified": false,
+   "sim_s": 41.265265464782715,
+   "wall_s": 42.713,
+   "search_s": 1.368
+  },
+  "AT6c|U|5": {
+   "falsified": true,
+   "ttff": 87,
+   "ttff_c": 87,
+   "sims": 87,
+   "init_falsified": false,
+   "sim_s": 57.796027421951294,
+   "wall_s": 58.943
+  },
+  "AT6c|ORBEST|5": {
+   "falsified": true,
+   "ttff": 27,
+   "ttff_c": 27,
+   "sims": 27,
+   "init_falsified": false,
+   "sim_s": 2633.009063243866,
+   "wall_s": 2737.86,
+   "outcome": "falsified",
+   "oracle_sims": 240,
+   "oracle_sim_s": 109.42,
+   "init_sims": 12,
+   "fb_sims": 0
+  },
+  "AT6c|A|6": {
+   "falsified": true,
+   "ttff": 43,
+   "ttff_c": 43,
+   "sims": 43,
+   "init_falsified": false,
+   "sim_s": 24.979041576385498,
+   "wall_s": 25.602,
+   "search_s": 0.58
+  },
+  "AT6c|U|6": {
+   "falsified": false,
+   "ttff": null,
+   "ttff_c": 101,
+   "sims": 100,
+   "init_falsified": false,
+   "sim_s": 65.89703869819641,
+   "wall_s": 67.243
+  },
+  "AT6c|ORBEST|6": {
+   "falsified": true,
+   "ttff": 49,
+   "ttff_c": 49,
+   "sims": 49,
+   "init_falsified": false,
+   "sim_s": 24.1906578540802,
+   "wall_s": 677.3,
+   "outcome": "falsified",
+   "oracle_sims": 568,
+   "oracle_sim_s": 665.98,
+   "init_sims": 12,
+   "fb_sims": 0
+  },
+  "AT6c|A|7": {
+   "falsified": true,
+   "ttff": 31,
+   "ttff_c": 31,
+   "sims": 31,
+   "init_falsified": false,
+   "sim_s": 25.488787412643433,
+   "wall_s": 25.932,
+   "search_s": 0.39399999999999996
+  },
+  "AT6c|U|7": {
+   "falsified": true,
+   "ttff": 26,
+   "ttff_c": 26,
+   "sims": 26,
+   "init_falsified": false,
+   "sim_s": 17.38831353187561,
+   "wall_s": 17.724
+  },
+  "AT6c|ORBEST|7": {
+   "falsified": true,
+   "ttff": 13,
+   "ttff_c": 13,
+   "sims": 13,
+   "init_falsified": false,
+   "sim_s": 7.197386980056763,
+   "wall_s": 14.81,
+   "outcome": "falsified",
+   "oracle_sims": 16,
+   "oracle_sim_s": 7.82,
+   "init_sims": 12,
+   "fb_sims": 0
+  },
+  "AT6c|A|8": {
+   "falsified": true,
+   "ttff": 51,
+   "ttff_c": 51,
+   "sims": 51,
+   "init_falsified": false,
+   "sim_s": 31.148608922958374,
+   "wall_s": 31.985,
+   "search_s": 0.783
+  },
+  "AT6c|U|8": {
+   "falsified": true,
+   "ttff": 86,
+   "ttff_c": 86,
+   "sims": 86,
+   "init_falsified": false,
+   "sim_s": 81.04961371421814,
+   "wall_s": 82.198
+  },
+  "AT6c|ORBEST|8": {
+   "falsified": true,
+   "ttff": 25,
+   "ttff_c": 25,
+   "sims": 25,
+   "init_falsified": false,
+   "sim_s": 13.161956310272217,
+   "wall_s": 122.25,
+   "outcome": "falsified",
+   "oracle_sims": 208,
+   "oracle_sim_s": 113.98,
+   "init_sims": 12,
+   "fb_sims": 0
+  },
+  "AT6c|A|9": {
+   "falsified": true,
+   "ttff": 61,
+   "ttff_c": 61,
+   "sims": 61,
+   "init_falsified": false,
+   "sim_s": 29.954272508621216,
+   "wall_s": 30.835,
+   "search_s": 0.831
+  },
+  "AT6c|U|9": {
+   "falsified": true,
+   "ttff": 92,
+   "ttff_c": 92,
+   "sims": 92,
+   "init_falsified": false,
+   "sim_s": 63.8951849937439,
+   "wall_s": 65.116
+  },
+  "AT6c|ORBEST|9": {
+   "falsified": true,
+   "ttff": 14,
+   "ttff_c": 14,
+   "sims": 14,
+   "init_falsified": false,
+   "sim_s": 7.4081032276153564,
+   "wall_s": 26.15,
+   "outcome": "falsified",
+   "oracle_sims": 30,
+   "oracle_sim_s": 19.58,
+   "init_sims": 12,
+   "fb_sims": 0
+  },
+  "AT6c|A|10": {
+   "falsified": true,
+   "ttff": 56,
+   "ttff_c": 56,
+   "sims": 56,
+   "init_falsified": false,
+   "sim_s": 26.27326536178589,
+   "wall_s": 26.833,
+   "search_s": 0.509
+  },
+  "AT6c|U|10": {
+   "falsified": true,
+   "ttff": 92,
+   "ttff_c": 92,
+   "sims": 92,
+   "init_falsified": false,
+   "sim_s": 62.08303761482239,
+   "wall_s": 63.371
+  },
+  "AT6c|ORBEST|10": {
+   "falsified": true,
+   "ttff": 14,
+   "ttff_c": 14,
+   "sims": 14,
+   "init_falsified": false,
+   "sim_s": 8.31449818611145,
+   "wall_s": 27.91,
+   "outcome": "falsified",
+   "oracle_sims": 32,
+   "oracle_sim_s": 20.38,
+   "init_sims": 12,
+   "fb_sims": 0
+  }
+ }
+}
