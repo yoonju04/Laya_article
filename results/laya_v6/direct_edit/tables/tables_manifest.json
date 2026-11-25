@@ -1,0 +1,12 @@
+{
+ "U":  {"file": "uniform_table.jsonl", "source": "UNIFORM", "sha256": "1338df2218637cda199ce4484feab8c66816da83b5a0993eaf434b238d140368", "built_by": "python -m experiments.laya_v6.tables uniform"},
+ "L0": {"file": "l0_base_table.jsonl", "source": "BASE", "sha256": "a51f1500ee328019dded3bfc87b8f02826c5cfffa68e8be2d4c2475e36fa63fb",
+        "model": "laya 0.4.17, laya.load('convaiinnovations/laya', subfolder='multilingual') (no fine-tune), via ft_eval.py <rows> base <out> (same script as v5 S1 inference)",
+        "questions": "results\\laya_v5\\s1_arch\\F*.jsonl on PC = /workspace/laya-ft-shared/s1_arch/F*.jsonl (sha256 identical, checked 2026-11-24 19:2x PST)",
+        "run": "PC DESKTOP-S045UOP, RTX 5070 Laptop, 2026-11-24 19:22:28-19:26:39 PST (script wall 251 s incl. 6 model loads; pure inference 2.4+2.9+4.2+2.7+91.2+2.9 = 106.3 s)",
+        "raw": "results/laya_v6/l0_infer/ (pred_base_*.jsonl, eval_base_*.log, run.out); PC results\\laya_v6\\l0_infer\\l0_preds.zip sha256 d2f69f29...7278ad",
+        "truncated_rows": 0,
+        "built_by": "python -m experiments.laya_v6.tables from-preds <l0_infer> <l0_infer> pred_base_ BASE OUT"},
+ "L1": {"file": "s1_arch_table.jsonl", "source": "S1", "sha256": "496c225c63ae7a0e98ec256bbb12336f694972149745dafe9618930381bd3a43", "copy_of": "results/laya_v5/arch_ab/s1_arch_table.jsonl",
+        "inference_time": "v5 S1 ARCH inference 2026-11-24 ~12:04-12:06 PST; prediction file mtimes 12:04:41-12:06:35 (approx; per-family pure inference times were not logged for the ARCH rows)"}
+}
