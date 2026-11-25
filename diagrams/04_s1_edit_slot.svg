@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 630" width="1000" height="630" font-family="Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Noto Sans CJK KR', 'Malgun Gothic', 'Segoe UI', sans-serif">
+<defs><marker id="ah475467" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#475467"/></marker></defs>
+<rect width="1000" height="630" fill="#FFFFFF"/>
+<text x="24.0" y="36.0" font-size="18" font-weight="700" fill="#101828" text-anchor="start">S1 편집 후보 한 칸 만들기 · 라우터와 편집기</text>
+<text x="24.0" y="58.0" font-size="12.5" font-weight="400" fill="#667085" text-anchor="start">router_arch.py · 확률표에서 가중치대로 표본을 뽑음(최빈값 아님) · 검사에서 떨어지면 처음부터 다시 (최대 5번)</text>
+<rect x="14" y="78" width="972" height="168" rx="14" fill="#FAF9FE" stroke="#C9BEF2" stroke-width="1.2" stroke-dasharray="5 4"/>
+<text x="28.0" y="100.0" font-size="12.5" font-weight="700" fill="#5B45B5" text-anchor="start">라우터 · 학습 없음, 확률표만 읽음</text>
+<rect x="28" y="108" width="148" height="120" rx="9" fill="#F1EEFC" stroke="#6E56CF" stroke-width="1.5"/>
+<text x="102.0" y="156.0" font-size="14" font-weight="700" fill="#3B2A8C" text-anchor="middle">① 원자 조건</text>
+<text x="102.0" y="173.5" font-size="12.5" font-weight="400" fill="#344054" text-anchor="middle">사양의 조건 중</text>
+<text x="102.0" y="190.5" font-size="12.5" font-weight="400" fill="#344054" text-anchor="middle">균등하게 하나</text>
+<rect x="188" y="108" width="148" height="120" rx="9" fill="#F1EEFC" stroke="#6E56CF" stroke-width="1.5"/>
+<text x="262.0" y="164.5" font-size="14" font-weight="700" fill="#3B2A8C" text-anchor="middle">② 신호</text>
+<text x="262.0" y="182.0" font-size="12.5" font-weight="400" fill="#344054" text-anchor="middle">F1 · Q1</text>
+<rect x="348" y="108" width="148" height="120" rx="9" fill="#F1EEFC" stroke="#6E56CF" stroke-width="1.5"/>
+<text x="422.0" y="156.0" font-size="14" font-weight="700" fill="#3B2A8C" text-anchor="middle">③ 척도</text>
+<text x="422.0" y="173.5" font-size="12.5" font-weight="400" fill="#344054" text-anchor="middle">F2 · Q2.신호</text>
+<text x="422.0" y="190.5" font-size="12.5" font-weight="400" fill="#344054" text-anchor="middle">1, 2, 4, 8 등분</text>
+<rect x="508" y="108" width="148" height="120" rx="9" fill="#F1EEFC" stroke="#6E56CF" stroke-width="1.5"/>
+<text x="582.0" y="156.0" font-size="14" font-weight="700" fill="#3B2A8C" text-anchor="middle">④ 위치</text>
+<text x="582.0" y="173.5" font-size="12.5" font-weight="400" fill="#344054" text-anchor="middle">F3 · 그 척도의 표만</text>
+<text x="582.0" y="190.5" font-size="12.5" font-weight="400" fill="#344054" text-anchor="middle">1등분이면 전체 구간</text>
+<rect x="668" y="108" width="148" height="120" rx="9" fill="#F1EEFC" stroke="#6E56CF" stroke-width="1.5"/>
+<text x="742.0" y="156.0" font-size="14" font-weight="700" fill="#3B2A8C" text-anchor="middle">⑤ 통계량</text>
+<text x="742.0" y="173.5" font-size="12.5" font-weight="400" fill="#344054" text-anchor="middle">F4 · Q6.신호</text>
+<text x="742.0" y="190.5" font-size="12.5" font-weight="400" fill="#344054" text-anchor="middle">구간마다 같은 표</text>
+<rect x="828" y="108" width="148" height="120" rx="9" fill="#F1EEFC" stroke="#6E56CF" stroke-width="1.5"/>
+<text x="902.0" y="147.5" font-size="14" font-weight="700" fill="#3B2A8C" text-anchor="middle">⑥ 방향</text>
+<text x="902.0" y="165.0" font-size="12.5" font-weight="400" fill="#344054" text-anchor="middle">F5 · Q7 칸</text>
+<text x="902.0" y="182.0" font-size="12.5" font-weight="400" fill="#344054" text-anchor="middle">violate: P(lower)</text>
+<text x="902.0" y="199.0" font-size="12.5" font-weight="400" fill="#344054" text-anchor="middle">preserve: P(higher)</text>
+<path d="M176.0,168.0 L188.0,168.0" fill="none" stroke="#475467" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#ah475467)"/>
+<path d="M336.0,168.0 L348.0,168.0" fill="none" stroke="#475467" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#ah475467)"/>
+<path d="M496.0,168.0 L508.0,168.0" fill="none" stroke="#475467" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#ah475467)"/>
+<path d="M656.0,168.0 L668.0,168.0" fill="none" stroke="#475467" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#ah475467)"/>
+<path d="M816.0,168.0 L828.0,168.0" fill="none" stroke="#475467" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#ah475467)"/>
+<rect x="14" y="272" width="972" height="256" rx="14" fill="#F4FBF8" stroke="#B3DDCB" stroke-width="1.2" stroke-dasharray="5 4"/>
+<text x="28.0" y="516.0" font-size="12.5" font-weight="700" fill="#2E8A64" text-anchor="start">편집기 · 기저 입력 하나를 고쳐 새 후보를 만듦</text>
+<rect x="668" y="300" width="300" height="104" rx="9" fill="#E6F6F0" stroke="#2E8A64" stroke-width="1.5"/>
+<text x="818.0" y="331.5" font-size="14" font-weight="700" fill="#14503A" text-anchor="middle">⑦ 입력 편집</text>
+<text x="818.0" y="349.0" font-size="12.5" font-weight="400" fill="#344054" text-anchor="middle">기저 입력 (ρ 최저 4점을 돌아가며)</text>
+<text x="818.0" y="366.0" font-size="12.5" font-weight="400" fill="#344054" text-anchor="middle">그 신호의 구간 안 제어점만 · δ ~ U(0.1, 0.3)</text>
+<text x="818.0" y="383.0" font-size="12.5" font-weight="400" fill="#344054" text-anchor="middle">통계량별 규칙으로 올리고 내림 → [0, 1]</text>
+<rect x="338" y="300" width="300" height="104" rx="9" fill="#E6F6F0" stroke="#2E8A64" stroke-width="1.5"/>
+<text x="488.0" y="331.5" font-size="14" font-weight="700" fill="#14503A" text-anchor="middle">⑧ 검사</text>
+<text x="488.0" y="349.0" font-size="12.5" font-weight="400" fill="#344054" text-anchor="middle">최종 입력표(PCHIP · 0.05 s)에서</text>
+<text x="488.0" y="366.0" font-size="12.5" font-weight="400" fill="#344054" text-anchor="middle">목표 통계량이 의도한 방향으로</text>
+<text x="488.0" y="383.0" font-size="12.5" font-weight="400" fill="#344054" text-anchor="middle">신호 범위의 1% 이상 움직였나 · 중복 아님</text>
+<path d="M902.0,228.0 L902.0,300.0" fill="none" stroke="#475467" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#ah475467)"/>
+<path d="M668.0,352.0 L638.0,352.0" fill="none" stroke="#475467" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#ah475467)"/>
+<polygon points="102.0,320.0 172.0,352.0 102.0,384.0 32.0,352.0" fill="#E6F6F0" stroke="#2E8A64" stroke-width="1.5"/>
+<text x="102.0" y="357.0" font-size="14" font-weight="700" fill="#14503A" text-anchor="middle">통과?</text>
+<path d="M338.0,352.0 L172.0,352.0" fill="none" stroke="#475467" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#ah475467)"/>
+<path d="M102.0,320.0 L102.0,228.0" fill="none" stroke="#475467" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#ah475467)"/>
+<rect x="24.6" y="241.6" width="170.8" height="18.0" rx="4" fill="#FFFFFF"/>
+<text x="110.0" y="258.3" font-size="12" font-weight="600" fill="#475467" text-anchor="middle">아니오 → 다시 뽑기 (최대 5번)</text>
+<rect x="28.0" y="432" width="148" height="56" rx="9" fill="#E8F1FC" stroke="#2F6FB6" stroke-width="1.5"/>
+<text x="102.0" y="456.5" font-size="14" font-weight="700" fill="#173F6E" text-anchor="middle">풀에 넣음</text>
+<text x="102.0" y="474.0" font-size="12.5" font-weight="400" fill="#344054" text-anchor="middle">출처 s1_edit</text>
+<path d="M102.0,384.0 L102.0,432.0" fill="none" stroke="#475467" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#ah475467)"/>
+<rect x="105.0" y="399.6" width="22.0" height="18.0" rx="4" fill="#FFFFFF"/>
+<text x="116.0" y="416.3" font-size="12" font-weight="600" fill="#475467" text-anchor="middle">예</text>
+<rect x="338" y="432" width="300" height="56" rx="9" fill="#FFFFFF" stroke="#98A2B3" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text x="488.0" y="456.5" font-size="14" font-weight="700" fill="#475467" text-anchor="middle">5번 모두 실패한 칸</text>
+<text x="488.0" y="474.0" font-size="12.5" font-weight="400" fill="#344054" text-anchor="middle">빼 둔 일반 후보로 채움 (출처 *_fill)</text>
+<path d="M142.0,370.0 L338.0,460.0" fill="none" stroke="#475467" stroke-width="1.6" stroke-dasharray="5 4" stroke-linejoin="round" marker-end="url(#ah475467)"/>
+<text x="28.0" y="562.0" font-size="12" font-weight="400" fill="#344054" text-anchor="start">역할: violate = 그 조건이 깨져야 반례, preserve = 그 조건이 유지돼야 반례 (예: AT6b의 RPM &lt; 3000).</text>
+<text x="28.0" y="579.0" font-size="12" font-weight="400" fill="#344054" text-anchor="start">예: AT · 신호 throttle · 2등분의 앞 구간 · mean · 증가 → 앞 절반의 제어점을 모두 +δ.</text>
+<text x="28.0" y="596.0" font-size="12" font-weight="400" fill="#344054" text-anchor="start">실제 입력에서 앞 절반 평균 throttle이 46.73 → 66.95로 올라감 (δ = 0.2, edit_direction_check.json).</text>
+</svg>
