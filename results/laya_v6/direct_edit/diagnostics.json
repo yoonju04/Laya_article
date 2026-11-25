@@ -1,0 +1,188 @@
+{
+ "repro_vs_main_AT6b_s1": {
+  "U": {
+   "n": 100,
+   "identical": true
+  },
+  "L0": {
+   "n": 100,
+   "identical": true
+  },
+  "L1": {
+   "n": 100,
+   "identical": true
+  }
+ },
+ "by_choice": {
+  "U": {
+   "p0|preserve|brake|+1": {
+    "n": 175,
+    "step2": 104,
+    "step3": 48,
+    "falsified": 2
+   },
+   "p0|preserve|throttle|-1": {
+    "n": 171,
+    "step2": 67,
+    "step3": 26,
+    "falsified": 2
+   },
+   "p1|violate|brake|+1": {
+    "n": 171,
+    "step2": 49,
+    "step3": 58,
+    "falsified": 0
+   },
+   "p1|violate|throttle|-1": {
+    "n": 170,
+    "step2": 32,
+    "step3": 43,
+    "falsified": 0
+   },
+   "p0|preserve|throttle|+1": {
+    "n": 163,
+    "step2": 29,
+    "step3": 23,
+    "falsified": 0
+   },
+   "p1|violate|brake|-1": {
+    "n": 159,
+    "step2": 105,
+    "step3": 98,
+    "falsified": 1
+   },
+   "p0|preserve|brake|-1": {
+    "n": 146,
+    "step2": 60,
+    "step3": 91,
+    "falsified": 2
+   },
+   "p1|violate|throttle|+1": {
+    "n": 144,
+    "step2": 57,
+    "step3": 24,
+    "falsified": 2
+   }
+  },
+  "L0": {
+   "p0|preserve|throttle|-1": {
+    "n": 336,
+    "step2": 136,
+    "step3": 47,
+    "falsified": 1
+   },
+   "p0|preserve|throttle|+1": {
+    "n": 317,
+    "step2": 43,
+    "step3": 31,
+    "falsified": 1
+   },
+   "p1|violate|throttle|-1": {
+    "n": 279,
+    "step2": 45,
+    "step3": 54,
+    "falsified": 1
+   },
+   "p1|violate|throttle|+1": {
+    "n": 258,
+    "step2": 97,
+    "step3": 19,
+    "falsified": 0
+   },
+   "p1|violate|brake|+1": {
+    "n": 67,
+    "step2": 12,
+    "step3": 18,
+    "falsified": 0
+   },
+   "p1|violate|brake|-1": {
+    "n": 48,
+    "step2": 34,
+    "step3": 26,
+    "falsified": 1
+   },
+   "p0|preserve|brake|+1": {
+    "n": 18,
+    "step2": 12,
+    "step3": 4,
+    "falsified": 0
+   },
+   "p0|preserve|brake|-1": {
+    "n": 17,
+    "step2": 10,
+    "step3": 7,
+    "falsified": 0
+   }
+  },
+  "L1": {
+   "p0|preserve|brake|+1": {
+    "n": 715,
+    "step2": 439,
+    "step3": 111,
+    "falsified": 0
+   },
+   "p1|violate|brake|-1": {
+    "n": 517,
+    "step2": 393,
+    "step3": 370,
+    "falsified": 2
+   },
+   "p0|preserve|throttle|+1": {
+    "n": 95,
+    "step2": 3,
+    "step3": 15,
+    "falsified": 0
+   },
+   "p1|violate|throttle|-1": {
+    "n": 80,
+    "step2": 7,
+    "step3": 17,
+    "falsified": 0
+   },
+   "p0|preserve|brake|-1": {
+    "n": 12,
+    "step2": 4,
+    "step3": 8,
+    "falsified": 0
+   },
+   "p0|preserve|throttle|-1": {
+    "n": 5,
+    "step2": 3,
+    "step3": 1,
+    "falsified": 0
+   },
+   "p1|violate|brake|+1": {
+    "n": 2,
+    "step2": 0,
+    "step3": 0,
+    "falsified": 0
+   }
+  }
+ },
+ "best_rho_summary": {
+  "U": {
+   "median_best_rho": -0.127,
+   "mean_best_rho": 2.797,
+   "median_best_p0": 92.12,
+   "median_best_p1": -0.127,
+   "mean_best_throttle_u": 0.372,
+   "mean_best_brake_u": 0.334
+  },
+  "L0": {
+   "median_best_rho": 2.097,
+   "mean_best_rho": 2.991,
+   "median_best_p0": 96.41,
+   "median_best_p1": 2.097,
+   "mean_best_throttle_u": 0.385,
+   "mean_best_brake_u": 0.491
+  },
+  "L1": {
+   "median_best_rho": 6.226,
+   "mean_best_rho": 7.6,
+   "median_best_p0": 283.57,
+   "median_best_p1": 6.226,
+   "mean_best_throttle_u": 0.374,
+   "mean_best_brake_u": 0.19
+  }
+ }
+}
