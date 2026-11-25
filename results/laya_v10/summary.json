@@ -1,0 +1,2567 @@
+{
+  "protocol": "laya_v10",
+  "tokenization_verified": {
+    "n_tasks": 9600,
+    "n_truncated": 0,
+    "n_option_collapsed": 0,
+    "max_head_tokens": 133,
+    "max_seq_tokens": 949,
+    "max_state_tokens": 816
+  },
+  "matlab_execution": {
+    "total_menu_slots": 160,
+    "unique_matlab_sims": 160,
+    "reused_trace_hits": 0,
+    "total_sim_s": 112.64,
+    "wall_s": 120.23
+  },
+  "overall": {
+    "n_menus": 10,
+    "menus_with_ce": 2,
+    "total_ce_in_menus": 2,
+    "mean_min_rho": 6.6436,
+    "uniform": {
+      "mean_rank1_rho": 1041.3512,
+      "mean_rank1_true_rank": 8.5,
+      "expected_top1_ce_sum": 0.125,
+      "expected_top3_ce_sum": 0.375,
+      "expected_top5_ce_sum": 0.625,
+      "mean_expected_sims_top3": 2.962,
+      "mean_expected_sims_top5": 4.875,
+      "mean_expected_ce_index_all": 8.5
+    },
+    "laya_joint": {
+      "mean_rank1_rho": 196.3615,
+      "mean_rank1_true_rank": 3.2,
+      "first_try_ce_count": 0,
+      "top1_ce_count": 0,
+      "top3_ce_count": 1,
+      "top5_ce_count": 1,
+      "mean_sims_top3": 2.9,
+      "mean_sims_top5": 4.7,
+      "mean_earliest_ce_all": 8.5
+    },
+    "laya_multi": {
+      "mean_rank1_rho": 1055.8433,
+      "mean_rank1_true_rank": 7.8,
+      "first_try_ce_count": 0,
+      "top1_ce_count": 0,
+      "top3_ce_count": 0,
+      "top5_ce_count": 1,
+      "mean_sims_top3": 3.0,
+      "mean_sims_top5": 5.0,
+      "mean_earliest_ce_all": 10.0
+    },
+    "oracle_start": {
+      "mean_rank1_rho": 6.6436,
+      "mean_rank1_true_rank": 1.0,
+      "menus_with_ce": 2,
+      "real_total_sims": 160,
+      "would_have_been_1sim_ce": 2
+    },
+    "paired": {
+      "multi_vs_joint_rho": {
+        "wins": 1,
+        "losses": 7,
+        "ties": 2
+      },
+      "multi_vs_joint_true_rank": {
+        "wins": 1,
+        "losses": 7,
+        "ties": 2
+      },
+      "joint_vs_unif_rho": {
+        "wins": 9,
+        "losses": 1,
+        "ties": 0
+      },
+      "multi_vs_unif_rho": {
+        "wins": 4,
+        "losses": 6,
+        "ties": 0
+      },
+      "mean_lowest_rho_rank_shift": -0.6,
+      "mean_earliest_ce_rank_shift": -1.5
+    },
+    "view_agreement": {
+      "mean_distinct_multi_top1": 2.7,
+      "all_3_same_top1_count": 0,
+      "all_3_distinct_top1_count": 7,
+      "multi_equals_joint_top1_count": 2
+    }
+  },
+  "by_spec": {
+    "AT6b": {
+      "n_menus": 5,
+      "menus_with_ce": 1,
+      "total_ce_in_menus": 1,
+      "mean_min_rho": 2.9778,
+      "uniform": {
+        "mean_rank1_rho": 1087.169,
+        "mean_rank1_true_rank": 8.5,
+        "expected_top1_ce_sum": 0.0625,
+        "expected_top3_ce_sum": 0.1875,
+        "expected_top5_ce_sum": 0.3125,
+        "mean_expected_sims_top3": 2.962,
+        "mean_expected_sims_top5": 4.875,
+        "mean_expected_ce_index_all": 8.5
+      },
+      "laya_joint": {
+        "mean_rank1_rho": 374.5539,
+        "mean_rank1_true_rank": 4.8,
+        "first_try_ce_count": 0,
+        "top1_ce_count": 0,
+        "top3_ce_count": 1,
+        "top5_ce_count": 1,
+        "mean_sims_top3": 2.8,
+        "mean_sims_top5": 4.4,
+        "mean_earliest_ce_all": 2.0
+      },
+      "laya_multi": {
+        "mean_rank1_rho": 1340.2685,
+        "mean_rank1_true_rank": 8.6,
+        "first_try_ce_count": 0,
+        "top1_ce_count": 0,
+        "top3_ce_count": 0,
+        "top5_ce_count": 1,
+        "mean_sims_top3": 3.0,
+        "mean_sims_top5": 5.0,
+        "mean_earliest_ce_all": 5.0
+      },
+      "oracle_start": {
+        "mean_rank1_rho": 2.9778,
+        "mean_rank1_true_rank": 1.0,
+        "menus_with_ce": 1,
+        "real_total_sims": 80,
+        "would_have_been_1sim_ce": 1
+      },
+      "paired": {
+        "multi_vs_joint_rho": {
+          "wins": 0,
+          "losses": 4,
+          "ties": 1
+        },
+        "multi_vs_joint_true_rank": {
+          "wins": 0,
+          "losses": 4,
+          "ties": 1
+        },
+        "joint_vs_unif_rho": {
+          "wins": 4,
+          "losses": 1,
+          "ties": 0
+        },
+        "multi_vs_unif_rho": {
+          "wins": 1,
+          "losses": 4,
+          "ties": 0
+        },
+        "mean_lowest_rho_rank_shift": 0.8,
+        "mean_earliest_ce_rank_shift": -3.0
+      },
+      "view_agreement": {
+        "mean_distinct_multi_top1": 2.8,
+        "all_3_same_top1_count": 0,
+        "all_3_distinct_top1_count": 4,
+        "multi_equals_joint_top1_count": 1
+      }
+    },
+    "AT6c": {
+      "n_menus": 5,
+      "menus_with_ce": 1,
+      "total_ce_in_menus": 1,
+      "mean_min_rho": 10.3094,
+      "uniform": {
+        "mean_rank1_rho": 995.5335,
+        "mean_rank1_true_rank": 8.5,
+        "expected_top1_ce_sum": 0.0625,
+        "expected_top3_ce_sum": 0.1875,
+        "expected_top5_ce_sum": 0.3125,
+        "mean_expected_sims_top3": 2.962,
+        "mean_expected_sims_top5": 4.875,
+        "mean_expected_ce_index_all": 8.5
+      },
+      "laya_joint": {
+        "mean_rank1_rho": 18.1691,
+        "mean_rank1_true_rank": 1.6,
+        "first_try_ce_count": 0,
+        "top1_ce_count": 0,
+        "top3_ce_count": 0,
+        "top5_ce_count": 0,
+        "mean_sims_top3": 3.0,
+        "mean_sims_top5": 5.0,
+        "mean_earliest_ce_all": 15.0
+      },
+      "laya_multi": {
+        "mean_rank1_rho": 771.4181,
+        "mean_rank1_true_rank": 7.0,
+        "first_try_ce_count": 0,
+        "top1_ce_count": 0,
+        "top3_ce_count": 0,
+        "top5_ce_count": 0,
+        "mean_sims_top3": 3.0,
+        "mean_sims_top5": 5.0,
+        "mean_earliest_ce_all": 15.0
+      },
+      "oracle_start": {
+        "mean_rank1_rho": 10.3094,
+        "mean_rank1_true_rank": 1.0,
+        "menus_with_ce": 1,
+        "real_total_sims": 80,
+        "would_have_been_1sim_ce": 1
+      },
+      "paired": {
+        "multi_vs_joint_rho": {
+          "wins": 1,
+          "losses": 3,
+          "ties": 1
+        },
+        "multi_vs_joint_true_rank": {
+          "wins": 1,
+          "losses": 3,
+          "ties": 1
+        },
+        "joint_vs_unif_rho": {
+          "wins": 5,
+          "losses": 0,
+          "ties": 0
+        },
+        "multi_vs_unif_rho": {
+          "wins": 3,
+          "losses": 2,
+          "ties": 0
+        },
+        "mean_lowest_rho_rank_shift": -2.0,
+        "mean_earliest_ce_rank_shift": 0.0
+      },
+      "view_agreement": {
+        "mean_distinct_multi_top1": 2.6,
+        "all_3_same_top1_count": 0,
+        "all_3_distinct_top1_count": 3,
+        "multi_equals_joint_top1_count": 1
+      }
+    }
+  },
+  "per_menu": [
+    {
+      "menu_id": "AT6b_m1",
+      "spec": "AT6b",
+      "dev_spec": true,
+      "seed": 10101,
+      "menu_quality": {
+        "n_valid": 16,
+        "has_ce": false,
+        "n_ce": 0,
+        "min_rho": 1.3584711419863496,
+        "mean_rho": 1169.0487408882748,
+        "max_rho": 1768.0078921063896
+      },
+      "uniform": {
+        "m_ce": 0,
+        "expected_rank1_rho": 1169.0487408882748,
+        "expected_rank1_true_rank": 8.5,
+        "first_try_hit_prob": 0.0,
+        "expected_ce_index_all": null,
+        "budgets": {
+          "top1": {
+            "hit_prob": 0.0,
+            "expected_sims_spent": 1.0,
+            "cond_expected_ce_index": null
+          },
+          "top3": {
+            "hit_prob": 0.0,
+            "expected_sims_spent": 3.0,
+            "cond_expected_ce_index": null
+          },
+          "top5": {
+            "hit_prob": 0.0,
+            "expected_sims_spent": 5.0,
+            "cond_expected_ce_index": null
+          }
+        }
+      },
+      "laya_joint": {
+        "top1_idx": 0,
+        "rank1_rho": 1749.4417855488027,
+        "rank1_true_rank": 12.0,
+        "first_try_ce": false,
+        "first_ce_index_all": null,
+        "budgets": {
+          "top1": {
+            "found": false,
+            "first_ce_index": null,
+            "sims_spent": 1
+          },
+          "top3": {
+            "found": false,
+            "first_ce_index": null,
+            "sims_spent": 3
+          },
+          "top5": {
+            "found": false,
+            "first_ce_index": null,
+            "sims_spent": 5
+          }
+        }
+      },
+      "laya_multi": {
+        "top1_idx": 0,
+        "rank1_rho": 1749.4417855488027,
+        "rank1_true_rank": 12.0,
+        "first_try_ce": false,
+        "first_ce_index_all": null,
+        "budgets": {
+          "top1": {
+            "found": false,
+            "first_ce_index": null,
+            "sims_spent": 1
+          },
+          "top3": {
+            "found": false,
+            "first_ce_index": null,
+            "sims_spent": 3
+          },
+          "top5": {
+            "found": false,
+            "first_ce_index": null,
+            "sims_spent": 5
+          }
+        }
+      },
+      "oracle_start": {
+        "oracle_idx": 13,
+        "oracle_cid": "C13",
+        "rank1_rho": 1.3584711419863496,
+        "rank1_true_rank": 1.0,
+        "first_try_ce": false,
+        "real_cost_sims": 16,
+        "would_have_been_1sim_ce": false
+      },
+      "views": {
+        "joint": {
+          "top1_idx": 0,
+          "rank1_rho": 1749.4417855488027,
+          "rank1_true_rank": 12.0,
+          "first_try_ce": false,
+          "first_ce_index_all": null,
+          "budgets": {
+            "top1": {
+              "found": false,
+              "first_ce_index": null,
+              "sims_spent": 1
+            },
+            "top3": {
+              "found": false,
+              "first_ce_index": null,
+              "sims_spent": 3
+            },
+            "top5": {
+              "found": false,
+              "first_ce_index": null,
+              "sims_spent": 5
+            }
+          }
+        },
+        "v1_preserve": {
+          "top1_idx": 8,
+          "rank1_rho": 1467.967900867834,
+          "rank1_true_rank": 8.0,
+          "first_try_ce": false,
+          "first_ce_index_all": null,
+          "budgets": {
+            "top1": {
+              "found": false,
+              "first_ce_index": null,
+              "sims_spent": 1
+            },
+            "top3": {
+              "found": false,
+              "first_ce_index": null,
+              "sims_spent": 3
+            },
+            "top5": {
+              "found": false,
+              "first_ce_index": null,
+              "sims_spent": 5
+            }
+          }
+        },
+        "v2_violate": {
+          "top1_idx": 0,
+          "rank1_rho": 1749.4417855488027,
+          "rank1_true_rank": 12.0,
+          "first_try_ce": false,
+          "first_ce_index_all": null,
+          "budgets": {
+            "top1": {
+              "found": false,
+              "first_ce_index": null,
+              "sims_spent": 1
+            },
+            "top3": {
+              "found": false,
+              "first_ce_index": null,
+              "sims_spent": 3
+            },
+            "top5": {
+              "found": false,
+              "first_ce_index": null,
+              "sims_spent": 5
+            }
+          }
+        },
+        "v3_both": {
+          "top1_idx": 6,
+          "rank1_rho": 1768.0078921063896,
+          "rank1_true_rank": 16.0,
+          "first_try_ce": false,
+          "first_ce_index_all": null,
+          "budgets": {
+            "top1": {
+              "found": false,
+              "first_ce_index": null,
+              "sims_spent": 1
+            },
+            "top3": {
+              "found": false,
+              "first_ce_index": null,
+              "sims_spent": 3
+            },
+            "top5": {
+              "found": false,
+              "first_ce_index": null,
+              "sims_spent": 5
+            }
+          }
+        }
+      },
+      "parallel_contribution": {
+        "has_ce": false,
+        "lowest_rho_rank_joint": 2,
+        "lowest_rho_rank_multi": 3,
+        "lowest_rho_rank_shift": -1,
+        "earliest_ce_rank_joint": null,
+        "earliest_ce_rank_multi": null,
+        "earliest_ce_rank_shift": null,
+        "mean_ce_rank_shift": null
+      },
+      "view_agreement": {
+        "top1_cids": {
+          "joint": "C00",
+          "v1_preserve": "C08",
+          "v2_violate": "C00",
+          "v3_both": "C06"
+        },
+        "multi_top1_cid": "C00",
+        "distinct_multi_top1": 3,
+        "multi_equals_joint_top1": true,
+        "spearman_corrs": {
+          "joint__vs__v1_preserve": 0.0559,
+          "joint__vs__v2_violate": 0.8794,
+          "joint__vs__v3_both": -0.0235,
+          "joint__vs__multi": 0.4971,
+          "v1_preserve__vs__v2_violate": 0.0206,
+          "v1_preserve__vs__v3_both": -0.1735,
+          "v1_preserve__vs__multi": 0.5794,
+          "v2_violate__vs__v3_both": -0.1618,
+          "v2_violate__vs__multi": 0.4794,
+          "v3_both__vs__multi": 0.3412
+        }
+      },
+      "paired_comparison": {
+        "multi_vs_joint_rho_diff": 0.0,
+        "multi_vs_joint_true_rank_diff": 0.0,
+        "joint_vs_unif_rho_diff": 580.393045,
+        "multi_vs_unif_rho_diff": 580.393045
+      }
+    },
+    {
+      "menu_id": "AT6b_m2",
+      "spec": "AT6b",
+      "dev_spec": true,
+      "seed": 10102,
+      "menu_quality": {
+        "n_valid": 16,
+        "has_ce": false,
+        "n_ce": 0,
+        "min_rho": 1.8550466879227514,
+        "mean_rho": 1091.404478047112,
+        "max_rho": 1758.9891162633003
+      },
+      "uniform": {
+        "m_ce": 0,
+        "expected_rank1_rho": 1091.404478047112,
+        "expected_rank1_true_rank": 8.5,
+        "first_try_hit_prob": 0.0,
+        "expected_ce_index_all": null,
+        "budgets": {
+          "top1": {
+            "hit_prob": 0.0,
+            "expected_sims_spent": 1.0,
+            "cond_expected_ce_index": null
+          },
+          "top3": {
+            "hit_prob": 0.0,
+            "expected_sims_spent": 3.0,
+            "cond_expected_ce_index": null
+          },
+          "top5": {
+            "hit_prob": 0.0,
+            "expected_sims_spent": 5.0,
+            "cond_expected_ce_index": null
+          }
+        }
+      },
+      "laya_joint": {
+        "top1_idx": 14,
+        "rank1_rho": 6.538512136250972,
+        "rank1_true_rank": 2.0,
+        "first_try_ce": false,
+        "first_ce_index_all": null,
+        "budgets": {
+          "top1": {
+            "found": false,
+            "first_ce_index": null,
+            "sims_spent": 1
+          },
+          "top3": {
+            "found": false,
+            "first_ce_index": null,
+            "sims_spent": 3
+          },
+          "top5": {
+            "found": false,
+            "first_ce_index": null,
+            "sims_spent": 5
+          }
+        }
+      },
+      "laya_multi": {
+        "top1_idx": 10,
+        "rank1_rho": 751.5688464286741,
+        "rank1_true_rank": 5.0,
+        "first_try_ce": false,
+        "first_ce_index_all": null,
+        "budgets": {
+          "top1": {
+            "found": false,
+            "first_ce_index": null,
+            "sims_spent": 1
+          },
+          "top3": {
+            "found": false,
+            "first_ce_index": null,
+            "sims_spent": 3
+          },
+          "top5": {
+            "found": false,
+            "first_ce_index": null,
+            "sims_spent": 5
+          }
+        }
+      },
+      "oracle_start": {
+        "oracle_idx": 7,
+        "oracle_cid": "C07",
+        "rank1_rho": 1.8550466879227514,
+        "rank1_true_rank": 1.0,
+        "first_try_ce": false,
+        "real_cost_sims": 16,
+        "would_have_been_1sim_ce": false
+      },
+      "views": {
+        "joint": {
+          "top1_idx": 14,
+          "rank1_rho": 6.538512136250972,
+          "rank1_true_rank": 2.0,
+          "first_try_ce": false,
+          "first_ce_index_all": null,
+          "budgets": {
+            "top1": {
+              "found": false,
+              "first_ce_index": null,
+              "sims_spent": 1
+            },
+            "top3": {
+              "found": false,
+              "first_ce_index": null,
+              "sims_spent": 3
+            },
+            "top5": {
+              "found": false,
+              "first_ce_index": null,
+              "sims_spent": 5
+            }
+          }
+        },
+        "v1_preserve": {
+          "top1_idx": 8,
+          "rank1_rho": 1713.2844754775097,
+          "rank1_true_rank": 13.0,
+          "first_try_ce": false,
+          "first_ce_index_all": null,
+          "budgets": {
+            "top1": {
+              "found": false,
+              "first_ce_index": null,
+              "sims_spent": 1
+            },
+            "top3": {
+              "found": false,
+              "first_ce_index": null,
+              "sims_spent": 3
+            },
+            "top5": {
+              "found": false,
+              "first_ce_index": null,
+              "sims_spent": 5
+            }
+          }
+        },
+        "v2_violate": {
+          "top1_idx": 5,
+          "rank1_rho": 22.657510849875145,
+          "rank1_true_rank": 3.0,
+          "first_try_ce": false,
+          "first_ce_index_all": null,
+          "budgets": {
+            "top1": {
+              "found": false,
+              "first_ce_index": null,
+              "sims_spent": 1
+            },
+            "top3": {
+              "found": false,
+              "first_ce_index": null,
+              "sims_spent": 3
+            },
+            "top5": {
+              "found": false,
+              "first_ce_index": null,
+              "sims_spent": 5
+            }
+          }
+        },
+        "v3_both": {
+          "top1_idx": 12,
+          "rank1_rho": 1738.3936050974135,
+          "rank1_true_rank": 14.0,
+          "first_try_ce": false,
+          "first_ce_index_all": null,
+          "budgets": {
+            "top1": {
+              "found": false,
+              "first_ce_index": null,
+              "sims_spent": 1
+            },
+            "top3": {
+              "found": false,
+              "first_ce_index": null,
+              "sims_spent": 3
+            },
+            "top5": {
+              "found": false,
+              "first_ce_index": null,
+              "sims_spent": 5
+            }
+          }
+        }
+      },
+      "parallel_contribution": {
+        "has_ce": false,
+        "lowest_rho_rank_joint": 13,
+        "lowest_rho_rank_multi": 5,
+        "lowest_rho_rank_shift": 8,
+        "earliest_ce_rank_joint": null,
+        "earliest_ce_rank_multi": null,
+        "earliest_ce_rank_shift": null,
+        "mean_ce_rank_shift": null
+      },
+      "view_agreement": {
+        "top1_cids": {
+          "joint": "C14",
+          "v1_preserve": "C08",
+          "v2_violate": "C05",
+          "v3_both": "C12"
+        },
+        "multi_top1_cid": "C10",
+        "distinct_multi_top1": 3,
+        "multi_equals_joint_top1": false,
+        "spearman_corrs": {
+          "joint__vs__v1_preserve": -0.4029,
+          "joint__vs__v2_violate": 0.7235,
+          "joint__vs__v3_both": -0.6912,
+          "joint__vs__multi": -0.1971,
+          "v1_preserve__vs__v2_violate": -0.0618,
+          "v1_preserve__vs__v3_both": 0.3882,
+          "v1_preserve__vs__multi": 0.7559,
+          "v2_violate__vs__v3_both": -0.3118,
+          "v2_violate__vs__multi": 0.3706,
+          "v3_both__vs__multi": 0.5794
+        }
+      },
+      "paired_comparison": {
+        "multi_vs_joint_rho_diff": 745.030334,
+        "multi_vs_joint_true_rank_diff": 3.0,
+        "joint_vs_unif_rho_diff": -1084.865966,
+        "multi_vs_unif_rho_diff": -339.835632
+      }
+    },
+    {
+      "menu_id": "AT6b_m3",
+      "spec": "AT6b",
+      "dev_spec": true,
+      "seed": 10103,
+      "menu_quality": {
+        "n_valid": 16,
+        "has_ce": true,
+        "n_ce": 1,
+        "min_rho": -1.4730325305744074,
+        "mean_rho": 1040.9769410432511,
+        "max_rho": 1761.223247241246
+      },
+      "uniform": {
+        "m_ce": 1,
+        "expected_rank1_rho": 1040.9769410432511,
+        "expected_rank1_true_rank": 8.5,
+        "first_try_hit_prob": 0.0625,
+        "expected_ce_index_all": 8.5,
+        "budgets": {
+          "top1": {
+            "hit_prob": 0.0625,
+            "expected_sims_spent": 1.0,
+            "cond_expected_ce_index": 1.0
+          },
+          "top3": {
+            "hit_prob": 0.1875,
+            "expected_sims_spent": 2.8125,
+            "cond_expected_ce_index": 2.0
+          },
+          "top5": {
+            "hit_prob": 0.3125,
+            "expected_sims_spent": 4.375,
+            "cond_expected_ce_index": 3.0
+          }
+        }
+      },
+      "laya_joint": {
+        "top1_idx": 6,
+        "rank1_rho": 22.013665140736773,
+        "rank1_true_rank": 3.0,
+        "first_try_ce": false,
+        "first_ce_index_all": 2,
+        "budgets": {
+          "top1": {
+            "found": false,
+            "first_ce_index": null,
+            "sims_spent": 1
+          },
+          "top3": {
+            "found": true,
+            "first_ce_index": 2,
+            "sims_spent": 2
+          },
+          "top5": {
+            "found": true,
+            "first_ce_index": 2,
+            "sims_spent": 2
+          }
+        }
+      },
+      "laya_multi": {
+        "top1_idx": 13,
+        "rank1_rho": 1445.0822353834792,
+        "rank1_true_rank": 10.0,
+        "first_try_ce": false,
+        "first_ce_index_all": 5,
+        "budgets": {
+          "top1": {
+            "found": false,
+            "first_ce_index": null,
+            "sims_spent": 1
+          },
+          "top3": {
+            "found": false,
+            "first_ce_index": null,
+            "sims_spent": 3
+          },
+          "top5": {
+            "found": true,
+            "first_ce_index": 5,
+            "sims_spent": 5
+          }
+        }
+      },
+      "oracle_start": {
+        "oracle_idx": 2,
+        "oracle_cid": "C02",
+        "rank1_rho": -1.4730325305744074,
+        "rank1_true_rank": 1.0,
+        "first_try_ce": true,
+        "real_cost_sims": 16,
+        "would_have_been_1sim_ce": true
+      },
+      "views": {
+        "joint": {
+          "top1_idx": 6,
+          "rank1_rho": 22.013665140736773,
+          "rank1_true_rank": 3.0,
+          "first_try_ce": false,
+          "first_ce_index_all": 2,
+          "budgets": {
+            "top1": {
+              "found": false,
+              "first_ce_index": null,
+              "sims_spent": 1
+            },
+            "top3": {
+              "found": true,
+              "first_ce_index": 2,
+              "sims_spent": 2
+            },
+            "top5": {
+              "found": true,
+              "first_ce_index": 2,
+              "sims_spent": 2
+            }
+          }
+        },
+        "v1_preserve": {
+          "top1_idx": 9,
+          "rank1_rho": 1755.9654304758778,
+          "rank1_true_rank": 15.0,
+          "first_try_ce": false,
+          "first_ce_index_all": 6,
+          "budgets": {
+            "top1": {
+              "found": false,
+              "first_ce_index": null,
+              "sims_spent": 1
+            },
+            "top3": {
+              "found": false,
+              "first_ce_index": null,
+              "sims_spent": 3
+            },
+            "top5": {
+              "found": false,
+              "first_ce_index": null,
+              "sims_spent": 5
+            }
+          }
+        },
+        "v2_violate": {
+          "top1_idx": 6,
+          "rank1_rho": 22.013665140736773,
+          "rank1_true_rank": 3.0,
+          "first_try_ce": false,
+          "first_ce_index_all": 2,
+          "budgets": {
+            "top1": {
+              "found": false,
+              "first_ce_index": null,
+              "sims_spent": 1
+            },
+            "top3": {
+              "found": true,
+              "first_ce_index": 2,
+              "sims_spent": 2
+            },
+            "top5": {
+              "found": true,
+              "first_ce_index": 2,
+              "sims_spent": 2
+            }
+          }
+        },
+        "v3_both": {
+          "top1_idx": 10,
+          "rank1_rho": 1553.0589224285877,
+          "rank1_true_rank": 12.0,
+          "first_try_ce": false,
+          "first_ce_index_all": 11,
+          "budgets": {
+            "top1": {
+              "found": false,
+              "first_ce_index": null,
+              "sims_spent": 1
+            },
+            "top3": {
+              "found": false,
+              "first_ce_index": null,
+              "sims_spent": 3
+            },
+            "top5": {
+              "found": false,
+              "first_ce_index": null,
+              "sims_spent": 5
+            }
+          }
+        }
+      },
+      "parallel_contribution": {
+        "has_ce": true,
+        "lowest_rho_rank_joint": 2,
+        "lowest_rho_rank_multi": 5,
+        "lowest_rho_rank_shift": -3,
+        "earliest_ce_rank_joint": 2,
+        "earliest_ce_rank_multi": 5,
+        "earliest_ce_rank_shift": -3,
+        "mean_ce_rank_shift": -3.0
+      },
+      "view_agreement": {
+        "top1_cids": {
+          "joint": "C06",
+          "v1_preserve": "C09",
+          "v2_violate": "C06",
+          "v3_both": "C10"
+        },
+        "multi_top1_cid": "C13",
+        "distinct_multi_top1": 3,
+        "multi_equals_joint_top1": false,
+        "spearman_corrs": {
+          "joint__vs__v1_preserve": -0.3765,
+          "joint__vs__v2_violate": 0.7765,
+          "joint__vs__v3_both": -0.6176,
+          "joint__vs__multi": -0.0912,
+          "v1_preserve__vs__v2_violate": -0.3441,
+          "v1_preserve__vs__v3_both": 0.6353,
+          "v1_preserve__vs__multi": 0.7941,
+          "v2_violate__vs__v3_both": -0.5706,
+          "v2_violate__vs__multi": 0.0941,
+          "v3_both__vs__multi": 0.6588
+        }
+      },
+      "paired_comparison": {
+        "multi_vs_joint_rho_diff": 1423.06857,
+        "multi_vs_joint_true_rank_diff": 7.0,
+        "joint_vs_unif_rho_diff": -1018.963276,
+        "multi_vs_unif_rho_diff": 404.105294
+      }
+    },
+    {
+      "menu_id": "AT6b_m4",
+      "spec": "AT6b",
+      "dev_spec": true,
+      "seed": 10104,
+      "menu_quality": {
+        "n_valid": 16,
+        "has_ce": false,
+        "n_ce": 0,
+        "min_rho": 3.114246940944831,
+        "mean_rho": 977.6896527161351,
+        "max_rho": 1762.867664645355
+      },
+      "uniform": {
+        "m_ce": 0,
+        "expected_rank1_rho": 977.6896527161351,
+        "expected_rank1_true_rank": 8.5,
+        "first_try_hit_prob": 0.0,
+        "expected_ce_index_all": null,
+        "budgets": {
+          "top1": {
+            "hit_prob": 0.0,
+            "expected_sims_spent": 1.0,
+            "cond_expected_ce_index": null
+          },
+          "top3": {
+            "hit_prob": 0.0,
+            "expected_sims_spent": 3.0,
+            "cond_expected_ce_index": null
+          },
+          "top5": {
+            "hit_prob": 0.0,
+            "expected_sims_spent": 5.0,
+            "cond_expected_ce_index": null
+          }
+        }
+      },
+      "laya_joint": {
+        "top1_idx": 1,
+        "rank1_rho": 4.589318957680369,
+        "rank1_true_rank": 3.0,
+        "first_try_ce": false,
+        "first_ce_index_all": null,
+        "budgets": {
+          "top1": {
+            "found": false,
+            "first_ce_index": null,
+            "sims_spent": 1
+          },
+          "top3": {
+            "found": false,
+            "first_ce_index": null,
+            "sims_spent": 3
+          },
+          "top5": {
+            "found": false,
+            "first_ce_index": null,
+            "sims_spent": 5
+          }
+        }
+      },
+      "laya_multi": {
+        "top1_idx": 0,
+        "rank1_rho": 1192.0630972978252,
+        "rank1_true_rank": 8.0,
+        "first_try_ce": false,
+        "first_ce_index_all": null,
+        "budgets": {
+          "top1": {
+            "found": false,
+            "first_ce_index": null,
+            "sims_spent": 1
+          },
+          "top3": {
+            "found": false,
+            "first_ce_index": null,
+            "sims_spent": 3
+          },
+          "top5": {
+            "found": false,
+            "first_ce_index": null,
+            "sims_spent": 5
+          }
+        }
+      },
+      "oracle_start": {
+        "oracle_idx": 8,
+        "oracle_cid": "C08",
+        "rank1_rho": 3.114246940944831,
+        "rank1_true_rank": 1.0,
+        "first_try_ce": false,
+        "real_cost_sims": 16,
+        "would_have_been_1sim_ce": false
+      },
+      "views": {
+        "joint": {
+          "top1_idx": 1,
+          "rank1_rho": 4.589318957680369,
+          "rank1_true_rank": 3.0,
+          "first_try_ce": false,
+          "first_ce_index_all": null,
+          "budgets": {
+            "top1": {
+              "found": false,
+              "first_ce_index": null,
+              "sims_spent": 1
+            },
+            "top3": {
+              "found": false,
+              "first_ce_index": null,
+              "sims_spent": 3
+            },
+            "top5": {
+              "found": false,
+              "first_ce_index": null,
+              "sims_spent": 5
+            }
+          }
+        },
+        "v1_preserve": {
+          "top1_idx": 12,
+          "rank1_rho": 1762.1921831310856,
+          "rank1_true_rank": 15.0,
+          "first_try_ce": false,
+          "first_ce_index_all": null,
+          "budgets": {
+            "top1": {
+              "found": false,
+              "first_ce_index": null,
+              "sims_spent": 1
+            },
+            "top3": {
+              "found": false,
+              "first_ce_index": null,
+              "sims_spent": 3
+            },
+            "top5": {
+              "found": false,
+              "first_ce_index": null,
+              "sims_spent": 5
+            }
+          }
+        },
+        "v2_violate": {
+          "top1_idx": 13,
+          "rank1_rho": 4.299001698561355,
+          "rank1_true_rank": 2.0,
+          "first_try_ce": false,
+          "first_ce_index_all": null,
+          "budgets": {
+            "top1": {
+              "found": false,
+              "first_ce_index": null,
+              "sims_spent": 1
+            },
+            "top3": {
+              "found": false,
+              "first_ce_index": null,
+              "sims_spent": 3
+            },
+            "top5": {
+              "found": false,
+              "first_ce_index": null,
+              "sims_spent": 5
+            }
+          }
+        },
+        "v3_both": {
+          "top1_idx": 7,
+          "rank1_rho": 20.63785030284705,
+          "rank1_true_rank": 5.0,
+          "first_try_ce": false,
+          "first_ce_index_all": null,
+          "budgets": {
+            "top1": {
+              "found": false,
+              "first_ce_index": null,
+              "sims_spent": 1
+            },
+            "top3": {
+              "found": false,
+              "first_ce_index": null,
+              "sims_spent": 3
+            },
+            "top5": {
+              "found": false,
+              "first_ce_index": null,
+              "sims_spent": 5
+            }
+          }
+        }
+      },
+      "parallel_contribution": {
+        "has_ce": false,
+        "lowest_rho_rank_joint": 16,
+        "lowest_rho_rank_multi": 5,
+        "lowest_rho_rank_shift": 11,
+        "earliest_ce_rank_joint": null,
+        "earliest_ce_rank_multi": null,
+        "earliest_ce_rank_shift": null,
+        "mean_ce_rank_shift": null
+      },
+      "view_agreement": {
+        "top1_cids": {
+          "joint": "C01",
+          "v1_preserve": "C12",
+          "v2_violate": "C13",
+          "v3_both": "C07"
+        },
+        "multi_top1_cid": "C00",
+        "distinct_multi_top1": 3,
+        "multi_equals_joint_top1": false,
+        "spearman_corrs": {
+          "joint__vs__v1_preserve": -0.6529,
+          "joint__vs__v2_violate": 0.7029,
+          "joint__vs__v3_both": -0.5,
+          "joint__vs__multi": -0.2706,
+          "v1_preserve__vs__v2_violate": -0.4265,
+          "v1_preserve__vs__v3_both": 0.4324,
+          "v1_preserve__vs__multi": 0.5794,
+          "v2_violate__vs__v3_both": -0.1265,
+          "v2_violate__vs__multi": 0.2618,
+          "v3_both__vs__multi": 0.7882
+        }
+      },
+      "paired_comparison": {
+        "multi_vs_joint_rho_diff": 1187.473778,
+        "multi_vs_joint_true_rank_diff": 5.0,
+        "joint_vs_unif_rho_diff": -973.100334,
+        "multi_vs_unif_rho_diff": 214.373445
+      }
+    },
+    {
+      "menu_id": "AT6b_m5",
+      "spec": "AT6b",
+      "dev_spec": true,
+      "seed": 10105,
+      "menu_quality": {
+        "n_valid": 16,
+        "has_ce": false,
+        "n_ce": 0,
+        "min_rho": 10.034085676195602,
+        "mean_rho": 1156.7250359943278,
+        "max_rho": 1761.8268745041605
+      },
+      "uniform": {
+        "m_ce": 0,
+        "expected_rank1_rho": 1156.7250359943278,
+        "expected_rank1_true_rank": 8.5,
+        "first_try_hit_prob": 0.0,
+        "expected_ce_index_all": null,
+        "budgets": {
+          "top1": {
+            "hit_prob": 0.0,
+            "expected_sims_spent": 1.0,
+            "cond_expected_ce_index": null
+          },
+          "top3": {
+            "hit_prob": 0.0,
+            "expected_sims_spent": 3.0,
+            "cond_expected_ce_index": null
+          },
+          "top5": {
+            "hit_prob": 0.0,
+            "expected_sims_spent": 5.0,
+            "cond_expected_ce_index": null
+          }
+        }
+      },
+      "laya_joint": {
+        "top1_idx": 13,
+        "rank1_rho": 90.18613864450754,
+        "rank1_true_rank": 4.0,
+        "first_try_ce": false,
+        "first_ce_index_all": null,
+        "budgets": {
+          "top1": {
+            "found": false,
+            "first_ce_index": null,
+            "sims_spent": 1
+          },
+          "top3": {
+            "found": false,
+            "first_ce_index": null,
+            "sims_spent": 3
+          },
+          "top5": {
+            "found": false,
+            "first_ce_index": null,
+            "sims_spent": 5
+          }
+        }
+      },
+      "laya_multi": {
+        "top1_idx": 10,
+        "rank1_rho": 1563.1862895635177,
+        "rank1_true_rank": 8.0,
+        "first_try_ce": false,
+        "first_ce_index_all": null,
+        "budgets": {
+          "top1": {
+            "found": false,
+            "first_ce_index": null,
+            "sims_spent": 1
+          },
+          "top3": {
+            "found": false,
+            "first_ce_index": null,
+            "sims_spent": 3
+          },
+          "top5": {
+            "found": false,
+            "first_ce_index": null,
+            "sims_spent": 5
+          }
+        }
+      },
+      "oracle_start": {
+        "oracle_idx": 14,
+        "oracle_cid": "C14",
+        "rank1_rho": 10.034085676195602,
+        "rank1_true_rank": 1.0,
+        "first_try_ce": false,
+        "real_cost_sims": 16,
+        "would_have_been_1sim_ce": false
+      },
+      "views": {
+        "joint": {
+          "top1_idx": 13,
+          "rank1_rho": 90.18613864450754,
+          "rank1_true_rank": 4.0,
+          "first_try_ce": false,
+          "first_ce_index_all": null,
+          "budgets": {
+            "top1": {
+              "found": false,
+              "first_ce_index": null,
+              "sims_spent": 1
+            },
+            "top3": {
+              "found": false,
+              "first_ce_index": null,
+              "sims_spent": 3
+            },
+            "top5": {
+              "found": false,
+              "first_ce_index": null,
+              "sims_spent": 5
+            }
+          }
+        },
+        "v1_preserve": {
+          "top1_idx": 10,
+          "rank1_rho": 1563.1862895635177,
+          "rank1_true_rank": 8.0,
+          "first_try_ce": false,
+          "first_ce_index_all": null,
+          "budgets": {
+            "top1": {
+              "found": false,
+              "first_ce_index": null,
+              "sims_spent": 1
+            },
+            "top3": {
+              "found": false,
+              "first_ce_index": null,
+              "sims_spent": 3
+            },
+            "top5": {
+              "found": false,
+              "first_ce_index": null,
+              "sims_spent": 5
+            }
+          }
+        },
+        "v2_violate": {
+          "top1_idx": 15,
+          "rank1_rho": 31.634559717806944,
+          "rank1_true_rank": 3.0,
+          "first_try_ce": false,
+          "first_ce_index_all": null,
+          "budgets": {
+            "top1": {
+              "found": false,
+              "first_ce_index": null,
+              "sims_spent": 1
+            },
+            "top3": {
+              "found": false,
+              "first_ce_index": null,
+              "sims_spent": 3
+            },
+            "top5": {
+              "found": false,
+              "first_ce_index": null,
+              "sims_spent": 5
+            }
+          }
+        },
+        "v3_both": {
+          "top1_idx": 10,
+          "rank1_rho": 1563.1862895635177,
+          "rank1_true_rank": 8.0,
+          "first_try_ce": false,
+          "first_ce_index_all": null,
+          "budgets": {
+            "top1": {
+              "found": false,
+              "first_ce_index": null,
+              "sims_spent": 1
+            },
+            "top3": {
+              "found": false,
+              "first_ce_index": null,
+              "sims_spent": 3
+            },
+            "top5": {
+              "found": false,
+              "first_ce_index": null,
+              "sims_spent": 5
+            }
+          }
+        }
+      },
+      "parallel_contribution": {
+        "has_ce": false,
+        "lowest_rho_rank_joint": 3,
+        "lowest_rho_rank_multi": 14,
+        "lowest_rho_rank_shift": -11,
+        "earliest_ce_rank_joint": null,
+        "earliest_ce_rank_multi": null,
+        "earliest_ce_rank_shift": null,
+        "mean_ce_rank_shift": null
+      },
+      "view_agreement": {
+        "top1_cids": {
+          "joint": "C13",
+          "v1_preserve": "C10",
+          "v2_violate": "C15",
+          "v3_both": "C10"
+        },
+        "multi_top1_cid": "C10",
+        "distinct_multi_top1": 2,
+        "multi_equals_joint_top1": false,
+        "spearman_corrs": {
+          "joint__vs__v1_preserve": -0.6118,
+          "joint__vs__v2_violate": 0.7118,
+          "joint__vs__v3_both": -0.6676,
+          "joint__vs__multi": -0.3265,
+          "v1_preserve__vs__v2_violate": -0.5,
+          "v1_preserve__vs__v3_both": 0.5265,
+          "v1_preserve__vs__multi": 0.6853,
+          "v2_violate__vs__v3_both": -0.2029,
+          "v2_violate__vs__multi": 0.1235,
+          "v3_both__vs__multi": 0.7735
+        }
+      },
+      "paired_comparison": {
+        "multi_vs_joint_rho_diff": 1473.000151,
+        "multi_vs_joint_true_rank_diff": 4.0,
+        "joint_vs_unif_rho_diff": -1066.538897,
+        "multi_vs_unif_rho_diff": 406.461254
+      }
+    },
+    {
+      "menu_id": "AT6c_m1",
+      "spec": "AT6c",
+      "dev_spec": true,
+      "seed": 10201,
+      "menu_quality": {
+        "n_valid": 16,
+        "has_ce": false,
+        "n_ce": 0,
+        "min_rho": 2.743261042301583,
+        "mean_rho": 1003.1788398774362,
+        "max_rho": 1771.5988628465557
+      },
+      "uniform": {
+        "m_ce": 0,
+        "expected_rank1_rho": 1003.1788398774362,
+        "expected_rank1_true_rank": 8.5,
+        "first_try_hit_prob": 0.0,
+        "expected_ce_index_all": null,
+        "budgets": {
+          "top1": {
+            "hit_prob": 0.0,
+            "expected_sims_spent": 1.0,
+            "cond_expected_ce_index": null
+          },
+          "top3": {
+            "hit_prob": 0.0,
+            "expected_sims_spent": 3.0,
+            "cond_expected_ce_index": null
+          },
+          "top5": {
+            "hit_prob": 0.0,
+            "expected_sims_spent": 5.0,
+            "cond_expected_ce_index": null
+          }
+        }
+      },
+      "laya_joint": {
+        "top1_idx": 2,
+        "rank1_rho": 27.291419197568338,
+        "rank1_true_rank": 3.0,
+        "first_try_ce": false,
+        "first_ce_index_all": null,
+        "budgets": {
+          "top1": {
+            "found": false,
+            "first_ce_index": null,
+            "sims_spent": 1
+          },
+          "top3": {
+            "found": false,
+            "first_ce_index": null,
+            "sims_spent": 3
+          },
+          "top5": {
+            "found": false,
+            "first_ce_index": null,
+            "sims_spent": 5
+          }
+        }
+      },
+      "laya_multi": {
+        "top1_idx": 7,
+        "rank1_rho": 8.815720887201067,
+        "rank1_true_rank": 2.0,
+        "first_try_ce": false,
+        "first_ce_index_all": null,
+        "budgets": {
+          "top1": {
+            "found": false,
+            "first_ce_index": null,
+            "sims_spent": 1
+          },
+          "top3": {
+            "found": false,
+            "first_ce_index": null,
+            "sims_spent": 3
+          },
+          "top5": {
+            "found": false,
+            "first_ce_index": null,
+            "sims_spent": 5
+          }
+        }
+      },
+      "oracle_start": {
+        "oracle_idx": 8,
+        "oracle_cid": "C08",
+        "rank1_rho": 2.743261042301583,
+        "rank1_true_rank": 1.0,
+        "first_try_ce": false,
+        "real_cost_sims": 16,
+        "would_have_been_1sim_ce": false
+      },
+      "views": {
+        "joint": {
+          "top1_idx": 2,
+          "rank1_rho": 27.291419197568338,
+          "rank1_true_rank": 3.0,
+          "first_try_ce": false,
+          "first_ce_index_all": null,
+          "budgets": {
+            "top1": {
+              "found": false,
+              "first_ce_index": null,
+              "sims_spent": 1
+            },
+            "top3": {
+              "found": false,
+              "first_ce_index": null,
+              "sims_spent": 3
+            },
+            "top5": {
+              "found": false,
+              "first_ce_index": null,
+              "sims_spent": 5
+            }
+          }
+        },
+        "v1_preserve": {
+          "top1_idx": 2,
+          "rank1_rho": 27.291419197568338,
+          "rank1_true_rank": 3.0,
+          "first_try_ce": false,
+          "first_ce_index_all": null,
+          "budgets": {
+            "top1": {
+              "found": false,
+              "first_ce_index": null,
+              "sims_spent": 1
+            },
+            "top3": {
+              "found": false,
+              "first_ce_index": null,
+              "sims_spent": 3
+            },
+            "top5": {
+              "found": false,
+              "first_ce_index": null,
+              "sims_spent": 5
+            }
+          }
+        },
+        "v2_violate": {
+          "top1_idx": 2,
+          "rank1_rho": 27.291419197568338,
+          "rank1_true_rank": 3.0,
+          "first_try_ce": false,
+          "first_ce_index_all": null,
+          "budgets": {
+            "top1": {
+              "found": false,
+              "first_ce_index": null,
+              "sims_spent": 1
+            },
+            "top3": {
+              "found": false,
+              "first_ce_index": null,
+              "sims_spent": 3
+            },
+            "top5": {
+              "found": false,
+              "first_ce_index": null,
+              "sims_spent": 5
+            }
+          }
+        },
+        "v3_both": {
+          "top1_idx": 7,
+          "rank1_rho": 8.815720887201067,
+          "rank1_true_rank": 2.0,
+          "first_try_ce": false,
+          "first_ce_index_all": null,
+          "budgets": {
+            "top1": {
+              "found": false,
+              "first_ce_index": null,
+              "sims_spent": 1
+            },
+            "top3": {
+              "found": false,
+              "first_ce_index": null,
+              "sims_spent": 3
+            },
+            "top5": {
+              "found": false,
+              "first_ce_index": null,
+              "sims_spent": 5
+            }
+          }
+        }
+      },
+      "parallel_contribution": {
+        "has_ce": false,
+        "lowest_rho_rank_joint": 4,
+        "lowest_rho_rank_multi": 9,
+        "lowest_rho_rank_shift": -5,
+        "earliest_ce_rank_joint": null,
+        "earliest_ce_rank_multi": null,
+        "earliest_ce_rank_shift": null,
+        "mean_ce_rank_shift": null
+      },
+      "view_agreement": {
+        "top1_cids": {
+          "joint": "C02",
+          "v1_preserve": "C02",
+          "v2_violate": "C02",
+          "v3_both": "C07"
+        },
+        "multi_top1_cid": "C07",
+        "distinct_multi_top1": 2,
+        "multi_equals_joint_top1": false,
+        "spearman_corrs": {
+          "joint__vs__v1_preserve": 0.25,
+          "joint__vs__v2_violate": 0.6647,
+          "joint__vs__v3_both": -0.5735,
+          "joint__vs__multi": 0.2206,
+          "v1_preserve__vs__v2_violate": 0.2647,
+          "v1_preserve__vs__v3_both": 0.1618,
+          "v1_preserve__vs__multi": 0.7706,
+          "v2_violate__vs__v3_both": -0.3735,
+          "v2_violate__vs__multi": 0.4471,
+          "v3_both__vs__multi": 0.4676
+        }
+      },
+      "paired_comparison": {
+        "multi_vs_joint_rho_diff": -18.475698,
+        "multi_vs_joint_true_rank_diff": -1.0,
+        "joint_vs_unif_rho_diff": -975.887421,
+        "multi_vs_unif_rho_diff": -994.363119
+      }
+    },
+    {
+      "menu_id": "AT6c_m2",
+      "spec": "AT6c",
+      "dev_spec": true,
+      "seed": 10202,
+      "menu_quality": {
+        "n_valid": 16,
+        "has_ce": false,
+        "n_ce": 0,
+        "min_rho": 20.513997338444057,
+        "mean_rho": 982.0207634319523,
+        "max_rho": 1756.6443664672888
+      },
+      "uniform": {
+        "m_ce": 0,
+        "expected_rank1_rho": 982.0207634319523,
+        "expected_rank1_true_rank": 8.5,
+        "first_try_hit_prob": 0.0,
+        "expected_ce_index_all": null,
+        "budgets": {
+          "top1": {
+            "hit_prob": 0.0,
+            "expected_sims_spent": 1.0,
+            "cond_expected_ce_index": null
+          },
+          "top3": {
+            "hit_prob": 0.0,
+            "expected_sims_spent": 3.0,
+            "cond_expected_ce_index": null
+          },
+          "top5": {
+            "hit_prob": 0.0,
+            "expected_sims_spent": 5.0,
+            "cond_expected_ce_index": null
+          }
+        }
+      },
+      "laya_joint": {
+        "top1_idx": 14,
+        "rank1_rho": 20.513997338444057,
+        "rank1_true_rank": 1.0,
+        "first_try_ce": false,
+        "first_ce_index_all": null,
+        "budgets": {
+          "top1": {
+            "found": false,
+            "first_ce_index": null,
+            "sims_spent": 1
+          },
+          "top3": {
+            "found": false,
+            "first_ce_index": null,
+            "sims_spent": 3
+          },
+          "top5": {
+            "found": false,
+            "first_ce_index": null,
+            "sims_spent": 5
+          }
+        }
+      },
+      "laya_multi": {
+        "top1_idx": 5,
+        "rank1_rho": 1223.0423186341059,
+        "rank1_true_rank": 10.0,
+        "first_try_ce": false,
+        "first_ce_index_all": null,
+        "budgets": {
+          "top1": {
+            "found": false,
+            "first_ce_index": null,
+            "sims_spent": 1
+          },
+          "top3": {
+            "found": false,
+            "first_ce_index": null,
+            "sims_spent": 3
+          },
+          "top5": {
+            "found": false,
+            "first_ce_index": null,
+            "sims_spent": 5
+          }
+        }
+      },
+      "oracle_start": {
+        "oracle_idx": 14,
+        "oracle_cid": "C14",
+        "rank1_rho": 20.513997338444057,
+        "rank1_true_rank": 1.0,
+        "first_try_ce": false,
+        "real_cost_sims": 16,
+        "would_have_been_1sim_ce": false
+      },
+      "views": {
+        "joint": {
+          "top1_idx": 14,
+          "rank1_rho": 20.513997338444057,
+          "rank1_true_rank": 1.0,
+          "first_try_ce": false,
+          "first_ce_index_all": null,
+          "budgets": {
+            "top1": {
+              "found": false,
+              "first_ce_index": null,
+              "sims_spent": 1
+            },
+            "top3": {
+              "found": false,
+              "first_ce_index": null,
+              "sims_spent": 3
+            },
+            "top5": {
+              "found": false,
+              "first_ce_index": null,
+              "sims_spent": 5
+            }
+          }
+        },
+        "v1_preserve": {
+          "top1_idx": 9,
+          "rank1_rho": 1688.909143084983,
+          "rank1_true_rank": 12.0,
+          "first_try_ce": false,
+          "first_ce_index_all": null,
+          "budgets": {
+            "top1": {
+              "found": false,
+              "first_ce_index": null,
+              "sims_spent": 1
+            },
+            "top3": {
+              "found": false,
+              "first_ce_index": null,
+              "sims_spent": 3
+            },
+            "top5": {
+              "found": false,
+              "first_ce_index": null,
+              "sims_spent": 5
+            }
+          }
+        },
+        "v2_violate": {
+          "top1_idx": 14,
+          "rank1_rho": 20.513997338444057,
+          "rank1_true_rank": 1.0,
+          "first_try_ce": false,
+          "first_ce_index_all": null,
+          "budgets": {
+            "top1": {
+              "found": false,
+              "first_ce_index": null,
+              "sims_spent": 1
+            },
+            "top3": {
+              "found": false,
+              "first_ce_index": null,
+              "sims_spent": 3
+            },
+            "top5": {
+              "found": false,
+              "first_ce_index": null,
+              "sims_spent": 5
+            }
+          }
+        },
+        "v3_both": {
+          "top1_idx": 7,
+          "rank1_rho": 575.7259820728132,
+          "rank1_true_rank": 5.0,
+          "first_try_ce": false,
+          "first_ce_index_all": null,
+          "budgets": {
+            "top1": {
+              "found": false,
+              "first_ce_index": null,
+              "sims_spent": 1
+            },
+            "top3": {
+              "found": false,
+              "first_ce_index": null,
+              "sims_spent": 3
+            },
+            "top5": {
+              "found": false,
+              "first_ce_index": null,
+              "sims_spent": 5
+            }
+          }
+        }
+      },
+      "parallel_contribution": {
+        "has_ce": false,
+        "lowest_rho_rank_joint": 1,
+        "lowest_rho_rank_multi": 4,
+        "lowest_rho_rank_shift": -3,
+        "earliest_ce_rank_joint": null,
+        "earliest_ce_rank_multi": null,
+        "earliest_ce_rank_shift": null,
+        "mean_ce_rank_shift": null
+      },
+      "view_agreement": {
+        "top1_cids": {
+          "joint": "C14",
+          "v1_preserve": "C09",
+          "v2_violate": "C14",
+          "v3_both": "C07"
+        },
+        "multi_top1_cid": "C05",
+        "distinct_multi_top1": 3,
+        "multi_equals_joint_top1": false,
+        "spearman_corrs": {
+          "joint__vs__v1_preserve": 0.1529,
+          "joint__vs__v2_violate": 0.8118,
+          "joint__vs__v3_both": -0.6971,
+          "joint__vs__multi": 0.1206,
+          "v1_preserve__vs__v2_violate": 0.3147,
+          "v1_preserve__vs__v3_both": 0.3176,
+          "v1_preserve__vs__multi": 0.9471,
+          "v2_violate__vs__v3_both": -0.6676,
+          "v2_violate__vs__multi": 0.3147,
+          "v3_both__vs__multi": 0.4176
+        }
+      },
+      "paired_comparison": {
+        "multi_vs_joint_rho_diff": 1202.528321,
+        "multi_vs_joint_true_rank_diff": 9.0,
+        "joint_vs_unif_rho_diff": -961.506766,
+        "multi_vs_unif_rho_diff": 241.021555
+      }
+    },
+    {
+      "menu_id": "AT6c_m3",
+      "spec": "AT6c",
+      "dev_spec": true,
+      "seed": 10203,
+      "menu_quality": {
+        "n_valid": 16,
+        "has_ce": false,
+        "n_ce": 0,
+        "min_rho": 2.7044324073401924,
+        "mean_rho": 1028.407638733459,
+        "max_rho": 1768.2850044491124
+      },
+      "uniform": {
+        "m_ce": 0,
+        "expected_rank1_rho": 1028.407638733459,
+        "expected_rank1_true_rank": 8.5,
+        "first_try_hit_prob": 0.0,
+        "expected_ce_index_all": null,
+        "budgets": {
+          "top1": {
+            "hit_prob": 0.0,
+            "expected_sims_spent": 1.0,
+            "cond_expected_ce_index": null
+          },
+          "top3": {
+            "hit_prob": 0.0,
+            "expected_sims_spent": 3.0,
+            "cond_expected_ce_index": null
+          },
+          "top5": {
+            "hit_prob": 0.0,
+            "expected_sims_spent": 5.0,
+            "cond_expected_ce_index": null
+          }
+        }
+      },
+      "laya_joint": {
+        "top1_idx": 8,
+        "rank1_rho": 2.7044324073401924,
+        "rank1_true_rank": 1.0,
+        "first_try_ce": false,
+        "first_ce_index_all": null,
+        "budgets": {
+          "top1": {
+            "found": false,
+            "first_ce_index": null,
+            "sims_spent": 1
+          },
+          "top3": {
+            "found": false,
+            "first_ce_index": null,
+            "sims_spent": 3
+          },
+          "top5": {
+            "found": false,
+            "first_ce_index": null,
+            "sims_spent": 5
+          }
+        }
+      },
+      "laya_multi": {
+        "top1_idx": 8,
+        "rank1_rho": 2.7044324073401924,
+        "rank1_true_rank": 1.0,
+        "first_try_ce": false,
+        "first_ce_index_all": null,
+        "budgets": {
+          "top1": {
+            "found": false,
+            "first_ce_index": null,
+            "sims_spent": 1
+          },
+          "top3": {
+            "found": false,
+            "first_ce_index": null,
+            "sims_spent": 3
+          },
+          "top5": {
+            "found": false,
+            "first_ce_index": null,
+            "sims_spent": 5
+          }
+        }
+      },
+      "oracle_start": {
+        "oracle_idx": 8,
+        "oracle_cid": "C08",
+        "rank1_rho": 2.7044324073401924,
+        "rank1_true_rank": 1.0,
+        "first_try_ce": false,
+        "real_cost_sims": 16,
+        "would_have_been_1sim_ce": false
+      },
+      "views": {
+        "joint": {
+          "top1_idx": 8,
+          "rank1_rho": 2.7044324073401924,
+          "rank1_true_rank": 1.0,
+          "first_try_ce": false,
+          "first_ce_index_all": null,
+          "budgets": {
+            "top1": {
+              "found": false,
+              "first_ce_index": null,
+              "sims_spent": 1
+            },
+            "top3": {
+              "found": false,
+              "first_ce_index": null,
+              "sims_spent": 3
+            },
+            "top5": {
+              "found": false,
+              "first_ce_index": null,
+              "sims_spent": 5
+            }
+          }
+        },
+        "v1_preserve": {
+          "top1_idx": 3,
+          "rank1_rho": 1761.7401799097725,
+          "rank1_true_rank": 14.0,
+          "first_try_ce": false,
+          "first_ce_index_all": null,
+          "budgets": {
+            "top1": {
+              "found": false,
+              "first_ce_index": null,
+              "sims_spent": 1
+            },
+            "top3": {
+              "found": false,
+              "first_ce_index": null,
+              "sims_spent": 3
+            },
+            "top5": {
+              "found": false,
+              "first_ce_index": null,
+              "sims_spent": 5
+            }
+          }
+        },
+        "v2_violate": {
+          "top1_idx": 8,
+          "rank1_rho": 2.7044324073401924,
+          "rank1_true_rank": 1.0,
+          "first_try_ce": false,
+          "first_ce_index_all": null,
+          "budgets": {
+            "top1": {
+              "found": false,
+              "first_ce_index": null,
+              "sims_spent": 1
+            },
+            "top3": {
+              "found": false,
+              "first_ce_index": null,
+              "sims_spent": 3
+            },
+            "top5": {
+              "found": false,
+              "first_ce_index": null,
+              "sims_spent": 5
+            }
+          }
+        },
+        "v3_both": {
+          "top1_idx": 12,
+          "rank1_rho": 1753.3481011873828,
+          "rank1_true_rank": 13.0,
+          "first_try_ce": false,
+          "first_ce_index_all": null,
+          "budgets": {
+            "top1": {
+              "found": false,
+              "first_ce_index": null,
+              "sims_spent": 1
+            },
+            "top3": {
+              "found": false,
+              "first_ce_index": null,
+              "sims_spent": 3
+            },
+            "top5": {
+              "found": false,
+              "first_ce_index": null,
+              "sims_spent": 5
+            }
+          }
+        }
+      },
+      "parallel_contribution": {
+        "has_ce": false,
+        "lowest_rho_rank_joint": 1,
+        "lowest_rho_rank_multi": 1,
+        "lowest_rho_rank_shift": 0,
+        "earliest_ce_rank_joint": null,
+        "earliest_ce_rank_multi": null,
+        "earliest_ce_rank_shift": null,
+        "mean_ce_rank_shift": null
+      },
+      "view_agreement": {
+        "top1_cids": {
+          "joint": "C08",
+          "v1_preserve": "C03",
+          "v2_violate": "C08",
+          "v3_both": "C12"
+        },
+        "multi_top1_cid": "C08",
+        "distinct_multi_top1": 3,
+        "multi_equals_joint_top1": true,
+        "spearman_corrs": {
+          "joint__vs__v1_preserve": 0.4676,
+          "joint__vs__v2_violate": 0.8176,
+          "joint__vs__v3_both": -0.3176,
+          "joint__vs__multi": 0.4676,
+          "v1_preserve__vs__v2_violate": 0.4206,
+          "v1_preserve__vs__v3_both": 0.3941,
+          "v1_preserve__vs__multi": 0.8618,
+          "v2_violate__vs__v3_both": -0.2294,
+          "v2_violate__vs__multi": 0.5941,
+          "v3_both__vs__multi": 0.5412
+        }
+      },
+      "paired_comparison": {
+        "multi_vs_joint_rho_diff": 0.0,
+        "multi_vs_joint_true_rank_diff": 0.0,
+        "joint_vs_unif_rho_diff": -1025.703206,
+        "multi_vs_unif_rho_diff": -1025.703206
+      }
+    },
+    {
+      "menu_id": "AT6c_m4",
+      "spec": "AT6c",
+      "dev_spec": true,
+      "seed": 10204,
+      "menu_quality": {
+        "n_valid": 16,
+        "has_ce": false,
+        "n_ce": 0,
+        "min_rho": 28.159544435577367,
+        "mean_rho": 1010.0227906006842,
+        "max_rho": 1768.2151499156125
+      },
+      "uniform": {
+        "m_ce": 0,
+        "expected_rank1_rho": 1010.0227906006842,
+        "expected_rank1_true_rank": 8.5,
+        "first_try_hit_prob": 0.0,
+        "expected_ce_index_all": null,
+        "budgets": {
+          "top1": {
+            "hit_prob": 0.0,
+            "expected_sims_spent": 1.0,
+            "cond_expected_ce_index": null
+          },
+          "top3": {
+            "hit_prob": 0.0,
+            "expected_sims_spent": 3.0,
+            "cond_expected_ce_index": null
+          },
+          "top5": {
+            "hit_prob": 0.0,
+            "expected_sims_spent": 5.0,
+            "cond_expected_ce_index": null
+          }
+        }
+      },
+      "laya_joint": {
+        "top1_idx": 3,
+        "rank1_rho": 28.159544435577367,
+        "rank1_true_rank": 1.0,
+        "first_try_ce": false,
+        "first_ce_index_all": null,
+        "budgets": {
+          "top1": {
+            "found": false,
+            "first_ce_index": null,
+            "sims_spent": 1
+          },
+          "top3": {
+            "found": false,
+            "first_ce_index": null,
+            "sims_spent": 3
+          },
+          "top5": {
+            "found": false,
+            "first_ce_index": null,
+            "sims_spent": 5
+          }
+        }
+      },
+      "laya_multi": {
+        "top1_idx": 10,
+        "rank1_rho": 923.7020097047107,
+        "rank1_true_rank": 7.0,
+        "first_try_ce": false,
+        "first_ce_index_all": null,
+        "budgets": {
+          "top1": {
+            "found": false,
+            "first_ce_index": null,
+            "sims_spent": 1
+          },
+          "top3": {
+            "found": false,
+            "first_ce_index": null,
+            "sims_spent": 3
+          },
+          "top5": {
+            "found": false,
+            "first_ce_index": null,
+            "sims_spent": 5
+          }
+        }
+      },
+      "oracle_start": {
+        "oracle_idx": 3,
+        "oracle_cid": "C03",
+        "rank1_rho": 28.159544435577367,
+        "rank1_true_rank": 1.0,
+        "first_try_ce": false,
+        "real_cost_sims": 16,
+        "would_have_been_1sim_ce": false
+      },
+      "views": {
+        "joint": {
+          "top1_idx": 3,
+          "rank1_rho": 28.159544435577367,
+          "rank1_true_rank": 1.0,
+          "first_try_ce": false,
+          "first_ce_index_all": null,
+          "budgets": {
+            "top1": {
+              "found": false,
+              "first_ce_index": null,
+              "sims_spent": 1
+            },
+            "top3": {
+              "found": false,
+              "first_ce_index": null,
+              "sims_spent": 3
+            },
+            "top5": {
+              "found": false,
+              "first_ce_index": null,
+              "sims_spent": 5
+            }
+          }
+        },
+        "v1_preserve": {
+          "top1_idx": 5,
+          "rank1_rho": 137.20004385949915,
+          "rank1_true_rank": 4.0,
+          "first_try_ce": false,
+          "first_ce_index_all": null,
+          "budgets": {
+            "top1": {
+              "found": false,
+              "first_ce_index": null,
+              "sims_spent": 1
+            },
+            "top3": {
+              "found": false,
+              "first_ce_index": null,
+              "sims_spent": 3
+            },
+            "top5": {
+              "found": false,
+              "first_ce_index": null,
+              "sims_spent": 5
+            }
+          }
+        },
+        "v2_violate": {
+          "top1_idx": 3,
+          "rank1_rho": 28.159544435577367,
+          "rank1_true_rank": 1.0,
+          "first_try_ce": false,
+          "first_ce_index_all": null,
+          "budgets": {
+            "top1": {
+              "found": false,
+              "first_ce_index": null,
+              "sims_spent": 1
+            },
+            "top3": {
+              "found": false,
+              "first_ce_index": null,
+              "sims_spent": 3
+            },
+            "top5": {
+              "found": false,
+              "first_ce_index": null,
+              "sims_spent": 5
+            }
+          }
+        },
+        "v3_both": {
+          "top1_idx": 0,
+          "rank1_rho": 1558.7688646424258,
+          "rank1_true_rank": 12.0,
+          "first_try_ce": false,
+          "first_ce_index_all": null,
+          "budgets": {
+            "top1": {
+              "found": false,
+              "first_ce_index": null,
+              "sims_spent": 1
+            },
+            "top3": {
+              "found": false,
+              "first_ce_index": null,
+              "sims_spent": 3
+            },
+            "top5": {
+              "found": false,
+              "first_ce_index": null,
+              "sims_spent": 5
+            }
+          }
+        }
+      },
+      "parallel_contribution": {
+        "has_ce": false,
+        "lowest_rho_rank_joint": 1,
+        "lowest_rho_rank_multi": 3,
+        "lowest_rho_rank_shift": -2,
+        "earliest_ce_rank_joint": null,
+        "earliest_ce_rank_multi": null,
+        "earliest_ce_rank_shift": null,
+        "mean_ce_rank_shift": null
+      },
+      "view_agreement": {
+        "top1_cids": {
+          "joint": "C03",
+          "v1_preserve": "C05",
+          "v2_violate": "C03",
+          "v3_both": "C00"
+        },
+        "multi_top1_cid": "C10",
+        "distinct_multi_top1": 3,
+        "multi_equals_joint_top1": false,
+        "spearman_corrs": {
+          "joint__vs__v1_preserve": 0.6088,
+          "joint__vs__v2_violate": 0.7853,
+          "joint__vs__v3_both": -0.6441,
+          "joint__vs__multi": 0.4912,
+          "v1_preserve__vs__v2_violate": 0.7588,
+          "v1_preserve__vs__v3_both": -0.5706,
+          "v1_preserve__vs__multi": 0.8588,
+          "v2_violate__vs__v3_both": -0.7118,
+          "v2_violate__vs__multi": 0.7206,
+          "v3_both__vs__multi": -0.2088
+        }
+      },
+      "paired_comparison": {
+        "multi_vs_joint_rho_diff": 895.542465,
+        "multi_vs_joint_true_rank_diff": 6.0,
+        "joint_vs_unif_rho_diff": -981.863246,
+        "multi_vs_unif_rho_diff": -86.320781
+      }
+    },
+    {
+      "menu_id": "AT6c_m5",
+      "spec": "AT6c",
+      "dev_spec": true,
+      "seed": 10205,
+      "menu_quality": {
+        "n_valid": 16,
+        "has_ce": true,
+        "n_ce": 1,
+        "min_rho": -2.574125529531983,
+        "mean_rho": 954.0374604303099,
+        "max_rho": 1763.956826162228
+      },
+      "uniform": {
+        "m_ce": 1,
+        "expected_rank1_rho": 954.0374604303099,
+        "expected_rank1_true_rank": 8.5,
+        "first_try_hit_prob": 0.0625,
+        "expected_ce_index_all": 8.5,
+        "budgets": {
+          "top1": {
+            "hit_prob": 0.0625,
+            "expected_sims_spent": 1.0,
+            "cond_expected_ce_index": 1.0
+          },
+          "top3": {
+            "hit_prob": 0.1875,
+            "expected_sims_spent": 2.8125,
+            "cond_expected_ce_index": 2.0
+          },
+          "top5": {
+            "hit_prob": 0.3125,
+            "expected_sims_spent": 4.375,
+            "cond_expected_ce_index": 3.0
+          }
+        }
+      },
+      "laya_joint": {
+        "top1_idx": 0,
+        "rank1_rho": 12.175978390726236,
+        "rank1_true_rank": 2.0,
+        "first_try_ce": false,
+        "first_ce_index_all": 15,
+        "budgets": {
+          "top1": {
+            "found": false,
+            "first_ce_index": null,
+            "sims_spent": 1
+          },
+          "top3": {
+            "found": false,
+            "first_ce_index": null,
+            "sims_spent": 3
+          },
+          "top5": {
+            "found": false,
+            "first_ce_index": null,
+            "sims_spent": 5
+          }
+        }
+      },
+      "laya_multi": {
+        "top1_idx": 14,
+        "rank1_rho": 1698.8258979850416,
+        "rank1_true_rank": 15.0,
+        "first_try_ce": false,
+        "first_ce_index_all": 15,
+        "budgets": {
+          "top1": {
+            "found": false,
+            "first_ce_index": null,
+            "sims_spent": 1
+          },
+          "top3": {
+            "found": false,
+            "first_ce_index": null,
+            "sims_spent": 3
+          },
+          "top5": {
+            "found": false,
+            "first_ce_index": null,
+            "sims_spent": 5
+          }
+        }
+      },
+      "oracle_start": {
+        "oracle_idx": 6,
+        "oracle_cid": "C06",
+        "rank1_rho": -2.574125529531983,
+        "rank1_true_rank": 1.0,
+        "first_try_ce": true,
+        "real_cost_sims": 16,
+        "would_have_been_1sim_ce": true
+      },
+      "views": {
+        "joint": {
+          "top1_idx": 0,
+          "rank1_rho": 12.175978390726236,
+          "rank1_true_rank": 2.0,
+          "first_try_ce": false,
+          "first_ce_index_all": 15,
+          "budgets": {
+            "top1": {
+              "found": false,
+              "first_ce_index": null,
+              "sims_spent": 1
+            },
+            "top3": {
+              "found": false,
+              "first_ce_index": null,
+              "sims_spent": 3
+            },
+            "top5": {
+              "found": false,
+              "first_ce_index": null,
+              "sims_spent": 5
+            }
+          }
+        },
+        "v1_preserve": {
+          "top1_idx": 14,
+          "rank1_rho": 1698.8258979850416,
+          "rank1_true_rank": 15.0,
+          "first_try_ce": false,
+          "first_ce_index_all": 15,
+          "budgets": {
+            "top1": {
+              "found": false,
+              "first_ce_index": null,
+              "sims_spent": 1
+            },
+            "top3": {
+              "found": false,
+              "first_ce_index": null,
+              "sims_spent": 3
+            },
+            "top5": {
+              "found": false,
+              "first_ce_index": null,
+              "sims_spent": 5
+            }
+          }
+        },
+        "v2_violate": {
+          "top1_idx": 2,
+          "rank1_rho": 1763.956826162228,
+          "rank1_true_rank": 16.0,
+          "first_try_ce": false,
+          "first_ce_index_all": 16,
+          "budgets": {
+            "top1": {
+              "found": false,
+              "first_ce_index": null,
+              "sims_spent": 1
+            },
+            "top3": {
+              "found": false,
+              "first_ce_index": null,
+              "sims_spent": 3
+            },
+            "top5": {
+              "found": false,
+              "first_ce_index": null,
+              "sims_spent": 5
+            }
+          }
+        },
+        "v3_both": {
+          "top1_idx": 14,
+          "rank1_rho": 1698.8258979850416,
+          "rank1_true_rank": 15.0,
+          "first_try_ce": false,
+          "first_ce_index_all": 8,
+          "budgets": {
+            "top1": {
+              "found": false,
+              "first_ce_index": null,
+              "sims_spent": 1
+            },
+            "top3": {
+              "found": false,
+              "first_ce_index": null,
+              "sims_spent": 3
+            },
+            "top5": {
+              "found": false,
+              "first_ce_index": null,
+              "sims_spent": 5
+            }
+          }
+        }
+      },
+      "parallel_contribution": {
+        "has_ce": true,
+        "lowest_rho_rank_joint": 15,
+        "lowest_rho_rank_multi": 15,
+        "lowest_rho_rank_shift": 0,
+        "earliest_ce_rank_joint": 15,
+        "earliest_ce_rank_multi": 15,
+        "earliest_ce_rank_shift": 0,
+        "mean_ce_rank_shift": 0.0
+      },
+      "view_agreement": {
+        "top1_cids": {
+          "joint": "C00",
+          "v1_preserve": "C14",
+          "v2_violate": "C02",
+          "v3_both": "C14"
+        },
+        "multi_top1_cid": "C14",
+        "distinct_multi_top1": 2,
+        "multi_equals_joint_top1": false,
+        "spearman_corrs": {
+          "joint__vs__v1_preserve": 0.35,
+          "joint__vs__v2_violate": 0.8882,
+          "joint__vs__v3_both": -0.4647,
+          "joint__vs__multi": 0.3529,
+          "v1_preserve__vs__v2_violate": 0.6,
+          "v1_preserve__vs__v3_both": 0.2294,
+          "v1_preserve__vs__multi": 0.9265,
+          "v2_violate__vs__v3_both": -0.3471,
+          "v2_violate__vs__multi": 0.6206,
+          "v3_both__vs__multi": 0.3265
+        }
+      },
+      "paired_comparison": {
+        "multi_vs_joint_rho_diff": 1686.64992,
+        "multi_vs_joint_true_rank_diff": 13.0,
+        "joint_vs_unif_rho_diff": -941.861482,
+        "multi_vs_unif_rho_diff": 744.788438
+      }
+    }
+  ]
+}

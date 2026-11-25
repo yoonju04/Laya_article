@@ -132,7 +132,7 @@ def analyze(
         valid_pairs = [(i, rhos[i]) for i in range(16) if valid_mask[i]]
         min_rho = min(r for _, r in valid_pairs)
         otk = tie_keys(spec, mid, "ORACLE")
-        oracle_idx = min((i for i, r in valid_pairs), key=lambda i: (r, otk[i]))
+        oracle_idx = min((i for i, _r in valid_pairs), key=lambda i: (rhos[i], otk[i]))
 
         n_ce = sum(1 for v in violations if v)
         ce_indices = [i for i in range(16) if violations[i]]
