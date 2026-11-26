@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 905" width="860" height="905" font-family="Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Noto Sans CJK KR', 'Malgun Gothic', 'Segoe UI', sans-serif">
+<defs><marker id="ah475467" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#475467"/></marker></defs>
+<rect width="860" height="905" fill="#FFFFFF"/>
+<text x="24.0" y="36.0" font-size="18" font-weight="700" fill="#101828" text-anchor="start">기존 v2 · 원본 Laya 힌트가 GP의 특징과 사전값으로 들어가는 경로</text>
+<text x="24.0" y="58.0" font-size="12.5" font-weight="400" fill="#667085" text-anchor="start">O3_gp_laya = runner_v2.build_arm(fset='tpl', prior='laya') · Laya는 사양마다 한 번, 탐색 중에는 호출하지 않음</text>
+<rect x="20" y="80" width="300" height="770" rx="14" fill="#FAF9FE" stroke="#C9BEF2" stroke-width="1.2" stroke-dasharray="5 4"/>
+<text x="34.0" y="102.0" font-size="12.5" font-weight="700" fill="#5B45B5" text-anchor="start">사양마다 한 번 · 탐색 전</text>
+<rect x="340" y="80" width="500" height="770" rx="14" fill="#F6FAFE" stroke="#B7D0EE" stroke-width="1.2" stroke-dasharray="5 4"/>
+<text x="354.0" y="102.0" font-size="12.5" font-weight="700" fill="#2F6FB6" text-anchor="start">탐색 루프 · 라운드마다 12개 · 최대 100회</text>
+<rect x="40" y="120" width="260" height="60" rx="9" fill="#F1EEFC" stroke="#6E56CF" stroke-width="1.5"/>
+<text x="170.0" y="146.5" font-size="14" font-weight="700" fill="#3B2A8C" text-anchor="middle">요구사항 + 모델 코드</text>
+<text x="170.0" y="164.0" font-size="12.5" font-weight="400" fill="#344054" text-anchor="middle">1024토큰에 맞게 섹션으로 나눔</text>
+<rect x="40" y="248" width="260" height="60" rx="9" fill="#F1EEFC" stroke="#6E56CF" stroke-width="1.5"/>
+<text x="170.0" y="274.5" font-size="14" font-weight="700" fill="#3B2A8C" text-anchor="middle">원본 Laya · 미세조정 없음</text>
+<text x="170.0" y="292.0" font-size="12.5" font-weight="400" fill="#344054" text-anchor="middle">섹션별 확률을 평균해 답 하나로</text>
+<rect x="40" y="384" width="260" height="76" rx="9" fill="#F1EEFC" stroke="#6E56CF" stroke-width="1.5"/>
+<text x="170.0" y="410.0" font-size="14" font-weight="700" fill="#3B2A8C" text-anchor="middle">① 템플릿 10개 빈칸 채우기</text>
+<text x="170.0" y="427.5" font-size="12.5" font-weight="400" fill="#344054" text-anchor="middle">신호 X · 기준값 θ · 구간 W를 고름</text>
+<text x="170.0" y="444.5" font-size="12.5" font-weight="400" fill="#344054" text-anchor="middle">→ 힌트 특징 함수 h(u)</text>
+<rect x="40" y="478" width="260" height="94" rx="9" fill="#F1EEFC" stroke="#6E56CF" stroke-width="1.5"/>
+<text x="170.0" y="504.5" font-size="14" font-weight="700" fill="#3B2A8C" text-anchor="middle">② 특징별 중요도 v_k</text>
+<text x="170.0" y="522.0" font-size="12.5" font-weight="400" fill="#344054" text-anchor="middle">평균 1로 맞추고 [0.05, 20]로 자름</text>
+<text x="170.0" y="539.0" font-size="12.5" font-weight="400" fill="#344054" text-anchor="middle">→ 힌트 차원의 길이척도 사전값</text>
+<text x="170.0" y="556.0" font-size="12.5" font-weight="400" fill="#344054" text-anchor="middle">N(log(1/√v_k), 1²)</text>
+<path d="M170.0,180.0 L170.0,248.0" fill="none" stroke="#475467" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#ah475467)"/>
+<path d="M170.0,308.0 L170.0,384.0" fill="none" stroke="#475467" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#ah475467)"/>
+<path d="M170.0,460.0 L170.0,478.0" fill="none" stroke="#475467" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#ah475467)"/>
+<text x="40.0" y="612.0" font-size="12" font-weight="400" fill="#667085" text-anchor="start">Laya가 받는 것: 요구사항 문장과 코드 섹션뿐</text>
+<text x="40.0" y="629.0" font-size="12" font-weight="400" fill="#667085" text-anchor="start">후보 입력, ρ, 시뮬레이션 결과는</text>
+<text x="40.0" y="646.0" font-size="12" font-weight="400" fill="#667085" text-anchor="start">Laya에 들어가지 않습니다.</text>
+<rect x="380" y="112" width="300" height="56" rx="9" fill="#F2F4F7" stroke="#667085" stroke-width="1.5"/>
+<text x="530.0" y="136.5" font-size="14" font-weight="700" fill="#1F2937" text-anchor="middle">라운드 0 · 초기 설계</text>
+<text x="530.0" y="154.0" font-size="12.5" font-weight="400" fill="#344054" text-anchor="middle">Sobol 12점을 실행</text>
+<rect x="380" y="200" width="300" height="56" rx="9" fill="#F2F4F7" stroke="#667085" stroke-width="1.5"/>
+<text x="530.0" y="224.5" font-size="14" font-weight="700" fill="#1F2937" text-anchor="middle">평가 기록</text>
+<text x="530.0" y="242.0" font-size="12.5" font-weight="400" fill="#344054" text-anchor="middle">입력 u · 사양 여유값 ρ</text>
+<rect x="380" y="288" width="300" height="76" rx="9" fill="#E8F1FC" stroke="#2F6FB6" stroke-width="1.5"/>
+<text x="530.0" y="314.0" font-size="14" font-weight="700" fill="#173F6E" text-anchor="middle">후보 풀 생성</text>
+<text x="530.0" y="331.5" font-size="12.5" font-weight="400" fill="#344054" text-anchor="middle">Sobol 192 · 극단값 64</text>
+<text x="530.0" y="348.5" font-size="12.5" font-weight="400" fill="#344054" text-anchor="middle">최고점 주변 신뢰영역 256 · 평가한 점 제외</text>
+<rect x="380" y="394" width="300" height="56" rx="9" fill="#E8F1FC" stroke="#2F6FB6" stroke-width="1.5"/>
+<text x="530.0" y="418.5" font-size="14" font-weight="700" fill="#173F6E" text-anchor="middle">특징 변환</text>
+<text x="530.0" y="436.0" font-size="12.5" font-weight="400" fill="#344054" text-anchor="middle">[u, 표준화한 h(u)]</text>
+<rect x="380" y="482" width="300" height="76" rx="9" fill="#E8F1FC" stroke="#2F6FB6" stroke-width="1.5"/>
+<text x="530.0" y="508.0" font-size="14" font-weight="700" fill="#173F6E" text-anchor="middle">GP로 12개 선택</text>
+<text x="530.0" y="525.5" font-size="12.5" font-weight="400" fill="#344054" text-anchor="middle">기록으로 적합 · Matern-5/2 ARD</text>
+<text x="530.0" y="542.5" font-size="12.5" font-weight="400" fill="#344054" text-anchor="middle">LCB β=2 · Kriging believer 배치</text>
+<rect x="380" y="590" width="300" height="56" rx="9" fill="#F2F4F7" stroke="#667085" stroke-width="1.5"/>
+<text x="530.0" y="614.5" font-size="14" font-weight="700" fill="#1F2937" text-anchor="middle">Simulink 실행</text>
+<text x="530.0" y="632.0" font-size="12.5" font-weight="400" fill="#344054" text-anchor="middle">선택한 12개 → ρ</text>
+<polygon points="530.0,673.0 605.0,706 530.0,739.0 455.0,706" fill="#F2F4F7" stroke="#667085" stroke-width="1.5"/>
+<text x="530.0" y="711.0" font-size="14" font-weight="700" fill="#1F2937" text-anchor="middle">ρ &lt; 0 ?</text>
+<rect x="435.0" y="776" width="190" height="56" rx="9" fill="#FFF3E4" stroke="#D9822B" stroke-width="1.5"/>
+<text x="530.0" y="800.5" font-size="14" font-weight="700" fill="#7A3E07" text-anchor="middle">첫 반례 기록</text>
+<text x="530.0" y="818.0" font-size="12.5" font-weight="400" fill="#344054" text-anchor="middle">탐색 종료</text>
+<path d="M530.0,168.0 L530.0,200.0" fill="none" stroke="#475467" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#ah475467)"/>
+<path d="M530.0,256.0 L530.0,288.0" fill="none" stroke="#475467" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#ah475467)"/>
+<path d="M530.0,364.0 L530.0,394.0" fill="none" stroke="#475467" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#ah475467)"/>
+<path d="M530.0,450.0 L530.0,482.0" fill="none" stroke="#475467" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#ah475467)"/>
+<path d="M530.0,558.0 L530.0,590.0" fill="none" stroke="#475467" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#ah475467)"/>
+<path d="M530.0,646.0 L530.0,673.0" fill="none" stroke="#475467" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#ah475467)"/>
+<path d="M530.0,739.0 L530.0,776.0" fill="none" stroke="#475467" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#ah475467)"/>
+<rect x="535.0" y="745.6" width="22.0" height="18.0" rx="4" fill="#FFFFFF"/>
+<text x="546.0" y="762.3" font-size="12" font-weight="600" fill="#475467" text-anchor="middle">예</text>
+<path d="M605.0,706.0 L760.0,706.0 L760.0,228.0 L680.0,228.0" fill="none" stroke="#475467" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#ah475467)"/>
+<rect x="699.9" y="427.6" width="120.2" height="18.0" rx="4" fill="#FFFFFF"/>
+<text x="760.0" y="444.3" font-size="12" font-weight="600" fill="#475467" text-anchor="middle">아니오 · 기록에 추가</text>
+<path d="M300.0,422.0 L380.0,422.0" fill="none" stroke="#475467" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#ah475467)"/>
+<rect x="324.2" y="409.6" width="31.6" height="18.0" rx="4" fill="#FFFFFF"/>
+<text x="340.0" y="426.3" font-size="12" font-weight="600" fill="#475467" text-anchor="middle">h(u)</text>
+<path d="M300.0,526.0 L380.0,526.0" fill="none" stroke="#475467" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#ah475467)"/>
+<rect x="317.0" y="513.6" width="46.0" height="18.0" rx="4" fill="#FFFFFF"/>
+<text x="340.0" y="530.3" font-size="12" font-weight="600" fill="#475467" text-anchor="middle">사전값</text>
+<rect x="24" y="870" width="14" height="14" rx="3" fill="#F1EEFC" stroke="#6E56CF" stroke-width="1.4"/>
+<text x="44.0" y="881.5" font-size="12" font-weight="400" fill="#344054" text-anchor="start">Laya 힌트</text>
+<rect x="121.68" y="870" width="14" height="14" rx="3" fill="#E8F1FC" stroke="#2F6FB6" stroke-width="1.4"/>
+<text x="141.7" y="881.5" font-size="12" font-weight="400" fill="#344054" text-anchor="start">GP 탐색</text>
+<rect x="207.36" y="870" width="14" height="14" rx="3" fill="#F2F4F7" stroke="#667085" stroke-width="1.4"/>
+<text x="227.4" y="881.5" font-size="12" font-weight="400" fill="#344054" text-anchor="start">시뮬레이션·기록</text>
+<rect x="337.44" y="870" width="14" height="14" rx="3" fill="#FFF3E4" stroke="#D9822B" stroke-width="1.4"/>
+<text x="357.4" y="881.5" font-size="12" font-weight="400" fill="#344054" text-anchor="start">결과</text>
+</svg>
