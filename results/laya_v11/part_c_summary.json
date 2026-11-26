@@ -1,0 +1,1223 @@
+{
+  "protocol": "laya_v11_part_c",
+  "arms": {
+    "SOBOL-12": {
+      "pooled": {
+        "label": "SOBOL-12_pooled",
+        "n_campaigns": 20,
+        "FR": 11,
+        "start_falsified": 2,
+        "ttff_censored101": {
+          "mean": 76.85,
+          "median": 92.0
+        },
+        "ttff_success_only": {
+          "n": 11,
+          "mean": 57.0909,
+          "median": 65.0
+        },
+        "new_matlab_sims_total": 0
+      },
+      "by_spec": {
+        "AT6b": {
+          "label": "SOBOL-12_AT6b",
+          "n_campaigns": 10,
+          "FR": 5,
+          "start_falsified": 1,
+          "ttff_censored101": {
+            "mean": 74.0,
+            "median": 93.5
+          },
+          "ttff_success_only": {
+            "n": 5,
+            "mean": 47.0,
+            "median": 52.0
+          },
+          "new_matlab_sims_total": 0
+        },
+        "AT6c": {
+          "label": "SOBOL-12_AT6c",
+          "n_campaigns": 10,
+          "FR": 6,
+          "start_falsified": 1,
+          "ttff_censored101": {
+            "mean": 79.7,
+            "median": 92.0
+          },
+          "ttff_success_only": {
+            "n": 6,
+            "mean": 65.5,
+            "median": 86.5
+          },
+          "new_matlab_sims_total": 0
+        }
+      },
+      "per_seed": [
+        {
+          "property": "AT6b",
+          "seed": 1,
+          "menu_id": "AT6b_m1",
+          "outcome": "budget",
+          "ttff": null,
+          "ttff_censored101": 101,
+          "start_falsified": false,
+          "best_rho": 1.566723878807089,
+          "new_matlab_sims": 0
+        },
+        {
+          "property": "AT6b",
+          "seed": 2,
+          "menu_id": "AT6b_m2",
+          "outcome": "budget",
+          "ttff": null,
+          "ttff_censored101": 101,
+          "start_falsified": false,
+          "best_rho": 7.836905654796858,
+          "new_matlab_sims": 0
+        },
+        {
+          "property": "AT6b",
+          "seed": 3,
+          "menu_id": "AT6b_m3",
+          "outcome": "falsified",
+          "ttff": 52,
+          "ttff_censored101": 52,
+          "start_falsified": false,
+          "best_rho": -0.11625335523681457,
+          "new_matlab_sims": 0
+        },
+        {
+          "property": "AT6b",
+          "seed": 4,
+          "menu_id": "AT6b_m4",
+          "outcome": "budget",
+          "ttff": null,
+          "ttff_censored101": 101,
+          "start_falsified": false,
+          "best_rho": 23.747596920536058,
+          "new_matlab_sims": 0
+        },
+        {
+          "property": "AT6b",
+          "seed": 5,
+          "menu_id": "AT6b_m5",
+          "outcome": "budget",
+          "ttff": null,
+          "ttff_censored101": 101,
+          "start_falsified": false,
+          "best_rho": 4.639900228659975,
+          "new_matlab_sims": 0
+        },
+        {
+          "property": "AT6b",
+          "seed": 6,
+          "menu_id": "AT6b_m6",
+          "outcome": "falsified",
+          "ttff": 29,
+          "ttff_censored101": 29,
+          "start_falsified": false,
+          "best_rho": -0.8350222593043242,
+          "new_matlab_sims": 0
+        },
+        {
+          "property": "AT6b",
+          "seed": 7,
+          "menu_id": "AT6b_m7",
+          "outcome": "falsified",
+          "ttff": 3,
+          "ttff_censored101": 3,
+          "start_falsified": true,
+          "best_rho": -1.4574551680873782,
+          "new_matlab_sims": 0
+        },
+        {
+          "property": "AT6b",
+          "seed": 8,
+          "menu_id": "AT6b_m8",
+          "outcome": "falsified",
+          "ttff": 86,
+          "ttff_censored101": 86,
+          "start_falsified": false,
+          "best_rho": -2.977090235446525,
+          "new_matlab_sims": 0
+        },
+        {
+          "property": "AT6b",
+          "seed": 9,
+          "menu_id": "AT6b_m9",
+          "outcome": "falsified",
+          "ttff": 65,
+          "ttff_censored101": 65,
+          "start_falsified": false,
+          "best_rho": -0.13870090714348748,
+          "new_matlab_sims": 0
+        },
+        {
+          "property": "AT6b",
+          "seed": 10,
+          "menu_id": "AT6b_m10",
+          "outcome": "budget",
+          "ttff": null,
+          "ttff_censored101": 101,
+          "start_falsified": false,
+          "best_rho": 14.718270835221674,
+          "new_matlab_sims": 0
+        },
+        {
+          "property": "AT6c",
+          "seed": 1,
+          "menu_id": "AT6c_m1",
+          "outcome": "budget",
+          "ttff": null,
+          "ttff_censored101": 101,
+          "start_falsified": false,
+          "best_rho": 5.996306898487475,
+          "new_matlab_sims": 0
+        },
+        {
+          "property": "AT6c",
+          "seed": 2,
+          "menu_id": "AT6c_m2",
+          "outcome": "budget",
+          "ttff": null,
+          "ttff_censored101": 101,
+          "start_falsified": false,
+          "best_rho": 2.146899445207289,
+          "new_matlab_sims": 0
+        },
+        {
+          "property": "AT6c",
+          "seed": 3,
+          "menu_id": "AT6c_m3",
+          "outcome": "falsified",
+          "ttff": 10,
+          "ttff_censored101": 10,
+          "start_falsified": true,
+          "best_rho": -1.298652200458207,
+          "new_matlab_sims": 0
+        },
+        {
+          "property": "AT6c",
+          "seed": 4,
+          "menu_id": "AT6c_m4",
+          "outcome": "budget",
+          "ttff": null,
+          "ttff_censored101": 101,
+          "start_falsified": false,
+          "best_rho": 15.171046278535123,
+          "new_matlab_sims": 0
+        },
+        {
+          "property": "AT6c",
+          "seed": 5,
+          "menu_id": "AT6c_m5",
+          "outcome": "falsified",
+          "ttff": 87,
+          "ttff_censored101": 87,
+          "start_falsified": false,
+          "best_rho": -0.20496928310390672,
+          "new_matlab_sims": 0
+        },
+        {
+          "property": "AT6c",
+          "seed": 6,
+          "menu_id": "AT6c_m6",
+          "outcome": "budget",
+          "ttff": null,
+          "ttff_censored101": 101,
+          "start_falsified": false,
+          "best_rho": 3.2786248373802422,
+          "new_matlab_sims": 0
+        },
+        {
+          "property": "AT6c",
+          "seed": 7,
+          "menu_id": "AT6c_m7",
+          "outcome": "falsified",
+          "ttff": 26,
+          "ttff_censored101": 26,
+          "start_falsified": false,
+          "best_rho": -2.719103054586597,
+          "new_matlab_sims": 0
+        },
+        {
+          "property": "AT6c",
+          "seed": 8,
+          "menu_id": "AT6c_m8",
+          "outcome": "falsified",
+          "ttff": 86,
+          "ttff_censored101": 86,
+          "start_falsified": false,
+          "best_rho": -1.9943194257139254,
+          "new_matlab_sims": 0
+        },
+        {
+          "property": "AT6c",
+          "seed": 9,
+          "menu_id": "AT6c_m9",
+          "outcome": "falsified",
+          "ttff": 92,
+          "ttff_censored101": 92,
+          "start_falsified": false,
+          "best_rho": -2.4824581470357003,
+          "new_matlab_sims": 0
+        },
+        {
+          "property": "AT6c",
+          "seed": 10,
+          "menu_id": "AT6c_m10",
+          "outcome": "falsified",
+          "ttff": 92,
+          "ttff_censored101": 92,
+          "start_falsified": false,
+          "best_rho": -8.944166244947027,
+          "new_matlab_sims": 0
+        }
+      ]
+    },
+    "RAND-1": {
+      "pooled": {
+        "label": "RAND-1_pooled",
+        "n_campaigns": 20,
+        "FR": 7,
+        "start_falsified": 0,
+        "ttff_censored101": {
+          "mean": 88.4,
+          "median": 101.0
+        },
+        "ttff_success_only": {
+          "n": 7,
+          "mean": 65.0,
+          "median": 72.0
+        },
+        "new_matlab_sims_total": 1735
+      },
+      "by_spec": {
+        "AT6b": {
+          "label": "RAND-1_AT6b",
+          "n_campaigns": 10,
+          "FR": 3,
+          "start_falsified": 0,
+          "ttff_censored101": {
+            "mean": 88.3,
+            "median": 101.0
+          },
+          "ttff_success_only": {
+            "n": 3,
+            "mean": 58.6667,
+            "median": 73.0
+          },
+          "new_matlab_sims_total": 866
+        },
+        "AT6c": {
+          "label": "RAND-1_AT6c",
+          "n_campaigns": 10,
+          "FR": 4,
+          "start_falsified": 0,
+          "ttff_censored101": {
+            "mean": 88.5,
+            "median": 101.0
+          },
+          "ttff_success_only": {
+            "n": 4,
+            "mean": 69.75,
+            "median": 67.0
+          },
+          "new_matlab_sims_total": 869
+        }
+      },
+      "per_seed": [
+        {
+          "property": "AT6b",
+          "seed": 1,
+          "menu_id": "AT6b_m1",
+          "outcome": "budget",
+          "ttff": null,
+          "ttff_censored101": 101,
+          "start_falsified": false,
+          "best_rho": 2.3931611728729933,
+          "new_matlab_sims": 99
+        },
+        {
+          "property": "AT6b",
+          "seed": 2,
+          "menu_id": "AT6b_m2",
+          "outcome": "budget",
+          "ttff": null,
+          "ttff_censored101": 101,
+          "start_falsified": false,
+          "best_rho": 2.9061321128980424,
+          "new_matlab_sims": 99
+        },
+        {
+          "property": "AT6b",
+          "seed": 3,
+          "menu_id": "AT6b_m3",
+          "outcome": "falsified",
+          "ttff": 99,
+          "ttff_censored101": 99,
+          "start_falsified": false,
+          "best_rho": -0.15750620002474847,
+          "new_matlab_sims": 98
+        },
+        {
+          "property": "AT6b",
+          "seed": 4,
+          "menu_id": "AT6b_m4",
+          "outcome": "falsified",
+          "ttff": 73,
+          "ttff_censored101": 73,
+          "start_falsified": false,
+          "best_rho": -4.247833319703744,
+          "new_matlab_sims": 72
+        },
+        {
+          "property": "AT6b",
+          "seed": 5,
+          "menu_id": "AT6b_m5",
+          "outcome": "budget",
+          "ttff": null,
+          "ttff_censored101": 101,
+          "start_falsified": false,
+          "best_rho": 40.99709384782589,
+          "new_matlab_sims": 99
+        },
+        {
+          "property": "AT6b",
+          "seed": 6,
+          "menu_id": "AT6b_m6",
+          "outcome": "budget",
+          "ttff": null,
+          "ttff_censored101": 101,
+          "start_falsified": false,
+          "best_rho": 11.699708296811224,
+          "new_matlab_sims": 99
+        },
+        {
+          "property": "AT6b",
+          "seed": 7,
+          "menu_id": "AT6b_m7",
+          "outcome": "budget",
+          "ttff": null,
+          "ttff_censored101": 101,
+          "start_falsified": false,
+          "best_rho": 6.696653975860556,
+          "new_matlab_sims": 99
+        },
+        {
+          "property": "AT6b",
+          "seed": 8,
+          "menu_id": "AT6b_m8",
+          "outcome": "budget",
+          "ttff": null,
+          "ttff_censored101": 101,
+          "start_falsified": false,
+          "best_rho": 1.9924649949529183,
+          "new_matlab_sims": 99
+        },
+        {
+          "property": "AT6b",
+          "seed": 9,
+          "menu_id": "AT6b_m9",
+          "outcome": "budget",
+          "ttff": null,
+          "ttff_censored101": 101,
+          "start_falsified": false,
+          "best_rho": 12.726132239870864,
+          "new_matlab_sims": 99
+        },
+        {
+          "property": "AT6b",
+          "seed": 10,
+          "menu_id": "AT6b_m10",
+          "outcome": "falsified",
+          "ttff": 4,
+          "ttff_censored101": 4,
+          "start_falsified": false,
+          "best_rho": -0.01064815063659097,
+          "new_matlab_sims": 3
+        },
+        {
+          "property": "AT6c",
+          "seed": 1,
+          "menu_id": "AT6c_m1",
+          "outcome": "budget",
+          "ttff": null,
+          "ttff_censored101": 101,
+          "start_falsified": false,
+          "best_rho": 8.902091472083526,
+          "new_matlab_sims": 99
+        },
+        {
+          "property": "AT6c",
+          "seed": 2,
+          "menu_id": "AT6c_m2",
+          "outcome": "budget",
+          "ttff": null,
+          "ttff_censored101": 101,
+          "start_falsified": false,
+          "best_rho": 19.06283150401329,
+          "new_matlab_sims": 99
+        },
+        {
+          "property": "AT6c",
+          "seed": 3,
+          "menu_id": "AT6c_m3",
+          "outcome": "budget",
+          "ttff": null,
+          "ttff_censored101": 101,
+          "start_falsified": false,
+          "best_rho": 36.479165277093294,
+          "new_matlab_sims": 99
+        },
+        {
+          "property": "AT6c",
+          "seed": 4,
+          "menu_id": "AT6c_m4",
+          "outcome": "budget",
+          "ttff": null,
+          "ttff_censored101": 101,
+          "start_falsified": false,
+          "best_rho": 0.7625859504010606,
+          "new_matlab_sims": 99
+        },
+        {
+          "property": "AT6c",
+          "seed": 5,
+          "menu_id": "AT6c_m5",
+          "outcome": "budget",
+          "ttff": null,
+          "ttff_censored101": 101,
+          "start_falsified": false,
+          "best_rho": 22.683388426533334,
+          "new_matlab_sims": 99
+        },
+        {
+          "property": "AT6c",
+          "seed": 6,
+          "menu_id": "AT6c_m6",
+          "outcome": "falsified",
+          "ttff": 62,
+          "ttff_censored101": 62,
+          "start_falsified": false,
+          "best_rho": -0.26416288527273935,
+          "new_matlab_sims": 61
+        },
+        {
+          "property": "AT6c",
+          "seed": 7,
+          "menu_id": "AT6c_m7",
+          "outcome": "falsified",
+          "ttff": 60,
+          "ttff_censored101": 60,
+          "start_falsified": false,
+          "best_rho": -0.08595651199165388,
+          "new_matlab_sims": 59
+        },
+        {
+          "property": "AT6c",
+          "seed": 8,
+          "menu_id": "AT6c_m8",
+          "outcome": "budget",
+          "ttff": null,
+          "ttff_censored101": 101,
+          "start_falsified": false,
+          "best_rho": 4.626023028723431,
+          "new_matlab_sims": 99
+        },
+        {
+          "property": "AT6c",
+          "seed": 9,
+          "menu_id": "AT6c_m9",
+          "outcome": "falsified",
+          "ttff": 85,
+          "ttff_censored101": 85,
+          "start_falsified": false,
+          "best_rho": -2.004282803478077,
+          "new_matlab_sims": 84
+        },
+        {
+          "property": "AT6c",
+          "seed": 10,
+          "menu_id": "AT6c_m10",
+          "outcome": "falsified",
+          "ttff": 72,
+          "ttff_censored101": 72,
+          "start_falsified": false,
+          "best_rho": -0.9210746249052875,
+          "new_matlab_sims": 71
+        }
+      ]
+    },
+    "JOINT-1": {
+      "pooled": {
+        "label": "JOINT-1_pooled",
+        "n_campaigns": 20,
+        "FR": 11,
+        "start_falsified": 0,
+        "ttff_censored101": {
+          "mean": 73.9,
+          "median": 93.0
+        },
+        "ttff_success_only": {
+          "n": 11,
+          "mean": 51.7273,
+          "median": 37.0
+        },
+        "new_matlab_sims_total": 1449
+      },
+      "by_spec": {
+        "AT6b": {
+          "label": "JOINT-1_AT6b",
+          "n_campaigns": 10,
+          "FR": 5,
+          "start_falsified": 0,
+          "ttff_censored101": {
+            "mean": 81.0,
+            "median": 100.0
+          },
+          "ttff_success_only": {
+            "n": 5,
+            "mean": 61.0,
+            "median": 81.0
+          },
+          "new_matlab_sims_total": 795
+        },
+        "AT6c": {
+          "label": "JOINT-1_AT6c",
+          "n_campaigns": 10,
+          "FR": 6,
+          "start_falsified": 0,
+          "ttff_censored101": {
+            "mean": 66.8,
+            "median": 80.5
+          },
+          "ttff_success_only": {
+            "n": 6,
+            "mean": 44.0,
+            "median": 33.5
+          },
+          "new_matlab_sims_total": 654
+        }
+      },
+      "per_seed": [
+        {
+          "property": "AT6b",
+          "seed": 1,
+          "menu_id": "AT6b_m1",
+          "outcome": "budget",
+          "ttff": null,
+          "ttff_censored101": 101,
+          "start_falsified": false,
+          "best_rho": 1.8000391380086285,
+          "new_matlab_sims": 99
+        },
+        {
+          "property": "AT6b",
+          "seed": 2,
+          "menu_id": "AT6b_m2",
+          "outcome": "budget",
+          "ttff": null,
+          "ttff_censored101": 101,
+          "start_falsified": false,
+          "best_rho": 1.0853644438588006,
+          "new_matlab_sims": 99
+        },
+        {
+          "property": "AT6b",
+          "seed": 3,
+          "menu_id": "AT6b_m3",
+          "outcome": "falsified",
+          "ttff": 99,
+          "ttff_censored101": 99,
+          "start_falsified": false,
+          "best_rho": -0.15750620002474847,
+          "new_matlab_sims": 98
+        },
+        {
+          "property": "AT6b",
+          "seed": 4,
+          "menu_id": "AT6b_m4",
+          "outcome": "falsified",
+          "ttff": 81,
+          "ttff_censored101": 81,
+          "start_falsified": false,
+          "best_rho": -0.07865000285434576,
+          "new_matlab_sims": 80
+        },
+        {
+          "property": "AT6b",
+          "seed": 5,
+          "menu_id": "AT6b_m5",
+          "outcome": "falsified",
+          "ttff": 37,
+          "ttff_censored101": 37,
+          "start_falsified": false,
+          "best_rho": -0.5474134785078277,
+          "new_matlab_sims": 36
+        },
+        {
+          "property": "AT6b",
+          "seed": 6,
+          "menu_id": "AT6b_m6",
+          "outcome": "budget",
+          "ttff": null,
+          "ttff_censored101": 101,
+          "start_falsified": false,
+          "best_rho": 0.7290950240872718,
+          "new_matlab_sims": 99
+        },
+        {
+          "property": "AT6b",
+          "seed": 7,
+          "menu_id": "AT6b_m7",
+          "outcome": "budget",
+          "ttff": null,
+          "ttff_censored101": 101,
+          "start_falsified": false,
+          "best_rho": 0.9755490401398177,
+          "new_matlab_sims": 99
+        },
+        {
+          "property": "AT6b",
+          "seed": 8,
+          "menu_id": "AT6b_m8",
+          "outcome": "budget",
+          "ttff": null,
+          "ttff_censored101": 101,
+          "start_falsified": false,
+          "best_rho": 29.982230904024526,
+          "new_matlab_sims": 99
+        },
+        {
+          "property": "AT6b",
+          "seed": 9,
+          "menu_id": "AT6b_m9",
+          "outcome": "falsified",
+          "ttff": 7,
+          "ttff_censored101": 7,
+          "start_falsified": false,
+          "best_rho": -0.7515683713999621,
+          "new_matlab_sims": 6
+        },
+        {
+          "property": "AT6b",
+          "seed": 10,
+          "menu_id": "AT6b_m10",
+          "outcome": "falsified",
+          "ttff": 81,
+          "ttff_censored101": 81,
+          "start_falsified": false,
+          "best_rho": -5.223216965989643,
+          "new_matlab_sims": 80
+        },
+        {
+          "property": "AT6c",
+          "seed": 1,
+          "menu_id": "AT6c_m1",
+          "outcome": "budget",
+          "ttff": null,
+          "ttff_censored101": 101,
+          "start_falsified": false,
+          "best_rho": 0.8798310747263827,
+          "new_matlab_sims": 99
+        },
+        {
+          "property": "AT6c",
+          "seed": 2,
+          "menu_id": "AT6c_m2",
+          "outcome": "falsified",
+          "ttff": 36,
+          "ttff_censored101": 36,
+          "start_falsified": false,
+          "best_rho": -4.860072164168585,
+          "new_matlab_sims": 35
+        },
+        {
+          "property": "AT6c",
+          "seed": 3,
+          "menu_id": "AT6c_m3",
+          "outcome": "falsified",
+          "ttff": 7,
+          "ttff_censored101": 7,
+          "start_falsified": false,
+          "best_rho": -2.0570466521737956,
+          "new_matlab_sims": 6
+        },
+        {
+          "property": "AT6c",
+          "seed": 4,
+          "menu_id": "AT6c_m4",
+          "outcome": "budget",
+          "ttff": null,
+          "ttff_censored101": 101,
+          "start_falsified": false,
+          "best_rho": 8.41320913665011,
+          "new_matlab_sims": 99
+        },
+        {
+          "property": "AT6c",
+          "seed": 5,
+          "menu_id": "AT6c_m5",
+          "outcome": "falsified",
+          "ttff": 74,
+          "ttff_censored101": 74,
+          "start_falsified": false,
+          "best_rho": -1.8161745728043854,
+          "new_matlab_sims": 73
+        },
+        {
+          "property": "AT6c",
+          "seed": 6,
+          "menu_id": "AT6c_m6",
+          "outcome": "budget",
+          "ttff": null,
+          "ttff_censored101": 101,
+          "start_falsified": false,
+          "best_rho": 26.48737153116351,
+          "new_matlab_sims": 99
+        },
+        {
+          "property": "AT6c",
+          "seed": 7,
+          "menu_id": "AT6c_m7",
+          "outcome": "falsified",
+          "ttff": 29,
+          "ttff_censored101": 29,
+          "start_falsified": false,
+          "best_rho": -1.0523943818982815,
+          "new_matlab_sims": 28
+        },
+        {
+          "property": "AT6c",
+          "seed": 8,
+          "menu_id": "AT6c_m8",
+          "outcome": "falsified",
+          "ttff": 31,
+          "ttff_censored101": 31,
+          "start_falsified": false,
+          "best_rho": -1.8638078170661885,
+          "new_matlab_sims": 30
+        },
+        {
+          "property": "AT6c",
+          "seed": 9,
+          "menu_id": "AT6c_m9",
+          "outcome": "budget",
+          "ttff": null,
+          "ttff_censored101": 101,
+          "start_falsified": false,
+          "best_rho": 12.10392954348577,
+          "new_matlab_sims": 99
+        },
+        {
+          "property": "AT6c",
+          "seed": 10,
+          "menu_id": "AT6c_m10",
+          "outcome": "falsified",
+          "ttff": 87,
+          "ttff_censored101": 87,
+          "start_falsified": false,
+          "best_rho": -11.628723333778694,
+          "new_matlab_sims": 86
+        }
+      ]
+    },
+    "JOINT-3": {
+      "pooled": {
+        "label": "JOINT-3_pooled",
+        "n_campaigns": 20,
+        "FR": 13,
+        "start_falsified": 3,
+        "ttff_censored101": {
+          "mean": 59.8,
+          "median": 71.0
+        },
+        "ttff_success_only": {
+          "n": 13,
+          "mean": 37.6154,
+          "median": 33.0
+        },
+        "new_matlab_sims_total": 1131
+      },
+      "by_spec": {
+        "AT6b": {
+          "label": "JOINT-3_AT6b",
+          "n_campaigns": 10,
+          "FR": 6,
+          "start_falsified": 1,
+          "ttff_censored101": {
+            "mean": 67.9,
+            "median": 83.5
+          },
+          "ttff_success_only": {
+            "n": 6,
+            "mean": 45.8333,
+            "median": 48.5
+          },
+          "new_matlab_sims_total": 646
+        },
+        "AT6c": {
+          "label": "JOINT-3_AT6c",
+          "n_campaigns": 10,
+          "FR": 7,
+          "start_falsified": 2,
+          "ttff_censored101": {
+            "mean": 51.7,
+            "median": 41.0
+          },
+          "ttff_success_only": {
+            "n": 7,
+            "mean": 30.5714,
+            "median": 33.0
+          },
+          "new_matlab_sims_total": 485
+        }
+      },
+      "per_seed": [
+        {
+          "property": "AT6b",
+          "seed": 1,
+          "menu_id": "AT6b_m1",
+          "outcome": "falsified",
+          "ttff": 29,
+          "ttff_censored101": 29,
+          "start_falsified": false,
+          "best_rho": -0.357454276478272,
+          "new_matlab_sims": 26
+        },
+        {
+          "property": "AT6b",
+          "seed": 2,
+          "menu_id": "AT6b_m2",
+          "outcome": "budget",
+          "ttff": null,
+          "ttff_censored101": 101,
+          "start_falsified": false,
+          "best_rho": 1.084698193633649,
+          "new_matlab_sims": 97
+        },
+        {
+          "property": "AT6b",
+          "seed": 3,
+          "menu_id": "AT6b_m3",
+          "outcome": "falsified",
+          "ttff": 2,
+          "ttff_censored101": 2,
+          "start_falsified": true,
+          "best_rho": -1.4730325305744074,
+          "new_matlab_sims": 0
+        },
+        {
+          "property": "AT6b",
+          "seed": 4,
+          "menu_id": "AT6b_m4",
+          "outcome": "falsified",
+          "ttff": 68,
+          "ttff_censored101": 68,
+          "start_falsified": false,
+          "best_rho": -0.010360128268366964,
+          "new_matlab_sims": 65
+        },
+        {
+          "property": "AT6b",
+          "seed": 5,
+          "menu_id": "AT6b_m5",
+          "outcome": "falsified",
+          "ttff": 84,
+          "ttff_censored101": 84,
+          "start_falsified": false,
+          "best_rho": -0.4653122721191707,
+          "new_matlab_sims": 81
+        },
+        {
+          "property": "AT6b",
+          "seed": 6,
+          "menu_id": "AT6b_m6",
+          "outcome": "budget",
+          "ttff": null,
+          "ttff_censored101": 101,
+          "start_falsified": false,
+          "best_rho": 5.7380443611247784,
+          "new_matlab_sims": 97
+        },
+        {
+          "property": "AT6b",
+          "seed": 7,
+          "menu_id": "AT6b_m7",
+          "outcome": "budget",
+          "ttff": null,
+          "ttff_censored101": 101,
+          "start_falsified": false,
+          "best_rho": 0.9755490401398177,
+          "new_matlab_sims": 97
+        },
+        {
+          "property": "AT6b",
+          "seed": 8,
+          "menu_id": "AT6b_m8",
+          "outcome": "budget",
+          "ttff": null,
+          "ttff_censored101": 101,
+          "start_falsified": false,
+          "best_rho": 2.2002264034675463,
+          "new_matlab_sims": 97
+        },
+        {
+          "property": "AT6b",
+          "seed": 9,
+          "menu_id": "AT6b_m9",
+          "outcome": "falsified",
+          "ttff": 9,
+          "ttff_censored101": 9,
+          "start_falsified": false,
+          "best_rho": -0.7515683713999621,
+          "new_matlab_sims": 6
+        },
+        {
+          "property": "AT6b",
+          "seed": 10,
+          "menu_id": "AT6b_m10",
+          "outcome": "falsified",
+          "ttff": 83,
+          "ttff_censored101": 83,
+          "start_falsified": false,
+          "best_rho": -4.397541693178255,
+          "new_matlab_sims": 80
+        },
+        {
+          "property": "AT6c",
+          "seed": 1,
+          "menu_id": "AT6c_m1",
+          "outcome": "budget",
+          "ttff": null,
+          "ttff_censored101": 101,
+          "start_falsified": false,
+          "best_rho": 2.2462893602759806,
+          "new_matlab_sims": 97
+        },
+        {
+          "property": "AT6c",
+          "seed": 2,
+          "menu_id": "AT6c_m2",
+          "outcome": "falsified",
+          "ttff": 38,
+          "ttff_censored101": 38,
+          "start_falsified": false,
+          "best_rho": -4.860072164168585,
+          "new_matlab_sims": 35
+        },
+        {
+          "property": "AT6c",
+          "seed": 3,
+          "menu_id": "AT6c_m3",
+          "outcome": "falsified",
+          "ttff": 20,
+          "ttff_censored101": 20,
+          "start_falsified": false,
+          "best_rho": -0.7573646123046416,
+          "new_matlab_sims": 17
+        },
+        {
+          "property": "AT6c",
+          "seed": 4,
+          "menu_id": "AT6c_m4",
+          "outcome": "budget",
+          "ttff": null,
+          "ttff_censored101": 101,
+          "start_falsified": false,
+          "best_rho": 7.296008160632688,
+          "new_matlab_sims": 97
+        },
+        {
+          "property": "AT6c",
+          "seed": 5,
+          "menu_id": "AT6c_m5",
+          "outcome": "budget",
+          "ttff": null,
+          "ttff_censored101": 101,
+          "start_falsified": false,
+          "best_rho": 0.24691636883750334,
+          "new_matlab_sims": 97
+        },
+        {
+          "property": "AT6c",
+          "seed": 6,
+          "menu_id": "AT6c_m6",
+          "outcome": "falsified",
+          "ttff": 74,
+          "ttff_censored101": 74,
+          "start_falsified": false,
+          "best_rho": -1.0436206930984184,
+          "new_matlab_sims": 71
+        },
+        {
+          "property": "AT6c",
+          "seed": 7,
+          "menu_id": "AT6c_m7",
+          "outcome": "falsified",
+          "ttff": 44,
+          "ttff_censored101": 44,
+          "start_falsified": false,
+          "best_rho": -1.9041611041821795,
+          "new_matlab_sims": 41
+        },
+        {
+          "property": "AT6c",
+          "seed": 8,
+          "menu_id": "AT6c_m8",
+          "outcome": "falsified",
+          "ttff": 33,
+          "ttff_censored101": 33,
+          "start_falsified": false,
+          "best_rho": -1.861019205099396,
+          "new_matlab_sims": 30
+        },
+        {
+          "property": "AT6c",
+          "seed": 9,
+          "menu_id": "AT6c_m9",
+          "outcome": "falsified",
+          "ttff": 2,
+          "ttff_censored101": 2,
+          "start_falsified": true,
+          "best_rho": -1.3224959079165615,
+          "new_matlab_sims": 0
+        },
+        {
+          "property": "AT6c",
+          "seed": 10,
+          "menu_id": "AT6c_m10",
+          "outcome": "falsified",
+          "ttff": 3,
+          "ttff_censored101": 3,
+          "start_falsified": true,
+          "best_rho": -1.4852706212789855,
+          "new_matlab_sims": 0
+        }
+      ]
+    }
+  },
+  "comparisons": {
+    "primary_joint1_vs_sobol12": {
+      "comparison": "JOINT-1 vs SOBOL-12",
+      "n_pairs": 20,
+      "wins_a": 9,
+      "wins_b": 6,
+      "ties": 5,
+      "p_sign_two_sided": 0.607239,
+      "mean_ttff_diff_a_minus_b": -2.95,
+      "median_ttff_diff_a_minus_b": 0.0,
+      "fr_a": 11,
+      "fr_b": 11,
+      "per_spec": {
+        "AT6b": {
+          "wins_a": 4,
+          "wins_b": 4,
+          "ties": 2
+        },
+        "AT6c": {
+          "wins_a": 5,
+          "wins_b": 2,
+          "ties": 3
+        }
+      }
+    },
+    "primary_joint1_vs_rand1": {
+      "comparison": "JOINT-1 vs RAND-1",
+      "n_pairs": 20,
+      "wins_a": 7,
+      "wins_b": 5,
+      "ties": 8,
+      "p_sign_two_sided": 0.774414,
+      "mean_ttff_diff_a_minus_b": -14.5,
+      "median_ttff_diff_a_minus_b": 0.0,
+      "fr_a": 11,
+      "fr_b": 7,
+      "per_spec": {
+        "AT6b": {
+          "wins_a": 2,
+          "wins_b": 2,
+          "ties": 6
+        },
+        "AT6c": {
+          "wins_a": 5,
+          "wins_b": 3,
+          "ties": 2
+        }
+      }
+    },
+    "secondary_joint3_vs_joint1": {
+      "comparison": "JOINT-3 vs JOINT-1",
+      "n_pairs": 20,
+      "wins_a": 6,
+      "wins_b": 8,
+      "ties": 6,
+      "p_sign_two_sided": 0.790527,
+      "mean_ttff_diff_a_minus_b": -14.1,
+      "median_ttff_diff_a_minus_b": 0.0,
+      "fr_a": 13,
+      "fr_b": 11,
+      "per_spec": {
+        "AT6b": {
+          "wins_a": 3,
+          "wins_b": 3,
+          "ties": 4
+        },
+        "AT6c": {
+          "wins_a": 3,
+          "wins_b": 5,
+          "ties": 2
+        }
+      }
+    },
+    "extra_joint3_vs_sobol12": {
+      "comparison": "JOINT-3 vs SOBOL-12",
+      "n_pairs": 20,
+      "wins_a": 11,
+      "wins_b": 6,
+      "ties": 3,
+      "p_sign_two_sided": 0.332306,
+      "mean_ttff_diff_a_minus_b": -17.05,
+      "median_ttff_diff_a_minus_b": -17.5,
+      "fr_a": 13,
+      "fr_b": 11,
+      "per_spec": {
+        "AT6b": {
+          "wins_a": 6,
+          "wins_b": 3,
+          "ties": 1
+        },
+        "AT6c": {
+          "wins_a": 5,
+          "wins_b": 3,
+          "ties": 2
+        }
+      }
+    },
+    "extra_rand1_vs_sobol12": {
+      "comparison": "RAND-1 vs SOBOL-12",
+      "n_pairs": 20,
+      "wins_a": 5,
+      "wins_b": 9,
+      "ties": 6,
+      "p_sign_two_sided": 0.42395,
+      "mean_ttff_diff_a_minus_b": 11.55,
+      "median_ttff_diff_a_minus_b": 0.0,
+      "fr_a": 7,
+      "fr_b": 11,
+      "per_spec": {
+        "AT6b": {
+          "wins_a": 2,
+          "wins_b": 5,
+          "ties": 3
+        },
+        "AT6c": {
+          "wins_a": 3,
+          "wins_b": 4,
+          "ties": 3
+        }
+      }
+    }
+  }
+}
