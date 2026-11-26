@@ -74,7 +74,7 @@ def load_arm_a_with_evals(v5_dir: Path) -> tuple[list[dict], dict[tuple[str, int
         lines = [json.loads(l) for l in Path(r["source_log"]).read_text(encoding="utf-8").splitlines() if l.strip()]
         evals[(sp, sd)] = lines
         r["ce_round"] = lines[-1]["round"] if r["outcome"] == "falsified" else None
-        r["ce_source"] = lines[-1]["cand_source"] if r["outcome"] == "falsified" else None
+        r["ce_source"] = (lines[-1].get("cand_source") or lines[-1].get("selected_by")) if r["outcome"] == "falsified" else None
         r["acq_s"] = round(sum(float(x.get("acq_s") or 0.0) for x in lines if x.get("acq_s") is not None), 3)
         r["sim_s"] = round(sum(float(x.get("sim_s") or 0.0) for x in lines), 2)
     return rows, evals
@@ -119,7 +119,7 @@ def load_bcd_with_evals(v12_dir: Path) -> tuple[list[dict], dict[tuple[str, str,
                             attempted=len(lines),
                             start_falsified=bool(fals and len(lines) <= 3),
                             ce_round=lines[-1]["round"] if fals else None,
-                            ce_source=lines[-1]["cand_source"] if fals else None,
+                            ce_source=(lines[-1].get("cand_source") or lines[-1].get("selected_by")) if fals else None,
                             new_matlab_sims=sum(
                                 1 for r in lines if not r.get("duplicate") and not str(r.get("cand_source", "")).endswith("_start")
                             ),
@@ -257,7 +257,7 @@ def analyze(
     v11_vecs = {}
     for name in ("JOINT-3", "SOBOL-12"):
         sub = sorted(
-            [r for r in v11_c["campaigns"] if r["method"] == name],
+            v11_c["arms"][name]["per_seed"],
             key=lambda r: (SPECS.index(r["property"]), int(r["seed"])),
         )
         v11_vecs[name] = [int(r["ttff_censored101"]) for r in sub]
@@ -289,7 +289,7 @@ def analyze(
                         src_cnt[cs] = src_cnt.get(cs, 0) + 1
                 if lines[-1]["violation"]:
                     rr = str(lines[-1]["round"])
-                    ss = str(lines[-1]["cand_source"])
+                    ss = str((lines[-1].get("cand_source") or lines[-1].get("selected_by")))
                     ce_r[rr] = ce_r.get(rr, 0) + 1
                     ce_s[ss] = ce_s.get(ss, 0) + 1
         tot_gp = sum(src_cnt.values())
@@ -349,7 +349,7 @@ def analyze(
             ce_sources=ce_sources,
         ),
         reference_only=dict(
-            v11_part_c=v11_c["methods"],
+            v11_part_c={k: v["pooled"] for k, v in v11_c["arms"].items() if k in ("JOINT-3", "SOBOL-12")},
             v11_part_b_oracle=dict(falsified="20/20", median=3.0, mean=7.9),
             v2_llm_falsifier_median=dict(AT6b=4.0, AT6c=5.0),
         ),
