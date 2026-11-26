@@ -47,8 +47,8 @@ def test_v13_dataset_and_splits(tmp_path):
     rows = [json.loads(l) for l in (tmp_path / "r3_train_s1_5.jsonl").read_text(encoding="utf-8").splitlines() if l.strip()]
     assert len(rows) == res["r3_row_counts"]["r3_train_s1_5"]
     assert len(rows) % 2 == 0
-    assert rows[0]["answer"] != rows[1]["answer"]
-    assert rows[0]["question"]["criteria"]["A"] == rows[1]["question"]["criteria"]["B"]
+    assert rows[0]["expected"]["q"] != rows[1]["expected"]["q"]
+    assert rows[0]["questions"]["q"]["criteria"]["A"] == rows[1]["questions"]["q"]["criteria"]["B"]
     assert rows[0]["meta"]["seed"] in (1, 2, 3, 4, 5)
 
 

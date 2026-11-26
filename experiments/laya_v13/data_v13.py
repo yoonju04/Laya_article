@@ -189,12 +189,12 @@ def export_v13_inputs(
                         ans_ba = "B" if ri < rj else "A"
                         row_ab = {
                             "state": st_text,
-                            "question": {
+                            "questions": {"q": {
                                 "type": "choice",
                                 "instructions": ds["instruction"],
                                 "criteria": {"A": cands[i]["text"], "B": cands[j]["text"]},
-                            },
-                            "answer": ans_ab,
+                            }},
+                            "expected": {"q": ans_ab},
                             "meta": {
                                 "step_id": st["step_id"],
                                 "spec": st["spec"],
@@ -206,12 +206,12 @@ def export_v13_inputs(
                         }
                         row_ba = {
                             "state": st_text,
-                            "question": {
+                            "questions": {"q": {
                                 "type": "choice",
                                 "instructions": ds["instruction"],
                                 "criteria": {"A": cands[j]["text"], "B": cands[i]["text"]},
-                            },
-                            "answer": ans_ba,
+                            }},
+                            "expected": {"q": ans_ba},
                             "meta": {
                                 "step_id": st["step_id"],
                                 "spec": st["spec"],
