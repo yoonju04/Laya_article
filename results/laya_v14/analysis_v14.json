@@ -1,0 +1,1740 @@
+{
+ "table_s6_10": {
+  "U": {
+   "name": "U (exact uniform)",
+   "n_campaigns": 9,
+   "campaign_mean_of_means": 8.3762,
+   "pooled": {
+    "n_steps": 120,
+    "mean_rank": 8.3583,
+    "median_rank": 8.5,
+    "top1_hit_rate": 0.0654,
+    "top1_hits": 120,
+    "top3_hit_rate": 0.1954,
+    "top3_hits": 120,
+    "regret_median": 226.9996,
+    "regret_mean": 271.3357
+   },
+   "AT6b": {
+    "n_steps": 65,
+    "mean_rank": 8.4385,
+    "median_rank": 8.5,
+    "top1_hit_rate": 0.0659,
+    "top1_hits": 65,
+    "top3_hit_rate": 0.1966,
+    "top3_hits": 65,
+    "regret_median": 260.0751,
+    "regret_mean": 281.1361
+   },
+   "AT6c": {
+    "n_steps": 55,
+    "mean_rank": 8.2636,
+    "median_rank": 8.5,
+    "top1_hit_rate": 0.0647,
+    "top1_hits": 55,
+    "top3_hit_rate": 0.194,
+    "top3_hits": 55,
+    "regret_median": 194.3836,
+    "regret_mean": 259.7535
+   },
+   "parent_close_lt1": {
+    "n_steps": 3,
+    "mean_rank": 7.6667,
+    "median_rank": 7.5,
+    "top1_hit_rate": 0.0703,
+    "top1_hits": 3,
+    "top3_hit_rate": 0.2109,
+    "top3_hits": 3,
+    "regret_median": 142.3858,
+    "regret_mean": 126.5243
+   },
+   "parent_mid_1_10": {
+    "n_steps": 47,
+    "mean_rank": 8.2766,
+    "median_rank": 8.5,
+    "top1_hit_rate": 0.0646,
+    "top1_hits": 47,
+    "top3_hit_rate": 0.1937,
+    "top3_hits": 47,
+    "regret_median": 129.7169,
+    "regret_mean": 181.6557
+   },
+   "parent_far_ge10": {
+    "n_steps": 70,
+    "mean_rank": 8.4429,
+    "median_rank": 8.5,
+    "top1_hit_rate": 0.0657,
+    "top1_hits": 70,
+    "top3_hit_rate": 0.196,
+    "top3_hits": 70,
+    "regret_median": 317.9154,
+    "regret_mean": 337.7557
+   },
+   "campaign_sign_vs_U": {
+    "n": 9,
+    "lt": 0,
+    "gt": 0,
+    "eq": 9,
+    "n_eff": 0,
+    "p_two_sided": 1.0
+   },
+   "step_sign_vs_U": {
+    "n": 120,
+    "lt": 0,
+    "gt": 0,
+    "eq": 120,
+    "n_eff": 0,
+    "p_two_sided": 1.0
+   },
+   "campaigns": [
+    {
+     "spec": "AT6b",
+     "seed": 6,
+     "n_steps": 13,
+     "mean_rank": 8.5,
+     "uniform_mean_rank": 8.5
+    },
+    {
+     "spec": "AT6b",
+     "seed": 8,
+     "n_steps": 25,
+     "mean_rank": 8.46,
+     "uniform_mean_rank": 8.46
+    },
+    {
+     "spec": "AT6b",
+     "seed": 9,
+     "n_steps": 12,
+     "mean_rank": 8.25,
+     "uniform_mean_rank": 8.25
+    },
+    {
+     "spec": "AT6b",
+     "seed": 10,
+     "n_steps": 15,
+     "mean_rank": 8.5,
+     "uniform_mean_rank": 8.5
+    },
+    {
+     "spec": "AT6c",
+     "seed": 6,
+     "n_steps": 37,
+     "mean_rank": 8.175675675675675,
+     "uniform_mean_rank": 8.175675675675675
+    },
+    {
+     "spec": "AT6c",
+     "seed": 7,
+     "n_steps": 1,
+     "mean_rank": 8.5,
+     "uniform_mean_rank": 8.5
+    },
+    {
+     "spec": "AT6c",
+     "seed": 8,
+     "n_steps": 13,
+     "mean_rank": 8.5,
+     "uniform_mean_rank": 8.5
+    },
+    {
+     "spec": "AT6c",
+     "seed": 9,
+     "n_steps": 2,
+     "mean_rank": 8.0,
+     "uniform_mean_rank": 8.0
+    },
+    {
+     "spec": "AT6c",
+     "seed": 10,
+     "n_steps": 2,
+     "mean_rank": 8.5,
+     "uniform_mean_rank": 8.5
+    }
+   ],
+   "passed": null,
+   "hist_top1_rank_ceil": {
+    "7": 5,
+    "8": 12,
+    "9": 103
+   },
+   "by_deciding": {
+    "p0": {
+     "n": 63,
+     "mean_rank": 8.3968
+    },
+    "p1": {
+     "n": 57,
+     "mean_rank": 8.3158
+    }
+   }
+  },
+  "L0": {
+   "name": "L0",
+   "n_campaigns": 9,
+   "campaign_mean_of_means": 7.471,
+   "pooled": {
+    "n_steps": 120,
+    "mean_rank": 7.6917,
+    "median_rank": 8.0,
+    "top1_hit_rate": 0.1167,
+    "top1_hits": 14,
+    "top3_hit_rate": 0.425,
+    "top3_hits": 51,
+    "regret_median": 54.9598,
+    "regret_mean": 188.6237
+   },
+   "AT6b": {
+    "n_steps": 65,
+    "mean_rank": 8.2615,
+    "median_rank": 10.0,
+    "top1_hit_rate": 0.1692,
+    "top1_hits": 11,
+    "top3_hit_rate": 0.5538,
+    "top3_hits": 36,
+    "regret_median": 124.3382,
+    "regret_mean": 214.4429
+   },
+   "AT6c": {
+    "n_steps": 55,
+    "mean_rank": 7.0182,
+    "median_rank": 6.0,
+    "top1_hit_rate": 0.0545,
+    "top1_hits": 3,
+    "top3_hit_rate": 0.2727,
+    "top3_hits": 15,
+    "regret_median": 43.0659,
+    "regret_mean": 158.1102
+   },
+   "parent_close_lt1": {
+    "n_steps": 3,
+    "mean_rank": 7.6667,
+    "median_rank": 9.0,
+    "top1_hit_rate": 0.3333,
+    "top1_hits": 1,
+    "top3_hit_rate": 0.6667,
+    "top3_hits": 2,
+    "regret_median": 24.3308,
+    "regret_mean": 57.3411
+   },
+   "parent_mid_1_10": {
+    "n_steps": 47,
+    "mean_rank": 6.2553,
+    "median_rank": 5.0,
+    "top1_hit_rate": 0.2128,
+    "top1_hits": 10,
+    "top3_hit_rate": 0.3191,
+    "top3_hits": 15,
+    "regret_median": 14.74,
+    "regret_mean": 54.686
+   },
+   "parent_far_ge10": {
+    "n_steps": 70,
+    "mean_rank": 8.6571,
+    "median_rank": 10.0,
+    "top1_hit_rate": 0.0429,
+    "top1_hits": 3,
+    "top3_hit_rate": 0.4857,
+    "top3_hits": 34,
+    "regret_median": 226.8882,
+    "regret_mean": 284.1798
+   },
+   "campaign_sign_vs_U": {
+    "n": 9,
+    "lt": 6,
+    "gt": 3,
+    "eq": 0,
+    "n_eff": 9,
+    "p_two_sided": 0.507812
+   },
+   "step_sign_vs_U": {
+    "n": 120,
+    "lt": 60,
+    "gt": 59,
+    "eq": 1,
+    "n_eff": 119,
+    "p_two_sided": 1.0
+   },
+   "campaigns": [
+    {
+     "spec": "AT6b",
+     "seed": 6,
+     "n_steps": 13,
+     "mean_rank": 9.076923076923077,
+     "uniform_mean_rank": 8.5
+    },
+    {
+     "spec": "AT6b",
+     "seed": 8,
+     "n_steps": 25,
+     "mean_rank": 9.12,
+     "uniform_mean_rank": 8.46
+    },
+    {
+     "spec": "AT6b",
+     "seed": 9,
+     "n_steps": 12,
+     "mean_rank": 6.583333333333333,
+     "uniform_mean_rank": 8.25
+    },
+    {
+     "spec": "AT6b",
+     "seed": 10,
+     "n_steps": 15,
+     "mean_rank": 7.466666666666667,
+     "uniform_mean_rank": 8.5
+    },
+    {
+     "spec": "AT6c",
+     "seed": 6,
+     "n_steps": 37,
+     "mean_rank": 6.837837837837838,
+     "uniform_mean_rank": 8.175675675675675
+    },
+    {
+     "spec": "AT6c",
+     "seed": 7,
+     "n_steps": 1,
+     "mean_rank": 13.0,
+     "uniform_mean_rank": 8.5
+    },
+    {
+     "spec": "AT6c",
+     "seed": 8,
+     "n_steps": 13,
+     "mean_rank": 8.153846153846153,
+     "uniform_mean_rank": 8.5
+    },
+    {
+     "spec": "AT6c",
+     "seed": 9,
+     "n_steps": 2,
+     "mean_rank": 4.0,
+     "uniform_mean_rank": 8.0
+    },
+    {
+     "spec": "AT6c",
+     "seed": 10,
+     "n_steps": 2,
+     "mean_rank": 3.0,
+     "uniform_mean_rank": 8.5
+    }
+   ],
+   "passed": false,
+   "hist_top1_rank_ceil": {
+    "1": 14,
+    "2": 11,
+    "3": 15,
+    "4": 7,
+    "5": 2,
+    "6": 4,
+    "7": 3,
+    "8": 5,
+    "9": 7,
+    "10": 5,
+    "11": 7,
+    "12": 6,
+    "13": 21,
+    "14": 11,
+    "15": 2
+   },
+   "by_deciding": {
+    "p0": {
+     "n": 63,
+     "mean_rank": 9.3016
+    },
+    "p1": {
+     "n": 57,
+     "mean_rank": 5.9123
+    }
+   }
+  },
+  "GP-ref": {
+   "name": "GP-ref",
+   "n_campaigns": 9,
+   "campaign_mean_of_means": 6.2053,
+   "pooled": {
+    "n_steps": 120,
+    "mean_rank": 5.7625,
+    "median_rank": 5.0,
+    "top1_hit_rate": 0.225,
+    "top1_hits": 27,
+    "top3_hit_rate": 0.5833,
+    "top3_hits": 70,
+    "regret_median": 11.6548,
+    "regret_mean": 78.0739
+   },
+   "AT6b": {
+    "n_steps": 65,
+    "mean_rank": 4.4077,
+    "median_rank": 2.0,
+    "top1_hit_rate": 0.3077,
+    "top1_hits": 20,
+    "top3_hit_rate": 0.6154,
+    "top3_hits": 40,
+    "regret_median": 2.4315,
+    "regret_mean": 63.0306
+   },
+   "AT6c": {
+    "n_steps": 55,
+    "mean_rank": 7.3636,
+    "median_rank": 8.0,
+    "top1_hit_rate": 0.1273,
+    "top1_hits": 7,
+    "top3_hit_rate": 0.5455,
+    "top3_hits": 30,
+    "regret_median": 17.2988,
+    "regret_mean": 95.8523
+   },
+   "parent_close_lt1": {
+    "n_steps": 3,
+    "mean_rank": 7.0,
+    "median_rank": 8.0,
+    "top1_hit_rate": 0.3333,
+    "top1_hits": 1,
+    "top3_hit_rate": 0.6667,
+    "top3_hits": 2,
+    "regret_median": 11.7057,
+    "regret_mean": 16.1236
+   },
+   "parent_mid_1_10": {
+    "n_steps": 47,
+    "mean_rank": 7.1489,
+    "median_rank": 8.0,
+    "top1_hit_rate": 0.0213,
+    "top1_hits": 1,
+    "top3_hit_rate": 0.4894,
+    "top3_hits": 23,
+    "regret_median": 11.8939,
+    "regret_mean": 67.965
+   },
+   "parent_far_ge10": {
+    "n_steps": 70,
+    "mean_rank": 4.7786,
+    "median_rank": 2.0,
+    "top1_hit_rate": 0.3571,
+    "top1_hits": 25,
+    "top3_hit_rate": 0.6429,
+    "top3_hits": 45,
+    "regret_median": 8.8807,
+    "regret_mean": 87.5164
+   },
+   "campaign_sign_vs_U": {
+    "n": 9,
+    "lt": 7,
+    "gt": 2,
+    "eq": 0,
+    "n_eff": 9,
+    "p_two_sided": 0.179688
+   },
+   "step_sign_vs_U": {
+    "n": 120,
+    "lt": 76,
+    "gt": 43,
+    "eq": 1,
+    "n_eff": 119,
+    "p_two_sided": 0.003183
+   },
+   "campaigns": [
+    {
+     "spec": "AT6b",
+     "seed": 6,
+     "n_steps": 13,
+     "mean_rank": 6.230769230769231,
+     "uniform_mean_rank": 8.5
+    },
+    {
+     "spec": "AT6b",
+     "seed": 8,
+     "n_steps": 25,
+     "mean_rank": 3.52,
+     "uniform_mean_rank": 8.46
+    },
+    {
+     "spec": "AT6b",
+     "seed": 9,
+     "n_steps": 12,
+     "mean_rank": 1.875,
+     "uniform_mean_rank": 8.25
+    },
+    {
+     "spec": "AT6b",
+     "seed": 10,
+     "n_steps": 15,
+     "mean_rank": 6.333333333333333,
+     "uniform_mean_rank": 8.5
+    },
+    {
+     "spec": "AT6c",
+     "seed": 6,
+     "n_steps": 37,
+     "mean_rank": 8.08108108108108,
+     "uniform_mean_rank": 8.175675675675675
+    },
+    {
+     "spec": "AT6c",
+     "seed": 7,
+     "n_steps": 1,
+     "mean_rank": 12.0,
+     "uniform_mean_rank": 8.5
+    },
+    {
+     "spec": "AT6c",
+     "seed": 8,
+     "n_steps": 13,
+     "mean_rank": 5.3076923076923075,
+     "uniform_mean_rank": 8.5
+    },
+    {
+     "spec": "AT6c",
+     "seed": 9,
+     "n_steps": 2,
+     "mean_rank": 2.0,
+     "uniform_mean_rank": 8.0
+    },
+    {
+     "spec": "AT6c",
+     "seed": 10,
+     "n_steps": 2,
+     "mean_rank": 10.5,
+     "uniform_mean_rank": 8.5
+    }
+   ],
+   "passed": null,
+   "hist_top1_rank_ceil": {
+    "1": 26,
+    "2": 22,
+    "3": 8,
+    "4": 2,
+    "5": 5,
+    "6": 5,
+    "7": 3,
+    "8": 11,
+    "9": 2,
+    "10": 10,
+    "11": 9,
+    "12": 14,
+    "13": 1,
+    "14": 2
+   },
+   "by_deciding": {
+    "p0": {
+     "n": 63,
+     "mean_rank": 4.6825
+    },
+    "p1": {
+     "n": 57,
+     "mean_rank": 6.9561
+    }
+   }
+  },
+  "R1": {
+   "name": "R1",
+   "n_campaigns": 9,
+   "campaign_mean_of_means": 8.376,
+   "pooled": {
+    "n_steps": 120,
+    "mean_rank": 7.4333,
+    "median_rank": 8.0,
+    "top1_hit_rate": 0.125,
+    "top1_hits": 15,
+    "top3_hit_rate": 0.4667,
+    "top3_hits": 56,
+    "regret_median": 131.6376,
+    "regret_mean": 212.7382
+   },
+   "AT6b": {
+    "n_steps": 65,
+    "mean_rank": 8.5077,
+    "median_rank": 10.0,
+    "top1_hit_rate": 0.1692,
+    "top1_hits": 11,
+    "top3_hit_rate": 0.6,
+    "top3_hits": 39,
+    "regret_median": 208.6218,
+    "regret_mean": 268.6146
+   },
+   "AT6c": {
+    "n_steps": 55,
+    "mean_rank": 6.1636,
+    "median_rank": 4.0,
+    "top1_hit_rate": 0.0727,
+    "top1_hits": 4,
+    "top3_hit_rate": 0.3091,
+    "top3_hits": 17,
+    "regret_median": 14.74,
+    "regret_mean": 146.7024
+   },
+   "parent_close_lt1": {
+    "n_steps": 3,
+    "mean_rank": 8.6667,
+    "median_rank": 12.0,
+    "top1_hit_rate": 0.3333,
+    "top1_hits": 1,
+    "top3_hit_rate": 0.6667,
+    "top3_hits": 2,
+    "regret_median": 147.6926,
+    "regret_mean": 119.5553
+   },
+   "parent_mid_1_10": {
+    "n_steps": 47,
+    "mean_rank": 4.617,
+    "median_rank": 3.0,
+    "top1_hit_rate": 0.2979,
+    "top1_hits": 14,
+    "top3_hit_rate": 0.4255,
+    "top3_hits": 20,
+    "regret_median": 1.8128,
+    "regret_mean": 30.1278
+   },
+   "parent_far_ge10": {
+    "n_steps": 70,
+    "mean_rank": 9.2714,
+    "median_rank": 10.0,
+    "top1_hit_rate": 0.0,
+    "top1_hits": 0,
+    "top3_hit_rate": 0.4857,
+    "top3_hits": 34,
+    "regret_median": 329.6761,
+    "regret_mean": 339.3416
+   },
+   "campaign_sign_vs_U": {
+    "n": 9,
+    "lt": 5,
+    "gt": 4,
+    "eq": 0,
+    "n_eff": 9,
+    "p_two_sided": 1.0
+   },
+   "step_sign_vs_U": {
+    "n": 120,
+    "lt": 62,
+    "gt": 58,
+    "eq": 0,
+    "n_eff": 120,
+    "p_two_sided": 0.784328
+   },
+   "campaigns": [
+    {
+     "spec": "AT6b",
+     "seed": 6,
+     "n_steps": 13,
+     "mean_rank": 9.23076923076923,
+     "uniform_mean_rank": 8.5
+    },
+    {
+     "spec": "AT6b",
+     "seed": 8,
+     "n_steps": 25,
+     "mean_rank": 8.24,
+     "uniform_mean_rank": 8.46
+    },
+    {
+     "spec": "AT6b",
+     "seed": 9,
+     "n_steps": 12,
+     "mean_rank": 8.583333333333334,
+     "uniform_mean_rank": 8.25
+    },
+    {
+     "spec": "AT6b",
+     "seed": 10,
+     "n_steps": 15,
+     "mean_rank": 8.266666666666667,
+     "uniform_mean_rank": 8.5
+    },
+    {
+     "spec": "AT6c",
+     "seed": 6,
+     "n_steps": 37,
+     "mean_rank": 5.486486486486487,
+     "uniform_mean_rank": 8.175675675675675
+    },
+    {
+     "spec": "AT6c",
+     "seed": 7,
+     "n_steps": 1,
+     "mean_rank": 13.0,
+     "uniform_mean_rank": 8.5
+    },
+    {
+     "spec": "AT6c",
+     "seed": 8,
+     "n_steps": 13,
+     "mean_rank": 7.076923076923077,
+     "uniform_mean_rank": 8.5
+    },
+    {
+     "spec": "AT6c",
+     "seed": 9,
+     "n_steps": 2,
+     "mean_rank": 8.5,
+     "uniform_mean_rank": 8.0
+    },
+    {
+     "spec": "AT6c",
+     "seed": 10,
+     "n_steps": 2,
+     "mean_rank": 7.0,
+     "uniform_mean_rank": 8.5
+    }
+   ],
+   "passed": false,
+   "hist_top1_rank_ceil": {
+    "1": 15,
+    "2": 7,
+    "3": 22,
+    "4": 10,
+    "5": 1,
+    "6": 3,
+    "7": 1,
+    "8": 3,
+    "9": 4,
+    "10": 9,
+    "11": 7,
+    "12": 9,
+    "13": 14,
+    "14": 15
+   },
+   "by_deciding": {
+    "p0": {
+     "n": 63,
+     "mean_rank": 10.0159
+    },
+    "p1": {
+     "n": 57,
+     "mean_rank": 4.5789
+    }
+   }
+  },
+  "R2": {
+   "name": "R2",
+   "n_campaigns": 9,
+   "campaign_mean_of_means": 7.0959,
+   "pooled": {
+    "n_steps": 120,
+    "mean_rank": 6.4167,
+    "median_rank": 5.0,
+    "top1_hit_rate": 0.2917,
+    "top1_hits": 35,
+    "top3_hit_rate": 0.5167,
+    "top3_hits": 62,
+    "regret_median": 22.8331,
+    "regret_mean": 110.041
+   },
+   "AT6b": {
+    "n_steps": 65,
+    "mean_rank": 6.0462,
+    "median_rank": 2.0,
+    "top1_hit_rate": 0.4154,
+    "top1_hits": 27,
+    "top3_hit_rate": 0.6462,
+    "top3_hits": 42,
+    "regret_median": 19.1916,
+    "regret_mean": 73.3811
+   },
+   "AT6c": {
+    "n_steps": 55,
+    "mean_rank": 6.8545,
+    "median_rank": 6.0,
+    "top1_hit_rate": 0.1455,
+    "top1_hits": 8,
+    "top3_hit_rate": 0.3636,
+    "top3_hits": 20,
+    "regret_median": 37.8723,
+    "regret_mean": 153.3663
+   },
+   "parent_close_lt1": {
+    "n_steps": 3,
+    "mean_rank": 7.0,
+    "median_rank": 9.0,
+    "top1_hit_rate": 0.3333,
+    "top1_hits": 1,
+    "top3_hit_rate": 0.6667,
+    "top3_hits": 2,
+    "regret_median": 24.3308,
+    "regret_mean": 16.547
+   },
+   "parent_mid_1_10": {
+    "n_steps": 47,
+    "mean_rank": 7.0426,
+    "median_rank": 9.0,
+    "top1_hit_rate": 0.234,
+    "top1_hits": 11,
+    "top3_hit_rate": 0.3191,
+    "top3_hits": 15,
+    "regret_median": 19.1916,
+    "regret_mean": 90.5843
+   },
+   "parent_far_ge10": {
+    "n_steps": 70,
+    "mean_rank": 5.9714,
+    "median_rank": 3.0,
+    "top1_hit_rate": 0.3286,
+    "top1_hits": 23,
+    "top3_hit_rate": 0.6429,
+    "top3_hits": 45,
+    "regret_median": 22.9361,
+    "regret_mean": 127.1116
+   },
+   "campaign_sign_vs_U": {
+    "n": 9,
+    "lt": 6,
+    "gt": 3,
+    "eq": 0,
+    "n_eff": 9,
+    "p_two_sided": 0.507812
+   },
+   "step_sign_vs_U": {
+    "n": 120,
+    "lt": 70,
+    "gt": 49,
+    "eq": 1,
+    "n_eff": 119,
+    "p_two_sided": 0.066291
+   },
+   "campaigns": [
+    {
+     "spec": "AT6b",
+     "seed": 6,
+     "n_steps": 13,
+     "mean_rank": 4.153846153846154,
+     "uniform_mean_rank": 8.5
+    },
+    {
+     "spec": "AT6b",
+     "seed": 8,
+     "n_steps": 25,
+     "mean_rank": 7.32,
+     "uniform_mean_rank": 8.46
+    },
+    {
+     "spec": "AT6b",
+     "seed": 9,
+     "n_steps": 12,
+     "mean_rank": 6.0,
+     "uniform_mean_rank": 8.25
+    },
+    {
+     "spec": "AT6b",
+     "seed": 10,
+     "n_steps": 15,
+     "mean_rank": 5.6,
+     "uniform_mean_rank": 8.5
+    },
+    {
+     "spec": "AT6c",
+     "seed": 6,
+     "n_steps": 37,
+     "mean_rank": 7.135135135135135,
+     "uniform_mean_rank": 8.175675675675675
+    },
+    {
+     "spec": "AT6c",
+     "seed": 7,
+     "n_steps": 1,
+     "mean_rank": 11.0,
+     "uniform_mean_rank": 8.5
+    },
+    {
+     "spec": "AT6c",
+     "seed": 8,
+     "n_steps": 13,
+     "mean_rank": 5.153846153846154,
+     "uniform_mean_rank": 8.5
+    },
+    {
+     "spec": "AT6c",
+     "seed": 9,
+     "n_steps": 2,
+     "mean_rank": 8.5,
+     "uniform_mean_rank": 8.0
+    },
+    {
+     "spec": "AT6c",
+     "seed": 10,
+     "n_steps": 2,
+     "mean_rank": 9.0,
+     "uniform_mean_rank": 8.5
+    }
+   ],
+   "passed": false,
+   "hist_top1_rank_ceil": {
+    "1": 35,
+    "2": 13,
+    "3": 6,
+    "4": 5,
+    "5": 2,
+    "6": 5,
+    "7": 1,
+    "8": 4,
+    "9": 7,
+    "10": 4,
+    "11": 8,
+    "12": 9,
+    "13": 8,
+    "14": 8,
+    "15": 1,
+    "16": 4
+   },
+   "by_deciding": {
+    "p0": {
+     "n": 63,
+     "mean_rank": 5.5714
+    },
+    "p1": {
+     "n": 57,
+     "mean_rank": 7.3509
+    }
+   }
+  },
+  "R4": {
+   "name": "R4",
+   "n_campaigns": 9,
+   "campaign_mean_of_means": 7.4397,
+   "pooled": {
+    "n_steps": 120,
+    "mean_rank": 7.7833,
+    "median_rank": 7.0,
+    "top1_hit_rate": 0.0417,
+    "top1_hits": 5,
+    "top3_hit_rate": 0.175,
+    "top3_hits": 21,
+    "regret_median": 130.4388,
+    "regret_mean": 179.2579
+   },
+   "AT6b": {
+    "n_steps": 65,
+    "mean_rank": 8.9077,
+    "median_rank": 8.0,
+    "top1_hit_rate": 0.0,
+    "top1_hits": 0,
+    "top3_hit_rate": 0.1385,
+    "top3_hits": 9,
+    "regret_median": 165.6973,
+    "regret_mean": 227.7446
+   },
+   "AT6c": {
+    "n_steps": 55,
+    "mean_rank": 6.4545,
+    "median_rank": 6.0,
+    "top1_hit_rate": 0.0909,
+    "top1_hits": 5,
+    "top3_hit_rate": 0.2182,
+    "top3_hits": 12,
+    "regret_median": 41.4567,
+    "regret_mean": 121.9555
+   },
+   "parent_close_lt1": {
+    "n_steps": 3,
+    "mean_rank": 5.0,
+    "median_rank": 5.0,
+    "top1_hit_rate": 0.0,
+    "top1_hits": 0,
+    "top3_hit_rate": 0.3333,
+    "top3_hits": 1,
+    "regret_median": 3.3507,
+    "regret_mean": 3.5388
+   },
+   "parent_mid_1_10": {
+    "n_steps": 47,
+    "mean_rank": 7.5532,
+    "median_rank": 7.0,
+    "top1_hit_rate": 0.0426,
+    "top1_hits": 2,
+    "top3_hit_rate": 0.1702,
+    "top3_hits": 8,
+    "regret_median": 5.3264,
+    "regret_mean": 50.3619
+   },
+   "parent_far_ge10": {
+    "n_steps": 70,
+    "mean_rank": 8.0571,
+    "median_rank": 7.5,
+    "top1_hit_rate": 0.0429,
+    "top1_hits": 3,
+    "top3_hit_rate": 0.1714,
+    "top3_hits": 12,
+    "regret_median": 184.2502,
+    "regret_mean": 273.3332
+   },
+   "campaign_sign_vs_U": {
+    "n": 9,
+    "lt": 5,
+    "gt": 4,
+    "eq": 0,
+    "n_eff": 9,
+    "p_two_sided": 1.0
+   },
+   "step_sign_vs_U": {
+    "n": 120,
+    "lt": 71,
+    "gt": 49,
+    "eq": 0,
+    "n_eff": 120,
+    "p_two_sided": 0.05478
+   },
+   "campaigns": [
+    {
+     "spec": "AT6b",
+     "seed": 6,
+     "n_steps": 13,
+     "mean_rank": 8.923076923076923,
+     "uniform_mean_rank": 8.5
+    },
+    {
+     "spec": "AT6b",
+     "seed": 8,
+     "n_steps": 25,
+     "mean_rank": 8.12,
+     "uniform_mean_rank": 8.46
+    },
+    {
+     "spec": "AT6b",
+     "seed": 9,
+     "n_steps": 12,
+     "mean_rank": 10.166666666666666,
+     "uniform_mean_rank": 8.25
+    },
+    {
+     "spec": "AT6b",
+     "seed": 10,
+     "n_steps": 15,
+     "mean_rank": 9.2,
+     "uniform_mean_rank": 8.5
+    },
+    {
+     "spec": "AT6c",
+     "seed": 6,
+     "n_steps": 37,
+     "mean_rank": 6.4324324324324325,
+     "uniform_mean_rank": 8.175675675675675
+    },
+    {
+     "spec": "AT6c",
+     "seed": 7,
+     "n_steps": 1,
+     "mean_rank": 4.0,
+     "uniform_mean_rank": 8.5
+    },
+    {
+     "spec": "AT6c",
+     "seed": 8,
+     "n_steps": 13,
+     "mean_rank": 6.615384615384615,
+     "uniform_mean_rank": 8.5
+    },
+    {
+     "spec": "AT6c",
+     "seed": 9,
+     "n_steps": 2,
+     "mean_rank": 9.0,
+     "uniform_mean_rank": 8.0
+    },
+    {
+     "spec": "AT6c",
+     "seed": 10,
+     "n_steps": 2,
+     "mean_rank": 4.5,
+     "uniform_mean_rank": 8.5
+    }
+   ],
+   "passed": false,
+   "hist_top1_rank_ceil": {
+    "1": 5,
+    "2": 1,
+    "3": 5,
+    "4": 8,
+    "5": 11,
+    "6": 19,
+    "7": 17,
+    "8": 5,
+    "9": 17,
+    "10": 5,
+    "11": 4,
+    "12": 7,
+    "13": 4,
+    "14": 11,
+    "15": 1
+   },
+   "by_deciding": {
+    "p0": {
+     "n": 63,
+     "mean_rank": 7.9365
+    },
+    "p1": {
+     "n": 57,
+     "mean_rank": 7.614
+    }
+   }
+  },
+  "R5": {
+   "name": "R5",
+   "n_campaigns": 9,
+   "campaign_mean_of_means": 4.7026,
+   "pooled": {
+    "n_steps": 120,
+    "mean_rank": 4.7042,
+    "median_rank": 2.0,
+    "top1_hit_rate": 0.375,
+    "top1_hits": 45,
+    "top3_hit_rate": 0.6917,
+    "top3_hits": 83,
+    "regret_median": 1.3088,
+    "regret_mean": 104.9789
+   },
+   "AT6b": {
+    "n_steps": 65,
+    "mean_rank": 4.1615,
+    "median_rank": 2.0,
+    "top1_hit_rate": 0.4,
+    "top1_hits": 26,
+    "top3_hit_rate": 0.6154,
+    "top3_hits": 40,
+    "regret_median": 1.356,
+    "regret_mean": 49.4311
+   },
+   "AT6c": {
+    "n_steps": 55,
+    "mean_rank": 5.3455,
+    "median_rank": 2.0,
+    "top1_hit_rate": 0.3455,
+    "top1_hits": 19,
+    "top3_hit_rate": 0.7818,
+    "top3_hits": 43,
+    "regret_median": 1.2617,
+    "regret_mean": 170.6263
+   },
+   "parent_close_lt1": {
+    "n_steps": 3,
+    "mean_rank": 5.6667,
+    "median_rank": 3.0,
+    "top1_hit_rate": 0.3333,
+    "top1_hits": 1,
+    "top3_hit_rate": 0.6667,
+    "top3_hits": 2,
+    "regret_median": 1.4814,
+    "regret_mean": 112.4544
+   },
+   "parent_mid_1_10": {
+    "n_steps": 47,
+    "mean_rank": 6.2553,
+    "median_rank": 4.0,
+    "top1_hit_rate": 0.2553,
+    "top1_hits": 12,
+    "top3_hit_rate": 0.6596,
+    "top3_hits": 31,
+    "regret_median": 1.5916,
+    "regret_mean": 149.5245
+   },
+   "parent_far_ge10": {
+    "n_steps": 70,
+    "mean_rank": 3.6214,
+    "median_rank": 2.0,
+    "top1_hit_rate": 0.4571,
+    "top1_hits": 32,
+    "top3_hit_rate": 0.7143,
+    "top3_hits": 50,
+    "regret_median": 0.3947,
+    "regret_mean": 74.7494
+   },
+   "campaign_sign_vs_U": {
+    "n": 9,
+    "lt": 7,
+    "gt": 1,
+    "eq": 1,
+    "n_eff": 8,
+    "p_two_sided": 0.070312
+   },
+   "step_sign_vs_U": {
+    "n": 120,
+    "lt": 91,
+    "gt": 29,
+    "eq": 0,
+    "n_eff": 120,
+    "p_two_sided": 0.0
+   },
+   "campaigns": [
+    {
+     "spec": "AT6b",
+     "seed": 6,
+     "n_steps": 13,
+     "mean_rank": 3.6153846153846154,
+     "uniform_mean_rank": 8.5
+    },
+    {
+     "spec": "AT6b",
+     "seed": 8,
+     "n_steps": 25,
+     "mean_rank": 4.92,
+     "uniform_mean_rank": 8.46
+    },
+    {
+     "spec": "AT6b",
+     "seed": 9,
+     "n_steps": 12,
+     "mean_rank": 2.7083333333333335,
+     "uniform_mean_rank": 8.25
+    },
+    {
+     "spec": "AT6b",
+     "seed": 10,
+     "n_steps": 15,
+     "mean_rank": 4.533333333333333,
+     "uniform_mean_rank": 8.5
+    },
+    {
+     "spec": "AT6c",
+     "seed": 6,
+     "n_steps": 37,
+     "mean_rank": 6.162162162162162,
+     "uniform_mean_rank": 8.175675675675675
+    },
+    {
+     "spec": "AT6c",
+     "seed": 7,
+     "n_steps": 1,
+     "mean_rank": 1.0,
+     "uniform_mean_rank": 8.5
+    },
+    {
+     "spec": "AT6c",
+     "seed": 8,
+     "n_steps": 13,
+     "mean_rank": 2.3846153846153846,
+     "uniform_mean_rank": 8.5
+    },
+    {
+     "spec": "AT6c",
+     "seed": 9,
+     "n_steps": 2,
+     "mean_rank": 8.0,
+     "uniform_mean_rank": 8.0
+    },
+    {
+     "spec": "AT6c",
+     "seed": 10,
+     "n_steps": 2,
+     "mean_rank": 9.0,
+     "uniform_mean_rank": 8.5
+    }
+   ],
+   "passed": false,
+   "hist_top1_rank_ceil": {
+    "1": 42,
+    "2": 24,
+    "3": 6,
+    "4": 8,
+    "5": 4,
+    "6": 5,
+    "7": 2,
+    "8": 2,
+    "10": 3,
+    "11": 3,
+    "12": 2,
+    "13": 9,
+    "14": 8,
+    "15": 2
+   },
+   "by_deciding": {
+    "p0": {
+     "n": 63,
+     "mean_rank": 4.619
+    },
+    "p1": {
+     "n": 57,
+     "mean_rank": 4.7982
+    }
+   }
+  },
+  "Oracle": {
+   "name": "Oracle",
+   "n_campaigns": 9,
+   "pooled": {
+    "n_steps": 120,
+    "mean_rank": 1.0,
+    "median_rank": 1.0,
+    "top1_hit_rate": 1.0,
+    "top3_hit_rate": 1.0,
+    "regret_median": 0.0
+   }
+  }
+ },
+ "all_299": {
+  "L0": {
+   "name": "L0 (all 299)",
+   "n_campaigns": 18,
+   "campaign_mean_of_means": 7.3396,
+   "pooled": {
+    "n_steps": 299,
+    "mean_rank": 7.5719,
+    "median_rank": 8.0,
+    "top1_hit_rate": 0.1304,
+    "top1_hits": 39,
+    "top3_hit_rate": 0.4649,
+    "top3_hits": 139,
+    "regret_median": 29.2031,
+    "regret_mean": 182.8661
+   },
+   "AT6b": {
+    "n_steps": 172,
+    "mean_rank": 8.0291,
+    "median_rank": 10.0,
+    "top1_hit_rate": 0.2035,
+    "top1_hits": 35,
+    "top3_hit_rate": 0.5988,
+    "top3_hits": 103,
+    "regret_median": 29.2546,
+    "regret_mean": 181.7889
+   },
+   "AT6c": {
+    "n_steps": 127,
+    "mean_rank": 6.9528,
+    "median_rank": 5.0,
+    "top1_hit_rate": 0.0315,
+    "top1_hits": 4,
+    "top3_hit_rate": 0.2835,
+    "top3_hits": 36,
+    "regret_median": 28.773,
+    "regret_mean": 184.325
+   },
+   "parent_close_lt1": {
+    "n_steps": 6,
+    "mean_rank": 10.0,
+    "median_rank": 12.0,
+    "top1_hit_rate": 0.1667,
+    "top1_hits": 1,
+    "top3_hit_rate": 0.6667,
+    "top3_hits": 4,
+    "regret_median": 86.0117,
+    "regret_mean": 84.6869
+   },
+   "parent_mid_1_10": {
+    "n_steps": 112,
+    "mean_rank": 7.4107,
+    "median_rank": 8.5,
+    "top1_hit_rate": 0.2143,
+    "top1_hits": 24,
+    "top3_hit_rate": 0.4196,
+    "top3_hits": 47,
+    "regret_median": 15.4256,
+    "regret_mean": 54.2186
+   },
+   "parent_far_ge10": {
+    "n_steps": 181,
+    "mean_rank": 7.5912,
+    "median_rank": 8.0,
+    "top1_hit_rate": 0.0773,
+    "top1_hits": 14,
+    "top3_hit_rate": 0.4862,
+    "top3_hits": 88,
+    "regret_median": 180.7609,
+    "regret_mean": 265.7257
+   },
+   "campaign_sign_vs_U": {
+    "n": 18,
+    "lt": 13,
+    "gt": 5,
+    "eq": 0,
+    "n_eff": 18,
+    "p_two_sided": 0.096252
+   },
+   "step_sign_vs_U": {
+    "n": 299,
+    "lt": 150,
+    "gt": 148,
+    "eq": 1,
+    "n_eff": 298,
+    "p_two_sided": 0.953819
+   },
+   "campaigns": [
+    {
+     "spec": "AT6b",
+     "seed": 1,
+     "n_steps": 38,
+     "mean_rank": 8.657894736842104,
+     "uniform_mean_rank": 8.263157894736842
+    },
+    {
+     "spec": "AT6b",
+     "seed": 2,
+     "n_steps": 25,
+     "mean_rank": 7.76,
+     "uniform_mean_rank": 8.5
+    },
+    {
+     "spec": "AT6b",
+     "seed": 3,
+     "n_steps": 3,
+     "mean_rank": 5.0,
+     "uniform_mean_rank": 8.5
+    },
+    {
+     "spec": "AT6b",
+     "seed": 4,
+     "n_steps": 15,
+     "mean_rank": 9.266666666666667,
+     "uniform_mean_rank": 8.5
+    },
+    {
+     "spec": "AT6b",
+     "seed": 5,
+     "n_steps": 26,
+     "mean_rank": 6.423076923076923,
+     "uniform_mean_rank": 8.5
+    },
+    {
+     "spec": "AT6b",
+     "seed": 6,
+     "n_steps": 13,
+     "mean_rank": 9.076923076923077,
+     "uniform_mean_rank": 8.5
+    },
+    {
+     "spec": "AT6b",
+     "seed": 8,
+     "n_steps": 25,
+     "mean_rank": 9.12,
+     "uniform_mean_rank": 8.46
+    },
+    {
+     "spec": "AT6b",
+     "seed": 9,
+     "n_steps": 12,
+     "mean_rank": 6.583333333333333,
+     "uniform_mean_rank": 8.25
+    },
+    {
+     "spec": "AT6b",
+     "seed": 10,
+     "n_steps": 15,
+     "mean_rank": 7.466666666666667,
+     "uniform_mean_rank": 8.5
+    },
+    {
+     "spec": "AT6c",
+     "seed": 1,
+     "n_steps": 19,
+     "mean_rank": 5.684210526315789,
+     "uniform_mean_rank": 8.5
+    },
+    {
+     "spec": "AT6c",
+     "seed": 2,
+     "n_steps": 21,
+     "mean_rank": 7.0,
+     "uniform_mean_rank": 8.5
+    },
+    {
+     "spec": "AT6c",
+     "seed": 4,
+     "n_steps": 17,
+     "mean_rank": 7.882352941176471,
+     "uniform_mean_rank": 8.5
+    },
+    {
+     "spec": "AT6c",
+     "seed": 5,
+     "n_steps": 15,
+     "mean_rank": 7.2,
+     "uniform_mean_rank": 8.5
+    },
+    {
+     "spec": "AT6c",
+     "seed": 6,
+     "n_steps": 37,
+     "mean_rank": 6.837837837837838,
+     "uniform_mean_rank": 8.175675675675675
+    },
+    {
+     "spec": "AT6c",
+     "seed": 7,
+     "n_steps": 1,
+     "mean_rank": 13.0,
+     "uniform_mean_rank": 8.5
+    },
+    {
+     "spec": "AT6c",
+     "seed": 8,
+     "n_steps": 13,
+     "mean_rank": 8.153846153846153,
+     "uniform_mean_rank": 8.5
+    },
+    {
+     "spec": "AT6c",
+     "seed": 9,
+     "n_steps": 2,
+     "mean_rank": 4.0,
+     "uniform_mean_rank": 8.0
+    },
+    {
+     "spec": "AT6c",
+     "seed": 10,
+     "n_steps": 2,
+     "mean_rank": 3.0,
+     "uniform_mean_rank": 8.5
+    }
+   ],
+   "passed": false,
+   "hist_top1_rank_ceil": {
+    "1": 39,
+    "2": 32,
+    "3": 39,
+    "4": 17,
+    "5": 4,
+    "6": 6,
+    "7": 3,
+    "8": 11,
+    "9": 12,
+    "10": 13,
+    "11": 22,
+    "12": 20,
+    "13": 45,
+    "14": 34,
+    "15": 2
+   },
+   "by_deciding": {
+    "p0": {
+     "n": 133,
+     "mean_rank": 8.782
+    },
+    "p1": {
+     "n": 166,
+     "mean_rank": 6.6024
+    }
+   }
+  }
+ },
+ "secondary": {
+  "R5 vs R4 (s6-10)": {
+   "campaign": {
+    "n": 9,
+    "lt": 8,
+    "gt": 1,
+    "eq": 0,
+    "n_eff": 9,
+    "p_two_sided": 0.039062
+   },
+   "step": {
+    "n": 120,
+    "lt": 88,
+    "gt": 30,
+    "eq": 2,
+    "n_eff": 118,
+    "p_two_sided": 0.0
+   },
+   "per_campaign": {
+    "AT6b_s6": [
+     3.615,
+     8.923
+    ],
+    "AT6b_s8": [
+     4.92,
+     8.12
+    ],
+    "AT6b_s9": [
+     2.708,
+     10.167
+    ],
+    "AT6b_s10": [
+     4.533,
+     9.2
+    ],
+    "AT6c_s6": [
+     6.162,
+     6.432
+    ],
+    "AT6c_s7": [
+     1.0,
+     4.0
+    ],
+    "AT6c_s8": [
+     2.385,
+     6.615
+    ],
+    "AT6c_s9": [
+     8.0,
+     9.0
+    ],
+    "AT6c_s10": [
+     9.0,
+     4.5
+    ]
+   }
+  }
+ },
+ "verdicts": {
+  "pass": {
+   "L0": false,
+   "R1": false,
+   "R2": false,
+   "R4": false,
+   "R5": false
+  },
+  "위기 시각 문장이 Laya 선택을 개선한다 (R6 vs R2-short)": null,
+  "위기 시각 특징이 릿지 선택을 개선한다 (R5 vs R4)": true
+ },
+ "tokenization": {
+  "R1": {
+   "steps": 120,
+   "pairs": 27824,
+   "max_state_tok": 917,
+   "max_head_tok": 74,
+   "max_seq_tok": 992,
+   "n_truncated": 0,
+   "n_option_collapsed": 0,
+   "n_option_capped_48": 0
+  },
+  "R2": {
+   "steps": 120,
+   "pairs": 27824,
+   "max_state_tok": 947,
+   "max_head_tok": 74,
+   "max_seq_tok": 1022,
+   "n_truncated": 0,
+   "n_option_collapsed": 0,
+   "n_option_capped_48": 0
+  }
+ },
+ "r5_r2": {
+  "main_s1_5_to_s6_10": {
+   "p0": {
+    "lambda_": 7.653626477645232e-05,
+    "alpha_": 1.7673559245099277e-05,
+    "eval_r2": 0.4032,
+    "eval_rmse": 310.78
+   },
+   "p1": {
+    "lambda_": 0.09018369182119641,
+    "alpha_": 0.1350598805835812,
+    "eval_r2": 0.9118,
+    "eval_rmse": 3.02
+   },
+   "n_features": 47,
+   "pooled": {
+    "n_steps": 120,
+    "mean_rank": 4.7042,
+    "median_rank": 2.0,
+    "top1_hit_rate": 0.375,
+    "top1_hits": 45,
+    "top3_hit_rate": 0.6917,
+    "top3_hits": 83,
+    "regret_median": 1.3088,
+    "regret_mean": 104.9789
+   },
+   "campaign_sign_vs_U": {
+    "n": 9,
+    "lt": 7,
+    "gt": 1,
+    "eq": 1,
+    "n_eff": 8,
+    "p_two_sided": 0.070312
+   },
+   "passed": false
+  },
+  "cross_AT6b_to_AT6c": {
+   "p0": {
+    "lambda_": 0.0004892056136907836,
+    "alpha_": 1.7465194388385423e-05,
+    "eval_r2": -0.5708,
+    "eval_rmse": 494.05
+   },
+   "p1": {
+    "lambda_": 0.17138387398931101,
+    "alpha_": 0.45113924366857655,
+    "eval_r2": 0.6892,
+    "eval_rmse": 6.12
+   },
+   "n_features": 47,
+   "pooled": {
+    "n_steps": 127,
+    "mean_rank": 5.2598,
+    "median_rank": 3.0,
+    "top1_hit_rate": 0.3937,
+    "top1_hits": 50,
+    "top3_hit_rate": 0.6772,
+    "top3_hits": 86,
+    "regret_median": 7.3968,
+    "regret_mean": 122.1163
+   },
+   "campaign_sign_vs_U": {
+    "n": 9,
+    "lt": 9,
+    "gt": 0,
+    "eq": 0,
+    "n_eff": 9,
+    "p_two_sided": 0.003906
+   },
+   "passed": false
+  },
+  "cross_AT6c_to_AT6b": {
+   "p0": {
+    "lambda_": 0.0002804480611723213,
+    "alpha_": 1.60579237112439e-05,
+    "eval_r2": 0.4104,
+    "eval_rmse": 305.54
+   },
+   "p1": {
+    "lambda_": 0.33862531886125974,
+    "alpha_": 0.1289343791729724,
+    "eval_r2": 0.8142,
+    "eval_rmse": 3.93
+   },
+   "n_features": 47,
+   "pooled": {
+    "n_steps": 172,
+    "mean_rank": 5.782,
+    "median_rank": 3.0,
+    "top1_hit_rate": 0.2674,
+    "top1_hits": 46,
+    "top3_hit_rate": 0.4826,
+    "top3_hits": 83,
+    "regret_median": 2.0475,
+    "regret_mean": 104.8743
+   },
+   "campaign_sign_vs_U": {
+    "n": 9,
+    "lt": 8,
+    "gt": 1,
+    "eq": 0,
+    "n_eff": 9,
+    "p_two_sided": 0.039062
+   },
+   "passed": false
+  },
+  "r4_recomputed_main": {
+   "p0": {
+    "lambda_": 0.0005084017978852513,
+    "alpha_": 7.874948482706736e-06,
+    "eval_r2": 0.1842,
+    "eval_rmse": 363.34
+   },
+   "p1": {
+    "lambda_": 0.7408758915644471,
+    "alpha_": 0.012484329470042778,
+    "eval_r2": 0.1782,
+    "eval_rmse": 9.21
+   },
+   "n_features": 20,
+   "pooled": {
+    "n_steps": 120,
+    "mean_rank": 7.7833,
+    "median_rank": 7.0,
+    "top1_hit_rate": 0.0417,
+    "top1_hits": 5,
+    "top3_hit_rate": 0.175,
+    "top3_hits": 21,
+    "regret_median": 130.4388,
+    "regret_mean": 179.2579
+   },
+   "campaign_sign_vs_U": {
+    "n": 9,
+    "lt": 5,
+    "gt": 4,
+    "eq": 0,
+    "n_eff": 9,
+    "p_two_sided": 1.0
+   },
+   "passed": false
+  }
+ }
+}
