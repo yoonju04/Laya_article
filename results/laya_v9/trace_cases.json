@@ -1,0 +1,54 @@
+{
+ "success": {
+  "spec": "AT6c",
+  "seed": 7,
+  "ttff": 13,
+  "lineage": [
+   {
+    "eval_idx": 3,
+    "source": "init",
+    "rho": 0.6716740247111943,
+    "margins": {
+     "p0": 158.7433269533376,
+     "p1": 0.6716740247111943
+    }
+   },
+   {
+    "eval_idx": 13,
+    "source": "oracle_edit",
+    "parent_eval_idx": 3,
+    "parent_rho": 0.6716740247111943,
+    "parent_margins": {
+     "p0": 158.7433269533376,
+     "p1": 0.6716740247111943
+    },
+    "edit": {
+     "signal": "brake",
+     "scale": 2,
+     "location": 1,
+     "window": [
+      0.0,
+      25.0
+     ],
+     "statistic": "mean",
+     "direction": -1,
+     "oracle_cand": 9,
+     "n_valid_menu": 16
+    },
+    "delta": 0.21925854166839262,
+    "child_margins": {
+     "p0": 33.53408747330195,
+     "p1": -5.058466607105757
+    },
+    "child_rho": -5.058466607105757,
+    "n_valid_menu": 16,
+    "n_uneditable": 0,
+    "n_duplicate": 0,
+    "menu_worst_rho": 855.6793674733362,
+    "menu_throttle_best": 2.183929486325461,
+    "menu_brake_best": -5.058466607105757
+   }
+  ]
+ },
+ "failure": null
+}

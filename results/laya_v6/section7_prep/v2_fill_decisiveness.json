@@ -1,0 +1,496 @@
+{
+ "AT6b": {
+  "n_calls": 55,
+  "n_used_untruncated": 45,
+  "n_truncated_resplit": 10,
+  "tags": {
+   "fill.XW": 9,
+   "fill.theta": 9,
+   "importance": 18,
+   "direction": 9
+  },
+  "W_slots": {
+   "first_cross_time.W": {
+    "top": "[0, 30] s",
+    "p_top": 0.342,
+    "p_second": 0.174,
+    "n_options": 5,
+    "uniform": 0.2
+   },
+   "integral.W": {
+    "top": "[25, 50] s",
+    "p_top": 0.223,
+    "p_second": 0.199,
+    "n_options": 5,
+    "uniform": 0.2
+   },
+   "time_above.W": {
+    "top": "[0, 25] s",
+    "p_top": 0.239,
+    "p_second": 0.201,
+    "n_options": 5,
+    "uniform": 0.2
+   },
+   "max_value.W": {
+    "top": "[0, 30] s",
+    "p_top": 0.259,
+    "p_second": 0.201,
+    "n_options": 5,
+    "uniform": 0.2
+   },
+   "min_value.W": {
+    "top": "[25, 50] s",
+    "p_top": 0.291,
+    "p_second": 0.192,
+    "n_options": 5,
+    "uniform": 0.2
+   },
+   "n_crossings.W": {
+    "top": "[25, 50] s",
+    "p_top": 0.28,
+    "p_second": 0.243,
+    "n_options": 5,
+    "uniform": 0.2
+   },
+   "max_rate.W": {
+    "top": "[0, 30] s",
+    "p_top": 0.217,
+    "p_second": 0.214,
+    "n_options": 5,
+    "uniform": 0.2
+   },
+   "longest_above.W": {
+    "top": "[0, 30] s",
+    "p_top": 0.293,
+    "p_second": 0.195,
+    "n_options": 5,
+    "uniform": 0.2
+   },
+   "time_at_max.W": {
+    "top": "[25, 50] s",
+    "p_top": 0.243,
+    "p_second": 0.198,
+    "n_options": 5,
+    "uniform": 0.2
+   },
+   "time_at_min.W": {
+    "top": "[0, 25] s",
+    "p_top": 0.286,
+    "p_second": 0.189,
+    "n_options": 5,
+    "uniform": 0.2
+   }
+  },
+  "X_slots": {
+   "first_cross_time.X": {
+    "top": "brake",
+    "p_top": 0.346,
+    "p_second": 0.345,
+    "n_options": 5,
+    "uniform": 0.2
+   },
+   "integral.X": {
+    "top": "brake",
+    "p_top": 0.399,
+    "p_second": 0.349,
+    "n_options": 5,
+    "uniform": 0.2
+   },
+   "time_above.X": {
+    "top": "throttle",
+    "p_top": 0.422,
+    "p_second": 0.273,
+    "n_options": 5,
+    "uniform": 0.2
+   },
+   "max_value.X": {
+    "top": "throttle",
+    "p_top": 0.617,
+    "p_second": 0.144,
+    "n_options": 5,
+    "uniform": 0.2
+   },
+   "min_value.X": {
+    "top": "BrakeTorque",
+    "p_top": 0.398,
+    "p_second": 0.395,
+    "n_options": 5,
+    "uniform": 0.2
+   },
+   "n_crossings.X": {
+    "top": "throttle",
+    "p_top": 0.465,
+    "p_second": 0.326,
+    "n_options": 5,
+    "uniform": 0.2
+   },
+   "max_rate.X": {
+    "top": "Ti",
+    "p_top": 0.283,
+    "p_second": 0.274,
+    "n_options": 5,
+    "uniform": 0.2
+   },
+   "longest_above.X": {
+    "top": "Ti",
+    "p_top": 0.329,
+    "p_second": 0.201,
+    "n_options": 5,
+    "uniform": 0.2
+   },
+   "time_at_max.X": {
+    "top": "BrakeTorque",
+    "p_top": 0.318,
+    "p_second": 0.272,
+    "n_options": 5,
+    "uniform": 0.2
+   },
+   "time_at_min.X": {
+    "top": "throttle",
+    "p_top": 0.404,
+    "p_second": 0.27,
+    "n_options": 5,
+    "uniform": 0.2
+   }
+  },
+  "fill_instances": [
+   [
+    "first_cross_time",
+    "brake",
+    [
+     0.0,
+     30.0
+    ],
+    203.7
+   ],
+   [
+    "integral",
+    "brake",
+    [
+     25.0,
+     50.0
+    ],
+    null
+   ],
+   [
+    "time_above",
+    "throttle",
+    [
+     0.0,
+     25.0
+    ],
+    35.0
+   ],
+   [
+    "max_value",
+    "throttle",
+    [
+     0.0,
+     30.0
+    ],
+    null
+   ],
+   [
+    "min_value",
+    "BrakeTorque",
+    [
+     25.0,
+     50.0
+    ],
+    null
+   ],
+   [
+    "n_crossings",
+    "throttle",
+    [
+     25.0,
+     50.0
+    ],
+    25.0
+   ],
+   [
+    "max_rate",
+    "Ti",
+    [
+     0.0,
+     30.0
+    ],
+    null
+   ],
+   [
+    "longest_above",
+    "Ti",
+    [
+     0.0,
+     30.0
+    ],
+    null
+   ],
+   [
+    "time_at_max",
+    "BrakeTorque",
+    [
+     25.0,
+     50.0
+    ],
+    null
+   ],
+   [
+    "time_at_min",
+    "throttle",
+    [
+     0.0,
+     25.0
+    ],
+    null
+   ]
+  ]
+ },
+ "AT6c": {
+  "n_calls": 57,
+  "n_used_untruncated": 46,
+  "n_truncated_resplit": 11,
+  "tags": {
+   "fill.XW": 10,
+   "fill.theta": 9,
+   "importance": 18,
+   "direction": 9
+  },
+  "W_slots": {
+   "first_cross_time.W": {
+    "top": "[0, 30] s",
+    "p_top": 0.255,
+    "p_second": 0.199,
+    "n_options": 5,
+    "uniform": 0.2
+   },
+   "integral.W": {
+    "top": "[25, 50] s",
+    "p_top": 0.345,
+    "p_second": 0.223,
+    "n_options": 5,
+    "uniform": 0.2
+   },
+   "time_above.W": {
+    "top": "[0, 30] s",
+    "p_top": 0.258,
+    "p_second": 0.233,
+    "n_options": 5,
+    "uniform": 0.2
+   },
+   "max_value.W": {
+    "top": "[0, 30] s",
+    "p_top": 0.246,
+    "p_second": 0.219,
+    "n_options": 5,
+    "uniform": 0.2
+   },
+   "min_value.W": {
+    "top": "[0, 30] s",
+    "p_top": 0.286,
+    "p_second": 0.185,
+    "n_options": 5,
+    "uniform": 0.2
+   },
+   "n_crossings.W": {
+    "top": "[0, 30] s",
+    "p_top": 0.241,
+    "p_second": 0.233,
+    "n_options": 5,
+    "uniform": 0.2
+   },
+   "max_rate.W": {
+    "top": "[0, 30] s",
+    "p_top": 0.224,
+    "p_second": 0.204,
+    "n_options": 5,
+    "uniform": 0.2
+   },
+   "longest_above.W": {
+    "top": "[0, 30] s",
+    "p_top": 0.233,
+    "p_second": 0.202,
+    "n_options": 5,
+    "uniform": 0.2
+   },
+   "time_at_max.W": {
+    "top": "[0, 30] s",
+    "p_top": 0.224,
+    "p_second": 0.203,
+    "n_options": 5,
+    "uniform": 0.2
+   },
+   "time_at_min.W": {
+    "top": "[0, 30] s",
+    "p_top": 0.255,
+    "p_second": 0.235,
+    "n_options": 5,
+    "uniform": 0.2
+   }
+  },
+  "X_slots": {
+   "first_cross_time.X": {
+    "top": "throttle",
+    "p_top": 0.438,
+    "p_second": 0.278,
+    "n_options": 5,
+    "uniform": 0.2
+   },
+   "integral.X": {
+    "top": "OutputTorque",
+    "p_top": 0.322,
+    "p_second": 0.319,
+    "n_options": 5,
+    "uniform": 0.2
+   },
+   "time_above.X": {
+    "top": "throttle",
+    "p_top": 0.488,
+    "p_second": 0.157,
+    "n_options": 5,
+    "uniform": 0.2
+   },
+   "max_value.X": {
+    "top": "throttle",
+    "p_top": 0.349,
+    "p_second": 0.226,
+    "n_options": 5,
+    "uniform": 0.2
+   },
+   "min_value.X": {
+    "top": "throttle",
+    "p_top": 0.414,
+    "p_second": 0.21,
+    "n_options": 5,
+    "uniform": 0.2
+   },
+   "n_crossings.X": {
+    "top": "BrakeTorque",
+    "p_top": 0.342,
+    "p_second": 0.301,
+    "n_options": 5,
+    "uniform": 0.2
+   },
+   "max_rate.X": {
+    "top": "throttle",
+    "p_top": 0.528,
+    "p_second": 0.31,
+    "n_options": 5,
+    "uniform": 0.2
+   },
+   "longest_above.X": {
+    "top": "throttle",
+    "p_top": 0.291,
+    "p_second": 0.29,
+    "n_options": 5,
+    "uniform": 0.2
+   },
+   "time_at_max.X": {
+    "top": "throttle",
+    "p_top": 0.384,
+    "p_second": 0.293,
+    "n_options": 5,
+    "uniform": 0.2
+   },
+   "time_at_min.X": {
+    "top": "throttle",
+    "p_top": 0.387,
+    "p_second": 0.268,
+    "n_options": 5,
+    "uniform": 0.2
+   }
+  },
+  "fill_instances": [
+   [
+    "first_cross_time",
+    "throttle",
+    [
+     0.0,
+     30.0
+    ],
+    33.3
+   ],
+   [
+    "integral",
+    "OutputTorque",
+    [
+     25.0,
+     50.0
+    ],
+    null
+   ],
+   [
+    "time_above",
+    "throttle",
+    [
+     0.0,
+     30.0
+    ],
+    21.0
+   ],
+   [
+    "max_value",
+    "throttle",
+    [
+     0.0,
+     30.0
+    ],
+    null
+   ],
+   [
+    "min_value",
+    "throttle",
+    [
+     0.0,
+     30.0
+    ],
+    null
+   ],
+   [
+    "n_crossings",
+    "BrakeTorque",
+    [
+     0.0,
+     30.0
+    ],
+    null
+   ],
+   [
+    "max_rate",
+    "throttle",
+    [
+     0.0,
+     30.0
+    ],
+    null
+   ],
+   [
+    "longest_above",
+    "throttle",
+    [
+     0.0,
+     30.0
+    ],
+    4.0
+   ],
+   [
+    "time_at_max",
+    "throttle",
+    [
+     0.0,
+     30.0
+    ],
+    null
+   ],
+   [
+    "time_at_min",
+    "throttle",
+    [
+     0.0,
+     30.0
+    ],
+    null
+   ]
+  ]
+ }
+}

@@ -1,0 +1,225 @@
+{
+ "note": "v5 arm A (B1_gp) seeds 1-10 reused as baseline A; checked: same init_design (Sobol 9100+seed) points, budget 100, Evaluator stop at first rho<0, duplicates/invalid counted. v5 rows carry no git commit (PC copy had no .git); code = b7326fe (git diff b7326fe df422c9 -- experiments empty).",
+ "campaigns": {
+  "AT6b_s1": {
+   "init_identical_first_n": true,
+   "n_init_compared": 12,
+   "budget": 100,
+   "outcome": "falsified",
+   "ttff": 70,
+   "n_rows": 70,
+   "stop_rule_ok": true,
+   "init_falsified": false,
+   "n_invalid": 0
+  },
+  "AT6b_s2": {
+   "init_identical_first_n": true,
+   "n_init_compared": 12,
+   "budget": 100,
+   "outcome": "falsified",
+   "ttff": 88,
+   "n_rows": 88,
+   "stop_rule_ok": true,
+   "init_falsified": false,
+   "n_invalid": 0
+  },
+  "AT6b_s3": {
+   "init_identical_first_n": true,
+   "n_init_compared": 12,
+   "budget": 100,
+   "outcome": "falsified",
+   "ttff": 15,
+   "n_rows": 15,
+   "stop_rule_ok": true,
+   "init_falsified": false,
+   "n_invalid": 0
+  },
+  "AT6b_s4": {
+   "init_identical_first_n": true,
+   "n_init_compared": 12,
+   "budget": 100,
+   "outcome": "budget",
+   "ttff": null,
+   "n_rows": 100,
+   "stop_rule_ok": true,
+   "init_falsified": false,
+   "n_invalid": 0
+  },
+  "AT6b_s5": {
+   "init_identical_first_n": true,
+   "n_init_compared": 12,
+   "budget": 100,
+   "outcome": "budget",
+   "ttff": null,
+   "n_rows": 100,
+   "stop_rule_ok": true,
+   "init_falsified": false,
+   "n_invalid": 0
+  },
+  "AT6b_s6": {
+   "init_identical_first_n": true,
+   "n_init_compared": 12,
+   "budget": 100,
+   "outcome": "falsified",
+   "ttff": 46,
+   "n_rows": 46,
+   "stop_rule_ok": true,
+   "init_falsified": false,
+   "n_invalid": 0
+  },
+  "AT6b_s7": {
+   "init_identical_first_n": true,
+   "n_init_compared": 3,
+   "budget": 100,
+   "outcome": "falsified",
+   "ttff": 3,
+   "n_rows": 3,
+   "stop_rule_ok": true,
+   "init_falsified": true,
+   "n_invalid": 0
+  },
+  "AT6b_s8": {
+   "init_identical_first_n": true,
+   "n_init_compared": 12,
+   "budget": 100,
+   "outcome": "budget",
+   "ttff": null,
+   "n_rows": 100,
+   "stop_rule_ok": true,
+   "init_falsified": false,
+   "n_invalid": 0
+  },
+  "AT6b_s9": {
+   "init_identical_first_n": true,
+   "n_init_compared": 12,
+   "budget": 100,
+   "outcome": "budget",
+   "ttff": null,
+   "n_rows": 100,
+   "stop_rule_ok": true,
+   "init_falsified": false,
+   "n_invalid": 0
+  },
+  "AT6b_s10": {
+   "init_identical_first_n": true,
+   "n_init_compared": 12,
+   "budget": 100,
+   "outcome": "budget",
+   "ttff": null,
+   "n_rows": 100,
+   "stop_rule_ok": true,
+   "init_falsified": false,
+   "n_invalid": 0
+  },
+  "AT6c_s1": {
+   "init_identical_first_n": true,
+   "n_init_compared": 12,
+   "budget": 100,
+   "outcome": "falsified",
+   "ttff": 45,
+   "n_rows": 45,
+   "stop_rule_ok": true,
+   "init_falsified": false,
+   "n_invalid": 0
+  },
+  "AT6c_s2": {
+   "init_identical_first_n": true,
+   "n_init_compared": 12,
+   "budget": 100,
+   "outcome": "budget",
+   "ttff": null,
+   "n_rows": 100,
+   "stop_rule_ok": true,
+   "init_falsified": false,
+   "n_invalid": 0
+  },
+  "AT6c_s3": {
+   "init_identical_first_n": true,
+   "n_init_compared": 10,
+   "budget": 100,
+   "outcome": "falsified",
+   "ttff": 10,
+   "n_rows": 10,
+   "stop_rule_ok": true,
+   "init_falsified": true,
+   "n_invalid": 0
+  },
+  "AT6c_s4": {
+   "init_identical_first_n": true,
+   "n_init_compared": 12,
+   "budget": 100,
+   "outcome": "falsified",
+   "ttff": 86,
+   "n_rows": 86,
+   "stop_rule_ok": true,
+   "init_falsified": false,
+   "n_invalid": 0
+  },
+  "AT6c_s5": {
+   "init_identical_first_n": true,
+   "n_init_compared": 12,
+   "budget": 100,
+   "outcome": "falsified",
+   "ttff": 93,
+   "n_rows": 93,
+   "stop_rule_ok": true,
+   "init_falsified": false,
+   "n_invalid": 0
+  },
+  "AT6c_s6": {
+   "init_identical_first_n": true,
+   "n_init_compared": 12,
+   "budget": 100,
+   "outcome": "falsified",
+   "ttff": 43,
+   "n_rows": 43,
+   "stop_rule_ok": true,
+   "init_falsified": false,
+   "n_invalid": 0
+  },
+  "AT6c_s7": {
+   "init_identical_first_n": true,
+   "n_init_compared": 12,
+   "budget": 100,
+   "outcome": "falsified",
+   "ttff": 31,
+   "n_rows": 31,
+   "stop_rule_ok": true,
+   "init_falsified": false,
+   "n_invalid": 0
+  },
+  "AT6c_s8": {
+   "init_identical_first_n": true,
+   "n_init_compared": 12,
+   "budget": 100,
+   "outcome": "falsified",
+   "ttff": 51,
+   "n_rows": 51,
+   "stop_rule_ok": true,
+   "init_falsified": false,
+   "n_invalid": 0
+  },
+  "AT6c_s9": {
+   "init_identical_first_n": true,
+   "n_init_compared": 12,
+   "budget": 100,
+   "outcome": "falsified",
+   "ttff": 61,
+   "n_rows": 61,
+   "stop_rule_ok": true,
+   "init_falsified": false,
+   "n_invalid": 0
+  },
+  "AT6c_s10": {
+   "init_identical_first_n": true,
+   "n_init_compared": 12,
+   "budget": 100,
+   "outcome": "falsified",
+   "ttff": 56,
+   "n_rows": 56,
+   "stop_rule_ok": true,
+   "init_falsified": false,
+   "n_invalid": 0
+  }
+ }
+}

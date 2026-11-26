@@ -72,3 +72,19 @@ CARLA 데이터 생성 작업은 빼고, 대리 모델 반례 탐색·Laya 연�
 2. `results/raw/`의 캠페인 json/jsonl(수백–수천 개, 합계 약 120 MB대)은 ‘작은 결과 파일’로 넣었습니다. 요약만 남기길 원하시면 줄일 수 있습니다.
 3. `update_v2.sh`는 `/workspace/exp-sf` 경로가 하드코딩되어 있습니다. 역사 기록으로 넣었고, 이 저장소 기준으로 고치지는 않았습니다.
 4. push와 `laya-lite-2` 삭제는 하지 않았습니다.
+
+## 추가 반영: v5 결과 ~ v11 (`exp-laya-ft` 커밋 `ceb8acc`)
+
+`b7326fe` 이후 `ceb8acc`까지 추가된 파일 2,042개 중 1,457개를 넣었습니다(약 155 MB, 개별 파일 모두 5 MB 이하). 이 구간에서 삭제·수정된 기존 파일은 없습니다(모두 추가). v12 진행 중 파일은 넣지 않았습니다.
+
+| 경로 | 내용 |
+| --- | --- |
+| `research/laya_v5_*_results.md`, `research/laya_v6_*` … `research/laya_v11_*` | 버전별 프로토콜·결과 문서 |
+| `experiments/laya_v6/` … `experiments/laya_v11/` | 실행기, 채점기, PC 실행 스크립트(`.ps1`/`pc_*.py`) |
+| `experiments/tests/`, `tests/test_laya_v6_direct_edit.py`, `tests/test_laya_v7.py`, `tests/test_laya_v8.py`, `tests/test_laya_v9.py` | 단위 테스트 |
+| `results/laya_v5/` … `results/laya_v11/` | 캠페인 JSONL, 궤적 `*.traces.npz`(203개, 약 52 MB), 채점·요약 JSON, `*.out` |
+
+빼 둔 것:
+- `*.log` 28개 (레인 로그, 합계 약 30 KB; `.gitignore` 규칙과 같음)
+- `*.done` 557개 (빈 완료 표시 파일)
+- 체크포인트, venv, MATLAB 캐시, Simulink 모델은 원래 원본 커밋에도 없거나 `.gitignore`로 제외됩니다. S1 체크포인트는 학습 PC에만 있습니다.

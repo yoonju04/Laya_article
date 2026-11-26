@@ -1,0 +1,132 @@
+{
+ "success": {
+  "spec": "AT6b",
+  "cond": "MIXF1",
+  "seed": 3,
+  "ttff": 23,
+  "lineage": [
+   {
+    "eval_idx": 10,
+    "source": "init",
+    "rho": 0.9990820555505948,
+    "margins": {
+     "p0": 79.94582973041406,
+     "p1": 0.9990820555505948
+    }
+   },
+   {
+    "eval_idx": 23,
+    "source": "edit",
+    "parent_eval_idx": 10,
+    "parent_rho": 0.9990820555505948,
+    "parent_margins": {
+     "p0": 79.94582973041406,
+     "p1": 0.9990820555505948
+    },
+    "edit": {
+     "predicate": "p1",
+     "role": "violate",
+     "signal": "brake",
+     "scale": 1,
+     "location": 1,
+     "window": [
+      0.0,
+      50.0
+     ],
+     "statistic": "min",
+     "direction": -1
+    },
+    "delta": 0.17544254980602536,
+    "stat_before": 92.3211149405688,
+    "stat_after": 35.30228625361056,
+    "child_margins": {
+     "p0": 61.04576781517699,
+     "p1": -0.20885899942952335
+    },
+    "child_rho": -0.20885899942952335,
+    "parent_source": "init"
+   }
+  ]
+ },
+ "failure": {
+  "spec": "AT6b",
+  "cond": "MIXF1",
+  "seed": 2,
+  "best_rho": 10.951045890791633,
+  "largest_improvement_edit": {
+   "eval_idx": 15,
+   "source": "edit",
+   "parent_eval_idx": 1,
+   "parent_rho": 563.838265843443,
+   "parent_margins": {
+    "p0": -563.838265843443,
+    "p1": -4.948267876118692
+   },
+   "edit": {
+    "predicate": "p0",
+    "role": "preserve",
+    "signal": "brake",
+    "scale": 4,
+    "location": 3,
+    "window": [
+     25.0,
+     37.5
+    ],
+    "statistic": "mean",
+    "direction": 1
+   },
+   "delta": 0.17187324227584136,
+   "stat_before": 187.7561439723766,
+   "stat_after": 241.9167344957825,
+   "child_margins": {
+    "p0": -417.14520026712125,
+    "p1": -4.453189169082101
+   },
+   "child_rho": 417.14520026712125,
+   "parent_source": "init"
+  },
+  "lineage": [
+   {
+    "eval_idx": 1,
+    "source": "init",
+    "rho": 563.838265843443,
+    "margins": {
+     "p0": -563.838265843443,
+     "p1": -4.948267876118692
+    }
+   },
+   {
+    "eval_idx": 15,
+    "source": "edit",
+    "parent_eval_idx": 1,
+    "parent_rho": 563.838265843443,
+    "parent_margins": {
+     "p0": -563.838265843443,
+     "p1": -4.948267876118692
+    },
+    "edit": {
+     "predicate": "p0",
+     "role": "preserve",
+     "signal": "brake",
+     "scale": 4,
+     "location": 3,
+     "window": [
+      25.0,
+      37.5
+     ],
+     "statistic": "mean",
+     "direction": 1
+    },
+    "delta": 0.17187324227584136,
+    "stat_before": 187.7561439723766,
+    "stat_after": 241.9167344957825,
+    "child_margins": {
+     "p0": -417.14520026712125,
+     "p1": -4.453189169082101
+    },
+    "child_rho": 417.14520026712125,
+    "parent_source": "init"
+   }
+  ]
+ }
+}

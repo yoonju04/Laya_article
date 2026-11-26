@@ -6,6 +6,27 @@
 
 우리 방법의 숫자는 아직 이 표의 설정으로 측정하지 않았기 때문에 **pending**으로 비워 두었습니다. 아래 외부 숫자는 해당 논문/보고서가 보고한 값이며, 예산과 하네스가 서로 다릅니다. 여기서 새로 만들어 넣은 값이 아닙니다.
 
+## 실험 인덱스 (v5–v11)
+
+모든 실험은 **개발 사양 AT6b·AT6c**(v5는 CC4·CC5 포함)에서 돌린 탐색 결과입니다. 사전등록·판정 규칙은 결과보다 먼저 커밋했고, 결과를 본 뒤 바꾸지 않았습니다. 확인용 사양 AT6a·AT6abc와 최종 확인 모델은 실행하지 않았습니다. TTFF는 첫 반례까지 쓴 시뮬레이션 수이고, 못 찾으면 101로 계산합니다. 부호검정은 같은 seed끼리 비교하고 동률은 뺀 양측 검정입니다.
+
+| 버전 | 질문 | 판정 · 핵심 숫자 | 문서 | 코드 · 원시 결과 |
+| --- | --- | --- | --- | --- |
+| **v5 S1** | 계열별 미세조정 6개(F1–F6)가 계열 질문을 더 잘 맞히는가? | S0(통합 미세조정) 대비 개선은 F6뿐(+0.05). F3·F4는 최빈값 기준선 아래(F4 clear top-1 0.24 vs 0.64) | `research/laya_v5_s1_prereg.md`, `research/laya_v5_s1_results.md` | `experiments/laya_v5/`, `results/laya_v5/s1_eval/` |
+| **v5 A/B** | GP 후보의 약 25%를 S1 편집 후보로 바꾸면(B) 기존 GP(A)보다 빠른가? (AT6b·AT6c·CC4·CC5, seed 1–30) | **S1 도움 없음.** B 26승 / A 34승, p=0.366. AT6c 성공 22/30 vs 25/30 | `research/laya_v5_arch_ab_prereg.md`, `research/laya_v5_arch_ab_results.md` | `results/laya_v5/arch_ab/` |
+| **v6** | GP 없이 편집기만: 균등(U) vs 원본 Laya(L0) vs S1(L1) | L0가 U보다 낫지 않음(6/20 vs 11/20, p=0.51). L1도 L0보다 낫지 않음(4/20). GP A가 14/20으로 가장 좋음 | `research/laya_v6_direct_edit_prereg.md`, `research/laya_v6_direct_edit_results.md`, `research/laya_v6_log_analysis.md` | `experiments/laya_v6/`, `results/laya_v6/direct_edit/` |
+| **v7** | S1 편집기가 왜 실패했나? (제동 편향 완화, 후보 진단, F1 갱신) | MIX-F1 8/20(L1 4/20 대비 개선, p=0.69)이나 U 11/20 아래. 좋은 후보는 20/20 부모에 있었음 → 문제는 **선택** | `research/laya_v7_protocol.md`, `research/laya_v7_results.md` | `experiments/laya_v7/`, `results/laya_v7/` |
+| **v8** | F1 보상을 상대 마진 감소로 바꾸면 나아지나? | 아니오. REL-U 8/20 vs ADAPT-U 9/20(p=0.50), REL-S1 8/20. 모두 U·A 아래 | `research/laya_v8_protocol.md`, `research/laya_v8_results.md` | `experiments/laya_v8/`, `results/laya_v8/` |
+| **v9 1단계** | 같은 16개 편집 메뉴에서 매 단계 최선을 고르는 오라클(OR-BEST)의 상한은? | **상한 > GP.** OR-BEST 20/20, 중앙값 27 vs A 14/20 (16승 1패, p=0.0003). 오라클 시뮬레이션 4,732회는 예산 밖. 2단계는 보류 | `research/laya_v9_protocol.md`, `research/laya_v9_results.md` | `experiments/laya_v9/`, `results/laya_v9/` |
+| **v10** | Sobol 초기점 없이, 원본 Laya가 16개 시작 메뉴에서 좋은 첫 입력을 고르나? 다관점(MULTI)이 단일 질문(JOINT)보다 낫나? | JOINT가 균등보다 나음(9/10 메뉴, p=0.022, 1위 실제 순위 3.2 vs 8.5). MULTI는 균등 수준으로 돌아감 | `research/laya_v10_protocol.md`, `research/laya_v10_results.md` | `experiments/laya_v10/`, `results/laya_v10/` |
+| **v11 1부** | v9 오라클 기록의 부모마다 JOINT 질문으로 편집 후보 16개를 채점하면 1위가 좋은가? (MATLAB 없음) | **JOINT 편집 선택 쓸모없음.** 1위 평균 순위 7.57 vs 균등 8.41, p=0.95 | `research/laya_v11_protocol.md`, `research/laya_v11_results.md` | `experiments/laya_v11/`, `results/laya_v11/part_a_*` |
+| **v11 2부** | 메뉴의 최선 시작점 + v9 오라클 편집의 상한 | **횟수 경쟁 가능.** 중앙값 TTFF 3.0 (기준 ≤5). 상한 진단임 | 같은 문서 | `results/laya_v11/part_b/` |
+| **v11 3부** | 시작점 선택만 바꾸고 균등 편집기로 진행: SOBOL-12 / RAND-1 / JOINT-1 / JOINT-3 | 세 비교 모두 차이 확인 못 함. 성공 11/7/11/13 (/20), 평균 TTFF 76.9/88.4/73.9/59.8. JOINT-1 vs SOBOL-12 p=0.61, vs RAND-1 p=0.77, JOINT-3 vs JOINT-1 p=0.79 | 같은 문서 | `results/laya_v11/part_c/` |
+
+이전 단계(v1–v4: GP 하네스, v2 Laya 힌트 팔, v3 획득 최적화, v4 prior)와 Laya 미세조정 준비 작업은 `research/experiment_protocol*.md`, `research/final_experiment_report.md`, `research/v3_acqopt_*.md`, `research/v4_phase0.md`, `research/laya_ft_*.md`에 있습니다.
+
+**한 줄 요약(v5–v11).** Laya가 편집을 하나씩 고르는 방식(S1, L0, JOINT)은 균등 선택이나 GP보다 낫지 않았습니다. 반면 같은 메뉴 안에 좋은 후보는 늘 있었고(v9 상한, v11 2부 중앙값 3), 원본 Laya의 JOINT 질문은 **시작점 고르기**에서만 균등보다 나은 신호를 보였습니다(v10). 이 신호가 실제 예산 절감으로 이어지는지는 v11 3부에서 확인되지 않았습니다. seed 10개·사양 2개라 검정력이 낮습니다.
+
 ## ARCH 벤치마크 비교표 (초안)
 
 벤치마크: ARCH-COMP FALS, Automatic Transmission 사양. 각 칸은 `반례 성공/10 · 평균 시뮬레이션 수`입니다.
@@ -92,10 +113,12 @@ S1 학습 스크립트는 PC용 PowerShell `experiments/laya_v5/run_s1.ps1`과 `
 | --- | --- |
 | `experiments/laya_ft/` | Laya 질문 생성, 인코딩, 미세조정 데이터·진단(혼합 사례, 상태 기준선 등) |
 | `experiments/laya_v5/` | S1 계열 학습/평가, ARCH 질문, 라우터, A/B 실행기 |
+| `experiments/laya_v6/` … `experiments/laya_v11/` | v6–v11 실행기·채점기·PC 실행 스크립트 (버전별 폴더) |
 | `experiments/sf/` | GP 대리 모델 반례 루프, ARCH(AT/CC) 하네스, v2/v3/v4 팔, 기준선 |
 | `experiments/matlab/` | Instance-1 시뮬레이터 |
 | `research/` | 프로토콜, 사전등록, 관련 연구, 보고서 |
+| `results/laya_v5/` … `results/laya_v11/` | 버전별 캠페인 기록(JSONL), 궤적(npz, 각 5MB 이하), 채점 JSON |
 | `results/` | 요약·작은 결과 파일 (로그와 5MB 초과 파일은 제외) |
 | `FILE_LIST.md` | 넣은 파일과 빼 둔 파일, 그 이유 |
 
-원본 작업 트리는 `exp-laya-ft`의 커밋 `b7326fe`입니다. CARLA/SIL 데이터 생성 코드와 주행 결과, 체크포인트, 로그, 비밀 값은 넣지 않았습니다.
+원본 작업 트리는 `exp-laya-ft`의 커밋 `b7326fe`(첫 공개본)와 `ceb8acc`(v6–v11 추가, v12 작업 전)입니다. 두 번째 반영에서는 레인 로그(`*.log`)와 빈 완료 표시 파일(`*.done`)을 뺐습니다. CARLA/SIL 데이터 생성 코드와 주행 결과, 체크포인트, 로그, 비밀 값은 넣지 않았습니다.
