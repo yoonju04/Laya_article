@@ -154,9 +154,14 @@ def main(argv=None) -> None:
 
         pair_probs = {}
         for start in range(0, len(qs), a.chunk):
-            res = ag.system_one(st_text, qs[start:start + a.chunk])
-            for (i, j), r in zip(ij_list[start:start + a.chunk], res):
-                p = r["probabilities"]
+            batch_q = qs[start:start + a.chunk]
+            batch_ij = ij_list[start:start + a.chunk]
+            qdict = {f"q{k}": q for k, q in enumerate(batch_q)}
+            res = ag.system_one(st_text, qdict)
+            if res["usage"].get("truncated") or res["usage"].get("options"):
+                raise RuntimeError(f"Runtime truncation in {sid}: {res['usage']}")
+            for k, (i, j) in enumerate(batch_ij):
+                p = res["answers"][f"q{k}"]["probabilities"]
                 pair_probs[(i, j)] = (float(p["A"]), float(p["B"]))
 
         ranked = rank_step(a.tag, st_obj, pair_probs)
