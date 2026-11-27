@@ -114,3 +114,39 @@ Reference only (not a primary): A vs U was 6 faster, 11 slower, 3 ties, p = 0.33
 3. **Stage 3 R arm:** seeds 11–20 on AT6b and AT6c, 20 campaigns, at most 2,000 sims (cumulative ≤ 5,477 of the 8,000 cap).
    - Laya cost is 240 ordered pairs per router step, ~6.4 s/step. Expect ~1.5–3 h depending on how early campaigns falsify, plus ~1 h MATLAB.
    - Then 4 primaries with Holm: R vs U, R vs A, R4-online vs U, R4-online vs A.
+
+---
+
+## Appendix A — "R3-s5 탐색적 팔" (exploratory R3 arm) and the one-direction cross-spec check
+
+Declared 2026-11-26, ~11:55 PM CST, and committed **before** anything in this appendix was run. The user (윤주 님) decided this in message t532u.
+This appendix is not a protocol change. `research/laya_v13_protocol.md` is untouched. The preregistered Stage 3 R arm (R3 retrained on seeds 1–10) and the preregistered cross-spec checks remain **not run**. The user will decide on them after seeing A.1 and A.2.
+
+### A.1 R3-s5 exploratory Stage 3 arm
+- **Router:** the existing checkpoint `results\laya_v13\r3_ckpt_s1_5`, trained on seeds 1–5 only (AT6b + AT6c, 42,362 rows, micro_batch 2 × grad_accum 16, 4 epochs). It is **not** the preregistered seeds 1–10 retrain. Arm label: `R3-s5`.
+- **Selection rule:** the same Stage 3 loop as U and R4-online.
+  - Sobol-12 initial design, the v6 parent rotation over the 4 lowest-ρ valid points, and v7 16-candidate edits with the same delta and duplicate/ineffective filtering. The Sobol fallback stream is also the same.
+  - At each step the rank-1 candidate comes from R3's order-symmetrized pairwise scoring. That is all ordered pairs, the same scorer code as Stage 1 (`pc_stage1_score.rank_step`), with SHA-256 tie-break `v13_tie|r3s5|{spec}_s{seed}_st{step}`.
+  - The state text is the R2/R3 format: the English spec, the L4 model summary, the `PARENT (...)` line and the `PARENT RESULT` line with integer rounding. These are exactly the inputs R3 was trained and scored on.
+  - Runtime audit: a step with any truncated pair, collapsed option or option capped at 48 tokens aborts the campaign. Such a campaign is reported, not silently fixed.
+- **Campaigns:** seeds 11–20 × AT6b and AT6c, 20 campaigns, budget 100, stopping at the first ρ < 0.
+  - CRN: the same 12 shared Sobol initial points per (spec, seed) as U, A and R4-online.
+  - TTFF is censored at 101. Success means falsified within the budget.
+- **Comparisons:** the same paired two-sided sign tests on censored TTFF (ties dropped) as for R4-online, with Holm across the Stage 3 family of 4: R3-s5 vs U, R3-s5 vs A, R4-online vs U, R4-online vs A.
+  - R3-s5 vs U: R3-s5 faster with p_Holm < 0.05 → "(탐색적) R3-s5 라우팅이 무작위 편집보다 빠르다".
+  - R3-s5 vs A: R3-s5 faster with p_Holm < 0.05 AND successes(R3-s5) ≥ successes(A) → "(탐색적) R3-s5 라우팅이 GP를 대체할 수 있다".
+  - Successes and mean censored TTFF are reported per arm and per spec.
+- **Status of verdicts:** they are **exploratory**. They do not replace or pre-empt the preregistered R arm verdicts in protocol section 4.
+- **Cost cap:** ≤ 2,000 new MATLAB sims. Cumulative Stage 3 is ≤ 5,477 of the 8,000 cap.
+
+### A.2 One-direction cross-spec check (AT6b → AT6c)
+- **Training:** R3 is retrained from base L0 on the AT6b rows of seeds 1–5 only. These are the `r3_train_s1_5.jsonl` rows with `meta.spec == "AT6b"`, keeping the paired 2-row blocks; about 25,098 rows.
+  - Hyperparameters are the same as R3: 4 epochs, micro_batch 2 × grad_accum 16, gradient checkpointing, package-default LR and loss, `calib_frac=0`, pair-preserving shuffle.
+  - Checkpoint: `results\laya_v13\r3_ckpt_at6b_s1_5`.
+- **Scoring:** the AT6c steps of seeds 6–10, 55 steps in 5 campaigns. Same scorer and R2-format inputs; tie-break tag `r3xb2c`.
+- **Metrics:** the Stage 1 metrics.
+  - Mean and median top-1 true rank, top-1 and top-3 hit rates, median regret.
+  - Near/far split, campaign-level sign test vs U (with the step level as secondary), and pairwise accuracy (raw and symmetrized).
+  - For reference, the main R3 is reported on the same 55 steps.
+- **Known limitation, declared before running:** there are only 5 AT6c campaigns with steps on seeds 6–10. The smallest attainable two-sided campaign sign-test p is 0.0625, so the campaign-level p < 0.05 part of the pass rule **cannot** be met by construction. A.2 is therefore read descriptively (mean rank ≤ 4.0, step-level test) and cannot produce a PASS.
+- This direction (train seeds 1–5 → score seeds 6–10) differs from the protocol's cross-spec definition (AT6b seeds 1–10 → AT6c seeds 1–10). It is exploratory as well.
