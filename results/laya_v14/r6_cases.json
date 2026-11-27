@@ -1,0 +1,29 @@
+{
+ "n_hits_s6_10": 10,
+ "hit": {
+  "step_id": "AT6b_s8_e15",
+  "n_valid": 16,
+  "parent_rho": 7.289706036827248,
+  "parent_line": "\nPARENT (delta=0.153): T 45.8 29.3 19.8 56.8 21.4 37.0 92.0; B 118.7 52.4 127.1\nThe speed check is closest to failing at 8.0 s (margin +7, gear 3). The RPM check is closest at 26.2 s (margin +368, gear 4). The speed check currently decides rho.",
+  "instruction": "From this PARENT, which edit lowers the overall margin (rho) the most?",
+  "r6_pick": "decrease throttle slope over [0,50]s (delta=0.153) Change 0-50 s: spans speed crisis, spans RPM crisis.",
+  "r6_pick_rho": 4.392975090517048,
+  "r6_pick_true_rank": 1.0,
+  "oracle_best": "decrease throttle slope over [0,50]s (delta=0.153) Change 0-50 s: spans speed crisis, spans RPM crisis.",
+  "oracle_best_rho": 4.392975090517048,
+  "regret": 0.0
+ },
+ "big_miss": {
+  "step_id": "AT6b_s9_e23",
+  "n_valid": 16,
+  "parent_rho": 680.7512359442912,
+  "parent_line": "\nPARENT (delta=0.270): T 73.6 45.4 7.0 54.9 4.0 75.5 62.1; B 98.1 63.2 198.2\nThe speed check is closest to failing at 8.0 s (margin -12, gear 4). The RPM check is closest at 2.1 s (margin -681, gear 2). The RPM check currently decides rho.",
+  "instruction": "From this PARENT, which edit lowers the overall margin (rho) the most?",
+  "r6_pick": "decrease throttle slope over [0,50]s (delta=0.270) Change 0-50 s: spans speed crisis, spans RPM crisis.",
+  "r6_pick_rho": 1042.731966297952,
+  "r6_pick_true_rank": 14.0,
+  "oracle_best": "decrease throttle mean over [0,25]s (delta=0.270) Change 0-32.4 s: spans speed crisis, spans RPM crisis.",
+  "oracle_best_rho": 12.071114936620354,
+  "regret": 1030.6608513613317
+ }
+}
