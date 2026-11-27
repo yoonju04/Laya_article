@@ -27,3 +27,12 @@
 - **Order:** A1 lane 1 starts first, then A2, then A1 lanes 2–3, all behind the RAM / MATLAB-count / ② step-rate gates.
 - **RAM at 11:42 CST:** 6.0 GB available (< 8 GB rule) and commit 54.9 / 61.6 GB, before any v15 MATLAB process. So
   MATLAB work waits behind the RAM gate (available − 2.5 GB per engine ≥ 8 GB).
+
+## 2026-11-27 11:55 CST — [A] time-stamp correction and launch state
+- The previous [A] entry's "12:05 CST" heading is wrong; it was written at about 11:50 CST (PC clock). No content change.
+- Pre-launch `_ren` leak check on the v2-final `_ren` prompt files (seeds 1–10, same LLM-F script): 0 hits of the word list
+  in all 20 `_ren` prompt files (responses: "shift" 1–2 times in 5 files, the model's own wording). `_thr` prompts carry
+  the real names, as intended. File: `results/laya_v15/A/leak_precheck_v2_s1_10.json`. No template change needed.
+- Orchestrator (`a_orchestrator`, PC pid 25568 → 28528) started 11:52 CST in gated mode; at start it waits on the RAM
+  gate (available 6.9 GB, commit headroom 7.2 GB). No MATLAB process or API call from part A so far. The orchestrator
+  was restarted once at 11:52 (log de-dup fix, before anything launched).

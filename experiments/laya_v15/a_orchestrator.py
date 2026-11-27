@@ -175,15 +175,15 @@ class Orchestrator:
         return sum(1 for j in self.a1_running.values() if j[0].poll() is None)
 
     def wait_gate(self, kind):
-        last = None
+        last, last_t = None, 0.0
         while True:
             self.tr.poll()
             g = self.gate(kind)
             if g is None:
                 return
-            if g != last:
+            if last is None or g.split()[0] != last.split()[0] or time.time() - last_t > 1800:
                 log(f"waiting ({kind}): {g}")
-                last = g
+                last, last_t = g, time.time()
             time.sleep(self.a.poll)
 
     def run_blocking(self, name, args, logf):
@@ -270,7 +270,7 @@ class Orchestrator:
                     started = True
                 elif g.startswith("G5"):
                     log(f"BUDGET STOP: {g}; {len(jobs)} A1 campaigns not started"); stop_new_a1 = True
-                elif g != last_wait:
+                elif last_wait is None or g.split()[0] != last_wait.split()[0]:
                     log(f"waiting (A1): {g}"); last_wait = g
             if a2_turn:
                 g = self.gate("A2")
@@ -279,7 +279,7 @@ class Orchestrator:
                     a2 = self.spawn([str(PY_BENCH), "-u", "-m", "experiments.laya_v15.a2_u_thr", "--out", str(a2_dir), "--i-am-launching"],
                                     ROOT, a2_dir / "a2.log", env=dict(os.environ, PYTHONUTF8="1"))
                     started = True; time.sleep(60)
-                elif g != last_wait:
+                elif last_wait is None or g.split()[0] != last_wait.split()[0]:
                     log(f"waiting (A2): {g}"); last_wait = g
             if stop_new_a1 and jobs and not self.a1_running:
                 log(f"A1 stopped with {len(jobs)} campaigns not started: {jobs}")
