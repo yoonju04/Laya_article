@@ -1,0 +1,18 @@
+{
+  "frozen": true,
+  "purpose": "Official v15 part B J-freeze (protocol section 4) after AT54 B1 and dev seeds 901-905. Values are the section-4 parameter rule applied to B1; they were not retuned on the dev seeds. Dev showed no feature/J code bug (official rho < 0 agrees with J <= 0 on the one counterexample).",
+  "D_CAP": 20.0,
+  "M_SCALE": 18.0,
+  "BRANCH": "gray",
+  "V_REF": 51.0,
+  "rule_inputs": {
+    "b1_n": 2000,
+    "b1_entry_runs": 1823,
+    "d_min_p95": 41.69,
+    "noentry_runs": 177,
+    "pos_neg_upm_gmax_n": 174,
+    "pos_neg_upm_gmax_p95": 17.52,
+    "entering_upm3_lt_-1": 0,
+    "speed_at_entry_p5_floor": 51
+  }
+}

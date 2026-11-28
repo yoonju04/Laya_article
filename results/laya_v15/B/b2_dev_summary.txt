@@ -1,0 +1,22 @@
+B2 dev campaigns (AT54, seeds 901-905, arms U-J and GP-J), finished 2026-11-28 13:32:56 CST.
+
+Launcher: pid 74612 / python 652, MATLAB 25688. Command: python -u -m experiments.laya_v15b.b_run camp --spec AT54 --tasks 901:U-J,901:GP-J,...,905:GP-J --j-frozen results\laya_v15\B\j_rule_dev.json --out results\laya_v15\B --i-am-launching. Logs: results/laya_v15/B/b2_dev_stdout.log, b2_dev_stderr.log. j_sha256 of j_rule_dev.json: 7ab7a0ece74949a62d5bfcd901c450b06375e134fb95e8bdd3f4714ccde02837. Engine start 5.33 s. Wall 13:21:34–13:32:56 CST (~11.4 min) for 937 sims.
+
+J parameters were NOT changed. Dev showed no feature/J code bug: the one official counterexample (rho = -0.5) has J = (2.32 - 2.5) / 20 = -0.009 <= 0, as required. Rule values from B1 stay: D_CAP 20, M_SCALE 18, BRANCH gray, V_REF 51. Official freeze: experiments/laya_v15b/j_frozen.json.
+
+| arm | seed | outcome | TTFF (censored 101) | best rho | best d_min (s) | attempted | wall_s |
+|---|---|---|---|---|---|---|---|
+| U-J | 901 | budget | 101 | 0.5 | 8.32 | 100 | 75.99 |
+| GP-J | 901 | falsified | 37 | -0.5 | 2.32 | 37 | 21.62 |
+| U-J | 902 | budget | 101 | 0.5 | 3.64 | 100 | 56.62 |
+| GP-J | 902 | budget | 101 | 0.5 | 2.83 | 100 | 57.71 |
+| U-J | 903 | budget | 101 | 0.5 | 4.08 | 100 | 87.27 |
+| GP-J | 903 | budget | 101 | 0.5 | 3.21 | 100 | 91.32 |
+| U-J | 904 | budget | 101 | 0.5 | 8.87 | 100 | 88.87 |
+| GP-J | 904 | budget | 101 | 0.5 | 8.47 | 100 | 51.97 |
+| U-J | 905 | budget | 101 | 0.5 | 8.28 | 100 | 52.67 |
+| GP-J | 905 | budget | 101 | 0.5 | 10.12 | 100 | 91.50 |
+
+U-J: 0/5 falsified. GP-J: 1/5 falsified (s901). Runs with d_min < 3.0 s: GP-J s901 (2.32, also rho < 0) and GP-J s902 (2.83). B1 already had 2/2000 with d_min < 3.0 (min 2.80). The section-5 CMA-ES gate (any AT54 sim of B1, dev or CMA-ES with d_min < 3.0 s) therefore already passes on B1+dev; CMA-ES is still run as specified.
+
+x0 for CMA-ES (lowest J over B1 + dev, ties -> earliest): dev GP-J s901 eval 37, J = -0.009, d_min = 2.32, rho = -0.5, violation true. File: results/laya_v15/B/gate_x0.json. B1 stored J was null (B1 ran before params were attached); recomputing J from features with the rule params gives a B1 minimum of 0.015 at idx 827 (d_min 2.80), which is higher than the dev counterexample, so x0 is unchanged.
