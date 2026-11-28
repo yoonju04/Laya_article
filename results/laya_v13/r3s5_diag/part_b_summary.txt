@@ -1,0 +1,12 @@
+steps scored 85/85, sims 1166/1166, invalid 0, chosen re-sim max rel diff 0.0
+MEAN rank 2.90 | median 2.00 | uniform-expected 7.36 | oracle-trajectory 3.28
+top1 0.435 top3 0.741 | mean regret 19.66 | chosen improves parent 0.553 | best-of-K improves parent 0.765
+mean of campaign means 2.90, median 2.40
+rank hist (ceil): {'1': 37, '2': 17, '3': 9, '4': 8, '5': 6, '6': 1, '7': 1, '8': 1, '10': 1, '11': 1, '14': 1, '15': 1, '16': 1}
+by_spec AT6b: n=45 mean 2.74 median 1.50 uniform 7.31 top1 0.49 chosen-improves-parent 0.62 best-improves-parent 0.69
+by_spec AT6c: n=40 mean 3.08 median 2.00 uniform 7.41 top1 0.38 chosen-improves-parent 0.47 best-improves-parent 0.85
+by_sample_pos 1: n=17 mean 4.94 median 3.00 uniform 8.44 top1 0.18 chosen-improves-parent 0.82 best-improves-parent 1.00
+by_sample_pos 2: n=17 mean 2.91 median 2.00 uniform 7.41 top1 0.29 chosen-improves-parent 0.71 best-improves-parent 1.00
+by_sample_pos 3: n=17 mean 2.82 median 2.00 uniform 7.12 top1 0.47 chosen-improves-parent 0.41 best-improves-parent 0.59
+by_sample_pos 4: n=17 mean 2.06 median 1.00 uniform 6.94 top1 0.53 chosen-improves-parent 0.41 best-improves-parent 0.65
+by_sample_pos 5: n=17 mean 1.76 median 1.00 uniform 6.88 top1 0.71 chosen-improves-parent 0.41 best-improves-parent 0.59
