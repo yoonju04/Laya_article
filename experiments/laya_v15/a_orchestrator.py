@@ -153,7 +153,9 @@ class TrainRate:
         return changed
 
     def stopped(self):
-        return time.time() - self.last_change > TRAIN_ACTIVE_S
+        """True when (2) is not running: DONE marker exists, no log, or the log has been idle >= 20 min.
+        v15.3: must not treat a finished log as 'still running' just because poll() stamped last_change=now."""
+        return not self.running()
 
     def running(self):
         """(2) counts as running: a log exists, was written recently and the step-2 DONE marker does not exist."""

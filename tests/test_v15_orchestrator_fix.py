@@ -95,3 +95,27 @@ def test_ram_floor_g3(tmp_path, monkeypatch):
     # old 8 GB threshold must no longer block a 4.0–7.9 GB-after-engine reading
     monkeypatch.setattr(O, "mem_mb", lambda: (O.ENGINE_MB + 4096, 10_000))
     assert o.gate("A2") is None
+
+def test_stopped_follows_running(tmp_path, monkeypatch):
+    """A finished ② log (DONE present) must count as stopped on a fresh start, even if poll() just stamped last_change."""
+    p = tmp_path / "s2b_train_restart.out"
+    _log(p, 1, [3700])
+    done = tmp_path / "DONE"
+    monkeypatch.setattr(O, "TRAIN_DONE", done)
+    tr = O.TrainRate(tmp_path)
+    tr.poll()
+    assert tr.last_change > time.time() - 5  # just stamped
+    assert tr.running() is True
+    assert tr.stopped() is False
+    done.write_text("x")
+    assert tr.running() is False
+    assert tr.stopped() is True
+    # G4 must not block a new orchestrator after ② has a DONE marker
+    monkeypatch.setattr(O, "OUT", tmp_path / "A"); (tmp_path / "A").mkdir()
+    monkeypatch.setattr(O, "CHAIN", tmp_path); (tmp_path / "s1_stage3_r3s5.DONE").write_text("x")
+    monkeypatch.setattr(O, "matlab_count", lambda: 0)
+    monkeypatch.setattr(O, "mem_mb", lambda: (O.ENGINE_MB + O.RAM_FLOOR_MB + 100, 10_000))
+    o = O.Orchestrator.__new__(O.Orchestrator)
+    o.tr = tr
+    o.base_rate = None
+    assert o.gate("A2") is None
