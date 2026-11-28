@@ -1,0 +1,20 @@
+v15 B3 (protocol §6), seeds 1-10, budget 100, TTFF censored at 101. J freeze 01c80fe51acd
+
+[AT51] arm  FR  median_TTFF(cens101)  best_d_min  TTFF by seed
+  R0      0/10  101.0  9.4  [101, 101, 101, 101, 101, 101, 101, 101, 101, 101]  inv=0
+  U-rho   0/10  101.0  4.76  [101, 101, 101, 101, 101, 101, 101, 101, 101, 101]  inv=0
+  U-J     0/10  101.0  2.71  [101, 101, 101, 101, 101, 101, 101, 101, 101, 101]  inv=0
+  GP-rho  0/10  101.0  5.44  [101, 101, 101, 101, 101, 101, 101, 101, 101, 101]  inv=0
+  GP-J    2/10  101.0  2.2  [101, 101, 101, 63, 101, 101, 101, 101, 99, 101]  inv=0
+
+[AT54] arm  FR  median_TTFF(cens101)  best_d_min  TTFF by seed
+  R0      1/10  101.0  1.88  [101, 101, 101, 101, 101, 101, 101, 101, 101, 58]  inv=0
+  U-rho   0/10  101.0  4.32  [101, 101, 101, 101, 101, 101, 101, 101, 101, 101]  inv=0
+  U-J     0/10  101.0  2.59  [101, 101, 101, 101, 101, 101, 101, 101, 101, 101]  inv=0
+  GP-rho  0/10  101.0  3.0  [101, 101, 101, 101, 101, 101, 101, 101, 101, 101]  inv=0
+  GP-J    3/10  101.0  1.68  [101, 101, 101, 101, 79, 22, 64, 101, 101, 101]  inv=0
+
+MAIN AT51 U-J vs U-rho: U-J faster 0, U-rho faster 0, ties 10, p=None -> 판정 불가(모든 시드 동률)
+secondary AT51 GP-J vs GP-rho: GP-J faster 2, GP-rho faster 0, ties 8, unadjusted p=0.5
+secondary AT54 U-J vs U-rho: U-J faster 0, U-rho faster 0, ties 10, unadjusted p=None
+secondary AT54 GP-J vs GP-rho: GP-J faster 3, GP-rho faster 0, ties 7, unadjusted p=0.25

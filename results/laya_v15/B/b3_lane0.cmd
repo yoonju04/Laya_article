@@ -1,0 +1,5 @@
+@echo off
+cd /d C:\Users\omen\sil_bench\surrogate_falsif
+"C:\Users\omen\sil_bench\.venv-bench\Scripts\python.exe" -u -m experiments.laya_v15b.b_run camp --spec AT51 --tasks 1:R0,1:U-rho,1:U-J,1:GP-rho,1:GP-J,3:R0,3:U-rho,3:U-J,3:GP-rho,3:GP-J,5:R0,5:U-rho,5:U-J,5:GP-rho,5:GP-J,7:R0,7:U-rho,7:U-J,7:GP-rho,7:GP-J,9:R0,9:U-rho,9:U-J,9:GP-rho,9:GP-J --j-frozen experiments\laya_v15b\j_frozen.json --j-freeze-commit 01c80fe51acd --lane 0 --nlanes 2 --out results\laya_v15\B --i-am-launching >> results\laya_v15\B\b3_lane0_stdout.log 2>> results\laya_v15\B\b3_lane0_stderr.log
+"C:\Users\omen\sil_bench\.venv-bench\Scripts\python.exe" -u -m experiments.laya_v15b.b_run camp --spec AT54 --tasks 1:R0,1:U-rho,1:U-J,1:GP-rho,1:GP-J,3:R0,3:U-rho,3:U-J,3:GP-rho,3:GP-J,5:R0,5:U-rho,5:U-J,5:GP-rho,5:GP-J,7:R0,7:U-rho,7:U-J,7:GP-rho,7:GP-J,9:R0,9:U-rho,9:U-J,9:GP-rho,9:GP-J --j-frozen experiments\laya_v15b\j_frozen.json --j-freeze-commit 01c80fe51acd --lane 0 --nlanes 2 --out results\laya_v15\B --i-am-launching >> results\laya_v15\B\b3_lane0_stdout.log 2>> results\laya_v15\B\b3_lane0_stderr.log
+echo done> results\laya_v15\B\b3_lane0.finished
