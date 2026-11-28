@@ -1,0 +1,8 @@
+v15 B feasibility gate (protocol §5), CMA-ES seed 906, sigma0 0.2, x0 = gate_x0.json (dev GP-J s901 eval 37, J=-0.009)
+J frozen: experiments/laya_v15b/j_frozen.json sha256 4dafeb48..., freeze commit 01c80fe51acd
+evals: 1000  invalid: 0
+rho<0 (violations): 4 at eval_idx [757, 786, 806, 807]
+sims with d_min < 3.0 s: 11 (first at eval 31)
+best d_min: 1.97 s at eval 786
+lowest J: -0.026500000000000003 at eval 786
+Gate (any AT54 sim of B1, dev or CMA-ES with d_min < 3.0 s): PASS (dev GP-J s901 d_min 2.32 s already; CMA-ES alone also passes)
