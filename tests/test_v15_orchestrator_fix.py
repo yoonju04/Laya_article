@@ -70,3 +70,28 @@ def test_find_processes():
     assert O.find_a1_process(procs, "AT6b_ren", 1) is None        # --seed 1 must not match seed 11
     assert O.find_a1_process(procs, "AT6b_thr", 11) is None
     assert O.find_a2_process(procs) == 20
+
+def test_ram_floor_g3(tmp_path, monkeypatch):
+    """v15.3: G3 uses RAM_FLOOR_MB (4096), not the old 8192 hard-code."""
+    assert O.RAM_FLOOR_MB == 4096
+    monkeypatch.setattr(O, "OUT", tmp_path / "A")
+    (tmp_path / "A").mkdir()
+    monkeypatch.setattr(O, "CHAIN", tmp_path)
+    (tmp_path / "s1_stage3_r3s5.DONE").write_text("x")
+    monkeypatch.setattr(O, "TRAIN_DONE", tmp_path / "DONE")
+    (tmp_path / "DONE").write_text("x")  # training stopped: skip G4
+    monkeypatch.setattr(O, "matlab_count", lambda: 0)
+    o = O.Orchestrator.__new__(O.Orchestrator)
+    o.tr = O.TrainRate(tmp_path)
+    o.tr.poll()
+    o.tr.last_change = time.time() - (O.TRAIN_ACTIVE_S + 10)  # stopped(): skip G4
+    # just below the floor after reserving one engine -> G3
+    monkeypatch.setattr(O, "mem_mb", lambda: (O.ENGINE_MB + O.RAM_FLOOR_MB - 1, 10_000))
+    g = o.gate("A2")
+    assert g and g.startswith("G3 RAM")
+    # exactly at the floor after reserving one engine -> pass (commit headroom also OK)
+    monkeypatch.setattr(O, "mem_mb", lambda: (O.ENGINE_MB + O.RAM_FLOOR_MB, 10_000))
+    assert o.gate("A2") is None
+    # old 8 GB threshold must no longer block a 4.0–7.9 GB-after-engine reading
+    monkeypatch.setattr(O, "mem_mb", lambda: (O.ENGINE_MB + 4096, 10_000))
+    assert o.gate("A2") is None

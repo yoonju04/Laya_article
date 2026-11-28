@@ -76,3 +76,9 @@
   locale code page → cp949 → utf-8 (never raising); `gate()` and `poll_train()` catch any exception, log a WARNING and retry at the next
   poll instead of exiting. New test `tests/test_v15_orchestrator_cp949.py` (4 tests). Finished campaigns are skipped by `.done` /
   `A2_DONE` exactly as before; nothing is rerun.
+
+## [A] 2026-11-28 13:21 CST — RAM floor 8192 → 4096 MB after ② ended
+(Authorised by 윤주 님, 2026-11-28 13:17 CST, t555u. Protocol docs untouched; no A1/A2 or B result or analysis rule changed.)
+- **Change:** the G3 free-RAM-after-new-engine floor is lowered from 8192 MB (8 GB) to 4096 MB (4 GB). The check is `available physical RAM − ENGINE_MB (2500) ≥ RAM_FLOOR_MB (4096)`; if it is not, no new lane is started. Running campaigns are never cut. The commit-charge gate is unchanged (`available commit ≥ 2 × ENGINE_MB`). The same 4 GB floor is applied to v15 B launches (a new B lane is not started if free RAM after the new engine would be below 4 GB).
+- **Reason:** "② 종료로 규칙 목적 소멸". The 8 GB rule existed to protect ② training; ② finished 08:52 CST.
+- **Code:** `experiments/laya_v15/a_orchestrator.py` constant `RAM_FLOOR_MB = 4096` (was a hard-coded 8192); test `tests/test_v15_orchestrator_fix.py::test_ram_floor_g3`.

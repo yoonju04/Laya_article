@@ -3,7 +3,7 @@
 Gates checked before EVERY new MATLAB-using process (never kills anything; running campaigns are never cut):
   G1 chain step (1) done      : results/gpu_chain_nov27/s1_stage3_r3s5.DONE exists
   G2 MATLAB engines           : count(MATLAB.exe) + 1 <= 5 (shared with part B); <= 2 while (2) is training (v15.1 fix)
-  G3 RAM                      : available physical RAM - ENGINE_MB >= 8 GB  and  available commit >= 2*ENGINE_MB
+  G3 RAM                      : available physical RAM - ENGINE_MB >= RAM_FLOOR_MB (4 GB; was 8 GB until ② ended)  and  available commit >= 2*ENGINE_MB
   G4 training speed (2)       : baseline items/s of the NEWEST results/gpu_chain_nov27/s2b_train*.out (v15.1 fix: follows the
                                 restarted log; rate = optimizer micro-steps x micro_batch, so a micro-batch change does not
                                 fake a slowdown), measured only after the log has run >= 10 min warm-up plus >= 15 min of steps
@@ -44,6 +44,7 @@ BASELINE_WINDOW_S = 900                # baseline needs >= 15 min of step lines 
 MAX_MATLAB_TRAINING = 2                # v15.1: total MATLAB.exe on the PC while (2) trains
 OUT = ROOT / "results" / "laya_v15" / "A"
 ENGINE_MB = 2500
+RAM_FLOOR_MB = 4096            # v15.3: was 8192; lowered after ② ended (윤주 님 t555u)
 MAX_MATLAB = 5
 PAUSE_FILE_NAME = "PAUSE"
 BELOW_NORMAL = 0x00004000
@@ -284,8 +285,8 @@ class Orchestrator:
         if n + 1 > cap:
             return f"G2 MATLAB={n} cap={cap}"
         avail, commit = mem_mb()
-        if avail - ENGINE_MB < 8192 or commit < 2 * ENGINE_MB:
-            return f"G3 RAM avail={avail:.0f}MB commit_avail={commit:.0f}MB"
+        if avail - ENGINE_MB < RAM_FLOOR_MB or commit < 2 * ENGINE_MB:
+            return f"G3 RAM avail={avail:.0f}MB commit_avail={commit:.0f}MB floor={RAM_FLOOR_MB}"
         if not self.tr.stopped():
             if self.base_rate is None:
                 r = self.tr.rate(self.tr.first_seen + BASELINE_WARMUP_S, min_window=BASELINE_WINDOW_S) if self.tr.first_seen else None
