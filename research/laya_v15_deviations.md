@@ -36,3 +36,30 @@
 - Orchestrator (`a_orchestrator`, PC pid 25568 → 28528) started 11:52 CST in gated mode; at start it waits on the RAM
   gate (available 6.9 GB, commit headroom 7.2 GB). No MATLAB process or API call from part A so far. The orchestrator
   was restarted once at 11:52 (log de-dup fix, before anything launched).
+
+## 2026-11-27 21:10 CST — [A] orchestrator paused and patched (v15.1); ② restarted at micro-batch 1
+(Authorised by 윤주 님, 2026-11-27 21:01 CST. Protocol docs untouched; no A1/A2 result or analysis rule changed.)
+- **Why:** the ② cross-spec training (v13 Appendix A, step 2b) ran at ≈2.95 s/micro-step (normal 0.284) because an unrelated
+  `cmd.exe` process (pid 66324, later 23288; started by a SYSTEM scheduled task `\Microsoft\Windows\Google\GoogleUpdateTaskSYSTEM`,
+  not by our scripts) holds ≈1.5 GB of the 8 GB GPU, so ② spilled into shared memory. That process was not killed (source not ours;
+  reported to 윤주 님). ② has priority over v15. Also found: the orchestrator's ② baseline (0.3393 step/s) had been measured in the
+  slow phase, so it could never have protected ② (threshold 0.305 step/s vs a normal ≈3.5 step/s), and it read a fixed log path.
+- **② change (not a v15 protocol item):** chain `gpu_chain_nov27` (pid 54980) and training (21952/69680) were stopped at 21:02:55 CST at
+  epoch 2 step 50 (the epoch-1 weights-only `checkpoint_latest` has no optimizer/scheduler state, so no resume). The partial dir was
+  renamed `results/laya_v13/r3_ckpt_at6b_s1_5.partial_ep1_stopped_20261127T2102`. ② restarted from scratch 21:03:37 CST via the NEW
+  script `gpu_chain_nov27_restart.ps1` (original untouched), steps 2b→3→4, log `s2b_train_restart.out`, with `--micro-batch 1`
+  (trainer sets grad_accum = 32 // micro_batch = 32, so the effective batch stays 32 and the 3,140 optimizer updates are unchanged).
+  Same data/seed/config otherwise; micro-batching changes only floating-point summation order/padding. Measured 0.300 s per
+  micro-step = 3.33 items/s (the old normal at micro-batch 2 was ≈7 items/s), i.e. ≈2× slower per item than normal, ≈8.4 h in total.
+- **Orchestrator pause:** no pause switch existed, so the orchestrator (pid 28528, launcher 25568) was stopped at 21:05 CST while
+  A1 `AT6b_ren` s11 (pids 17336/5800) and A2 (52572/20092) were running; both children were left alive (the orchestrator does not
+  own their lifetime on Windows). A1 finished before the pause: `AT6b_thr` s11, `AT6c_thr` s11 (both with `.done`). No campaign was
+  started between 21:05 CST and the relaunch.
+- **Fixes (commit "v15.1 orchestrator", `a_orchestrator.py` + `tests/test_v15_orchestrator_fix.py`, 5 MATLAB-free tests):**
+  (a) the ② baseline is re-measured only after the (new) training log has run a 10 min warm-up and 15 min of steps, and is reset when
+  the newest log changes; rate = micro-steps × micro_batch (parsed from the log header) so a micro-batch change cannot fake a slowdown;
+  (b) the training log is the newest `s2b_train*.out` in `results/gpu_chain_nov27`, not a fixed path; (c) while ② is training
+  (log written within 20 min and no step-2 `.DONE`), the total number of `MATLAB.exe` on the PC is capped at 2 (counted across all
+  jobs); the normal cap 5 applies again when ② stops; (d) on start, still-running A1/A2 children are adopted by command line instead
+  of being relaunched, finished campaigns are skipped by their `.done` files as before; (e) `results/laya_v15/A/PAUSE` blocks new launches.
+  The 0.9× slowdown rule, cost cap ($40), gate order and A1/A2 definitions are unchanged.
