@@ -1,0 +1,48 @@
+2026-11-28T13:26:03 ORCH START pid=50632 a1_lanes=3 cap=40.0
+2026-11-28T13:26:03 key=present
+2026-11-28T13:26:05 START A1 AT6b_thr s16 spent_before=3.037 running=1 limit=3
+2026-11-28T13:27:25 START A1 AT6c_thr s16 spent_before=3.043 running=2 limit=3
+2026-11-28T13:28:46 waiting (A1): G3 RAM avail=5274MB commit_avail=17836MB floor=4096
+2026-11-28T13:30:08 END A1 AT6c_thr s16 rc=0 wall_s=162 n=2 ttff=2 cost=0.020 spent=3.091
+2026-11-28T13:30:08 START A1 AT6b_ren s16 spent_before=3.091 running=2 limit=3
+2026-11-28T13:31:28 END A1 AT6b_thr s16 rc=0 wall_s=323 n=5 ttff=5 cost=0.054 spent=3.117
+2026-11-28T13:31:49 START A1 AT6c_ren s16 spent_before=3.117 running=2 limit=3
+2026-11-28T13:33:09 START A1 AT6b_thr s17 spent_before=3.136 running=3 limit=3
+2026-11-28T13:35:10 END A1 AT6b_thr s17 rc=0 wall_s=120 n=2 ttff=2 cost=0.014 spent=3.207
+2026-11-28T13:35:30 START A1 AT6c_thr s17 spent_before=3.207 running=3 limit=3
+2026-11-28T13:40:31 END A1 AT6c_thr s17 rc=0 wall_s=300 n=5 ttff=5 cost=0.052 spent=3.388
+2026-11-28T13:40:31 waiting (A1): G0 PAUSE file present
+2026-11-28T13:41:11 waiting (A1): G3 RAM avail=6447MB commit_avail=19245MB floor=4096
+2026-11-28T13:49:23 END A1 AT6b_ren s16 rc=0 wall_s=1156 n=15 ttff=15 cost=0.232 spent=3.609
+2026-11-28T13:49:24 START A1 AT6b_ren s17 spent_before=3.609 running=2 limit=3
+2026-11-28T13:56:13 START A1 AT6c_ren s17 spent_before=3.766 running=3 limit=3
+2026-11-28T13:58:33 END A1 AT6c_ren s16 rc=0 wall_s=1604 n=21 ttff=21 cost=0.321 spent=3.835
+2026-11-28T13:58:33 START A1 AT6b_thr s18 spent_before=3.835 running=3 limit=3
+2026-11-28T14:03:14 END A1 AT6b_thr s18 rc=0 wall_s=280 n=4 ttff=4 cost=0.043 spent=4.003
+2026-11-28T14:03:35 START A1 AT6c_thr s18 spent_before=4.003 running=3 limit=3
+2026-11-28T14:09:15 END A1 AT6c_ren s17 rc=0 wall_s=783 n=10 ttff=10 cost=0.150 spent=4.217
+2026-11-28T14:09:16 START A1 AT6b_ren s18 spent_before=4.217 running=3 limit=3
+2026-11-28T14:10:56 END A1 AT6c_thr s18 rc=0 wall_s=441 n=7 ttff=7 cost=0.082 spent=4.268
+2026-11-28T14:10:56 START A1 AT6c_ren s18 spent_before=4.268 running=3 limit=3
+2026-11-28T14:29:58 END A1 AT6b_ren s18 rc=0 wall_s=1242 n=16 ttff=16 cost=0.253 spent=4.978
+2026-11-28T14:29:59 START A1 AT6b_thr s19 spent_before=4.978 running=3 limit=3
+2026-11-28T14:40:20 END A1 AT6b_thr s19 rc=0 wall_s=621 n=10 ttff=10 cost=0.118 spent=5.376
+2026-11-28T14:40:41 START A1 AT6c_thr s19 spent_before=5.392 running=3 limit=3
+2026-11-28T14:43:21 END A1 AT6c_ren s18 rc=0 wall_s=1944 n=24 ttff=24 cost=0.405 spent=5.455
+2026-11-28T14:43:21 START A1 AT6b_ren s19 spent_before=5.455 running=3 limit=3
+2026-11-28T14:45:42 END A1 AT6c_thr s19 rc=0 wall_s=301 n=4 ttff=4 cost=0.051 spent=5.549
+2026-11-28T14:45:42 START A1 AT6c_ren s19 spent_before=5.549 running=3 limit=3
+2026-11-28T14:57:43 END A1 AT6b_ren s17 rc=0 wall_s=4100 n=52 ttff=52 cost=0.871 spent=5.996
+2026-11-28T14:58:04 START A1 AT6b_thr s20 spent_before=5.996 running=3 limit=3
+2026-11-28T15:01:45 END A1 AT6b_thr s20 rc=0 wall_s=220 n=3 ttff=3 cost=0.031 spent=6.145
+2026-11-28T15:02:06 START A1 AT6c_thr s20 spent_before=6.145 running=3 limit=3
+2026-11-28T15:05:06 END A1 AT6c_thr s20 rc=0 wall_s=180 n=3 ttff=3 cost=0.026 spent=6.243
+2026-11-28T15:05:07 START A1 AT6b_ren s20 spent_before=6.243 running=3 limit=3
+2026-11-28T15:11:07 END A1 AT6c_ren s19 rc=0 wall_s=1525 n=20 ttff=20 cost=0.308 spent=6.464
+2026-11-28T15:11:08 START A1 AT6c_ren s20 spent_before=6.464 running=3 limit=3
+2026-11-28T15:21:49 END A1 AT6c_ren s20 rc=0 wall_s=641 n=9 ttff=9 cost=0.120 spent=6.855
+2026-11-28T15:34:10 END A1 AT6b_ren s20 rc=0 wall_s=1744 n=24 ttff=24 cost=0.365 spent=7.193
+2026-11-28T15:51:52 END A1 AT6b_ren s19 rc=0 wall_s=4111 n=51 ttff=51 cost=0.872 spent=7.424
+2026-11-28T15:52:13 START A1-replay
+2026-11-28T15:53:53 END A1-replay rc=0
+2026-11-28T15:53:53 ORCH DONE

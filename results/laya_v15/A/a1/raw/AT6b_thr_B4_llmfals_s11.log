@@ -1,0 +1,986 @@
+DEBUG:staliro.core.scenario:Beginning experiment
+DEBUG:staliro.core.scenario:1 runs of 100 iterations
+DEBUG:staliro.core.scenario:Initial seed: 11
+DEBUG:staliro.core.scenario:Parallelization: None
+DEBUG:openai._base_client:Request options: {'method': 'post', 'url': '/responses', 'files': None, 'idempotency_key': 'stainless-python-retry-457fa5a4-782f-49d6-9fcf-782a883d8467', 'json_data': {'input': [{'role': 'system', 'content': 'You are an expert optimization assistant that understands system behavior and generates a new sample point.'}, {'role': 'user', 'content': "You are an optimization assistant for a system falsification task. Your goal is to find input parameters that violate system specifications (negative robustness values indicate violations).\n\nSYSTEM SPECIFICATION TO VIOLATE:\nSTL Formula: ((G[0, 30] (rpm <= 2900)) -> (G[0,8] (speed <= 48)))\n\n\nOUTPUT VARIABLES:\nspeed\nrpm\n\nINPUT CONTROL PARAMETERS:\nThe input space has 10 dimensions representing control parameters:\nDimension 1: [0.0, 100.0] - Throttle level at t=0.0s\nDimension 2: [0.0, 100.0] - Throttle level at t=8.3s\nDimension 3: [0.0, 100.0] - Throttle level at t=16.7s\nDimension 4: [0.0, 100.0] - Throttle level at t=25.0s\nDimension 5: [0.0, 100.0] - Throttle level at t=33.3s\nDimension 6: [0.0, 100.0] - Throttle level at t=41.7s\nDimension 7: [0.0, 100.0] - Throttle level at t=50.0s\nDimension 8: [0.0, 325.0] - Brake pressure at t=0.0s\nDimension 9: [0.0, 325.0] - Brake pressure at t=25.0s\nDimension 10: [0.0, 325.0] - Brake pressure at t=50.0s\n\nOPTIMIZATION CONTEXT:\n- Lower robustness values are better (negative values indicate specification violations)\n- Use the semantic meaning of each dimension and the specification requirements to make informed decisions\n- Pay attention to the system output states to understand how inputs affect system behavior\n\nRECENT OPTIMIZATION HISTORY (last 0 samples):\nNo previous evaluations available\n\nBased on this history, the specification requirements, the dimension meanings, and the observed system outputs, generate a new sample point that is different from all points above and is likely to achieve a lower robustness value (violation).\nConsider:\n1. Which parameter combinations led to lower robustness values in the history\n2. How the system outputs changed with different input parameters\n3. The physical/logical meaning of each parameter and how it affects the output variables\n4. How the specification constrains the output variables and what inputs might violate these constraints\n5. Patterns in the output states that might indicate approaching or achieving violations\nThink step by step and generate the new sample point as a comma-separated list of numeric numbers within the bounds. Do not write code. At the end of your response, put the new sample with 10 dimensions. The sample point should start with '<point>' then the comma-separated list of numbers and end with '</point>'.\n"}], 'model': 'gpt-5-mini', 'reasoning': {'effort': 'high', 'summary': None}}}
+DEBUG:openai._base_client:Sending HTTP Request: POST https://api.openai.com/v1/responses
+DEBUG:httpcore.connection:connect_tcp.started host='api.openai.com' port=443 local_address=None timeout=5.0 socket_options=None
+DEBUG:httpcore.connection:connect_tcp.complete return_value=<httpcore._backends.sync.SyncStream object at 0x0000025E35267D10>
+DEBUG:httpcore.connection:start_tls.started ssl_context=<ssl.SSLContext object at 0x0000025E2C6E8D40> server_hostname='api.openai.com' timeout=5.0
+DEBUG:httpcore.connection:start_tls.complete return_value=<httpcore._backends.sync.SyncStream object at 0x0000025E35267ED0>
+DEBUG:httpcore.http11:send_request_headers.started request=<Request [b'POST']>
+DEBUG:httpcore.http11:send_request_headers.complete
+DEBUG:httpcore.http11:send_request_body.started request=<Request [b'POST']>
+DEBUG:httpcore.http11:send_request_body.complete
+DEBUG:httpcore.http11:receive_response_headers.started request=<Request [b'POST']>
+DEBUG:httpcore.http11:receive_response_headers.complete return_value=(b'HTTP/1.1', 200, b'OK', [(b'Date', b'Sat, 28 Nov 2026 02:10:13 GMT'), (b'Content-Type', b'application/json'), (b'Transfer-Encoding', b'chunked'), (b'Connection', b'keep-alive'), (b'CF-Ray', b'a615d4e5299bebe1-DFW'), (b'CF-Cache-Status', b'DYNAMIC'), (b'Server', b'cloudflare'), (b'Strict-Transport-Security', b'max-age=31536000; includeSubDomains; preload'), (b'X-Content-Type-Options', b'nosniff'), (b'access-control-expose-headers', b'X-Request-ID, Server-Timing-Total, X-OpenAI-Inference-Capacity-Reason'), (b'access-control-expose-headers', b'CF-Ray'), (b'Access-Control-Expose-Headers', b'CF-Ray'), (b'openai-organization', b'kmu-ejfdki'), (b'openai-processing-ms', b'34777'), (b'openai-project', b'proj_cNsfoXJftOvALXirhes7lUrH'), (b'openai-version', b'2020-10-01'), (b'x-ratelimit-limit-requests', b'30000'), (b'x-ratelimit-limit-tokens', b'180000000'), (b'x-ratelimit-remaining-requests', b'29999'), (b'x-ratelimit-remaining-tokens', b'179996697'), (b'x-ratelimit-reset-requests', b'2ms'), (b'x-ratelimit-reset-tokens', b'1ms'), (b'x-request-id', b'req_7d5cc113d6b34726a9640c5660ad2fb9'), (b'set-cookie', b'__cf_bm=dnvDH_UCHlLc2iStOnpYH59seYL6PYZNFx6_4TFHETQ-1795831778.1055434-1.0.1.1-2OpeXXZpL4.nnQVwk8suS.GKOT3zINBP4j6MVU_N1PfJ82ZubWUu59OLy9RlRT7HkWaJzWwB3x8Fa9uxBrRn_3zeXF4LVnG1Zc78boIqmmYc_akOdReHENa.DrJS9amO; HttpOnly; SameSite=None; Partitioned; Secure; Path=/; Domain=api.openai.com; Expires=Sat, 28 Nov 2026 02:40:13 GMT'), (b'Content-Encoding', b'gzip'), (b'alt-svc', b'h3=":443"; ma=86400')])
+INFO:httpx:HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+DEBUG:httpcore.http11:receive_response_body.started request=<Request [b'POST']>
+DEBUG:httpcore.http11:receive_response_body.complete
+DEBUG:httpcore.http11:response_closed.started
+DEBUG:httpcore.http11:response_closed.complete
+DEBUG:openai._base_client:HTTP Response: POST https://api.openai.com/v1/responses "200 OK" Headers([('date', 'Sat, 28 Nov 2026 02:10:13 GMT'), ('content-type', 'application/json'), ('transfer-encoding', 'chunked'), ('connection', 'keep-alive'), ('cf-ray', 'a615d4e5299bebe1-DFW'), ('cf-cache-status', 'DYNAMIC'), ('server', 'cloudflare'), ('strict-transport-security', 'max-age=31536000; includeSubDomains; preload'), ('x-content-type-options', 'nosniff'), ('access-control-expose-headers', 'X-Request-ID, Server-Timing-Total, X-OpenAI-Inference-Capacity-Reason'), ('access-control-expose-headers', 'CF-Ray'), ('access-control-expose-headers', 'CF-Ray'), ('openai-organization', 'kmu-ejfdki'), ('openai-processing-ms', '34777'), ('openai-project', 'proj_cNsfoXJftOvALXirhes7lUrH'), ('openai-version', '2020-10-01'), ('x-ratelimit-limit-requests', '30000'), ('x-ratelimit-limit-tokens', '180000000'), ('x-ratelimit-remaining-requests', '29999'), ('x-ratelimit-remaining-tokens', '179996697'), ('x-ratelimit-reset-requests', '2ms'), ('x-ratelimit-reset-tokens', '1ms'), ('x-request-id', 'req_7d5cc113d6b34726a9640c5660ad2fb9'), ('set-cookie', '__cf_bm=dnvDH_UCHlLc2iStOnpYH59seYL6PYZNFx6_4TFHETQ-1795831778.1055434-1.0.1.1-2OpeXXZpL4.nnQVwk8suS.GKOT3zINBP4j6MVU_N1PfJ82ZubWUu59OLy9RlRT7HkWaJzWwB3x8Fa9uxBrRn_3zeXF4LVnG1Zc78boIqmmYc_akOdReHENa.DrJS9amO; HttpOnly; SameSite=None; Partitioned; Secure; Path=/; Domain=api.openai.com; Expires=Sat, 28 Nov 2026 02:40:13 GMT'), ('content-encoding', 'gzip'), ('alt-svc', 'h3=":443"; ma=86400')])
+DEBUG:openai._base_client:request_id: req_7d5cc113d6b34726a9640c5660ad2fb9
+DEBUG:staliro.core.cost:Evaluating sample Sample(values=(70.0, 70.0, 25.0, 10.0, 0.0, 0.0, 0.0, 0.0, 50.0, 100.0))
+°æ°í: ±¸¼º ÆÄ¶ó¹ÌÅÍ °ú¼Ò ÁöÁ¤µÈ ÃÊ±âÈ­ °¨ÁöÀÇ 'Classic' ¿É¼ÇÀº ÇâÈÄ ¸±¸®½º¿¡¼­ Á¦°ÅµÉ ¿¹Á¤ÀÔ´Ï´Ù. ¸ðµ¨ 'Autotrans_shift'¿¡ ´ëÇØ ¿É¼ÇÀ» '´Ü¼ø ¹æ½Ä'À¸·Î ¼³Á¤ÇØ º¸½Ê½Ã¿À. ¸ðµ¨À» '°íÀü ¹æ½Ä'¿¡¼­ '´Ü¼ø ¹æ½Ä'À¸·Î º¯È¯ÇÏ·Á¸é <a href="matlab:helpview('simulink','ConvertClassicSimplifiedInitializationMode');">¹®¼­</a>¸¦ ÂüÁ¶ÇÏ½Ê½Ã¿À.
+DEBUG:openai._base_client:Request options: {'method': 'post', 'url': '/responses', 'files': None, 'idempotency_key': 'stainless-python-retry-d7048005-9118-4b4d-b61e-ccc7b8240211', 'json_data': {'input': [{'role': 'system', 'content': 'You are an expert optimization assistant that understands system behavior and generates a new sample point.'}, {'role': 'user', 'content': "You are an optimization assistant for a system falsification task. Your goal is to find input parameters that violate system specifications (negative robustness values indicate violations).\n\nSYSTEM SPECIFICATION TO VIOLATE:\nSTL Formula: ((G[0, 30] (rpm <= 2900)) -> (G[0,8] (speed <= 48)))\n\n\nOUTPUT VARIABLES:\nspeed\nrpm\n\nINPUT CONTROL PARAMETERS:\nThe input space has 10 dimensions representing control parameters:\nDimension 1: [0.0, 100.0] - Throttle level at t=0.0s\nDimension 2: [0.0, 100.0] - Throttle level at t=8.3s\nDimension 3: [0.0, 100.0] - Throttle level at t=16.7s\nDimension 4: [0.0, 100.0] - Throttle level at t=25.0s\nDimension 5: [0.0, 100.0] - Throttle level at t=33.3s\nDimension 6: [0.0, 100.0] - Throttle level at t=41.7s\nDimension 7: [0.0, 100.0] - Throttle level at t=50.0s\nDimension 8: [0.0, 325.0] - Brake pressure at t=0.0s\nDimension 9: [0.0, 325.0] - Brake pressure at t=25.0s\nDimension 10: [0.0, 325.0] - Brake pressure at t=50.0s\n\nOPTIMIZATION CONTEXT:\n- Lower robustness values are better (negative values indicate specification violations)\n- Use the semantic meaning of each dimension and the specification requirements to make informed decisions\n- Pay attention to the system output states to understand how inputs affect system behavior\n\nRECENT OPTIMIZATION HISTORY (last 1 samples):\nSample 1: ['70.000', '70.000', '25.000', '10.000', '0.000', '0.000', '0.000', '0.000', '50.000', '100.000'] -> Robustness: 1025.857\n    Output of Sample 1: speed: at 0.0s = 0.0, at 8.3s = 71.4, at 16.7s = 86.7, at 25.0s = 79.3, at 33.3s = 69.2, at 41.7s = 59.5, at 50.0s = 50.0; rpm: at 0.0s = 1000.0, at 8.3s = 3529.8, at 16.7s = 2685.6, at 25.0s = 1994.4, at 33.3s = 600.0, at 41.7s = 600.0, at 50.0s = 600.0; Robustness value of 1025.857 for this sample originates from state values at time = 5.2s: speed = 56.2; rpm = 3925.9\n\nBased on this history, the specification requirements, the dimension meanings, and the observed system outputs, generate a new sample point that is different from all points above and is likely to achieve a lower robustness value (violation).\nConsider:\n1. Which parameter combinations led to lower robustness values in the history\n2. How the system outputs changed with different input parameters\n3. The physical/logical meaning of each parameter and how it affects the output variables\n4. How the specification constrains the output variables and what inputs might violate these constraints\n5. Patterns in the output states that might indicate approaching or achieving violations\nThink step by step and generate the new sample point as a comma-separated list of numeric numbers within the bounds. Do not write code. At the end of your response, put the new sample with 10 dimensions. The sample point should start with '<point>' then the comma-separated list of numbers and end with '</point>'.\n"}], 'model': 'gpt-5-mini', 'reasoning': {'effort': 'high', 'summary': None}}}
+DEBUG:openai._base_client:Sending HTTP Request: POST https://api.openai.com/v1/responses
+DEBUG:httpcore.connection:close.started
+DEBUG:httpcore.connection:close.complete
+DEBUG:httpcore.connection:connect_tcp.started host='api.openai.com' port=443 local_address=None timeout=5.0 socket_options=None
+DEBUG:httpcore.connection:connect_tcp.complete return_value=<httpcore._backends.sync.SyncStream object at 0x0000025E355AEA90>
+DEBUG:httpcore.connection:start_tls.started ssl_context=<ssl.SSLContext object at 0x0000025E2C6E8D40> server_hostname='api.openai.com' timeout=5.0
+DEBUG:httpcore.connection:start_tls.complete return_value=<httpcore._backends.sync.SyncStream object at 0x0000025E355AEA50>
+DEBUG:httpcore.http11:send_request_headers.started request=<Request [b'POST']>
+DEBUG:httpcore.http11:send_request_headers.complete
+DEBUG:httpcore.http11:send_request_body.started request=<Request [b'POST']>
+DEBUG:httpcore.http11:send_request_body.complete
+DEBUG:httpcore.http11:receive_response_headers.started request=<Request [b'POST']>
+DEBUG:httpcore.http11:receive_response_headers.failed exception=RemoteProtocolError('Server disconnected without sending a response.')
+DEBUG:httpcore.http11:response_closed.started
+DEBUG:httpcore.http11:response_closed.complete
+DEBUG:openai._base_client:Encountered Exception
+Traceback (most recent call last):
+  File "C:\Users\omen\sil_bench\surrogate_falsif\.venv-llmfals\Lib\site-packages\httpx\_transports\default.py", line 101, in map_httpcore_exceptions
+    yield
+  File "C:\Users\omen\sil_bench\surrogate_falsif\.venv-llmfals\Lib\site-packages\httpx\_transports\default.py", line 250, in handle_request
+    resp = self._pool.handle_request(req)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\omen\sil_bench\surrogate_falsif\.venv-llmfals\Lib\site-packages\httpcore\_sync\connection_pool.py", line 256, in handle_request
+    raise exc from None
+  File "C:\Users\omen\sil_bench\surrogate_falsif\.venv-llmfals\Lib\site-packages\httpcore\_sync\connection_pool.py", line 236, in handle_request
+    response = connection.handle_request(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\omen\sil_bench\surrogate_falsif\.venv-llmfals\Lib\site-packages\httpcore\_sync\connection.py", line 103, in handle_request
+    return self._connection.handle_request(request)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\omen\sil_bench\surrogate_falsif\.venv-llmfals\Lib\site-packages\httpcore\_sync\http11.py", line 136, in handle_request
+    raise exc
+  File "C:\Users\omen\sil_bench\surrogate_falsif\.venv-llmfals\Lib\site-packages\httpcore\_sync\http11.py", line 106, in handle_request
+    ) = self._receive_response_headers(**kwargs)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\omen\sil_bench\surrogate_falsif\.venv-llmfals\Lib\site-packages\httpcore\_sync\http11.py", line 177, in _receive_response_headers
+    event = self._receive_event(timeout=timeout)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\omen\sil_bench\surrogate_falsif\.venv-llmfals\Lib\site-packages\httpcore\_sync\http11.py", line 231, in _receive_event
+    raise RemoteProtocolError(msg)
+httpcore.RemoteProtocolError: Server disconnected without sending a response.
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "C:\Users\omen\sil_bench\surrogate_falsif\.venv-llmfals\Lib\site-packages\openai\_base_client.py", line 982, in request
+    response = self._client.send(
+               ^^^^^^^^^^^^^^^^^^
+  File "C:\Users\omen\sil_bench\surrogate_falsif\.venv-llmfals\Lib\site-packages\httpx\_client.py", line 914, in send
+    response = self._send_handling_auth(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\omen\sil_bench\surrogate_falsif\.venv-llmfals\Lib\site-packages\httpx\_client.py", line 942, in _send_handling_auth
+    response = self._send_handling_redirects(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\omen\sil_bench\surrogate_falsif\.venv-llmfals\Lib\site-packages\httpx\_client.py", line 979, in _send_handling_redirects
+    response = self._send_single_request(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\omen\sil_bench\surrogate_falsif\.venv-llmfals\Lib\site-packages\httpx\_client.py", line 1014, in _send_single_request
+    response = transport.handle_request(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\omen\sil_bench\surrogate_falsif\.venv-llmfals\Lib\site-packages\httpx\_transports\default.py", line 249, in handle_request
+    with map_httpcore_exceptions():
+  File "C:\Users\omen\AppData\Local\Programs\Python\Python311\Lib\contextlib.py", line 158, in __exit__
+    self.gen.throw(typ, value, traceback)
+  File "C:\Users\omen\sil_bench\surrogate_falsif\.venv-llmfals\Lib\site-packages\httpx\_transports\default.py", line 118, in map_httpcore_exceptions
+    raise mapped_exc(message) from exc
+httpx.RemoteProtocolError: Server disconnected without sending a response.
+DEBUG:openai._base_client:2 retries left
+INFO:openai._base_client:Retrying request to /responses in 0.443453 seconds
+DEBUG:openai._base_client:Request options: {'method': 'post', 'url': '/responses', 'files': None, 'idempotency_key': 'stainless-python-retry-d7048005-9118-4b4d-b61e-ccc7b8240211', 'json_data': {'input': [{'role': 'system', 'content': 'You are an expert optimization assistant that understands system behavior and generates a new sample point.'}, {'role': 'user', 'content': "You are an optimization assistant for a system falsification task. Your goal is to find input parameters that violate system specifications (negative robustness values indicate violations).\n\nSYSTEM SPECIFICATION TO VIOLATE:\nSTL Formula: ((G[0, 30] (rpm <= 2900)) -> (G[0,8] (speed <= 48)))\n\n\nOUTPUT VARIABLES:\nspeed\nrpm\n\nINPUT CONTROL PARAMETERS:\nThe input space has 10 dimensions representing control parameters:\nDimension 1: [0.0, 100.0] - Throttle level at t=0.0s\nDimension 2: [0.0, 100.0] - Throttle level at t=8.3s\nDimension 3: [0.0, 100.0] - Throttle level at t=16.7s\nDimension 4: [0.0, 100.0] - Throttle level at t=25.0s\nDimension 5: [0.0, 100.0] - Throttle level at t=33.3s\nDimension 6: [0.0, 100.0] - Throttle level at t=41.7s\nDimension 7: [0.0, 100.0] - Throttle level at t=50.0s\nDimension 8: [0.0, 325.0] - Brake pressure at t=0.0s\nDimension 9: [0.0, 325.0] - Brake pressure at t=25.0s\nDimension 10: [0.0, 325.0] - Brake pressure at t=50.0s\n\nOPTIMIZATION CONTEXT:\n- Lower robustness values are better (negative values indicate specification violations)\n- Use the semantic meaning of each dimension and the specification requirements to make informed decisions\n- Pay attention to the system output states to understand how inputs affect system behavior\n\nRECENT OPTIMIZATION HISTORY (last 1 samples):\nSample 1: ['70.000', '70.000', '25.000', '10.000', '0.000', '0.000', '0.000', '0.000', '50.000', '100.000'] -> Robustness: 1025.857\n    Output of Sample 1: speed: at 0.0s = 0.0, at 8.3s = 71.4, at 16.7s = 86.7, at 25.0s = 79.3, at 33.3s = 69.2, at 41.7s = 59.5, at 50.0s = 50.0; rpm: at 0.0s = 1000.0, at 8.3s = 3529.8, at 16.7s = 2685.6, at 25.0s = 1994.4, at 33.3s = 600.0, at 41.7s = 600.0, at 50.0s = 600.0; Robustness value of 1025.857 for this sample originates from state values at time = 5.2s: speed = 56.2; rpm = 3925.9\n\nBased on this history, the specification requirements, the dimension meanings, and the observed system outputs, generate a new sample point that is different from all points above and is likely to achieve a lower robustness value (violation).\nConsider:\n1. Which parameter combinations led to lower robustness values in the history\n2. How the system outputs changed with different input parameters\n3. The physical/logical meaning of each parameter and how it affects the output variables\n4. How the specification constrains the output variables and what inputs might violate these constraints\n5. Patterns in the output states that might indicate approaching or achieving violations\nThink step by step and generate the new sample point as a comma-separated list of numeric numbers within the bounds. Do not write code. At the end of your response, put the new sample with 10 dimensions. The sample point should start with '<point>' then the comma-separated list of numbers and end with '</point>'.\n"}], 'model': 'gpt-5-mini', 'reasoning': {'effort': 'high', 'summary': None}}}
+DEBUG:openai._base_client:Sending HTTP Request: POST https://api.openai.com/v1/responses
+DEBUG:httpcore.connection:connect_tcp.started host='api.openai.com' port=443 local_address=None timeout=5.0 socket_options=None
+DEBUG:httpcore.connection:connect_tcp.failed exception=ConnectError(gaierror(11001, 'getaddrinfo failed'))
+DEBUG:openai._base_client:Encountered Exception
+Traceback (most recent call last):
+  File "C:\Users\omen\sil_bench\surrogate_falsif\.venv-llmfals\Lib\site-packages\httpx\_transports\default.py", line 101, in map_httpcore_exceptions
+    yield
+  File "C:\Users\omen\sil_bench\surrogate_falsif\.venv-llmfals\Lib\site-packages\httpx\_transports\default.py", line 250, in handle_request
+    resp = self._pool.handle_request(req)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\omen\sil_bench\surrogate_falsif\.venv-llmfals\Lib\site-packages\httpcore\_sync\connection_pool.py", line 256, in handle_request
+    raise exc from None
+  File "C:\Users\omen\sil_bench\surrogate_falsif\.venv-llmfals\Lib\site-packages\httpcore\_sync\connection_pool.py", line 236, in handle_request
+    response = connection.handle_request(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\omen\sil_bench\surrogate_falsif\.venv-llmfals\Lib\site-packages\httpcore\_sync\connection.py", line 101, in handle_request
+    raise exc
+  File "C:\Users\omen\sil_bench\surrogate_falsif\.venv-llmfals\Lib\site-packages\httpcore\_sync\connection.py", line 78, in handle_request
+    stream = self._connect(request)
+             ^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\omen\sil_bench\surrogate_falsif\.venv-llmfals\Lib\site-packages\httpcore\_sync\connection.py", line 124, in _connect
+    stream = self._network_backend.connect_tcp(**kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\omen\sil_bench\surrogate_falsif\.venv-llmfals\Lib\site-packages\httpcore\_backends\sync.py", line 207, in connect_tcp
+    with map_exceptions(exc_map):
+  File "C:\Users\omen\AppData\Local\Programs\Python\Python311\Lib\contextlib.py", line 158, in __exit__
+    self.gen.throw(typ, value, traceback)
+  File "C:\Users\omen\sil_bench\surrogate_falsif\.venv-llmfals\Lib\site-packages\httpcore\_exceptions.py", line 14, in map_exceptions
+    raise to_exc(exc) from exc
+httpcore.ConnectError: [Errno 11001] getaddrinfo failed
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "C:\Users\omen\sil_bench\surrogate_falsif\.venv-llmfals\Lib\site-packages\openai\_base_client.py", line 982, in request
+    response = self._client.send(
+               ^^^^^^^^^^^^^^^^^^
+  File "C:\Users\omen\sil_bench\surrogate_falsif\.venv-llmfals\Lib\site-packages\httpx\_client.py", line 914, in send
+    response = self._send_handling_auth(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\omen\sil_bench\surrogate_falsif\.venv-llmfals\Lib\site-packages\httpx\_client.py", line 942, in _send_handling_auth
+    response = self._send_handling_redirects(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\omen\sil_bench\surrogate_falsif\.venv-llmfals\Lib\site-packages\httpx\_client.py", line 979, in _send_handling_redirects
+    response = self._send_single_request(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\omen\sil_bench\surrogate_falsif\.venv-llmfals\Lib\site-packages\httpx\_client.py", line 1014, in _send_single_request
+    response = transport.handle_request(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\omen\sil_bench\surrogate_falsif\.venv-llmfals\Lib\site-packages\httpx\_transports\default.py", line 249, in handle_request
+    with map_httpcore_exceptions():
+  File "C:\Users\omen\AppData\Local\Programs\Python\Python311\Lib\contextlib.py", line 158, in __exit__
+    self.gen.throw(typ, value, traceback)
+  File "C:\Users\omen\sil_bench\surrogate_falsif\.venv-llmfals\Lib\site-packages\httpx\_transports\default.py", line 118, in map_httpcore_exceptions
+    raise mapped_exc(message) from exc
+httpx.ConnectError: [Errno 11001] getaddrinfo failed
+DEBUG:openai._base_client:1 retry left
+INFO:openai._base_client:Retrying request to /responses in 0.860057 seconds
+DEBUG:openai._base_client:Request options: {'method': 'post', 'url': '/responses', 'files': None, 'idempotency_key': 'stainless-python-retry-d7048005-9118-4b4d-b61e-ccc7b8240211', 'json_data': {'input': [{'role': 'system', 'content': 'You are an expert optimization assistant that understands system behavior and generates a new sample point.'}, {'role': 'user', 'content': "You are an optimization assistant for a system falsification task. Your goal is to find input parameters that violate system specifications (negative robustness values indicate violations).\n\nSYSTEM SPECIFICATION TO VIOLATE:\nSTL Formula: ((G[0, 30] (rpm <= 2900)) -> (G[0,8] (speed <= 48)))\n\n\nOUTPUT VARIABLES:\nspeed\nrpm\n\nINPUT CONTROL PARAMETERS:\nThe input space has 10 dimensions representing control parameters:\nDimension 1: [0.0, 100.0] - Throttle level at t=0.0s\nDimension 2: [0.0, 100.0] - Throttle level at t=8.3s\nDimension 3: [0.0, 100.0] - Throttle level at t=16.7s\nDimension 4: [0.0, 100.0] - Throttle level at t=25.0s\nDimension 5: [0.0, 100.0] - Throttle level at t=33.3s\nDimension 6: [0.0, 100.0] - Throttle level at t=41.7s\nDimension 7: [0.0, 100.0] - Throttle level at t=50.0s\nDimension 8: [0.0, 325.0] - Brake pressure at t=0.0s\nDimension 9: [0.0, 325.0] - Brake pressure at t=25.0s\nDimension 10: [0.0, 325.0] - Brake pressure at t=50.0s\n\nOPTIMIZATION CONTEXT:\n- Lower robustness values are better (negative values indicate specification violations)\n- Use the semantic meaning of each dimension and the specification requirements to make informed decisions\n- Pay attention to the system output states to understand how inputs affect system behavior\n\nRECENT OPTIMIZATION HISTORY (last 1 samples):\nSample 1: ['70.000', '70.000', '25.000', '10.000', '0.000', '0.000', '0.000', '0.000', '50.000', '100.000'] -> Robustness: 1025.857\n    Output of Sample 1: speed: at 0.0s = 0.0, at 8.3s = 71.4, at 16.7s = 86.7, at 25.0s = 79.3, at 33.3s = 69.2, at 41.7s = 59.5, at 50.0s = 50.0; rpm: at 0.0s = 1000.0, at 8.3s = 3529.8, at 16.7s = 2685.6, at 25.0s = 1994.4, at 33.3s = 600.0, at 41.7s = 600.0, at 50.0s = 600.0; Robustness value of 1025.857 for this sample originates from state values at time = 5.2s: speed = 56.2; rpm = 3925.9\n\nBased on this history, the specification requirements, the dimension meanings, and the observed system outputs, generate a new sample point that is different from all points above and is likely to achieve a lower robustness value (violation).\nConsider:\n1. Which parameter combinations led to lower robustness values in the history\n2. How the system outputs changed with different input parameters\n3. The physical/logical meaning of each parameter and how it affects the output variables\n4. How the specification constrains the output variables and what inputs might violate these constraints\n5. Patterns in the output states that might indicate approaching or achieving violations\nThink step by step and generate the new sample point as a comma-separated list of numeric numbers within the bounds. Do not write code. At the end of your response, put the new sample with 10 dimensions. The sample point should start with '<point>' then the comma-separated list of numbers and end with '</point>'.\n"}], 'model': 'gpt-5-mini', 'reasoning': {'effort': 'high', 'summary': None}}}
+DEBUG:openai._base_client:Sending HTTP Request: POST https://api.openai.com/v1/responses
+DEBUG:httpcore.connection:connect_tcp.started host='api.openai.com' port=443 local_address=None timeout=5.0 socket_options=None
+DEBUG:httpcore.connection:connect_tcp.failed exception=ConnectError(gaierror(11001, 'getaddrinfo failed'))
+DEBUG:openai._base_client:Encountered Exception
+Traceback (most recent call last):
+  File "C:\Users\omen\sil_bench\surrogate_falsif\.venv-llmfals\Lib\site-packages\httpx\_transports\default.py", line 101, in map_httpcore_exceptions
+    yield
+  File "C:\Users\omen\sil_bench\surrogate_falsif\.venv-llmfals\Lib\site-packages\httpx\_transports\default.py", line 250, in handle_request
+    resp = self._pool.handle_request(req)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\omen\sil_bench\surrogate_falsif\.venv-llmfals\Lib\site-packages\httpcore\_sync\connection_pool.py", line 256, in handle_request
+    raise exc from None
+  File "C:\Users\omen\sil_bench\surrogate_falsif\.venv-llmfals\Lib\site-packages\httpcore\_sync\connection_pool.py", line 236, in handle_request
+    response = connection.handle_request(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\omen\sil_bench\surrogate_falsif\.venv-llmfals\Lib\site-packages\httpcore\_sync\connection.py", line 101, in handle_request
+    raise exc
+  File "C:\Users\omen\sil_bench\surrogate_falsif\.venv-llmfals\Lib\site-packages\httpcore\_sync\connection.py", line 78, in handle_request
+    stream = self._connect(request)
+             ^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\omen\sil_bench\surrogate_falsif\.venv-llmfals\Lib\site-packages\httpcore\_sync\connection.py", line 124, in _connect
+    stream = self._network_backend.connect_tcp(**kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\omen\sil_bench\surrogate_falsif\.venv-llmfals\Lib\site-packages\httpcore\_backends\sync.py", line 207, in connect_tcp
+    with map_exceptions(exc_map):
+  File "C:\Users\omen\AppData\Local\Programs\Python\Python311\Lib\contextlib.py", line 158, in __exit__
+    self.gen.throw(typ, value, traceback)
+  File "C:\Users\omen\sil_bench\surrogate_falsif\.venv-llmfals\Lib\site-packages\httpcore\_exceptions.py", line 14, in map_exceptions
+    raise to_exc(exc) from exc
+httpcore.ConnectError: [Errno 11001] getaddrinfo failed
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "C:\Users\omen\sil_bench\surrogate_falsif\.venv-llmfals\Lib\site-packages\openai\_base_client.py", line 982, in request
+    response = self._client.send(
+               ^^^^^^^^^^^^^^^^^^
+  File "C:\Users\omen\sil_bench\surrogate_falsif\.venv-llmfals\Lib\site-packages\httpx\_client.py", line 914, in send
+    response = self._send_handling_auth(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\omen\sil_bench\surrogate_falsif\.venv-llmfals\Lib\site-packages\httpx\_client.py", line 942, in _send_handling_auth
+    response = self._send_handling_redirects(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\omen\sil_bench\surrogate_falsif\.venv-llmfals\Lib\site-packages\httpx\_client.py", line 979, in _send_handling_redirects
+    response = self._send_single_request(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\omen\sil_bench\surrogate_falsif\.venv-llmfals\Lib\site-packages\httpx\_client.py", line 1014, in _send_single_request
+    response = transport.handle_request(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\omen\sil_bench\surrogate_falsif\.venv-llmfals\Lib\site-packages\httpx\_transports\default.py", line 249, in handle_request
+    with map_httpcore_exceptions():
+  File "C:\Users\omen\AppData\Local\Programs\Python\Python311\Lib\contextlib.py", line 158, in __exit__
+    self.gen.throw(typ, value, traceback)
+  File "C:\Users\omen\sil_bench\surrogate_falsif\.venv-llmfals\Lib\site-packages\httpx\_transports\default.py", line 118, in map_httpcore_exceptions
+    raise mapped_exc(message) from exc
+httpx.ConnectError: [Errno 11001] getaddrinfo failed
+DEBUG:openai._base_client:Raising connection error
+DEBUG:staliro.core.cost:Evaluating sample Sample(values=(40.137322989962485, 13.015021706839647, 82.02986487169454, 49.392688963793475, 78.61686389332762, 14.728429373777363, 78.61070121740849, 269.2513594583909, 36.83003815948351, 176.6998689676587))
+°æ°í: ±¸¼º ÆÄ¶ó¹ÌÅÍ °ú¼Ò ÁöÁ¤µÈ ÃÊ±âÈ­ °¨ÁöÀÇ 'Classic' ¿É¼ÇÀº ÇâÈÄ ¸±¸®½º¿¡¼­ Á¦°ÅµÉ ¿¹Á¤ÀÔ´Ï´Ù. ¸ðµ¨ 'Autotrans_shift'¿¡ ´ëÇØ ¿É¼ÇÀ» '´Ü¼ø ¹æ½Ä'À¸·Î ¼³Á¤ÇØ º¸½Ê½Ã¿À. ¸ðµ¨À» '°íÀü ¹æ½Ä'¿¡¼­ '´Ü¼ø ¹æ½Ä'À¸·Î º¯È¯ÇÏ·Á¸é <a href="matlab:helpview('simulink','ConvertClassicSimplifiedInitializationMode');">¹®¼­</a>¸¦ ÂüÁ¶ÇÏ½Ê½Ã¿À.
+DEBUG:openai._base_client:Request options: {'method': 'post', 'url': '/responses', 'files': None, 'idempotency_key': 'stainless-python-retry-0b8e79b4-31b3-4338-875b-23d4f2cf5733', 'json_data': {'input': [{'role': 'system', 'content': 'You are an expert optimization assistant that understands system behavior and generates a new sample point.'}, {'role': 'user', 'content': "You are an optimization assistant for a system falsification task. Your goal is to find input parameters that violate system specifications (negative robustness values indicate violations).\n\nSYSTEM SPECIFICATION TO VIOLATE:\nSTL Formula: ((G[0, 30] (rpm <= 2900)) -> (G[0,8] (speed <= 48)))\n\n\nOUTPUT VARIABLES:\nspeed\nrpm\n\nINPUT CONTROL PARAMETERS:\nThe input space has 10 dimensions representing control parameters:\nDimension 1: [0.0, 100.0] - Throttle level at t=0.0s\nDimension 2: [0.0, 100.0] - Throttle level at t=8.3s\nDimension 3: [0.0, 100.0] - Throttle level at t=16.7s\nDimension 4: [0.0, 100.0] - Throttle level at t=25.0s\nDimension 5: [0.0, 100.0] - Throttle level at t=33.3s\nDimension 6: [0.0, 100.0] - Throttle level at t=41.7s\nDimension 7: [0.0, 100.0] - Throttle level at t=50.0s\nDimension 8: [0.0, 325.0] - Brake pressure at t=0.0s\nDimension 9: [0.0, 325.0] - Brake pressure at t=25.0s\nDimension 10: [0.0, 325.0] - Brake pressure at t=50.0s\n\nOPTIMIZATION CONTEXT:\n- Lower robustness values are better (negative values indicate specification violations)\n- Use the semantic meaning of each dimension and the specification requirements to make informed decisions\n- Pay attention to the system output states to understand how inputs affect system behavior\n\nRECENT OPTIMIZATION HISTORY (last 2 samples):\nSample 1: ['70.000', '70.000', '25.000', '10.000', '0.000', '0.000', '0.000', '0.000', '50.000', '100.000'] -> Robustness: 1025.857\n    Output of Sample 1: speed: at 0.0s = 0.0, at 8.3s = 71.4, at 16.7s = 86.7, at 25.0s = 79.3, at 33.3s = 69.2, at 41.7s = 59.5, at 50.0s = 50.0; rpm: at 0.0s = 1000.0, at 8.3s = 3529.8, at 16.7s = 2685.6, at 25.0s = 1994.4, at 33.3s = 600.0, at 41.7s = 600.0, at 50.0s = 600.0; Robustness value of 1025.857 for this sample originates from state values at time = 5.2s: speed = 56.2; rpm = 3925.9\nSample 2: ['40.137', '13.015', '82.030', '49.393', '78.617', '14.728', '78.611', '269.251', '36.830', '176.700'] -> Robustness: 1521.313\n    Output of Sample 2: speed: at 0.0s = 0.0, at 8.3s = 21.0, at 16.7s = 59.1, at 25.0s = 88.0, at 33.3s = 104.0, at 41.7s = 105.6, at 50.0s = 100.4; rpm: at 0.0s = 1000.0, at 8.3s = 1490.8, at 16.7s = 4123.8, at 25.0s = 2989.1, at 33.3s = 3527.4, at 41.7s = 2589.3, at 50.0s = 3430.7; Robustness value of 1521.313 for this sample originates from state values at time = 17.5s: speed = 64.5; rpm = 4421.3\n\nBased on this history, the specification requirements, the dimension meanings, and the observed system outputs, generate a new sample point that is different from all points above and is likely to achieve a lower robustness value (violation).\nConsider:\n1. Which parameter combinations led to lower robustness values in the history\n2. How the system outputs changed with different input parameters\n3. The physical/logical meaning of each parameter and how it affects the output variables\n4. How the specification constrains the output variables and what inputs might violate these constraints\n5. Patterns in the output states that might indicate approaching or achieving violations\nThink step by step and generate the new sample point as a comma-separated list of numeric numbers within the bounds. Do not write code. At the end of your response, put the new sample with 10 dimensions. The sample point should start with '<point>' then the comma-separated list of numbers and end with '</point>'.\n"}], 'model': 'gpt-5-mini', 'reasoning': {'effort': 'high', 'summary': None}}}
+DEBUG:openai._base_client:Sending HTTP Request: POST https://api.openai.com/v1/responses
+DEBUG:httpcore.connection:connect_tcp.started host='api.openai.com' port=443 local_address=None timeout=5.0 socket_options=None
+DEBUG:httpcore.connection:connect_tcp.failed exception=ConnectError(gaierror(11001, 'getaddrinfo failed'))
+DEBUG:openai._base_client:Encountered Exception
+Traceback (most recent call last):
+  File "C:\Users\omen\sil_bench\surrogate_falsif\.venv-llmfals\Lib\site-packages\httpx\_transports\default.py", line 101, in map_httpcore_exceptions
+    yield
+  File "C:\Users\omen\sil_bench\surrogate_falsif\.venv-llmfals\Lib\site-packages\httpx\_transports\default.py", line 250, in handle_request
+    resp = self._pool.handle_request(req)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\omen\sil_bench\surrogate_falsif\.venv-llmfals\Lib\site-packages\httpcore\_sync\connection_pool.py", line 256, in handle_request
+    raise exc from None
+  File "C:\Users\omen\sil_bench\surrogate_falsif\.venv-llmfals\Lib\site-packages\httpcore\_sync\connection_pool.py", line 236, in handle_request
+    response = connection.handle_request(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\omen\sil_bench\surrogate_falsif\.venv-llmfals\Lib\site-packages\httpcore\_sync\connection.py", line 101, in handle_request
+    raise exc
+  File "C:\Users\omen\sil_bench\surrogate_falsif\.venv-llmfals\Lib\site-packages\httpcore\_sync\connection.py", line 78, in handle_request
+    stream = self._connect(request)
+             ^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\omen\sil_bench\surrogate_falsif\.venv-llmfals\Lib\site-packages\httpcore\_sync\connection.py", line 124, in _connect
+    stream = self._network_backend.connect_tcp(**kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\omen\sil_bench\surrogate_falsif\.venv-llmfals\Lib\site-packages\httpcore\_backends\sync.py", line 207, in connect_tcp
+    with map_exceptions(exc_map):
+  File "C:\Users\omen\AppData\Local\Programs\Python\Python311\Lib\contextlib.py", line 158, in __exit__
+    self.gen.throw(typ, value, traceback)
+  File "C:\Users\omen\sil_bench\surrogate_falsif\.venv-llmfals\Lib\site-packages\httpcore\_exceptions.py", line 14, in map_exceptions
+    raise to_exc(exc) from exc
+httpcore.ConnectError: [Errno 11001] getaddrinfo failed
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "C:\Users\omen\sil_bench\surrogate_falsif\.venv-llmfals\Lib\site-packages\openai\_base_client.py", line 982, in request
+    response = self._client.send(
+               ^^^^^^^^^^^^^^^^^^
+  File "C:\Users\omen\sil_bench\surrogate_falsif\.venv-llmfals\Lib\site-packages\httpx\_client.py", line 914, in send
+    response = self._send_handling_auth(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\omen\sil_bench\surrogate_falsif\.venv-llmfals\Lib\site-packages\httpx\_client.py", line 942, in _send_handling_auth
+    response = self._send_handling_redirects(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\omen\sil_bench\surrogate_falsif\.venv-llmfals\Lib\site-packages\httpx\_client.py", line 979, in _send_handling_redirects
+    response = self._send_single_request(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\omen\sil_bench\surrogate_falsif\.venv-llmfals\Lib\site-packages\httpx\_client.py", line 1014, in _send_single_request
+    response = transport.handle_request(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\omen\sil_bench\surrogate_falsif\.venv-llmfals\Lib\site-packages\httpx\_transports\default.py", line 249, in handle_request
+    with map_httpcore_exceptions():
+  File "C:\Users\omen\AppData\Local\Programs\Python\Python311\Lib\contextlib.py", line 158, in __exit__
+    self.gen.throw(typ, value, traceback)
+  File "C:\Users\omen\sil_bench\surrogate_falsif\.venv-llmfals\Lib\site-packages\httpx\_transports\default.py", line 118, in map_httpcore_exceptions
+    raise mapped_exc(message) from exc
+httpx.ConnectError: [Errno 11001] getaddrinfo failed
+DEBUG:openai._base_client:2 retries left
+INFO:openai._base_client:Retrying request to /responses in 0.384474 seconds
+DEBUG:openai._base_client:Request options: {'method': 'post', 'url': '/responses', 'files': None, 'idempotency_key': 'stainless-python-retry-0b8e79b4-31b3-4338-875b-23d4f2cf5733', 'json_data': {'input': [{'role': 'system', 'content': 'You are an expert optimization assistant that understands system behavior and generates a new sample point.'}, {'role': 'user', 'content': "You are an optimization assistant for a system falsification task. Your goal is to find input parameters that violate system specifications (negative robustness values indicate violations).\n\nSYSTEM SPECIFICATION TO VIOLATE:\nSTL Formula: ((G[0, 30] (rpm <= 2900)) -> (G[0,8] (speed <= 48)))\n\n\nOUTPUT VARIABLES:\nspeed\nrpm\n\nINPUT CONTROL PARAMETERS:\nThe input space has 10 dimensions representing control parameters:\nDimension 1: [0.0, 100.0] - Throttle level at t=0.0s\nDimension 2: [0.0, 100.0] - Throttle level at t=8.3s\nDimension 3: [0.0, 100.0] - Throttle level at t=16.7s\nDimension 4: [0.0, 100.0] - Throttle level at t=25.0s\nDimension 5: [0.0, 100.0] - Throttle level at t=33.3s\nDimension 6: [0.0, 100.0] - Throttle level at t=41.7s\nDimension 7: [0.0, 100.0] - Throttle level at t=50.0s\nDimension 8: [0.0, 325.0] - Brake pressure at t=0.0s\nDimension 9: [0.0, 325.0] - Brake pressure at t=25.0s\nDimension 10: [0.0, 325.0] - Brake pressure at t=50.0s\n\nOPTIMIZATION CONTEXT:\n- Lower robustness values are better (negative values indicate specification violations)\n- Use the semantic meaning of each dimension and the specification requirements to make informed decisions\n- Pay attention to the system output states to understand how inputs affect system behavior\n\nRECENT OPTIMIZATION HISTORY (last 2 samples):\nSample 1: ['70.000', '70.000', '25.000', '10.000', '0.000', '0.000', '0.000', '0.000', '50.000', '100.000'] -> Robustness: 1025.857\n    Output of Sample 1: speed: at 0.0s = 0.0, at 8.3s = 71.4, at 16.7s = 86.7, at 25.0s = 79.3, at 33.3s = 69.2, at 41.7s = 59.5, at 50.0s = 50.0; rpm: at 0.0s = 1000.0, at 8.3s = 3529.8, at 16.7s = 2685.6, at 25.0s = 1994.4, at 33.3s = 600.0, at 41.7s = 600.0, at 50.0s = 600.0; Robustness value of 1025.857 for this sample originates from state values at time = 5.2s: speed = 56.2; rpm = 3925.9\nSample 2: ['40.137', '13.015', '82.030', '49.393', '78.617', '14.728', '78.611', '269.251', '36.830', '176.700'] -> Robustness: 1521.313\n    Output of Sample 2: speed: at 0.0s = 0.0, at 8.3s = 21.0, at 16.7s = 59.1, at 25.0s = 88.0, at 33.3s = 104.0, at 41.7s = 105.6, at 50.0s = 100.4; rpm: at 0.0s = 1000.0, at 8.3s = 1490.8, at 16.7s = 4123.8, at 25.0s = 2989.1, at 33.3s = 3527.4, at 41.7s = 2589.3, at 50.0s = 3430.7; Robustness value of 1521.313 for this sample originates from state values at time = 17.5s: speed = 64.5; rpm = 4421.3\n\nBased on this history, the specification requirements, the dimension meanings, and the observed system outputs, generate a new sample point that is different from all points above and is likely to achieve a lower robustness value (violation).\nConsider:\n1. Which parameter combinations led to lower robustness values in the history\n2. How the system outputs changed with different input parameters\n3. The physical/logical meaning of each parameter and how it affects the output variables\n4. How the specification constrains the output variables and what inputs might violate these constraints\n5. Patterns in the output states that might indicate approaching or achieving violations\nThink step by step and generate the new sample point as a comma-separated list of numeric numbers within the bounds. Do not write code. At the end of your response, put the new sample with 10 dimensions. The sample point should start with '<point>' then the comma-separated list of numbers and end with '</point>'.\n"}], 'model': 'gpt-5-mini', 'reasoning': {'effort': 'high', 'summary': None}}}
+DEBUG:openai._base_client:Sending HTTP Request: POST https://api.openai.com/v1/responses
+DEBUG:httpcore.connection:connect_tcp.started host='api.openai.com' port=443 local_address=None timeout=5.0 socket_options=None
+DEBUG:httpcore.connection:connect_tcp.failed exception=ConnectError(gaierror(11001, 'getaddrinfo failed'))
+DEBUG:openai._base_client:Encountered Exception
+Traceback (most recent call last):
+  File "C:\Users\omen\sil_bench\surrogate_falsif\.venv-llmfals\Lib\site-packages\httpx\_transports\default.py", line 101, in map_httpcore_exceptions
+    yield
+  File "C:\Users\omen\sil_bench\surrogate_falsif\.venv-llmfals\Lib\site-packages\httpx\_transports\default.py", line 250, in handle_request
+    resp = self._pool.handle_request(req)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\omen\sil_bench\surrogate_falsif\.venv-llmfals\Lib\site-packages\httpcore\_sync\connection_pool.py", line 256, in handle_request
+    raise exc from None
+  File "C:\Users\omen\sil_bench\surrogate_falsif\.venv-llmfals\Lib\site-packages\httpcore\_sync\connection_pool.py", line 236, in handle_request
+    response = connection.handle_request(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\omen\sil_bench\surrogate_falsif\.venv-llmfals\Lib\site-packages\httpcore\_sync\connection.py", line 101, in handle_request
+    raise exc
+  File "C:\Users\omen\sil_bench\surrogate_falsif\.venv-llmfals\Lib\site-packages\httpcore\_sync\connection.py", line 78, in handle_request
+    stream = self._connect(request)
+             ^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\omen\sil_bench\surrogate_falsif\.venv-llmfals\Lib\site-packages\httpcore\_sync\connection.py", line 124, in _connect
+    stream = self._network_backend.connect_tcp(**kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\omen\sil_bench\surrogate_falsif\.venv-llmfals\Lib\site-packages\httpcore\_backends\sync.py", line 207, in connect_tcp
+    with map_exceptions(exc_map):
+  File "C:\Users\omen\AppData\Local\Programs\Python\Python311\Lib\contextlib.py", line 158, in __exit__
+    self.gen.throw(typ, value, traceback)
+  File "C:\Users\omen\sil_bench\surrogate_falsif\.venv-llmfals\Lib\site-packages\httpcore\_exceptions.py", line 14, in map_exceptions
+    raise to_exc(exc) from exc
+httpcore.ConnectError: [Errno 11001] getaddrinfo failed
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "C:\Users\omen\sil_bench\surrogate_falsif\.venv-llmfals\Lib\site-packages\openai\_base_client.py", line 982, in request
+    response = self._client.send(
+               ^^^^^^^^^^^^^^^^^^
+  File "C:\Users\omen\sil_bench\surrogate_falsif\.venv-llmfals\Lib\site-packages\httpx\_client.py", line 914, in send
+    response = self._send_handling_auth(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\omen\sil_bench\surrogate_falsif\.venv-llmfals\Lib\site-packages\httpx\_client.py", line 942, in _send_handling_auth
+    response = self._send_handling_redirects(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\omen\sil_bench\surrogate_falsif\.venv-llmfals\Lib\site-packages\httpx\_client.py", line 979, in _send_handling_redirects
+    response = self._send_single_request(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\omen\sil_bench\surrogate_falsif\.venv-llmfals\Lib\site-packages\httpx\_client.py", line 1014, in _send_single_request
+    response = transport.handle_request(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\omen\sil_bench\surrogate_falsif\.venv-llmfals\Lib\site-packages\httpx\_transports\default.py", line 249, in handle_request
+    with map_httpcore_exceptions():
+  File "C:\Users\omen\AppData\Local\Programs\Python\Python311\Lib\contextlib.py", line 158, in __exit__
+    self.gen.throw(typ, value, traceback)
+  File "C:\Users\omen\sil_bench\surrogate_falsif\.venv-llmfals\Lib\site-packages\httpx\_transports\default.py", line 118, in map_httpcore_exceptions
+    raise mapped_exc(message) from exc
+httpx.ConnectError: [Errno 11001] getaddrinfo failed
+DEBUG:openai._base_client:1 retry left
+INFO:openai._base_client:Retrying request to /responses in 0.883587 seconds
+DEBUG:openai._base_client:Request options: {'method': 'post', 'url': '/responses', 'files': None, 'idempotency_key': 'stainless-python-retry-0b8e79b4-31b3-4338-875b-23d4f2cf5733', 'json_data': {'input': [{'role': 'system', 'content': 'You are an expert optimization assistant that understands system behavior and generates a new sample point.'}, {'role': 'user', 'content': "You are an optimization assistant for a system falsification task. Your goal is to find input parameters that violate system specifications (negative robustness values indicate violations).\n\nSYSTEM SPECIFICATION TO VIOLATE:\nSTL Formula: ((G[0, 30] (rpm <= 2900)) -> (G[0,8] (speed <= 48)))\n\n\nOUTPUT VARIABLES:\nspeed\nrpm\n\nINPUT CONTROL PARAMETERS:\nThe input space has 10 dimensions representing control parameters:\nDimension 1: [0.0, 100.0] - Throttle level at t=0.0s\nDimension 2: [0.0, 100.0] - Throttle level at t=8.3s\nDimension 3: [0.0, 100.0] - Throttle level at t=16.7s\nDimension 4: [0.0, 100.0] - Throttle level at t=25.0s\nDimension 5: [0.0, 100.0] - Throttle level at t=33.3s\nDimension 6: [0.0, 100.0] - Throttle level at t=41.7s\nDimension 7: [0.0, 100.0] - Throttle level at t=50.0s\nDimension 8: [0.0, 325.0] - Brake pressure at t=0.0s\nDimension 9: [0.0, 325.0] - Brake pressure at t=25.0s\nDimension 10: [0.0, 325.0] - Brake pressure at t=50.0s\n\nOPTIMIZATION CONTEXT:\n- Lower robustness values are better (negative values indicate specification violations)\n- Use the semantic meaning of each dimension and the specification requirements to make informed decisions\n- Pay attention to the system output states to understand how inputs affect system behavior\n\nRECENT OPTIMIZATION HISTORY (last 2 samples):\nSample 1: ['70.000', '70.000', '25.000', '10.000', '0.000', '0.000', '0.000', '0.000', '50.000', '100.000'] -> Robustness: 1025.857\n    Output of Sample 1: speed: at 0.0s = 0.0, at 8.3s = 71.4, at 16.7s = 86.7, at 25.0s = 79.3, at 33.3s = 69.2, at 41.7s = 59.5, at 50.0s = 50.0; rpm: at 0.0s = 1000.0, at 8.3s = 3529.8, at 16.7s = 2685.6, at 25.0s = 1994.4, at 33.3s = 600.0, at 41.7s = 600.0, at 50.0s = 600.0; Robustness value of 1025.857 for this sample originates from state values at time = 5.2s: speed = 56.2; rpm = 3925.9\nSample 2: ['40.137', '13.015', '82.030', '49.393', '78.617', '14.728', '78.611', '269.251', '36.830', '176.700'] -> Robustness: 1521.313\n    Output of Sample 2: speed: at 0.0s = 0.0, at 8.3s = 21.0, at 16.7s = 59.1, at 25.0s = 88.0, at 33.3s = 104.0, at 41.7s = 105.6, at 50.0s = 100.4; rpm: at 0.0s = 1000.0, at 8.3s = 1490.8, at 16.7s = 4123.8, at 25.0s = 2989.1, at 33.3s = 3527.4, at 41.7s = 2589.3, at 50.0s = 3430.7; Robustness value of 1521.313 for this sample originates from state values at time = 17.5s: speed = 64.5; rpm = 4421.3\n\nBased on this history, the specification requirements, the dimension meanings, and the observed system outputs, generate a new sample point that is different from all points above and is likely to achieve a lower robustness value (violation).\nConsider:\n1. Which parameter combinations led to lower robustness values in the history\n2. How the system outputs changed with different input parameters\n3. The physical/logical meaning of each parameter and how it affects the output variables\n4. How the specification constrains the output variables and what inputs might violate these constraints\n5. Patterns in the output states that might indicate approaching or achieving violations\nThink step by step and generate the new sample point as a comma-separated list of numeric numbers within the bounds. Do not write code. At the end of your response, put the new sample with 10 dimensions. The sample point should start with '<point>' then the comma-separated list of numbers and end with '</point>'.\n"}], 'model': 'gpt-5-mini', 'reasoning': {'effort': 'high', 'summary': None}}}
+DEBUG:openai._base_client:Sending HTTP Request: POST https://api.openai.com/v1/responses
+DEBUG:httpcore.connection:connect_tcp.started host='api.openai.com' port=443 local_address=None timeout=5.0 socket_options=None
+DEBUG:httpcore.connection:connect_tcp.failed exception=ConnectError(gaierror(11001, 'getaddrinfo failed'))
+DEBUG:openai._base_client:Encountered Exception
+Traceback (most recent call last):
+  File "C:\Users\omen\sil_bench\surrogate_falsif\.venv-llmfals\Lib\site-packages\httpx\_transports\default.py", line 101, in map_httpcore_exceptions
+    yield
+  File "C:\Users\omen\sil_bench\surrogate_falsif\.venv-llmfals\Lib\site-packages\httpx\_transports\default.py", line 250, in handle_request
+    resp = self._pool.handle_request(req)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\omen\sil_bench\surrogate_falsif\.venv-llmfals\Lib\site-packages\httpcore\_sync\connection_pool.py", line 256, in handle_request
+    raise exc from None
+  File "C:\Users\omen\sil_bench\surrogate_falsif\.venv-llmfals\Lib\site-packages\httpcore\_sync\connection_pool.py", line 236, in handle_request
+    response = connection.handle_request(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\omen\sil_bench\surrogate_falsif\.venv-llmfals\Lib\site-packages\httpcore\_sync\connection.py", line 101, in handle_request
+    raise exc
+  File "C:\Users\omen\sil_bench\surrogate_falsif\.venv-llmfals\Lib\site-packages\httpcore\_sync\connection.py", line 78, in handle_request
+    stream = self._connect(request)
+             ^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\omen\sil_bench\surrogate_falsif\.venv-llmfals\Lib\site-packages\httpcore\_sync\connection.py", line 124, in _connect
+    stream = self._network_backend.connect_tcp(**kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\omen\sil_bench\surrogate_falsif\.venv-llmfals\Lib\site-packages\httpcore\_backends\sync.py", line 207, in connect_tcp
+    with map_exceptions(exc_map):
+  File "C:\Users\omen\AppData\Local\Programs\Python\Python311\Lib\contextlib.py", line 158, in __exit__
+    self.gen.throw(typ, value, traceback)
+  File "C:\Users\omen\sil_bench\surrogate_falsif\.venv-llmfals\Lib\site-packages\httpcore\_exceptions.py", line 14, in map_exceptions
+    raise to_exc(exc) from exc
+httpcore.ConnectError: [Errno 11001] getaddrinfo failed
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "C:\Users\omen\sil_bench\surrogate_falsif\.venv-llmfals\Lib\site-packages\openai\_base_client.py", line 982, in request
+    response = self._client.send(
+               ^^^^^^^^^^^^^^^^^^
+  File "C:\Users\omen\sil_bench\surrogate_falsif\.venv-llmfals\Lib\site-packages\httpx\_client.py", line 914, in send
+    response = self._send_handling_auth(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\omen\sil_bench\surrogate_falsif\.venv-llmfals\Lib\site-packages\httpx\_client.py", line 942, in _send_handling_auth
+    response = self._send_handling_redirects(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\omen\sil_bench\surrogate_falsif\.venv-llmfals\Lib\site-packages\httpx\_client.py", line 979, in _send_handling_redirects
+    response = self._send_single_request(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\omen\sil_bench\surrogate_falsif\.venv-llmfals\Lib\site-packages\httpx\_client.py", line 1014, in _send_single_request
+    response = transport.handle_request(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\omen\sil_bench\surrogate_falsif\.venv-llmfals\Lib\site-packages\httpx\_transports\default.py", line 249, in handle_request
+    with map_httpcore_exceptions():
+  File "C:\Users\omen\AppData\Local\Programs\Python\Python311\Lib\contextlib.py", line 158, in __exit__
+    self.gen.throw(typ, value, traceback)
+  File "C:\Users\omen\sil_bench\surrogate_falsif\.venv-llmfals\Lib\site-packages\httpx\_transports\default.py", line 118, in map_httpcore_exceptions
+    raise mapped_exc(message) from exc
+httpx.ConnectError: [Errno 11001] getaddrinfo failed
+DEBUG:openai._base_client:Raising connection error
+DEBUG:staliro.core.cost:Evaluating sample Sample(values=(18.532543538748147, 62.97264699521419, 3.435405861720997, 86.34512317156742, 15.27780100831957, 86.84643691296625, 35.1664018591428, 120.90641988862193, 234.27732843751048, 131.66133104957717))
+°æ°í: ±¸¼º ÆÄ¶ó¹ÌÅÍ °ú¼Ò ÁöÁ¤µÈ ÃÊ±âÈ­ °¨ÁöÀÇ 'Classic' ¿É¼ÇÀº ÇâÈÄ ¸±¸®½º¿¡¼­ Á¦°ÅµÉ ¿¹Á¤ÀÔ´Ï´Ù. ¸ðµ¨ 'Autotrans_shift'¿¡ ´ëÇØ ¿É¼ÇÀ» '´Ü¼ø ¹æ½Ä'À¸·Î ¼³Á¤ÇØ º¸½Ê½Ã¿À. ¸ðµ¨À» '°íÀü ¹æ½Ä'¿¡¼­ '´Ü¼ø ¹æ½Ä'À¸·Î º¯È¯ÇÏ·Á¸é <a href="matlab:helpview('simulink','ConvertClassicSimplifiedInitializationMode');">¹®¼­</a>¸¦ ÂüÁ¶ÇÏ½Ê½Ã¿À.
+DEBUG:openai._base_client:Request options: {'method': 'post', 'url': '/responses', 'files': None, 'idempotency_key': 'stainless-python-retry-86a4bad7-4eb7-4584-8702-82579194592e', 'json_data': {'input': [{'role': 'system', 'content': 'You are an expert optimization assistant that understands system behavior and generates a new sample point.'}, {'role': 'user', 'content': "You are an optimization assistant for a system falsification task. Your goal is to find input parameters that violate system specifications (negative robustness values indicate violations).\n\nSYSTEM SPECIFICATION TO VIOLATE:\nSTL Formula: ((G[0, 30] (rpm <= 2900)) -> (G[0,8] (speed <= 48)))\n\n\nOUTPUT VARIABLES:\nspeed\nrpm\n\nINPUT CONTROL PARAMETERS:\nThe input space has 10 dimensions representing control parameters:\nDimension 1: [0.0, 100.0] - Throttle level at t=0.0s\nDimension 2: [0.0, 100.0] - Throttle level at t=8.3s\nDimension 3: [0.0, 100.0] - Throttle level at t=16.7s\nDimension 4: [0.0, 100.0] - Throttle level at t=25.0s\nDimension 5: [0.0, 100.0] - Throttle level at t=33.3s\nDimension 6: [0.0, 100.0] - Throttle level at t=41.7s\nDimension 7: [0.0, 100.0] - Throttle level at t=50.0s\nDimension 8: [0.0, 325.0] - Brake pressure at t=0.0s\nDimension 9: [0.0, 325.0] - Brake pressure at t=25.0s\nDimension 10: [0.0, 325.0] - Brake pressure at t=50.0s\n\nOPTIMIZATION CONTEXT:\n- Lower robustness values are better (negative values indicate specification violations)\n- Use the semantic meaning of each dimension and the specification requirements to make informed decisions\n- Pay attention to the system output states to understand how inputs affect system behavior\n\nRECENT OPTIMIZATION HISTORY (last 3 samples):\nSample 1: ['70.000', '70.000', '25.000', '10.000', '0.000', '0.000', '0.000', '0.000', '50.000', '100.000'] -> Robustness: 1025.857\n    Output of Sample 1: speed: at 0.0s = 0.0, at 8.3s = 71.4, at 16.7s = 86.7, at 25.0s = 79.3, at 33.3s = 69.2, at 41.7s = 59.5, at 50.0s = 50.0; rpm: at 0.0s = 1000.0, at 8.3s = 3529.8, at 16.7s = 2685.6, at 25.0s = 1994.4, at 33.3s = 600.0, at 41.7s = 600.0, at 50.0s = 600.0; Robustness value of 1025.857 for this sample originates from state values at time = 5.2s: speed = 56.2; rpm = 3925.9\nSample 2: ['40.137', '13.015', '82.030', '49.393', '78.617', '14.728', '78.611', '269.251', '36.830', '176.700'] -> Robustness: 1521.313\n    Output of Sample 2: speed: at 0.0s = 0.0, at 8.3s = 21.0, at 16.7s = 59.1, at 25.0s = 88.0, at 33.3s = 104.0, at 41.7s = 105.6, at 50.0s = 100.4; rpm: at 0.0s = 1000.0, at 8.3s = 1490.8, at 16.7s = 4123.8, at 25.0s = 2989.1, at 33.3s = 3527.4, at 41.7s = 2589.3, at 50.0s = 3430.7; Robustness value of 1521.313 for this sample originates from state values at time = 17.5s: speed = 64.5; rpm = 4421.3\nSample 3: ['18.533', '62.973', '3.435', '86.345', '15.278', '86.846', '35.166', '120.906', '234.277', '131.661'] -> Robustness: 913.194\n    Output of Sample 3: speed: at 0.0s = 0.0, at 8.3s = 54.5, at 16.7s = 58.8, at 25.0s = 68.6, at 33.3s = 76.6, at 41.7s = 81.8, at 50.0s = 94.6; rpm: at 0.0s = 1000.0, at 8.3s = 2890.2, at 16.7s = 997.3, at 25.0s = 3467.7, at 33.3s = 2222.8, at 41.7s = 3020.8, at 50.0s = 3038.5; Robustness value of 913.194 for this sample originates from state values at time = 27.8s: speed = 78.6; rpm = 3813.2\n\nBased on this history, the specification requirements, the dimension meanings, and the observed system outputs, generate a new sample point that is different from all points above and is likely to achieve a lower robustness value (violation).\nConsider:\n1. Which parameter combinations led to lower robustness values in the history\n2. How the system outputs changed with different input parameters\n3. The physical/logical meaning of each parameter and how it affects the output variables\n4. How the specification constrains the output variables and what inputs might violate these constraints\n5. Patterns in the output states that might indicate approaching or achieving violations\nThink step by step and generate the new sample point as a comma-separated list of numeric numbers within the bounds. Do not write code. At the end of your response, put the new sample with 10 dimensions. The sample point should start with '<point>' then the comma-separated list of numbers and end with '</point>'.\n"}], 'model': 'gpt-5-mini', 'reasoning': {'effort': 'high', 'summary': None}}}
+DEBUG:openai._base_client:Sending HTTP Request: POST https://api.openai.com/v1/responses
+DEBUG:httpcore.connection:connect_tcp.started host='api.openai.com' port=443 local_address=None timeout=5.0 socket_options=None
+DEBUG:httpcore.connection:connect_tcp.failed exception=ConnectError(gaierror(11001, 'getaddrinfo failed'))
+DEBUG:openai._base_client:Encountered Exception
+Traceback (most recent call last):
+  File "C:\Users\omen\sil_bench\surrogate_falsif\.venv-llmfals\Lib\site-packages\httpx\_transports\default.py", line 101, in map_httpcore_exceptions
+    yield
+  File "C:\Users\omen\sil_bench\surrogate_falsif\.venv-llmfals\Lib\site-packages\httpx\_transports\default.py", line 250, in handle_request
+    resp = self._pool.handle_request(req)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\omen\sil_bench\surrogate_falsif\.venv-llmfals\Lib\site-packages\httpcore\_sync\connection_pool.py", line 256, in handle_request
+    raise exc from None
+  File "C:\Users\omen\sil_bench\surrogate_falsif\.venv-llmfals\Lib\site-packages\httpcore\_sync\connection_pool.py", line 236, in handle_request
+    response = connection.handle_request(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\omen\sil_bench\surrogate_falsif\.venv-llmfals\Lib\site-packages\httpcore\_sync\connection.py", line 101, in handle_request
+    raise exc
+  File "C:\Users\omen\sil_bench\surrogate_falsif\.venv-llmfals\Lib\site-packages\httpcore\_sync\connection.py", line 78, in handle_request
+    stream = self._connect(request)
+             ^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\omen\sil_bench\surrogate_falsif\.venv-llmfals\Lib\site-packages\httpcore\_sync\connection.py", line 124, in _connect
+    stream = self._network_backend.connect_tcp(**kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\omen\sil_bench\surrogate_falsif\.venv-llmfals\Lib\site-packages\httpcore\_backends\sync.py", line 207, in connect_tcp
+    with map_exceptions(exc_map):
+  File "C:\Users\omen\AppData\Local\Programs\Python\Python311\Lib\contextlib.py", line 158, in __exit__
+    self.gen.throw(typ, value, traceback)
+  File "C:\Users\omen\sil_bench\surrogate_falsif\.venv-llmfals\Lib\site-packages\httpcore\_exceptions.py", line 14, in map_exceptions
+    raise to_exc(exc) from exc
+httpcore.ConnectError: [Errno 11001] getaddrinfo failed
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "C:\Users\omen\sil_bench\surrogate_falsif\.venv-llmfals\Lib\site-packages\openai\_base_client.py", line 982, in request
+    response = self._client.send(
+               ^^^^^^^^^^^^^^^^^^
+  File "C:\Users\omen\sil_bench\surrogate_falsif\.venv-llmfals\Lib\site-packages\httpx\_client.py", line 914, in send
+    response = self._send_handling_auth(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\omen\sil_bench\surrogate_falsif\.venv-llmfals\Lib\site-packages\httpx\_client.py", line 942, in _send_handling_auth
+    response = self._send_handling_redirects(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\omen\sil_bench\surrogate_falsif\.venv-llmfals\Lib\site-packages\httpx\_client.py", line 979, in _send_handling_redirects
+    response = self._send_single_request(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\omen\sil_bench\surrogate_falsif\.venv-llmfals\Lib\site-packages\httpx\_client.py", line 1014, in _send_single_request
+    response = transport.handle_request(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\omen\sil_bench\surrogate_falsif\.venv-llmfals\Lib\site-packages\httpx\_transports\default.py", line 249, in handle_request
+    with map_httpcore_exceptions():
+  File "C:\Users\omen\AppData\Local\Programs\Python\Python311\Lib\contextlib.py", line 158, in __exit__
+    self.gen.throw(typ, value, traceback)
+  File "C:\Users\omen\sil_bench\surrogate_falsif\.venv-llmfals\Lib\site-packages\httpx\_transports\default.py", line 118, in map_httpcore_exceptions
+    raise mapped_exc(message) from exc
+httpx.ConnectError: [Errno 11001] getaddrinfo failed
+DEBUG:openai._base_client:2 retries left
+INFO:openai._base_client:Retrying request to /responses in 0.436520 seconds
+DEBUG:openai._base_client:Request options: {'method': 'post', 'url': '/responses', 'files': None, 'idempotency_key': 'stainless-python-retry-86a4bad7-4eb7-4584-8702-82579194592e', 'json_data': {'input': [{'role': 'system', 'content': 'You are an expert optimization assistant that understands system behavior and generates a new sample point.'}, {'role': 'user', 'content': "You are an optimization assistant for a system falsification task. Your goal is to find input parameters that violate system specifications (negative robustness values indicate violations).\n\nSYSTEM SPECIFICATION TO VIOLATE:\nSTL Formula: ((G[0, 30] (rpm <= 2900)) -> (G[0,8] (speed <= 48)))\n\n\nOUTPUT VARIABLES:\nspeed\nrpm\n\nINPUT CONTROL PARAMETERS:\nThe input space has 10 dimensions representing control parameters:\nDimension 1: [0.0, 100.0] - Throttle level at t=0.0s\nDimension 2: [0.0, 100.0] - Throttle level at t=8.3s\nDimension 3: [0.0, 100.0] - Throttle level at t=16.7s\nDimension 4: [0.0, 100.0] - Throttle level at t=25.0s\nDimension 5: [0.0, 100.0] - Throttle level at t=33.3s\nDimension 6: [0.0, 100.0] - Throttle level at t=41.7s\nDimension 7: [0.0, 100.0] - Throttle level at t=50.0s\nDimension 8: [0.0, 325.0] - Brake pressure at t=0.0s\nDimension 9: [0.0, 325.0] - Brake pressure at t=25.0s\nDimension 10: [0.0, 325.0] - Brake pressure at t=50.0s\n\nOPTIMIZATION CONTEXT:\n- Lower robustness values are better (negative values indicate specification violations)\n- Use the semantic meaning of each dimension and the specification requirements to make informed decisions\n- Pay attention to the system output states to understand how inputs affect system behavior\n\nRECENT OPTIMIZATION HISTORY (last 3 samples):\nSample 1: ['70.000', '70.000', '25.000', '10.000', '0.000', '0.000', '0.000', '0.000', '50.000', '100.000'] -> Robustness: 1025.857\n    Output of Sample 1: speed: at 0.0s = 0.0, at 8.3s = 71.4, at 16.7s = 86.7, at 25.0s = 79.3, at 33.3s = 69.2, at 41.7s = 59.5, at 50.0s = 50.0; rpm: at 0.0s = 1000.0, at 8.3s = 3529.8, at 16.7s = 2685.6, at 25.0s = 1994.4, at 33.3s = 600.0, at 41.7s = 600.0, at 50.0s = 600.0; Robustness value of 1025.857 for this sample originates from state values at time = 5.2s: speed = 56.2; rpm = 3925.9\nSample 2: ['40.137', '13.015', '82.030', '49.393', '78.617', '14.728', '78.611', '269.251', '36.830', '176.700'] -> Robustness: 1521.313\n    Output of Sample 2: speed: at 0.0s = 0.0, at 8.3s = 21.0, at 16.7s = 59.1, at 25.0s = 88.0, at 33.3s = 104.0, at 41.7s = 105.6, at 50.0s = 100.4; rpm: at 0.0s = 1000.0, at 8.3s = 1490.8, at 16.7s = 4123.8, at 25.0s = 2989.1, at 33.3s = 3527.4, at 41.7s = 2589.3, at 50.0s = 3430.7; Robustness value of 1521.313 for this sample originates from state values at time = 17.5s: speed = 64.5; rpm = 4421.3\nSample 3: ['18.533', '62.973', '3.435', '86.345', '15.278', '86.846', '35.166', '120.906', '234.277', '131.661'] -> Robustness: 913.194\n    Output of Sample 3: speed: at 0.0s = 0.0, at 8.3s = 54.5, at 16.7s = 58.8, at 25.0s = 68.6, at 33.3s = 76.6, at 41.7s = 81.8, at 50.0s = 94.6; rpm: at 0.0s = 1000.0, at 8.3s = 2890.2, at 16.7s = 997.3, at 25.0s = 3467.7, at 33.3s = 2222.8, at 41.7s = 3020.8, at 50.0s = 3038.5; Robustness value of 913.194 for this sample originates from state values at time = 27.8s: speed = 78.6; rpm = 3813.2\n\nBased on this history, the specification requirements, the dimension meanings, and the observed system outputs, generate a new sample point that is different from all points above and is likely to achieve a lower robustness value (violation).\nConsider:\n1. Which parameter combinations led to lower robustness values in the history\n2. How the system outputs changed with different input parameters\n3. The physical/logical meaning of each parameter and how it affects the output variables\n4. How the specification constrains the output variables and what inputs might violate these constraints\n5. Patterns in the output states that might indicate approaching or achieving violations\nThink step by step and generate the new sample point as a comma-separated list of numeric numbers within the bounds. Do not write code. At the end of your response, put the new sample with 10 dimensions. The sample point should start with '<point>' then the comma-separated list of numbers and end with '</point>'.\n"}], 'model': 'gpt-5-mini', 'reasoning': {'effort': 'high', 'summary': None}}}
+DEBUG:openai._base_client:Sending HTTP Request: POST https://api.openai.com/v1/responses
+DEBUG:httpcore.connection:connect_tcp.started host='api.openai.com' port=443 local_address=None timeout=5.0 socket_options=None
+DEBUG:httpcore.connection:connect_tcp.failed exception=ConnectError(gaierror(11001, 'getaddrinfo failed'))
+DEBUG:openai._base_client:Encountered Exception
+Traceback (most recent call last):
+  File "C:\Users\omen\sil_bench\surrogate_falsif\.venv-llmfals\Lib\site-packages\httpx\_transports\default.py", line 101, in map_httpcore_exceptions
+    yield
+  File "C:\Users\omen\sil_bench\surrogate_falsif\.venv-llmfals\Lib\site-packages\httpx\_transports\default.py", line 250, in handle_request
+    resp = self._pool.handle_request(req)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\omen\sil_bench\surrogate_falsif\.venv-llmfals\Lib\site-packages\httpcore\_sync\connection_pool.py", line 256, in handle_request
+    raise exc from None
+  File "C:\Users\omen\sil_bench\surrogate_falsif\.venv-llmfals\Lib\site-packages\httpcore\_sync\connection_pool.py", line 236, in handle_request
+    response = connection.handle_request(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\omen\sil_bench\surrogate_falsif\.venv-llmfals\Lib\site-packages\httpcore\_sync\connection.py", line 101, in handle_request
+    raise exc
+  File "C:\Users\omen\sil_bench\surrogate_falsif\.venv-llmfals\Lib\site-packages\httpcore\_sync\connection.py", line 78, in handle_request
+    stream = self._connect(request)
+             ^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\omen\sil_bench\surrogate_falsif\.venv-llmfals\Lib\site-packages\httpcore\_sync\connection.py", line 124, in _connect
+    stream = self._network_backend.connect_tcp(**kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\omen\sil_bench\surrogate_falsif\.venv-llmfals\Lib\site-packages\httpcore\_backends\sync.py", line 207, in connect_tcp
+    with map_exceptions(exc_map):
+  File "C:\Users\omen\AppData\Local\Programs\Python\Python311\Lib\contextlib.py", line 158, in __exit__
+    self.gen.throw(typ, value, traceback)
+  File "C:\Users\omen\sil_bench\surrogate_falsif\.venv-llmfals\Lib\site-packages\httpcore\_exceptions.py", line 14, in map_exceptions
+    raise to_exc(exc) from exc
+httpcore.ConnectError: [Errno 11001] getaddrinfo failed
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "C:\Users\omen\sil_bench\surrogate_falsif\.venv-llmfals\Lib\site-packages\openai\_base_client.py", line 982, in request
+    response = self._client.send(
+               ^^^^^^^^^^^^^^^^^^
+  File "C:\Users\omen\sil_bench\surrogate_falsif\.venv-llmfals\Lib\site-packages\httpx\_client.py", line 914, in send
+    response = self._send_handling_auth(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\omen\sil_bench\surrogate_falsif\.venv-llmfals\Lib\site-packages\httpx\_client.py", line 942, in _send_handling_auth
+    response = self._send_handling_redirects(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\omen\sil_bench\surrogate_falsif\.venv-llmfals\Lib\site-packages\httpx\_client.py", line 979, in _send_handling_redirects
+    response = self._send_single_request(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\omen\sil_bench\surrogate_falsif\.venv-llmfals\Lib\site-packages\httpx\_client.py", line 1014, in _send_single_request
+    response = transport.handle_request(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\omen\sil_bench\surrogate_falsif\.venv-llmfals\Lib\site-packages\httpx\_transports\default.py", line 249, in handle_request
+    with map_httpcore_exceptions():
+  File "C:\Users\omen\AppData\Local\Programs\Python\Python311\Lib\contextlib.py", line 158, in __exit__
+    self.gen.throw(typ, value, traceback)
+  File "C:\Users\omen\sil_bench\surrogate_falsif\.venv-llmfals\Lib\site-packages\httpx\_transports\default.py", line 118, in map_httpcore_exceptions
+    raise mapped_exc(message) from exc
+httpx.ConnectError: [Errno 11001] getaddrinfo failed
+DEBUG:openai._base_client:1 retry left
+INFO:openai._base_client:Retrying request to /responses in 0.853154 seconds
+DEBUG:openai._base_client:Request options: {'method': 'post', 'url': '/responses', 'files': None, 'idempotency_key': 'stainless-python-retry-86a4bad7-4eb7-4584-8702-82579194592e', 'json_data': {'input': [{'role': 'system', 'content': 'You are an expert optimization assistant that understands system behavior and generates a new sample point.'}, {'role': 'user', 'content': "You are an optimization assistant for a system falsification task. Your goal is to find input parameters that violate system specifications (negative robustness values indicate violations).\n\nSYSTEM SPECIFICATION TO VIOLATE:\nSTL Formula: ((G[0, 30] (rpm <= 2900)) -> (G[0,8] (speed <= 48)))\n\n\nOUTPUT VARIABLES:\nspeed\nrpm\n\nINPUT CONTROL PARAMETERS:\nThe input space has 10 dimensions representing control parameters:\nDimension 1: [0.0, 100.0] - Throttle level at t=0.0s\nDimension 2: [0.0, 100.0] - Throttle level at t=8.3s\nDimension 3: [0.0, 100.0] - Throttle level at t=16.7s\nDimension 4: [0.0, 100.0] - Throttle level at t=25.0s\nDimension 5: [0.0, 100.0] - Throttle level at t=33.3s\nDimension 6: [0.0, 100.0] - Throttle level at t=41.7s\nDimension 7: [0.0, 100.0] - Throttle level at t=50.0s\nDimension 8: [0.0, 325.0] - Brake pressure at t=0.0s\nDimension 9: [0.0, 325.0] - Brake pressure at t=25.0s\nDimension 10: [0.0, 325.0] - Brake pressure at t=50.0s\n\nOPTIMIZATION CONTEXT:\n- Lower robustness values are better (negative values indicate specification violations)\n- Use the semantic meaning of each dimension and the specification requirements to make informed decisions\n- Pay attention to the system output states to understand how inputs affect system behavior\n\nRECENT OPTIMIZATION HISTORY (last 3 samples):\nSample 1: ['70.000', '70.000', '25.000', '10.000', '0.000', '0.000', '0.000', '0.000', '50.000', '100.000'] -> Robustness: 1025.857\n    Output of Sample 1: speed: at 0.0s = 0.0, at 8.3s = 71.4, at 16.7s = 86.7, at 25.0s = 79.3, at 33.3s = 69.2, at 41.7s = 59.5, at 50.0s = 50.0; rpm: at 0.0s = 1000.0, at 8.3s = 3529.8, at 16.7s = 2685.6, at 25.0s = 1994.4, at 33.3s = 600.0, at 41.7s = 600.0, at 50.0s = 600.0; Robustness value of 1025.857 for this sample originates from state values at time = 5.2s: speed = 56.2; rpm = 3925.9\nSample 2: ['40.137', '13.015', '82.030', '49.393', '78.617', '14.728', '78.611', '269.251', '36.830', '176.700'] -> Robustness: 1521.313\n    Output of Sample 2: speed: at 0.0s = 0.0, at 8.3s = 21.0, at 16.7s = 59.1, at 25.0s = 88.0, at 33.3s = 104.0, at 41.7s = 105.6, at 50.0s = 100.4; rpm: at 0.0s = 1000.0, at 8.3s = 1490.8, at 16.7s = 4123.8, at 25.0s = 2989.1, at 33.3s = 3527.4, at 41.7s = 2589.3, at 50.0s = 3430.7; Robustness value of 1521.313 for this sample originates from state values at time = 17.5s: speed = 64.5; rpm = 4421.3\nSample 3: ['18.533', '62.973', '3.435', '86.345', '15.278', '86.846', '35.166', '120.906', '234.277', '131.661'] -> Robustness: 913.194\n    Output of Sample 3: speed: at 0.0s = 0.0, at 8.3s = 54.5, at 16.7s = 58.8, at 25.0s = 68.6, at 33.3s = 76.6, at 41.7s = 81.8, at 50.0s = 94.6; rpm: at 0.0s = 1000.0, at 8.3s = 2890.2, at 16.7s = 997.3, at 25.0s = 3467.7, at 33.3s = 2222.8, at 41.7s = 3020.8, at 50.0s = 3038.5; Robustness value of 913.194 for this sample originates from state values at time = 27.8s: speed = 78.6; rpm = 3813.2\n\nBased on this history, the specification requirements, the dimension meanings, and the observed system outputs, generate a new sample point that is different from all points above and is likely to achieve a lower robustness value (violation).\nConsider:\n1. Which parameter combinations led to lower robustness values in the history\n2. How the system outputs changed with different input parameters\n3. The physical/logical meaning of each parameter and how it affects the output variables\n4. How the specification constrains the output variables and what inputs might violate these constraints\n5. Patterns in the output states that might indicate approaching or achieving violations\nThink step by step and generate the new sample point as a comma-separated list of numeric numbers within the bounds. Do not write code. At the end of your response, put the new sample with 10 dimensions. The sample point should start with '<point>' then the comma-separated list of numbers and end with '</point>'.\n"}], 'model': 'gpt-5-mini', 'reasoning': {'effort': 'high', 'summary': None}}}
+DEBUG:openai._base_client:Sending HTTP Request: POST https://api.openai.com/v1/responses
+DEBUG:httpcore.connection:connect_tcp.started host='api.openai.com' port=443 local_address=None timeout=5.0 socket_options=None
+DEBUG:httpcore.connection:connect_tcp.failed exception=ConnectError(gaierror(11001, 'getaddrinfo failed'))
+DEBUG:openai._base_client:Encountered Exception
+Traceback (most recent call last):
+  File "C:\Users\omen\sil_bench\surrogate_falsif\.venv-llmfals\Lib\site-packages\httpx\_transports\default.py", line 101, in map_httpcore_exceptions
+    yield
+  File "C:\Users\omen\sil_bench\surrogate_falsif\.venv-llmfals\Lib\site-packages\httpx\_transports\default.py", line 250, in handle_request
+    resp = self._pool.handle_request(req)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\omen\sil_bench\surrogate_falsif\.venv-llmfals\Lib\site-packages\httpcore\_sync\connection_pool.py", line 256, in handle_request
+    raise exc from None
+  File "C:\Users\omen\sil_bench\surrogate_falsif\.venv-llmfals\Lib\site-packages\httpcore\_sync\connection_pool.py", line 236, in handle_request
+    response = connection.handle_request(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\omen\sil_bench\surrogate_falsif\.venv-llmfals\Lib\site-packages\httpcore\_sync\connection.py", line 101, in handle_request
+    raise exc
+  File "C:\Users\omen\sil_bench\surrogate_falsif\.venv-llmfals\Lib\site-packages\httpcore\_sync\connection.py", line 78, in handle_request
+    stream = self._connect(request)
+             ^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\omen\sil_bench\surrogate_falsif\.venv-llmfals\Lib\site-packages\httpcore\_sync\connection.py", line 124, in _connect
+    stream = self._network_backend.connect_tcp(**kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\omen\sil_bench\surrogate_falsif\.venv-llmfals\Lib\site-packages\httpcore\_backends\sync.py", line 207, in connect_tcp
+    with map_exceptions(exc_map):
+  File "C:\Users\omen\AppData\Local\Programs\Python\Python311\Lib\contextlib.py", line 158, in __exit__
+    self.gen.throw(typ, value, traceback)
+  File "C:\Users\omen\sil_bench\surrogate_falsif\.venv-llmfals\Lib\site-packages\httpcore\_exceptions.py", line 14, in map_exceptions
+    raise to_exc(exc) from exc
+httpcore.ConnectError: [Errno 11001] getaddrinfo failed
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "C:\Users\omen\sil_bench\surrogate_falsif\.venv-llmfals\Lib\site-packages\openai\_base_client.py", line 982, in request
+    response = self._client.send(
+               ^^^^^^^^^^^^^^^^^^
+  File "C:\Users\omen\sil_bench\surrogate_falsif\.venv-llmfals\Lib\site-packages\httpx\_client.py", line 914, in send
+    response = self._send_handling_auth(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\omen\sil_bench\surrogate_falsif\.venv-llmfals\Lib\site-packages\httpx\_client.py", line 942, in _send_handling_auth
+    response = self._send_handling_redirects(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\omen\sil_bench\surrogate_falsif\.venv-llmfals\Lib\site-packages\httpx\_client.py", line 979, in _send_handling_redirects
+    response = self._send_single_request(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\omen\sil_bench\surrogate_falsif\.venv-llmfals\Lib\site-packages\httpx\_client.py", line 1014, in _send_single_request
+    response = transport.handle_request(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\omen\sil_bench\surrogate_falsif\.venv-llmfals\Lib\site-packages\httpx\_transports\default.py", line 249, in handle_request
+    with map_httpcore_exceptions():
+  File "C:\Users\omen\AppData\Local\Programs\Python\Python311\Lib\contextlib.py", line 158, in __exit__
+    self.gen.throw(typ, value, traceback)
+  File "C:\Users\omen\sil_bench\surrogate_falsif\.venv-llmfals\Lib\site-packages\httpx\_transports\default.py", line 118, in map_httpcore_exceptions
+    raise mapped_exc(message) from exc
+httpx.ConnectError: [Errno 11001] getaddrinfo failed
+DEBUG:openai._base_client:Raising connection error
+DEBUG:staliro.core.cost:Evaluating sample Sample(values=(27.500851495472578, 63.25880396029171, 32.72923283772188, 89.33458424540865, 63.33434171599118, 31.42637883585886, 68.9072141265259, 294.3640783824185, 285.78776254883235, 47.68731728767131))
+°æ°í: ±¸¼º ÆÄ¶ó¹ÌÅÍ °ú¼Ò ÁöÁ¤µÈ ÃÊ±âÈ­ °¨ÁöÀÇ 'Classic' ¿É¼ÇÀº ÇâÈÄ ¸±¸®½º¿¡¼­ Á¦°ÅµÉ ¿¹Á¤ÀÔ´Ï´Ù. ¸ðµ¨ 'Autotrans_shift'¿¡ ´ëÇØ ¿É¼ÇÀ» '´Ü¼ø ¹æ½Ä'À¸·Î ¼³Á¤ÇØ º¸½Ê½Ã¿À. ¸ðµ¨À» '°íÀü ¹æ½Ä'¿¡¼­ '´Ü¼ø ¹æ½Ä'À¸·Î º¯È¯ÇÏ·Á¸é <a href="matlab:helpview('simulink','ConvertClassicSimplifiedInitializationMode');">¹®¼­</a>¸¦ ÂüÁ¶ÇÏ½Ê½Ã¿À.
+DEBUG:openai._base_client:Request options: {'method': 'post', 'url': '/responses', 'files': None, 'idempotency_key': 'stainless-python-retry-9edc3b99-d416-4348-9204-f8a3f38cc655', 'json_data': {'input': [{'role': 'system', 'content': 'You are an expert optimization assistant that understands system behavior and generates a new sample point.'}, {'role': 'user', 'content': "You are an optimization assistant for a system falsification task. Your goal is to find input parameters that violate system specifications (negative robustness values indicate violations).\n\nSYSTEM SPECIFICATION TO VIOLATE:\nSTL Formula: ((G[0, 30] (rpm <= 2900)) -> (G[0,8] (speed <= 48)))\n\n\nOUTPUT VARIABLES:\nspeed\nrpm\n\nINPUT CONTROL PARAMETERS:\nThe input space has 10 dimensions representing control parameters:\nDimension 1: [0.0, 100.0] - Throttle level at t=0.0s\nDimension 2: [0.0, 100.0] - Throttle level at t=8.3s\nDimension 3: [0.0, 100.0] - Throttle level at t=16.7s\nDimension 4: [0.0, 100.0] - Throttle level at t=25.0s\nDimension 5: [0.0, 100.0] - Throttle level at t=33.3s\nDimension 6: [0.0, 100.0] - Throttle level at t=41.7s\nDimension 7: [0.0, 100.0] - Throttle level at t=50.0s\nDimension 8: [0.0, 325.0] - Brake pressure at t=0.0s\nDimension 9: [0.0, 325.0] - Brake pressure at t=25.0s\nDimension 10: [0.0, 325.0] - Brake pressure at t=50.0s\n\nOPTIMIZATION CONTEXT:\n- Lower robustness values are better (negative values indicate specification violations)\n- Use the semantic meaning of each dimension and the specification requirements to make informed decisions\n- Pay attention to the system output states to understand how inputs affect system behavior\n\nRECENT OPTIMIZATION HISTORY (last 4 samples):\nSample 1: ['70.000', '70.000', '25.000', '10.000', '0.000', '0.000', '0.000', '0.000', '50.000', '100.000'] -> Robustness: 1025.857\n    Output of Sample 1: speed: at 0.0s = 0.0, at 8.3s = 71.4, at 16.7s = 86.7, at 25.0s = 79.3, at 33.3s = 69.2, at 41.7s = 59.5, at 50.0s = 50.0; rpm: at 0.0s = 1000.0, at 8.3s = 3529.8, at 16.7s = 2685.6, at 25.0s = 1994.4, at 33.3s = 600.0, at 41.7s = 600.0, at 50.0s = 600.0; Robustness value of 1025.857 for this sample originates from state values at time = 5.2s: speed = 56.2; rpm = 3925.9\nSample 2: ['40.137', '13.015', '82.030', '49.393', '78.617', '14.728', '78.611', '269.251', '36.830', '176.700'] -> Robustness: 1521.313\n    Output of Sample 2: speed: at 0.0s = 0.0, at 8.3s = 21.0, at 16.7s = 59.1, at 25.0s = 88.0, at 33.3s = 104.0, at 41.7s = 105.6, at 50.0s = 100.4; rpm: at 0.0s = 1000.0, at 8.3s = 1490.8, at 16.7s = 4123.8, at 25.0s = 2989.1, at 33.3s = 3527.4, at 41.7s = 2589.3, at 50.0s = 3430.7; Robustness value of 1521.313 for this sample originates from state values at time = 17.5s: speed = 64.5; rpm = 4421.3\nSample 3: ['18.533', '62.973', '3.435', '86.345', '15.278', '86.846', '35.166', '120.906', '234.277', '131.661'] -> Robustness: 913.194\n    Output of Sample 3: speed: at 0.0s = 0.0, at 8.3s = 54.5, at 16.7s = 58.8, at 25.0s = 68.6, at 33.3s = 76.6, at 41.7s = 81.8, at 50.0s = 94.6; rpm: at 0.0s = 1000.0, at 8.3s = 2890.2, at 16.7s = 997.3, at 25.0s = 3467.7, at 33.3s = 2222.8, at 41.7s = 3020.8, at 50.0s = 3038.5; Robustness value of 913.194 for this sample originates from state values at time = 27.8s: speed = 78.6; rpm = 3813.2\nSample 4: ['27.501', '63.259', '32.729', '89.335', '63.334', '31.426', '68.907', '294.364', '285.788', '47.687'] -> Robustness: 1403.552\n    Output of Sample 4: speed: at 0.0s = 0.0, at 8.3s = 53.1, at 16.7s = 63.8, at 25.0s = 77.6, at 33.3s = 94.8, at 41.7s = 93.5, at 50.0s = 96.9; rpm: at 0.0s = 1000.0, at 8.3s = 2852.9, at 16.7s = 2235.6, at 25.0s = 3818.7, at 33.3s = 3231.3, at 41.7s = 2953.5, at 50.0s = 3306.2; Robustness value of 1403.552 for this sample originates from state values at time = 29.2s: speed = 90.2; rpm = 4303.6\n\nBased on this history, the specification requirements, the dimension meanings, and the observed system outputs, generate a new sample point that is different from all points above and is likely to achieve a lower robustness value (violation).\nConsider:\n1. Which parameter combinations led to lower robustness values in the history\n2. How the system outputs changed with different input parameters\n3. The physical/logical meaning of each parameter and how it affects the output variables\n4. How the specification constrains the output variables and what inputs might violate these constraints\n5. Patterns in the output states that might indicate approaching or achieving violations\nThink step by step and generate the new sample point as a comma-separated list of numeric numbers within the bounds. Do not write code. At the end of your response, put the new sample with 10 dimensions. The sample point should start with '<point>' then the comma-separated list of numbers and end with '</point>'.\n"}], 'model': 'gpt-5-mini', 'reasoning': {'effort': 'high', 'summary': None}}}
+DEBUG:openai._base_client:Sending HTTP Request: POST https://api.openai.com/v1/responses
+DEBUG:httpcore.connection:connect_tcp.started host='api.openai.com' port=443 local_address=None timeout=5.0 socket_options=None
+DEBUG:httpcore.connection:connect_tcp.complete return_value=<httpcore._backends.sync.SyncStream object at 0x0000025E35561DD0>
+DEBUG:httpcore.connection:start_tls.started ssl_context=<ssl.SSLContext object at 0x0000025E2C6E8D40> server_hostname='api.openai.com' timeout=5.0
+DEBUG:httpcore.connection:start_tls.complete return_value=<httpcore._backends.sync.SyncStream object at 0x0000025E35561010>
+DEBUG:httpcore.http11:send_request_headers.started request=<Request [b'POST']>
+DEBUG:httpcore.http11:send_request_headers.complete
+DEBUG:httpcore.http11:send_request_body.started request=<Request [b'POST']>
+DEBUG:httpcore.http11:send_request_body.complete
+DEBUG:httpcore.http11:receive_response_headers.started request=<Request [b'POST']>
+DEBUG:httpcore.http11:receive_response_headers.complete return_value=(b'HTTP/1.1', 200, b'OK', [(b'Date', b'Sat, 28 Nov 2026 02:39:58 GMT'), (b'Content-Type', b'application/json'), (b'Transfer-Encoding', b'chunked'), (b'Connection', b'keep-alive'), (b'CF-Ray', b'a615ffd2bc69fa54-DFW'), (b'CF-Cache-Status', b'DYNAMIC'), (b'Server', b'cloudflare'), (b'Strict-Transport-Security', b'max-age=31536000; includeSubDomains; preload'), (b'X-Content-Type-Options', b'nosniff'), (b'access-control-expose-headers', b'X-Request-ID, Server-Timing-Total, X-OpenAI-Inference-Capacity-Reason'), (b'access-control-expose-headers', b'CF-Ray'), (b'Access-Control-Expose-Headers', b'CF-Ray'), (b'openai-organization', b'kmu-ejfdki'), (b'openai-processing-ms', b'61770'), (b'openai-project', b'proj_cNsfoXJftOvALXirhes7lUrH'), (b'openai-version', b'2020-10-01'), (b'x-ratelimit-limit-requests', b'30000'), (b'x-ratelimit-limit-tokens', b'180000000'), (b'x-ratelimit-remaining-requests', b'29999'), (b'x-ratelimit-remaining-tokens', b'179994276'), (b'x-ratelimit-reset-requests', b'2ms'), (b'x-ratelimit-reset-tokens', b'1ms'), (b'x-request-id', b'req_331e8552379c4d1db23fdde92fe15161'), (b'set-cookie', b'__cf_bm=kM94oQA_cC_aite8DdxdJrXoSVTbiNupxQlk40pNV0Y-1795833536.4365714-1.0.1.1-dsICBdC_UK3gve62_1bZA5cIXJtLXODAo5pPYCZHStWDMVklEZbv1c9GT2iLHkOiMS8QyVNR1B.RCozPwBDB2hGJsQJZjWJ3VkaLkpvXiVMbd8m9kFhJE8trI1Igwhya; HttpOnly; SameSite=None; Partitioned; Secure; Path=/; Domain=api.openai.com; Expires=Sat, 28 Nov 2026 03:09:58 GMT'), (b'Content-Encoding', b'gzip'), (b'alt-svc', b'h3=":443"; ma=86400')])
+INFO:httpx:HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+DEBUG:httpcore.http11:receive_response_body.started request=<Request [b'POST']>
+DEBUG:httpcore.http11:receive_response_body.complete
+DEBUG:httpcore.http11:response_closed.started
+DEBUG:httpcore.http11:response_closed.complete
+DEBUG:openai._base_client:HTTP Response: POST https://api.openai.com/v1/responses "200 OK" Headers([('date', 'Sat, 28 Nov 2026 02:39:58 GMT'), ('content-type', 'application/json'), ('transfer-encoding', 'chunked'), ('connection', 'keep-alive'), ('cf-ray', 'a615ffd2bc69fa54-DFW'), ('cf-cache-status', 'DYNAMIC'), ('server', 'cloudflare'), ('strict-transport-security', 'max-age=31536000; includeSubDomains; preload'), ('x-content-type-options', 'nosniff'), ('access-control-expose-headers', 'X-Request-ID, Server-Timing-Total, X-OpenAI-Inference-Capacity-Reason'), ('access-control-expose-headers', 'CF-Ray'), ('access-control-expose-headers', 'CF-Ray'), ('openai-organization', 'kmu-ejfdki'), ('openai-processing-ms', '61770'), ('openai-project', 'proj_cNsfoXJftOvALXirhes7lUrH'), ('openai-version', '2020-10-01'), ('x-ratelimit-limit-requests', '30000'), ('x-ratelimit-limit-tokens', '180000000'), ('x-ratelimit-remaining-requests', '29999'), ('x-ratelimit-remaining-tokens', '179994276'), ('x-ratelimit-reset-requests', '2ms'), ('x-ratelimit-reset-tokens', '1ms'), ('x-request-id', 'req_331e8552379c4d1db23fdde92fe15161'), ('set-cookie', '__cf_bm=kM94oQA_cC_aite8DdxdJrXoSVTbiNupxQlk40pNV0Y-1795833536.4365714-1.0.1.1-dsICBdC_UK3gve62_1bZA5cIXJtLXODAo5pPYCZHStWDMVklEZbv1c9GT2iLHkOiMS8QyVNR1B.RCozPwBDB2hGJsQJZjWJ3VkaLkpvXiVMbd8m9kFhJE8trI1Igwhya; HttpOnly; SameSite=None; Partitioned; Secure; Path=/; Domain=api.openai.com; Expires=Sat, 28 Nov 2026 03:09:58 GMT'), ('content-encoding', 'gzip'), ('alt-svc', 'h3=":443"; ma=86400')])
+DEBUG:openai._base_client:request_id: req_331e8552379c4d1db23fdde92fe15161
+DEBUG:staliro.core.cost:Evaluating sample Sample(values=(20.0, 62.0, 15.0, 5.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0))
+°æ°í: ±¸¼º ÆÄ¶ó¹ÌÅÍ °ú¼Ò ÁöÁ¤µÈ ÃÊ±âÈ­ °¨ÁöÀÇ 'Classic' ¿É¼ÇÀº ÇâÈÄ ¸±¸®½º¿¡¼­ Á¦°ÅµÉ ¿¹Á¤ÀÔ´Ï´Ù. ¸ðµ¨ 'Autotrans_shift'¿¡ ´ëÇØ ¿É¼ÇÀ» '´Ü¼ø ¹æ½Ä'À¸·Î ¼³Á¤ÇØ º¸½Ê½Ã¿À. ¸ðµ¨À» '°íÀü ¹æ½Ä'¿¡¼­ '´Ü¼ø ¹æ½Ä'À¸·Î º¯È¯ÇÏ·Á¸é <a href="matlab:helpview('simulink','ConvertClassicSimplifiedInitializationMode');">¹®¼­</a>¸¦ ÂüÁ¶ÇÏ½Ê½Ã¿À.
+DEBUG:openai._base_client:Request options: {'method': 'post', 'url': '/responses', 'files': None, 'idempotency_key': 'stainless-python-retry-f2e431b3-93c3-413e-82ac-a394150849fb', 'json_data': {'input': [{'role': 'system', 'content': 'You are an expert optimization assistant that understands system behavior and generates a new sample point.'}, {'role': 'user', 'content': "You are an optimization assistant for a system falsification task. Your goal is to find input parameters that violate system specifications (negative robustness values indicate violations).\n\nSYSTEM SPECIFICATION TO VIOLATE:\nSTL Formula: ((G[0, 30] (rpm <= 2900)) -> (G[0,8] (speed <= 48)))\n\n\nOUTPUT VARIABLES:\nspeed\nrpm\n\nINPUT CONTROL PARAMETERS:\nThe input space has 10 dimensions representing control parameters:\nDimension 1: [0.0, 100.0] - Throttle level at t=0.0s\nDimension 2: [0.0, 100.0] - Throttle level at t=8.3s\nDimension 3: [0.0, 100.0] - Throttle level at t=16.7s\nDimension 4: [0.0, 100.0] - Throttle level at t=25.0s\nDimension 5: [0.0, 100.0] - Throttle level at t=33.3s\nDimension 6: [0.0, 100.0] - Throttle level at t=41.7s\nDimension 7: [0.0, 100.0] - Throttle level at t=50.0s\nDimension 8: [0.0, 325.0] - Brake pressure at t=0.0s\nDimension 9: [0.0, 325.0] - Brake pressure at t=25.0s\nDimension 10: [0.0, 325.0] - Brake pressure at t=50.0s\n\nOPTIMIZATION CONTEXT:\n- Lower robustness values are better (negative values indicate specification violations)\n- Use the semantic meaning of each dimension and the specification requirements to make informed decisions\n- Pay attention to the system output states to understand how inputs affect system behavior\n\nRECENT OPTIMIZATION HISTORY (last 5 samples):\nSample 1: ['70.000', '70.000', '25.000', '10.000', '0.000', '0.000', '0.000', '0.000', '50.000', '100.000'] -> Robustness: 1025.857\n    Output of Sample 1: speed: at 0.0s = 0.0, at 8.3s = 71.4, at 16.7s = 86.7, at 25.0s = 79.3, at 33.3s = 69.2, at 41.7s = 59.5, at 50.0s = 50.0; rpm: at 0.0s = 1000.0, at 8.3s = 3529.8, at 16.7s = 2685.6, at 25.0s = 1994.4, at 33.3s = 600.0, at 41.7s = 600.0, at 50.0s = 600.0; Robustness value of 1025.857 for this sample originates from state values at time = 5.2s: speed = 56.2; rpm = 3925.9\nSample 2: ['40.137', '13.015', '82.030', '49.393', '78.617', '14.728', '78.611', '269.251', '36.830', '176.700'] -> Robustness: 1521.313\n    Output of Sample 2: speed: at 0.0s = 0.0, at 8.3s = 21.0, at 16.7s = 59.1, at 25.0s = 88.0, at 33.3s = 104.0, at 41.7s = 105.6, at 50.0s = 100.4; rpm: at 0.0s = 1000.0, at 8.3s = 1490.8, at 16.7s = 4123.8, at 25.0s = 2989.1, at 33.3s = 3527.4, at 41.7s = 2589.3, at 50.0s = 3430.7; Robustness value of 1521.313 for this sample originates from state values at time = 17.5s: speed = 64.5; rpm = 4421.3\nSample 3: ['18.533', '62.973', '3.435', '86.345', '15.278', '86.846', '35.166', '120.906', '234.277', '131.661'] -> Robustness: 913.194\n    Output of Sample 3: speed: at 0.0s = 0.0, at 8.3s = 54.5, at 16.7s = 58.8, at 25.0s = 68.6, at 33.3s = 76.6, at 41.7s = 81.8, at 50.0s = 94.6; rpm: at 0.0s = 1000.0, at 8.3s = 2890.2, at 16.7s = 997.3, at 25.0s = 3467.7, at 33.3s = 2222.8, at 41.7s = 3020.8, at 50.0s = 3038.5; Robustness value of 913.194 for this sample originates from state values at time = 27.8s: speed = 78.6; rpm = 3813.2\nSample 4: ['27.501', '63.259', '32.729', '89.335', '63.334', '31.426', '68.907', '294.364', '285.788', '47.687'] -> Robustness: 1403.552\n    Output of Sample 4: speed: at 0.0s = 0.0, at 8.3s = 53.1, at 16.7s = 63.8, at 25.0s = 77.6, at 33.3s = 94.8, at 41.7s = 93.5, at 50.0s = 96.9; rpm: at 0.0s = 1000.0, at 8.3s = 2852.9, at 16.7s = 2235.6, at 25.0s = 3818.7, at 33.3s = 3231.3, at 41.7s = 2953.5, at 50.0s = 3306.2; Robustness value of 1403.552 for this sample originates from state values at time = 29.2s: speed = 90.2; rpm = 4303.6\nSample 5: ['20.000', '62.000', '15.000', '5.000', '0.000', '0.000', '0.000', '0.000', '0.000', '0.000'] -> Robustness: 567.298\n    Output of Sample 5: speed: at 0.0s = 0.0, at 8.3s = 57.8, at 16.7s = 73.4, at 25.0s = 67.6, at 33.3s = 61.6, at 41.7s = 56.2, at 50.0s = 51.4; rpm: at 0.0s = 1000.0, at 8.3s = 2988.3, at 16.7s = 2161.5, at 25.0s = 1186.7, at 33.3s = 600.0, at 41.7s = 600.0, at 50.0s = 600.0; Robustness value of 567.298 for this sample originates from state values at time = 6.5s: speed = 48.8; rpm = 3467.3\n\nBased on this history, the specification requirements, the dimension meanings, and the observed system outputs, generate a new sample point that is different from all points above and is likely to achieve a lower robustness value (violation).\nConsider:\n1. Which parameter combinations led to lower robustness values in the history\n2. How the system outputs changed with different input parameters\n3. The physical/logical meaning of each parameter and how it affects the output variables\n4. How the specification constrains the output variables and what inputs might violate these constraints\n5. Patterns in the output states that might indicate approaching or achieving violations\nThink step by step and generate the new sample point as a comma-separated list of numeric numbers within the bounds. Do not write code. At the end of your response, put the new sample with 10 dimensions. The sample point should start with '<point>' then the comma-separated list of numbers and end with '</point>'.\n"}], 'model': 'gpt-5-mini', 'reasoning': {'effort': 'high', 'summary': None}}}
+DEBUG:openai._base_client:Sending HTTP Request: POST https://api.openai.com/v1/responses
+DEBUG:httpcore.http11:send_request_headers.started request=<Request [b'POST']>
+DEBUG:httpcore.http11:send_request_headers.complete
+DEBUG:httpcore.http11:send_request_body.started request=<Request [b'POST']>
+DEBUG:httpcore.http11:send_request_body.complete
+DEBUG:httpcore.http11:receive_response_headers.started request=<Request [b'POST']>
+DEBUG:httpcore.http11:receive_response_headers.complete return_value=(b'HTTP/1.1', 200, b'OK', [(b'Date', b'Sat, 28 Nov 2026 02:40:49 GMT'), (b'Content-Type', b'application/json'), (b'Transfer-Encoding', b'chunked'), (b'Connection', b'keep-alive'), (b'CF-Ray', b'a61601614e15fa54-DFW'), (b'CF-Cache-Status', b'DYNAMIC'), (b'Server', b'cloudflare'), (b'Strict-Transport-Security', b'max-age=31536000; includeSubDomains; preload'), (b'X-Content-Type-Options', b'nosniff'), (b'access-control-expose-headers', b'X-Request-ID, Server-Timing-Total, X-OpenAI-Inference-Capacity-Reason'), (b'access-control-expose-headers', b'CF-Ray'), (b'Access-Control-Expose-Headers', b'CF-Ray'), (b'openai-organization', b'kmu-ejfdki'), (b'openai-processing-ms', b'49008'), (b'openai-project', b'proj_cNsfoXJftOvALXirhes7lUrH'), (b'openai-version', b'2020-10-01'), (b'x-ratelimit-limit-requests', b'30000'), (b'x-ratelimit-limit-tokens', b'180000000'), (b'x-ratelimit-remaining-requests', b'29999'), (b'x-ratelimit-remaining-tokens', b'179995839'), (b'x-ratelimit-reset-requests', b'2ms'), (b'x-ratelimit-reset-tokens', b'1ms'), (b'x-request-id', b'req_2ad99277676a4b758ba344ba6222b562'), (b'Content-Encoding', b'gzip'), (b'alt-svc', b'h3=":443"; ma=86400')])
+INFO:httpx:HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+DEBUG:httpcore.http11:receive_response_body.started request=<Request [b'POST']>
+DEBUG:httpcore.http11:receive_response_body.complete
+DEBUG:httpcore.http11:response_closed.started
+DEBUG:httpcore.http11:response_closed.complete
+DEBUG:openai._base_client:HTTP Response: POST https://api.openai.com/v1/responses "200 OK" Headers([('date', 'Sat, 28 Nov 2026 02:40:49 GMT'), ('content-type', 'application/json'), ('transfer-encoding', 'chunked'), ('connection', 'keep-alive'), ('cf-ray', 'a61601614e15fa54-DFW'), ('cf-cache-status', 'DYNAMIC'), ('server', 'cloudflare'), ('strict-transport-security', 'max-age=31536000; includeSubDomains; preload'), ('x-content-type-options', 'nosniff'), ('access-control-expose-headers', 'X-Request-ID, Server-Timing-Total, X-OpenAI-Inference-Capacity-Reason'), ('access-control-expose-headers', 'CF-Ray'), ('access-control-expose-headers', 'CF-Ray'), ('openai-organization', 'kmu-ejfdki'), ('openai-processing-ms', '49008'), ('openai-project', 'proj_cNsfoXJftOvALXirhes7lUrH'), ('openai-version', '2020-10-01'), ('x-ratelimit-limit-requests', '30000'), ('x-ratelimit-limit-tokens', '180000000'), ('x-ratelimit-remaining-requests', '29999'), ('x-ratelimit-remaining-tokens', '179995839'), ('x-ratelimit-reset-requests', '2ms'), ('x-ratelimit-reset-tokens', '1ms'), ('x-request-id', 'req_2ad99277676a4b758ba344ba6222b562'), ('content-encoding', 'gzip'), ('alt-svc', 'h3=":443"; ma=86400')])
+DEBUG:openai._base_client:request_id: req_2ad99277676a4b758ba344ba6222b562
+DEBUG:staliro.core.cost:Evaluating sample Sample(values=(18.0, 58.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0))
+°æ°í: ±¸¼º ÆÄ¶ó¹ÌÅÍ °ú¼Ò ÁöÁ¤µÈ ÃÊ±âÈ­ °¨ÁöÀÇ 'Classic' ¿É¼ÇÀº ÇâÈÄ ¸±¸®½º¿¡¼­ Á¦°ÅµÉ ¿¹Á¤ÀÔ´Ï´Ù. ¸ðµ¨ 'Autotrans_shift'¿¡ ´ëÇØ ¿É¼ÇÀ» '´Ü¼ø ¹æ½Ä'À¸·Î ¼³Á¤ÇØ º¸½Ê½Ã¿À. ¸ðµ¨À» '°íÀü ¹æ½Ä'¿¡¼­ '´Ü¼ø ¹æ½Ä'À¸·Î º¯È¯ÇÏ·Á¸é <a href="matlab:helpview('simulink','ConvertClassicSimplifiedInitializationMode');">¹®¼­</a>¸¦ ÂüÁ¶ÇÏ½Ê½Ã¿À.
+DEBUG:openai._base_client:Request options: {'method': 'post', 'url': '/responses', 'files': None, 'idempotency_key': 'stainless-python-retry-19ab9e51-6cf4-4ab6-b324-40dab3308255', 'json_data': {'input': [{'role': 'system', 'content': 'You are an expert optimization assistant that understands system behavior and generates a new sample point.'}, {'role': 'user', 'content': "You are an optimization assistant for a system falsification task. Your goal is to find input parameters that violate system specifications (negative robustness values indicate violations).\n\nSYSTEM SPECIFICATION TO VIOLATE:\nSTL Formula: ((G[0, 30] (rpm <= 2900)) -> (G[0,8] (speed <= 48)))\n\n\nOUTPUT VARIABLES:\nspeed\nrpm\n\nINPUT CONTROL PARAMETERS:\nThe input space has 10 dimensions representing control parameters:\nDimension 1: [0.0, 100.0] - Throttle level at t=0.0s\nDimension 2: [0.0, 100.0] - Throttle level at t=8.3s\nDimension 3: [0.0, 100.0] - Throttle level at t=16.7s\nDimension 4: [0.0, 100.0] - Throttle level at t=25.0s\nDimension 5: [0.0, 100.0] - Throttle level at t=33.3s\nDimension 6: [0.0, 100.0] - Throttle level at t=41.7s\nDimension 7: [0.0, 100.0] - Throttle level at t=50.0s\nDimension 8: [0.0, 325.0] - Brake pressure at t=0.0s\nDimension 9: [0.0, 325.0] - Brake pressure at t=25.0s\nDimension 10: [0.0, 325.0] - Brake pressure at t=50.0s\n\nOPTIMIZATION CONTEXT:\n- Lower robustness values are better (negative values indicate specification violations)\n- Use the semantic meaning of each dimension and the specification requirements to make informed decisions\n- Pay attention to the system output states to understand how inputs affect system behavior\n\nRECENT OPTIMIZATION HISTORY (last 6 samples):\nSample 1: ['70.000', '70.000', '25.000', '10.000', '0.000', '0.000', '0.000', '0.000', '50.000', '100.000'] -> Robustness: 1025.857\n    Output of Sample 1: speed: at 0.0s = 0.0, at 8.3s = 71.4, at 16.7s = 86.7, at 25.0s = 79.3, at 33.3s = 69.2, at 41.7s = 59.5, at 50.0s = 50.0; rpm: at 0.0s = 1000.0, at 8.3s = 3529.8, at 16.7s = 2685.6, at 25.0s = 1994.4, at 33.3s = 600.0, at 41.7s = 600.0, at 50.0s = 600.0; Robustness value of 1025.857 for this sample originates from state values at time = 5.2s: speed = 56.2; rpm = 3925.9\nSample 2: ['40.137', '13.015', '82.030', '49.393', '78.617', '14.728', '78.611', '269.251', '36.830', '176.700'] -> Robustness: 1521.313\n    Output of Sample 2: speed: at 0.0s = 0.0, at 8.3s = 21.0, at 16.7s = 59.1, at 25.0s = 88.0, at 33.3s = 104.0, at 41.7s = 105.6, at 50.0s = 100.4; rpm: at 0.0s = 1000.0, at 8.3s = 1490.8, at 16.7s = 4123.8, at 25.0s = 2989.1, at 33.3s = 3527.4, at 41.7s = 2589.3, at 50.0s = 3430.7; Robustness value of 1521.313 for this sample originates from state values at time = 17.5s: speed = 64.5; rpm = 4421.3\nSample 3: ['18.533', '62.973', '3.435', '86.345', '15.278', '86.846', '35.166', '120.906', '234.277', '131.661'] -> Robustness: 913.194\n    Output of Sample 3: speed: at 0.0s = 0.0, at 8.3s = 54.5, at 16.7s = 58.8, at 25.0s = 68.6, at 33.3s = 76.6, at 41.7s = 81.8, at 50.0s = 94.6; rpm: at 0.0s = 1000.0, at 8.3s = 2890.2, at 16.7s = 997.3, at 25.0s = 3467.7, at 33.3s = 2222.8, at 41.7s = 3020.8, at 50.0s = 3038.5; Robustness value of 913.194 for this sample originates from state values at time = 27.8s: speed = 78.6; rpm = 3813.2\nSample 4: ['27.501', '63.259', '32.729', '89.335', '63.334', '31.426', '68.907', '294.364', '285.788', '47.687'] -> Robustness: 1403.552\n    Output of Sample 4: speed: at 0.0s = 0.0, at 8.3s = 53.1, at 16.7s = 63.8, at 25.0s = 77.6, at 33.3s = 94.8, at 41.7s = 93.5, at 50.0s = 96.9; rpm: at 0.0s = 1000.0, at 8.3s = 2852.9, at 16.7s = 2235.6, at 25.0s = 3818.7, at 33.3s = 3231.3, at 41.7s = 2953.5, at 50.0s = 3306.2; Robustness value of 1403.552 for this sample originates from state values at time = 29.2s: speed = 90.2; rpm = 4303.6\nSample 5: ['20.000', '62.000', '15.000', '5.000', '0.000', '0.000', '0.000', '0.000', '0.000', '0.000'] -> Robustness: 567.298\n    Output of Sample 5: speed: at 0.0s = 0.0, at 8.3s = 57.8, at 16.7s = 73.4, at 25.0s = 67.6, at 33.3s = 61.6, at 41.7s = 56.2, at 50.0s = 51.4; rpm: at 0.0s = 1000.0, at 8.3s = 2988.3, at 16.7s = 2161.5, at 25.0s = 1186.7, at 33.3s = 600.0, at 41.7s = 600.0, at 50.0s = 600.0; Robustness value of 567.298 for this sample originates from state values at time = 6.5s: speed = 48.8; rpm = 3467.3\nSample 6: ['18.000', '58.000', '0.000', '0.000', '0.000', '0.000', '0.000', '0.000', '0.000', '0.000'] -> Robustness: 381.351\n    Output of Sample 6: speed: at 0.0s = 0.0, at 8.3s = 55.5, at 16.7s = 66.2, at 25.0s = 60.3, at 33.3s = 55.1, at 41.7s = 50.4, at 50.0s = 46.2; rpm: at 0.0s = 1000.0, at 8.3s = 2891.3, at 16.7s = 600.0, at 25.0s = 600.0, at 33.3s = 600.0, at 41.7s = 600.0, at 50.0s = 600.0; Robustness value of 381.351 for this sample originates from state values at time = 6.4s: speed = 45.9; rpm = 3281.4\n\nBased on this history, the specification requirements, the dimension meanings, and the observed system outputs, generate a new sample point that is different from all points above and is likely to achieve a lower robustness value (violation).\nConsider:\n1. Which parameter combinations led to lower robustness values in the history\n2. How the system outputs changed with different input parameters\n3. The physical/logical meaning of each parameter and how it affects the output variables\n4. How the specification constrains the output variables and what inputs might violate these constraints\n5. Patterns in the output states that might indicate approaching or achieving violations\nThink step by step and generate the new sample point as a comma-separated list of numeric numbers within the bounds. Do not write code. At the end of your response, put the new sample with 10 dimensions. The sample point should start with '<point>' then the comma-separated list of numbers and end with '</point>'.\n"}], 'model': 'gpt-5-mini', 'reasoning': {'effort': 'high', 'summary': None}}}
+DEBUG:openai._base_client:Sending HTTP Request: POST https://api.openai.com/v1/responses
+DEBUG:httpcore.http11:send_request_headers.started request=<Request [b'POST']>
+DEBUG:httpcore.http11:send_request_headers.complete
+DEBUG:httpcore.http11:send_request_body.started request=<Request [b'POST']>
+DEBUG:httpcore.http11:send_request_body.complete
+DEBUG:httpcore.http11:receive_response_headers.started request=<Request [b'POST']>
+DEBUG:httpcore.http11:receive_response_headers.complete return_value=(b'HTTP/1.1', 200, b'OK', [(b'Date', b'Sat, 28 Nov 2026 02:41:59 GMT'), (b'Content-Type', b'application/json'), (b'Transfer-Encoding', b'chunked'), (b'Connection', b'keep-alive'), (b'CF-Ray', b'a616029cda40fa54-DFW'), (b'CF-Cache-Status', b'DYNAMIC'), (b'Server', b'cloudflare'), (b'Strict-Transport-Security', b'max-age=31536000; includeSubDomains; preload'), (b'X-Content-Type-Options', b'nosniff'), (b'access-control-expose-headers', b'X-Request-ID, Server-Timing-Total, X-OpenAI-Inference-Capacity-Reason'), (b'access-control-expose-headers', b'CF-Ray'), (b'Access-Control-Expose-Headers', b'CF-Ray'), (b'openai-organization', b'kmu-ejfdki'), (b'openai-processing-ms', b'68819'), (b'openai-project', b'proj_cNsfoXJftOvALXirhes7lUrH'), (b'openai-version', b'2020-10-01'), (b'x-ratelimit-limit-requests', b'30000'), (b'x-ratelimit-limit-tokens', b'180000000'), (b'x-ratelimit-remaining-requests', b'29999'), (b'x-ratelimit-remaining-tokens', b'179993310'), (b'x-ratelimit-reset-requests', b'2ms'), (b'x-ratelimit-reset-tokens', b'2ms'), (b'x-request-id', b'req_b6f2485d967c4108a0ee85a7ad844d45'), (b'Content-Encoding', b'gzip'), (b'alt-svc', b'h3=":443"; ma=86400')])
+INFO:httpx:HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+DEBUG:httpcore.http11:receive_response_body.started request=<Request [b'POST']>
+DEBUG:httpcore.http11:receive_response_body.complete
+DEBUG:httpcore.http11:response_closed.started
+DEBUG:httpcore.http11:response_closed.complete
+DEBUG:openai._base_client:HTTP Response: POST https://api.openai.com/v1/responses "200 OK" Headers([('date', 'Sat, 28 Nov 2026 02:41:59 GMT'), ('content-type', 'application/json'), ('transfer-encoding', 'chunked'), ('connection', 'keep-alive'), ('cf-ray', 'a616029cda40fa54-DFW'), ('cf-cache-status', 'DYNAMIC'), ('server', 'cloudflare'), ('strict-transport-security', 'max-age=31536000; includeSubDomains; preload'), ('x-content-type-options', 'nosniff'), ('access-control-expose-headers', 'X-Request-ID, Server-Timing-Total, X-OpenAI-Inference-Capacity-Reason'), ('access-control-expose-headers', 'CF-Ray'), ('access-control-expose-headers', 'CF-Ray'), ('openai-organization', 'kmu-ejfdki'), ('openai-processing-ms', '68819'), ('openai-project', 'proj_cNsfoXJftOvALXirhes7lUrH'), ('openai-version', '2020-10-01'), ('x-ratelimit-limit-requests', '30000'), ('x-ratelimit-limit-tokens', '180000000'), ('x-ratelimit-remaining-requests', '29999'), ('x-ratelimit-remaining-tokens', '179993310'), ('x-ratelimit-reset-requests', '2ms'), ('x-ratelimit-reset-tokens', '2ms'), ('x-request-id', 'req_b6f2485d967c4108a0ee85a7ad844d45'), ('content-encoding', 'gzip'), ('alt-svc', 'h3=":443"; ma=86400')])
+DEBUG:openai._base_client:request_id: req_b6f2485d967c4108a0ee85a7ad844d45
+DEBUG:staliro.core.cost:Evaluating sample Sample(values=(52.0, 52.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0))
+°æ°í: ±¸¼º ÆÄ¶ó¹ÌÅÍ °ú¼Ò ÁöÁ¤µÈ ÃÊ±âÈ­ °¨ÁöÀÇ 'Classic' ¿É¼ÇÀº ÇâÈÄ ¸±¸®½º¿¡¼­ Á¦°ÅµÉ ¿¹Á¤ÀÔ´Ï´Ù. ¸ðµ¨ 'Autotrans_shift'¿¡ ´ëÇØ ¿É¼ÇÀ» '´Ü¼ø ¹æ½Ä'À¸·Î ¼³Á¤ÇØ º¸½Ê½Ã¿À. ¸ðµ¨À» '°íÀü ¹æ½Ä'¿¡¼­ '´Ü¼ø ¹æ½Ä'À¸·Î º¯È¯ÇÏ·Á¸é <a href="matlab:helpview('simulink','ConvertClassicSimplifiedInitializationMode');">¹®¼­</a>¸¦ ÂüÁ¶ÇÏ½Ê½Ã¿À.
+DEBUG:openai._base_client:Request options: {'method': 'post', 'url': '/responses', 'files': None, 'idempotency_key': 'stainless-python-retry-ea16e942-41f2-4424-9a6e-b665bef672a7', 'json_data': {'input': [{'role': 'system', 'content': 'You are an expert optimization assistant that understands system behavior and generates a new sample point.'}, {'role': 'user', 'content': "You are an optimization assistant for a system falsification task. Your goal is to find input parameters that violate system specifications (negative robustness values indicate violations).\n\nSYSTEM SPECIFICATION TO VIOLATE:\nSTL Formula: ((G[0, 30] (rpm <= 2900)) -> (G[0,8] (speed <= 48)))\n\n\nOUTPUT VARIABLES:\nspeed\nrpm\n\nINPUT CONTROL PARAMETERS:\nThe input space has 10 dimensions representing control parameters:\nDimension 1: [0.0, 100.0] - Throttle level at t=0.0s\nDimension 2: [0.0, 100.0] - Throttle level at t=8.3s\nDimension 3: [0.0, 100.0] - Throttle level at t=16.7s\nDimension 4: [0.0, 100.0] - Throttle level at t=25.0s\nDimension 5: [0.0, 100.0] - Throttle level at t=33.3s\nDimension 6: [0.0, 100.0] - Throttle level at t=41.7s\nDimension 7: [0.0, 100.0] - Throttle level at t=50.0s\nDimension 8: [0.0, 325.0] - Brake pressure at t=0.0s\nDimension 9: [0.0, 325.0] - Brake pressure at t=25.0s\nDimension 10: [0.0, 325.0] - Brake pressure at t=50.0s\n\nOPTIMIZATION CONTEXT:\n- Lower robustness values are better (negative values indicate specification violations)\n- Use the semantic meaning of each dimension and the specification requirements to make informed decisions\n- Pay attention to the system output states to understand how inputs affect system behavior\n\nRECENT OPTIMIZATION HISTORY (last 7 samples):\nSample 1: ['70.000', '70.000', '25.000', '10.000', '0.000', '0.000', '0.000', '0.000', '50.000', '100.000'] -> Robustness: 1025.857\n    Output of Sample 1: speed: at 0.0s = 0.0, at 8.3s = 71.4, at 16.7s = 86.7, at 25.0s = 79.3, at 33.3s = 69.2, at 41.7s = 59.5, at 50.0s = 50.0; rpm: at 0.0s = 1000.0, at 8.3s = 3529.8, at 16.7s = 2685.6, at 25.0s = 1994.4, at 33.3s = 600.0, at 41.7s = 600.0, at 50.0s = 600.0; Robustness value of 1025.857 for this sample originates from state values at time = 5.2s: speed = 56.2; rpm = 3925.9\nSample 2: ['40.137', '13.015', '82.030', '49.393', '78.617', '14.728', '78.611', '269.251', '36.830', '176.700'] -> Robustness: 1521.313\n    Output of Sample 2: speed: at 0.0s = 0.0, at 8.3s = 21.0, at 16.7s = 59.1, at 25.0s = 88.0, at 33.3s = 104.0, at 41.7s = 105.6, at 50.0s = 100.4; rpm: at 0.0s = 1000.0, at 8.3s = 1490.8, at 16.7s = 4123.8, at 25.0s = 2989.1, at 33.3s = 3527.4, at 41.7s = 2589.3, at 50.0s = 3430.7; Robustness value of 1521.313 for this sample originates from state values at time = 17.5s: speed = 64.5; rpm = 4421.3\nSample 3: ['18.533', '62.973', '3.435', '86.345', '15.278', '86.846', '35.166', '120.906', '234.277', '131.661'] -> Robustness: 913.194\n    Output of Sample 3: speed: at 0.0s = 0.0, at 8.3s = 54.5, at 16.7s = 58.8, at 25.0s = 68.6, at 33.3s = 76.6, at 41.7s = 81.8, at 50.0s = 94.6; rpm: at 0.0s = 1000.0, at 8.3s = 2890.2, at 16.7s = 997.3, at 25.0s = 3467.7, at 33.3s = 2222.8, at 41.7s = 3020.8, at 50.0s = 3038.5; Robustness value of 913.194 for this sample originates from state values at time = 27.8s: speed = 78.6; rpm = 3813.2\nSample 4: ['27.501', '63.259', '32.729', '89.335', '63.334', '31.426', '68.907', '294.364', '285.788', '47.687'] -> Robustness: 1403.552\n    Output of Sample 4: speed: at 0.0s = 0.0, at 8.3s = 53.1, at 16.7s = 63.8, at 25.0s = 77.6, at 33.3s = 94.8, at 41.7s = 93.5, at 50.0s = 96.9; rpm: at 0.0s = 1000.0, at 8.3s = 2852.9, at 16.7s = 2235.6, at 25.0s = 3818.7, at 33.3s = 3231.3, at 41.7s = 2953.5, at 50.0s = 3306.2; Robustness value of 1403.552 for this sample originates from state values at time = 29.2s: speed = 90.2; rpm = 4303.6\nSample 5: ['20.000', '62.000', '15.000', '5.000', '0.000', '0.000', '0.000', '0.000', '0.000', '0.000'] -> Robustness: 567.298\n    Output of Sample 5: speed: at 0.0s = 0.0, at 8.3s = 57.8, at 16.7s = 73.4, at 25.0s = 67.6, at 33.3s = 61.6, at 41.7s = 56.2, at 50.0s = 51.4; rpm: at 0.0s = 1000.0, at 8.3s = 2988.3, at 16.7s = 2161.5, at 25.0s = 1186.7, at 33.3s = 600.0, at 41.7s = 600.0, at 50.0s = 600.0; Robustness value of 567.298 for this sample originates from state values at time = 6.5s: speed = 48.8; rpm = 3467.3\nSample 6: ['18.000', '58.000', '0.000', '0.000', '0.000', '0.000', '0.000', '0.000', '0.000', '0.000'] -> Robustness: 381.351\n    Output of Sample 6: speed: at 0.0s = 0.0, at 8.3s = 55.5, at 16.7s = 66.2, at 25.0s = 60.3, at 33.3s = 55.1, at 41.7s = 50.4, at 50.0s = 46.2; rpm: at 0.0s = 1000.0, at 8.3s = 2891.3, at 16.7s = 600.0, at 25.0s = 600.0, at 33.3s = 600.0, at 41.7s = 600.0, at 50.0s = 600.0; Robustness value of 381.351 for this sample originates from state values at time = 6.4s: speed = 45.9; rpm = 3281.4\nSample 7: ['52.000', '52.000', '0.000', '0.000', '0.000', '0.000', '0.000', '0.000', '0.000', '0.000'] -> Robustness: 203.851\n    Output of Sample 7: speed: at 0.0s = 0.0, at 8.3s = 60.6, at 16.7s = 67.8, at 25.0s = 61.7, at 33.3s = 56.3, at 41.7s = 51.5, at 50.0s = 47.1; rpm: at 0.0s = 1000.0, at 8.3s = 3039.2, at 16.7s = 600.0, at 25.0s = 600.0, at 33.3s = 600.0, at 41.7s = 600.0, at 50.0s = 600.0; Robustness value of 203.851 for this sample originates from state values at time = 4.3s: speed = 43.0; rpm = 3103.9\n\nBased on this history, the specification requirements, the dimension meanings, and the observed system outputs, generate a new sample point that is different from all points above and is likely to achieve a lower robustness value (violation).\nConsider:\n1. Which parameter combinations led to lower robustness values in the history\n2. How the system outputs changed with different input parameters\n3. The physical/logical meaning of each parameter and how it affects the output variables\n4. How the specification constrains the output variables and what inputs might violate these constraints\n5. Patterns in the output states that might indicate approaching or achieving violations\nThink step by step and generate the new sample point as a comma-separated list of numeric numbers within the bounds. Do not write code. At the end of your response, put the new sample with 10 dimensions. The sample point should start with '<point>' then the comma-separated list of numbers and end with '</point>'.\n"}], 'model': 'gpt-5-mini', 'reasoning': {'effort': 'high', 'summary': None}}}
+DEBUG:openai._base_client:Sending HTTP Request: POST https://api.openai.com/v1/responses
+DEBUG:httpcore.http11:send_request_headers.started request=<Request [b'POST']>
+DEBUG:httpcore.http11:send_request_headers.complete
+DEBUG:httpcore.http11:send_request_body.started request=<Request [b'POST']>
+DEBUG:httpcore.http11:send_request_body.complete
+DEBUG:httpcore.http11:receive_response_headers.started request=<Request [b'POST']>
+DEBUG:httpcore.http11:receive_response_headers.complete return_value=(b'HTTP/1.1', 200, b'OK', [(b'Date', b'Sat, 28 Nov 2026 02:43:32 GMT'), (b'Content-Type', b'application/json'), (b'Transfer-Encoding', b'chunked'), (b'Connection', b'keep-alive'), (b'CF-Ray', b'a61604520914fa54-DFW'), (b'CF-Cache-Status', b'DYNAMIC'), (b'Server', b'cloudflare'), (b'Strict-Transport-Security', b'max-age=31536000; includeSubDomains; preload'), (b'X-Content-Type-Options', b'nosniff'), (b'access-control-expose-headers', b'X-Request-ID, Server-Timing-Total, X-OpenAI-Inference-Capacity-Reason'), (b'access-control-expose-headers', b'CF-Ray'), (b'Access-Control-Expose-Headers', b'CF-Ray'), (b'openai-organization', b'kmu-ejfdki'), (b'openai-processing-ms', b'91403'), (b'openai-project', b'proj_cNsfoXJftOvALXirhes7lUrH'), (b'openai-version', b'2020-10-01'), (b'x-ratelimit-limit-requests', b'30000'), (b'x-ratelimit-limit-tokens', b'180000000'), (b'x-ratelimit-remaining-requests', b'29999'), (b'x-ratelimit-remaining-tokens', b'179991636'), (b'x-ratelimit-reset-requests', b'2ms'), (b'x-ratelimit-reset-tokens', b'2ms'), (b'x-request-id', b'req_b3b544b476774352962a7266fb819d20'), (b'Content-Encoding', b'gzip'), (b'alt-svc', b'h3=":443"; ma=86400')])
+INFO:httpx:HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+DEBUG:httpcore.http11:receive_response_body.started request=<Request [b'POST']>
+DEBUG:httpcore.http11:receive_response_body.complete
+DEBUG:httpcore.http11:response_closed.started
+DEBUG:httpcore.http11:response_closed.complete
+DEBUG:openai._base_client:HTTP Response: POST https://api.openai.com/v1/responses "200 OK" Headers([('date', 'Sat, 28 Nov 2026 02:43:32 GMT'), ('content-type', 'application/json'), ('transfer-encoding', 'chunked'), ('connection', 'keep-alive'), ('cf-ray', 'a61604520914fa54-DFW'), ('cf-cache-status', 'DYNAMIC'), ('server', 'cloudflare'), ('strict-transport-security', 'max-age=31536000; includeSubDomains; preload'), ('x-content-type-options', 'nosniff'), ('access-control-expose-headers', 'X-Request-ID, Server-Timing-Total, X-OpenAI-Inference-Capacity-Reason'), ('access-control-expose-headers', 'CF-Ray'), ('access-control-expose-headers', 'CF-Ray'), ('openai-organization', 'kmu-ejfdki'), ('openai-processing-ms', '91403'), ('openai-project', 'proj_cNsfoXJftOvALXirhes7lUrH'), ('openai-version', '2020-10-01'), ('x-ratelimit-limit-requests', '30000'), ('x-ratelimit-limit-tokens', '180000000'), ('x-ratelimit-remaining-requests', '29999'), ('x-ratelimit-remaining-tokens', '179991636'), ('x-ratelimit-reset-requests', '2ms'), ('x-ratelimit-reset-tokens', '2ms'), ('x-request-id', 'req_b3b544b476774352962a7266fb819d20'), ('content-encoding', 'gzip'), ('alt-svc', 'h3=":443"; ma=86400')])
+DEBUG:openai._base_client:request_id: req_b3b544b476774352962a7266fb819d20
+DEBUG:staliro.core.cost:Evaluating sample Sample(values=(19.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0))
+°æ°í: ±¸¼º ÆÄ¶ó¹ÌÅÍ °ú¼Ò ÁöÁ¤µÈ ÃÊ±âÈ­ °¨ÁöÀÇ 'Classic' ¿É¼ÇÀº ÇâÈÄ ¸±¸®½º¿¡¼­ Á¦°ÅµÉ ¿¹Á¤ÀÔ´Ï´Ù. ¸ðµ¨ 'Autotrans_shift'¿¡ ´ëÇØ ¿É¼ÇÀ» '´Ü¼ø ¹æ½Ä'À¸·Î ¼³Á¤ÇØ º¸½Ê½Ã¿À. ¸ðµ¨À» '°íÀü ¹æ½Ä'¿¡¼­ '´Ü¼ø ¹æ½Ä'À¸·Î º¯È¯ÇÏ·Á¸é <a href="matlab:helpview('simulink','ConvertClassicSimplifiedInitializationMode');">¹®¼­</a>¸¦ ÂüÁ¶ÇÏ½Ê½Ã¿À.
+DEBUG:openai._base_client:Request options: {'method': 'post', 'url': '/responses', 'files': None, 'idempotency_key': 'stainless-python-retry-6ace6695-3faa-4ccc-b294-4ebfb9816d46', 'json_data': {'input': [{'role': 'system', 'content': 'You are an expert optimization assistant that understands system behavior and generates a new sample point.'}, {'role': 'user', 'content': "You are an optimization assistant for a system falsification task. Your goal is to find input parameters that violate system specifications (negative robustness values indicate violations).\n\nSYSTEM SPECIFICATION TO VIOLATE:\nSTL Formula: ((G[0, 30] (rpm <= 2900)) -> (G[0,8] (speed <= 48)))\n\n\nOUTPUT VARIABLES:\nspeed\nrpm\n\nINPUT CONTROL PARAMETERS:\nThe input space has 10 dimensions representing control parameters:\nDimension 1: [0.0, 100.0] - Throttle level at t=0.0s\nDimension 2: [0.0, 100.0] - Throttle level at t=8.3s\nDimension 3: [0.0, 100.0] - Throttle level at t=16.7s\nDimension 4: [0.0, 100.0] - Throttle level at t=25.0s\nDimension 5: [0.0, 100.0] - Throttle level at t=33.3s\nDimension 6: [0.0, 100.0] - Throttle level at t=41.7s\nDimension 7: [0.0, 100.0] - Throttle level at t=50.0s\nDimension 8: [0.0, 325.0] - Brake pressure at t=0.0s\nDimension 9: [0.0, 325.0] - Brake pressure at t=25.0s\nDimension 10: [0.0, 325.0] - Brake pressure at t=50.0s\n\nOPTIMIZATION CONTEXT:\n- Lower robustness values are better (negative values indicate specification violations)\n- Use the semantic meaning of each dimension and the specification requirements to make informed decisions\n- Pay attention to the system output states to understand how inputs affect system behavior\n\nRECENT OPTIMIZATION HISTORY (last 8 samples):\nSample 1: ['70.000', '70.000', '25.000', '10.000', '0.000', '0.000', '0.000', '0.000', '50.000', '100.000'] -> Robustness: 1025.857\n    Output of Sample 1: speed: at 0.0s = 0.0, at 8.3s = 71.4, at 16.7s = 86.7, at 25.0s = 79.3, at 33.3s = 69.2, at 41.7s = 59.5, at 50.0s = 50.0; rpm: at 0.0s = 1000.0, at 8.3s = 3529.8, at 16.7s = 2685.6, at 25.0s = 1994.4, at 33.3s = 600.0, at 41.7s = 600.0, at 50.0s = 600.0; Robustness value of 1025.857 for this sample originates from state values at time = 5.2s: speed = 56.2; rpm = 3925.9\nSample 2: ['40.137', '13.015', '82.030', '49.393', '78.617', '14.728', '78.611', '269.251', '36.830', '176.700'] -> Robustness: 1521.313\n    Output of Sample 2: speed: at 0.0s = 0.0, at 8.3s = 21.0, at 16.7s = 59.1, at 25.0s = 88.0, at 33.3s = 104.0, at 41.7s = 105.6, at 50.0s = 100.4; rpm: at 0.0s = 1000.0, at 8.3s = 1490.8, at 16.7s = 4123.8, at 25.0s = 2989.1, at 33.3s = 3527.4, at 41.7s = 2589.3, at 50.0s = 3430.7; Robustness value of 1521.313 for this sample originates from state values at time = 17.5s: speed = 64.5; rpm = 4421.3\nSample 3: ['18.533', '62.973', '3.435', '86.345', '15.278', '86.846', '35.166', '120.906', '234.277', '131.661'] -> Robustness: 913.194\n    Output of Sample 3: speed: at 0.0s = 0.0, at 8.3s = 54.5, at 16.7s = 58.8, at 25.0s = 68.6, at 33.3s = 76.6, at 41.7s = 81.8, at 50.0s = 94.6; rpm: at 0.0s = 1000.0, at 8.3s = 2890.2, at 16.7s = 997.3, at 25.0s = 3467.7, at 33.3s = 2222.8, at 41.7s = 3020.8, at 50.0s = 3038.5; Robustness value of 913.194 for this sample originates from state values at time = 27.8s: speed = 78.6; rpm = 3813.2\nSample 4: ['27.501', '63.259', '32.729', '89.335', '63.334', '31.426', '68.907', '294.364', '285.788', '47.687'] -> Robustness: 1403.552\n    Output of Sample 4: speed: at 0.0s = 0.0, at 8.3s = 53.1, at 16.7s = 63.8, at 25.0s = 77.6, at 33.3s = 94.8, at 41.7s = 93.5, at 50.0s = 96.9; rpm: at 0.0s = 1000.0, at 8.3s = 2852.9, at 16.7s = 2235.6, at 25.0s = 3818.7, at 33.3s = 3231.3, at 41.7s = 2953.5, at 50.0s = 3306.2; Robustness value of 1403.552 for this sample originates from state values at time = 29.2s: speed = 90.2; rpm = 4303.6\nSample 5: ['20.000', '62.000', '15.000', '5.000', '0.000', '0.000', '0.000', '0.000', '0.000', '0.000'] -> Robustness: 567.298\n    Output of Sample 5: speed: at 0.0s = 0.0, at 8.3s = 57.8, at 16.7s = 73.4, at 25.0s = 67.6, at 33.3s = 61.6, at 41.7s = 56.2, at 50.0s = 51.4; rpm: at 0.0s = 1000.0, at 8.3s = 2988.3, at 16.7s = 2161.5, at 25.0s = 1186.7, at 33.3s = 600.0, at 41.7s = 600.0, at 50.0s = 600.0; Robustness value of 567.298 for this sample originates from state values at time = 6.5s: speed = 48.8; rpm = 3467.3\nSample 6: ['18.000', '58.000', '0.000', '0.000', '0.000', '0.000', '0.000', '0.000', '0.000', '0.000'] -> Robustness: 381.351\n    Output of Sample 6: speed: at 0.0s = 0.0, at 8.3s = 55.5, at 16.7s = 66.2, at 25.0s = 60.3, at 33.3s = 55.1, at 41.7s = 50.4, at 50.0s = 46.2; rpm: at 0.0s = 1000.0, at 8.3s = 2891.3, at 16.7s = 600.0, at 25.0s = 600.0, at 33.3s = 600.0, at 41.7s = 600.0, at 50.0s = 600.0; Robustness value of 381.351 for this sample originates from state values at time = 6.4s: speed = 45.9; rpm = 3281.4\nSample 7: ['52.000', '52.000', '0.000', '0.000', '0.000', '0.000', '0.000', '0.000', '0.000', '0.000'] -> Robustness: 203.851\n    Output of Sample 7: speed: at 0.0s = 0.0, at 8.3s = 60.6, at 16.7s = 67.8, at 25.0s = 61.7, at 33.3s = 56.3, at 41.7s = 51.5, at 50.0s = 47.1; rpm: at 0.0s = 1000.0, at 8.3s = 3039.2, at 16.7s = 600.0, at 25.0s = 600.0, at 33.3s = 600.0, at 41.7s = 600.0, at 50.0s = 600.0; Robustness value of 203.851 for this sample originates from state values at time = 4.3s: speed = 43.0; rpm = 3103.9\nSample 8: ['19.000', '0.000', '0.000', '0.000', '0.000', '0.000', '0.000', '0.000', '0.000', '0.000'] -> Robustness: 34.820\n    Output of Sample 8: speed: at 0.0s = 0.0, at 8.3s = 12.5, at 16.7s = 10.5, at 25.0s = 9.0, at 33.3s = 8.4, at 41.7s = 8.3, at 50.0s = 8.3; rpm: at 0.0s = 1000.0, at 8.3s = 600.0, at 16.7s = 600.0, at 25.0s = 600.0, at 33.3s = 600.0, at 41.7s = 600.0, at 50.0s = 600.0; Robustness value of 34.820 for this sample originates from state values at time = 5.0s: speed = 13.2; rpm = 888.4\n\nBased on this history, the specification requirements, the dimension meanings, and the observed system outputs, generate a new sample point that is different from all points above and is likely to achieve a lower robustness value (violation).\nConsider:\n1. Which parameter combinations led to lower robustness values in the history\n2. How the system outputs changed with different input parameters\n3. The physical/logical meaning of each parameter and how it affects the output variables\n4. How the specification constrains the output variables and what inputs might violate these constraints\n5. Patterns in the output states that might indicate approaching or achieving violations\nThink step by step and generate the new sample point as a comma-separated list of numeric numbers within the bounds. Do not write code. At the end of your response, put the new sample with 10 dimensions. The sample point should start with '<point>' then the comma-separated list of numbers and end with '</point>'.\n"}], 'model': 'gpt-5-mini', 'reasoning': {'effort': 'high', 'summary': None}}}
+DEBUG:openai._base_client:Sending HTTP Request: POST https://api.openai.com/v1/responses
+DEBUG:httpcore.http11:send_request_headers.started request=<Request [b'POST']>
+DEBUG:httpcore.http11:send_request_headers.complete
+DEBUG:httpcore.http11:send_request_body.started request=<Request [b'POST']>
+DEBUG:httpcore.http11:send_request_body.complete
+DEBUG:httpcore.http11:receive_response_headers.started request=<Request [b'POST']>
+DEBUG:httpcore.http11:receive_response_headers.complete return_value=(b'HTTP/1.1', 200, b'OK', [(b'Date', b'Sat, 28 Nov 2026 02:44:56 GMT'), (b'Content-Type', b'application/json'), (b'Transfer-Encoding', b'chunked'), (b'Connection', b'keep-alive'), (b'CF-Ray', b'a61606961b0bfa54-DFW'), (b'CF-Cache-Status', b'DYNAMIC'), (b'Server', b'cloudflare'), (b'Strict-Transport-Security', b'max-age=31536000; includeSubDomains; preload'), (b'X-Content-Type-Options', b'nosniff'), (b'access-control-expose-headers', b'X-Request-ID, Server-Timing-Total, X-OpenAI-Inference-Capacity-Reason'), (b'access-control-expose-headers', b'CF-Ray'), (b'Access-Control-Expose-Headers', b'CF-Ray'), (b'openai-organization', b'kmu-ejfdki'), (b'openai-processing-ms', b'82510'), (b'openai-project', b'proj_cNsfoXJftOvALXirhes7lUrH'), (b'openai-version', b'2020-10-01'), (b'x-ratelimit-limit-requests', b'30000'), (b'x-ratelimit-limit-tokens', b'180000000'), (b'x-ratelimit-remaining-requests', b'29999'), (b'x-ratelimit-remaining-tokens', b'179992575'), (b'x-ratelimit-reset-requests', b'2ms'), (b'x-ratelimit-reset-tokens', b'2ms'), (b'x-request-id', b'req_b38419962ea74d45aa60e0ef6ceb08e9'), (b'Content-Encoding', b'gzip'), (b'alt-svc', b'h3=":443"; ma=86400')])
+INFO:httpx:HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+DEBUG:httpcore.http11:receive_response_body.started request=<Request [b'POST']>
+DEBUG:httpcore.http11:receive_response_body.complete
+DEBUG:httpcore.http11:response_closed.started
+DEBUG:httpcore.http11:response_closed.complete
+DEBUG:openai._base_client:HTTP Response: POST https://api.openai.com/v1/responses "200 OK" Headers([('date', 'Sat, 28 Nov 2026 02:44:56 GMT'), ('content-type', 'application/json'), ('transfer-encoding', 'chunked'), ('connection', 'keep-alive'), ('cf-ray', 'a61606961b0bfa54-DFW'), ('cf-cache-status', 'DYNAMIC'), ('server', 'cloudflare'), ('strict-transport-security', 'max-age=31536000; includeSubDomains; preload'), ('x-content-type-options', 'nosniff'), ('access-control-expose-headers', 'X-Request-ID, Server-Timing-Total, X-OpenAI-Inference-Capacity-Reason'), ('access-control-expose-headers', 'CF-Ray'), ('access-control-expose-headers', 'CF-Ray'), ('openai-organization', 'kmu-ejfdki'), ('openai-processing-ms', '82510'), ('openai-project', 'proj_cNsfoXJftOvALXirhes7lUrH'), ('openai-version', '2020-10-01'), ('x-ratelimit-limit-requests', '30000'), ('x-ratelimit-limit-tokens', '180000000'), ('x-ratelimit-remaining-requests', '29999'), ('x-ratelimit-remaining-tokens', '179992575'), ('x-ratelimit-reset-requests', '2ms'), ('x-ratelimit-reset-tokens', '2ms'), ('x-request-id', 'req_b38419962ea74d45aa60e0ef6ceb08e9'), ('content-encoding', 'gzip'), ('alt-svc', 'h3=":443"; ma=86400')])
+DEBUG:openai._base_client:request_id: req_b38419962ea74d45aa60e0ef6ceb08e9
+DEBUG:staliro.core.cost:Evaluating sample Sample(values=(60.0, 40.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0))
+°æ°í: ±¸¼º ÆÄ¶ó¹ÌÅÍ °ú¼Ò ÁöÁ¤µÈ ÃÊ±âÈ­ °¨ÁöÀÇ 'Classic' ¿É¼ÇÀº ÇâÈÄ ¸±¸®½º¿¡¼­ Á¦°ÅµÉ ¿¹Á¤ÀÔ´Ï´Ù. ¸ðµ¨ 'Autotrans_shift'¿¡ ´ëÇØ ¿É¼ÇÀ» '´Ü¼ø ¹æ½Ä'À¸·Î ¼³Á¤ÇØ º¸½Ê½Ã¿À. ¸ðµ¨À» '°íÀü ¹æ½Ä'¿¡¼­ '´Ü¼ø ¹æ½Ä'À¸·Î º¯È¯ÇÏ·Á¸é <a href="matlab:helpview('simulink','ConvertClassicSimplifiedInitializationMode');">¹®¼­</a>¸¦ ÂüÁ¶ÇÏ½Ê½Ã¿À.
+DEBUG:openai._base_client:Request options: {'method': 'post', 'url': '/responses', 'files': None, 'idempotency_key': 'stainless-python-retry-f3588ddd-83af-4b69-bd1a-4c2e8664fbf9', 'json_data': {'input': [{'role': 'system', 'content': 'You are an expert optimization assistant that understands system behavior and generates a new sample point.'}, {'role': 'user', 'content': "You are an optimization assistant for a system falsification task. Your goal is to find input parameters that violate system specifications (negative robustness values indicate violations).\n\nSYSTEM SPECIFICATION TO VIOLATE:\nSTL Formula: ((G[0, 30] (rpm <= 2900)) -> (G[0,8] (speed <= 48)))\n\n\nOUTPUT VARIABLES:\nspeed\nrpm\n\nINPUT CONTROL PARAMETERS:\nThe input space has 10 dimensions representing control parameters:\nDimension 1: [0.0, 100.0] - Throttle level at t=0.0s\nDimension 2: [0.0, 100.0] - Throttle level at t=8.3s\nDimension 3: [0.0, 100.0] - Throttle level at t=16.7s\nDimension 4: [0.0, 100.0] - Throttle level at t=25.0s\nDimension 5: [0.0, 100.0] - Throttle level at t=33.3s\nDimension 6: [0.0, 100.0] - Throttle level at t=41.7s\nDimension 7: [0.0, 100.0] - Throttle level at t=50.0s\nDimension 8: [0.0, 325.0] - Brake pressure at t=0.0s\nDimension 9: [0.0, 325.0] - Brake pressure at t=25.0s\nDimension 10: [0.0, 325.0] - Brake pressure at t=50.0s\n\nOPTIMIZATION CONTEXT:\n- Lower robustness values are better (negative values indicate specification violations)\n- Use the semantic meaning of each dimension and the specification requirements to make informed decisions\n- Pay attention to the system output states to understand how inputs affect system behavior\n\nRECENT OPTIMIZATION HISTORY (last 9 samples):\nSample 1: ['70.000', '70.000', '25.000', '10.000', '0.000', '0.000', '0.000', '0.000', '50.000', '100.000'] -> Robustness: 1025.857\n    Output of Sample 1: speed: at 0.0s = 0.0, at 8.3s = 71.4, at 16.7s = 86.7, at 25.0s = 79.3, at 33.3s = 69.2, at 41.7s = 59.5, at 50.0s = 50.0; rpm: at 0.0s = 1000.0, at 8.3s = 3529.8, at 16.7s = 2685.6, at 25.0s = 1994.4, at 33.3s = 600.0, at 41.7s = 600.0, at 50.0s = 600.0; Robustness value of 1025.857 for this sample originates from state values at time = 5.2s: speed = 56.2; rpm = 3925.9\nSample 2: ['40.137', '13.015', '82.030', '49.393', '78.617', '14.728', '78.611', '269.251', '36.830', '176.700'] -> Robustness: 1521.313\n    Output of Sample 2: speed: at 0.0s = 0.0, at 8.3s = 21.0, at 16.7s = 59.1, at 25.0s = 88.0, at 33.3s = 104.0, at 41.7s = 105.6, at 50.0s = 100.4; rpm: at 0.0s = 1000.0, at 8.3s = 1490.8, at 16.7s = 4123.8, at 25.0s = 2989.1, at 33.3s = 3527.4, at 41.7s = 2589.3, at 50.0s = 3430.7; Robustness value of 1521.313 for this sample originates from state values at time = 17.5s: speed = 64.5; rpm = 4421.3\nSample 3: ['18.533', '62.973', '3.435', '86.345', '15.278', '86.846', '35.166', '120.906', '234.277', '131.661'] -> Robustness: 913.194\n    Output of Sample 3: speed: at 0.0s = 0.0, at 8.3s = 54.5, at 16.7s = 58.8, at 25.0s = 68.6, at 33.3s = 76.6, at 41.7s = 81.8, at 50.0s = 94.6; rpm: at 0.0s = 1000.0, at 8.3s = 2890.2, at 16.7s = 997.3, at 25.0s = 3467.7, at 33.3s = 2222.8, at 41.7s = 3020.8, at 50.0s = 3038.5; Robustness value of 913.194 for this sample originates from state values at time = 27.8s: speed = 78.6; rpm = 3813.2\nSample 4: ['27.501', '63.259', '32.729', '89.335', '63.334', '31.426', '68.907', '294.364', '285.788', '47.687'] -> Robustness: 1403.552\n    Output of Sample 4: speed: at 0.0s = 0.0, at 8.3s = 53.1, at 16.7s = 63.8, at 25.0s = 77.6, at 33.3s = 94.8, at 41.7s = 93.5, at 50.0s = 96.9; rpm: at 0.0s = 1000.0, at 8.3s = 2852.9, at 16.7s = 2235.6, at 25.0s = 3818.7, at 33.3s = 3231.3, at 41.7s = 2953.5, at 50.0s = 3306.2; Robustness value of 1403.552 for this sample originates from state values at time = 29.2s: speed = 90.2; rpm = 4303.6\nSample 5: ['20.000', '62.000', '15.000', '5.000', '0.000', '0.000', '0.000', '0.000', '0.000', '0.000'] -> Robustness: 567.298\n    Output of Sample 5: speed: at 0.0s = 0.0, at 8.3s = 57.8, at 16.7s = 73.4, at 25.0s = 67.6, at 33.3s = 61.6, at 41.7s = 56.2, at 50.0s = 51.4; rpm: at 0.0s = 1000.0, at 8.3s = 2988.3, at 16.7s = 2161.5, at 25.0s = 1186.7, at 33.3s = 600.0, at 41.7s = 600.0, at 50.0s = 600.0; Robustness value of 567.298 for this sample originates from state values at time = 6.5s: speed = 48.8; rpm = 3467.3\nSample 6: ['18.000', '58.000', '0.000', '0.000', '0.000', '0.000', '0.000', '0.000', '0.000', '0.000'] -> Robustness: 381.351\n    Output of Sample 6: speed: at 0.0s = 0.0, at 8.3s = 55.5, at 16.7s = 66.2, at 25.0s = 60.3, at 33.3s = 55.1, at 41.7s = 50.4, at 50.0s = 46.2; rpm: at 0.0s = 1000.0, at 8.3s = 2891.3, at 16.7s = 600.0, at 25.0s = 600.0, at 33.3s = 600.0, at 41.7s = 600.0, at 50.0s = 600.0; Robustness value of 381.351 for this sample originates from state values at time = 6.4s: speed = 45.9; rpm = 3281.4\nSample 7: ['52.000', '52.000', '0.000', '0.000', '0.000', '0.000', '0.000', '0.000', '0.000', '0.000'] -> Robustness: 203.851\n    Output of Sample 7: speed: at 0.0s = 0.0, at 8.3s = 60.6, at 16.7s = 67.8, at 25.0s = 61.7, at 33.3s = 56.3, at 41.7s = 51.5, at 50.0s = 47.1; rpm: at 0.0s = 1000.0, at 8.3s = 3039.2, at 16.7s = 600.0, at 25.0s = 600.0, at 33.3s = 600.0, at 41.7s = 600.0, at 50.0s = 600.0; Robustness value of 203.851 for this sample originates from state values at time = 4.3s: speed = 43.0; rpm = 3103.9\nSample 8: ['19.000', '0.000', '0.000', '0.000', '0.000', '0.000', '0.000', '0.000', '0.000', '0.000'] -> Robustness: 34.820\n    Output of Sample 8: speed: at 0.0s = 0.0, at 8.3s = 12.5, at 16.7s = 10.5, at 25.0s = 9.0, at 33.3s = 8.4, at 41.7s = 8.3, at 50.0s = 8.3; rpm: at 0.0s = 1000.0, at 8.3s = 600.0, at 16.7s = 600.0, at 25.0s = 600.0, at 33.3s = 600.0, at 41.7s = 600.0, at 50.0s = 600.0; Robustness value of 34.820 for this sample originates from state values at time = 5.0s: speed = 13.2; rpm = 888.4\nSample 9: ['60.000', '40.000', '0.000', '0.000', '0.000', '0.000', '0.000', '0.000', '0.000', '0.000'] -> Robustness: 329.914\n    Output of Sample 9: speed: at 0.0s = 0.0, at 8.3s = 59.3, at 16.7s = 61.4, at 25.0s = 56.1, at 33.3s = 51.3, at 41.7s = 47.0, at 50.0s = 43.0; rpm: at 0.0s = 1000.0, at 8.3s = 2297.8, at 16.7s = 600.0, at 25.0s = 600.0, at 33.3s = 600.0, at 41.7s = 600.0, at 50.0s = 600.0; Robustness value of 329.914 for this sample originates from state values at time = 1.8s: speed = 27.4; rpm = 3229.9\n\nBased on this history, the specification requirements, the dimension meanings, and the observed system outputs, generate a new sample point that is different from all points above and is likely to achieve a lower robustness value (violation).\nConsider:\n1. Which parameter combinations led to lower robustness values in the history\n2. How the system outputs changed with different input parameters\n3. The physical/logical meaning of each parameter and how it affects the output variables\n4. How the specification constrains the output variables and what inputs might violate these constraints\n5. Patterns in the output states that might indicate approaching or achieving violations\nThink step by step and generate the new sample point as a comma-separated list of numeric numbers within the bounds. Do not write code. At the end of your response, put the new sample with 10 dimensions. The sample point should start with '<point>' then the comma-separated list of numbers and end with '</point>'.\n"}], 'model': 'gpt-5-mini', 'reasoning': {'effort': 'high', 'summary': None}}}
+DEBUG:openai._base_client:Sending HTTP Request: POST https://api.openai.com/v1/responses
+DEBUG:httpcore.connection:close.started
+DEBUG:httpcore.connection:close.complete
+DEBUG:httpcore.connection:connect_tcp.started host='api.openai.com' port=443 local_address=None timeout=5.0 socket_options=None
+DEBUG:httpcore.connection:connect_tcp.complete return_value=<httpcore._backends.sync.SyncStream object at 0x0000025E35582110>
+DEBUG:httpcore.connection:start_tls.started ssl_context=<ssl.SSLContext object at 0x0000025E2C6E8D40> server_hostname='api.openai.com' timeout=5.0
+DEBUG:httpcore.connection:start_tls.complete return_value=<httpcore._backends.sync.SyncStream object at 0x0000025E355822D0>
+DEBUG:httpcore.http11:send_request_headers.started request=<Request [b'POST']>
+DEBUG:httpcore.http11:send_request_headers.complete
+DEBUG:httpcore.http11:send_request_body.started request=<Request [b'POST']>
+DEBUG:httpcore.http11:send_request_body.complete
+DEBUG:httpcore.http11:receive_response_headers.started request=<Request [b'POST']>
+DEBUG:httpcore.http11:receive_response_headers.failed exception=RemoteProtocolError('Server disconnected without sending a response.')
+DEBUG:httpcore.http11:response_closed.started
+DEBUG:httpcore.http11:response_closed.complete
+DEBUG:openai._base_client:Encountered Exception
+Traceback (most recent call last):
+  File "C:\Users\omen\sil_bench\surrogate_falsif\.venv-llmfals\Lib\site-packages\httpx\_transports\default.py", line 101, in map_httpcore_exceptions
+    yield
+  File "C:\Users\omen\sil_bench\surrogate_falsif\.venv-llmfals\Lib\site-packages\httpx\_transports\default.py", line 250, in handle_request
+    resp = self._pool.handle_request(req)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\omen\sil_bench\surrogate_falsif\.venv-llmfals\Lib\site-packages\httpcore\_sync\connection_pool.py", line 256, in handle_request
+    raise exc from None
+  File "C:\Users\omen\sil_bench\surrogate_falsif\.venv-llmfals\Lib\site-packages\httpcore\_sync\connection_pool.py", line 236, in handle_request
+    response = connection.handle_request(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\omen\sil_bench\surrogate_falsif\.venv-llmfals\Lib\site-packages\httpcore\_sync\connection.py", line 103, in handle_request
+    return self._connection.handle_request(request)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\omen\sil_bench\surrogate_falsif\.venv-llmfals\Lib\site-packages\httpcore\_sync\http11.py", line 136, in handle_request
+    raise exc
+  File "C:\Users\omen\sil_bench\surrogate_falsif\.venv-llmfals\Lib\site-packages\httpcore\_sync\http11.py", line 106, in handle_request
+    ) = self._receive_response_headers(**kwargs)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\omen\sil_bench\surrogate_falsif\.venv-llmfals\Lib\site-packages\httpcore\_sync\http11.py", line 177, in _receive_response_headers
+    event = self._receive_event(timeout=timeout)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\omen\sil_bench\surrogate_falsif\.venv-llmfals\Lib\site-packages\httpcore\_sync\http11.py", line 231, in _receive_event
+    raise RemoteProtocolError(msg)
+httpcore.RemoteProtocolError: Server disconnected without sending a response.
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "C:\Users\omen\sil_bench\surrogate_falsif\.venv-llmfals\Lib\site-packages\openai\_base_client.py", line 982, in request
+    response = self._client.send(
+               ^^^^^^^^^^^^^^^^^^
+  File "C:\Users\omen\sil_bench\surrogate_falsif\.venv-llmfals\Lib\site-packages\httpx\_client.py", line 914, in send
+    response = self._send_handling_auth(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\omen\sil_bench\surrogate_falsif\.venv-llmfals\Lib\site-packages\httpx\_client.py", line 942, in _send_handling_auth
+    response = self._send_handling_redirects(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\omen\sil_bench\surrogate_falsif\.venv-llmfals\Lib\site-packages\httpx\_client.py", line 979, in _send_handling_redirects
+    response = self._send_single_request(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\omen\sil_bench\surrogate_falsif\.venv-llmfals\Lib\site-packages\httpx\_client.py", line 1014, in _send_single_request
+    response = transport.handle_request(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\omen\sil_bench\surrogate_falsif\.venv-llmfals\Lib\site-packages\httpx\_transports\default.py", line 249, in handle_request
+    with map_httpcore_exceptions():
+  File "C:\Users\omen\AppData\Local\Programs\Python\Python311\Lib\contextlib.py", line 158, in __exit__
+    self.gen.throw(typ, value, traceback)
+  File "C:\Users\omen\sil_bench\surrogate_falsif\.venv-llmfals\Lib\site-packages\httpx\_transports\default.py", line 118, in map_httpcore_exceptions
+    raise mapped_exc(message) from exc
+httpx.RemoteProtocolError: Server disconnected without sending a response.
+DEBUG:openai._base_client:2 retries left
+INFO:openai._base_client:Retrying request to /responses in 0.476917 seconds
+DEBUG:openai._base_client:Request options: {'method': 'post', 'url': '/responses', 'files': None, 'idempotency_key': 'stainless-python-retry-f3588ddd-83af-4b69-bd1a-4c2e8664fbf9', 'json_data': {'input': [{'role': 'system', 'content': 'You are an expert optimization assistant that understands system behavior and generates a new sample point.'}, {'role': 'user', 'content': "You are an optimization assistant for a system falsification task. Your goal is to find input parameters that violate system specifications (negative robustness values indicate violations).\n\nSYSTEM SPECIFICATION TO VIOLATE:\nSTL Formula: ((G[0, 30] (rpm <= 2900)) -> (G[0,8] (speed <= 48)))\n\n\nOUTPUT VARIABLES:\nspeed\nrpm\n\nINPUT CONTROL PARAMETERS:\nThe input space has 10 dimensions representing control parameters:\nDimension 1: [0.0, 100.0] - Throttle level at t=0.0s\nDimension 2: [0.0, 100.0] - Throttle level at t=8.3s\nDimension 3: [0.0, 100.0] - Throttle level at t=16.7s\nDimension 4: [0.0, 100.0] - Throttle level at t=25.0s\nDimension 5: [0.0, 100.0] - Throttle level at t=33.3s\nDimension 6: [0.0, 100.0] - Throttle level at t=41.7s\nDimension 7: [0.0, 100.0] - Throttle level at t=50.0s\nDimension 8: [0.0, 325.0] - Brake pressure at t=0.0s\nDimension 9: [0.0, 325.0] - Brake pressure at t=25.0s\nDimension 10: [0.0, 325.0] - Brake pressure at t=50.0s\n\nOPTIMIZATION CONTEXT:\n- Lower robustness values are better (negative values indicate specification violations)\n- Use the semantic meaning of each dimension and the specification requirements to make informed decisions\n- Pay attention to the system output states to understand how inputs affect system behavior\n\nRECENT OPTIMIZATION HISTORY (last 9 samples):\nSample 1: ['70.000', '70.000', '25.000', '10.000', '0.000', '0.000', '0.000', '0.000', '50.000', '100.000'] -> Robustness: 1025.857\n    Output of Sample 1: speed: at 0.0s = 0.0, at 8.3s = 71.4, at 16.7s = 86.7, at 25.0s = 79.3, at 33.3s = 69.2, at 41.7s = 59.5, at 50.0s = 50.0; rpm: at 0.0s = 1000.0, at 8.3s = 3529.8, at 16.7s = 2685.6, at 25.0s = 1994.4, at 33.3s = 600.0, at 41.7s = 600.0, at 50.0s = 600.0; Robustness value of 1025.857 for this sample originates from state values at time = 5.2s: speed = 56.2; rpm = 3925.9\nSample 2: ['40.137', '13.015', '82.030', '49.393', '78.617', '14.728', '78.611', '269.251', '36.830', '176.700'] -> Robustness: 1521.313\n    Output of Sample 2: speed: at 0.0s = 0.0, at 8.3s = 21.0, at 16.7s = 59.1, at 25.0s = 88.0, at 33.3s = 104.0, at 41.7s = 105.6, at 50.0s = 100.4; rpm: at 0.0s = 1000.0, at 8.3s = 1490.8, at 16.7s = 4123.8, at 25.0s = 2989.1, at 33.3s = 3527.4, at 41.7s = 2589.3, at 50.0s = 3430.7; Robustness value of 1521.313 for this sample originates from state values at time = 17.5s: speed = 64.5; rpm = 4421.3\nSample 3: ['18.533', '62.973', '3.435', '86.345', '15.278', '86.846', '35.166', '120.906', '234.277', '131.661'] -> Robustness: 913.194\n    Output of Sample 3: speed: at 0.0s = 0.0, at 8.3s = 54.5, at 16.7s = 58.8, at 25.0s = 68.6, at 33.3s = 76.6, at 41.7s = 81.8, at 50.0s = 94.6; rpm: at 0.0s = 1000.0, at 8.3s = 2890.2, at 16.7s = 997.3, at 25.0s = 3467.7, at 33.3s = 2222.8, at 41.7s = 3020.8, at 50.0s = 3038.5; Robustness value of 913.194 for this sample originates from state values at time = 27.8s: speed = 78.6; rpm = 3813.2\nSample 4: ['27.501', '63.259', '32.729', '89.335', '63.334', '31.426', '68.907', '294.364', '285.788', '47.687'] -> Robustness: 1403.552\n    Output of Sample 4: speed: at 0.0s = 0.0, at 8.3s = 53.1, at 16.7s = 63.8, at 25.0s = 77.6, at 33.3s = 94.8, at 41.7s = 93.5, at 50.0s = 96.9; rpm: at 0.0s = 1000.0, at 8.3s = 2852.9, at 16.7s = 2235.6, at 25.0s = 3818.7, at 33.3s = 3231.3, at 41.7s = 2953.5, at 50.0s = 3306.2; Robustness value of 1403.552 for this sample originates from state values at time = 29.2s: speed = 90.2; rpm = 4303.6\nSample 5: ['20.000', '62.000', '15.000', '5.000', '0.000', '0.000', '0.000', '0.000', '0.000', '0.000'] -> Robustness: 567.298\n    Output of Sample 5: speed: at 0.0s = 0.0, at 8.3s = 57.8, at 16.7s = 73.4, at 25.0s = 67.6, at 33.3s = 61.6, at 41.7s = 56.2, at 50.0s = 51.4; rpm: at 0.0s = 1000.0, at 8.3s = 2988.3, at 16.7s = 2161.5, at 25.0s = 1186.7, at 33.3s = 600.0, at 41.7s = 600.0, at 50.0s = 600.0; Robustness value of 567.298 for this sample originates from state values at time = 6.5s: speed = 48.8; rpm = 3467.3\nSample 6: ['18.000', '58.000', '0.000', '0.000', '0.000', '0.000', '0.000', '0.000', '0.000', '0.000'] -> Robustness: 381.351\n    Output of Sample 6: speed: at 0.0s = 0.0, at 8.3s = 55.5, at 16.7s = 66.2, at 25.0s = 60.3, at 33.3s = 55.1, at 41.7s = 50.4, at 50.0s = 46.2; rpm: at 0.0s = 1000.0, at 8.3s = 2891.3, at 16.7s = 600.0, at 25.0s = 600.0, at 33.3s = 600.0, at 41.7s = 600.0, at 50.0s = 600.0; Robustness value of 381.351 for this sample originates from state values at time = 6.4s: speed = 45.9; rpm = 3281.4\nSample 7: ['52.000', '52.000', '0.000', '0.000', '0.000', '0.000', '0.000', '0.000', '0.000', '0.000'] -> Robustness: 203.851\n    Output of Sample 7: speed: at 0.0s = 0.0, at 8.3s = 60.6, at 16.7s = 67.8, at 25.0s = 61.7, at 33.3s = 56.3, at 41.7s = 51.5, at 50.0s = 47.1; rpm: at 0.0s = 1000.0, at 8.3s = 3039.2, at 16.7s = 600.0, at 25.0s = 600.0, at 33.3s = 600.0, at 41.7s = 600.0, at 50.0s = 600.0; Robustness value of 203.851 for this sample originates from state values at time = 4.3s: speed = 43.0; rpm = 3103.9\nSample 8: ['19.000', '0.000', '0.000', '0.000', '0.000', '0.000', '0.000', '0.000', '0.000', '0.000'] -> Robustness: 34.820\n    Output of Sample 8: speed: at 0.0s = 0.0, at 8.3s = 12.5, at 16.7s = 10.5, at 25.0s = 9.0, at 33.3s = 8.4, at 41.7s = 8.3, at 50.0s = 8.3; rpm: at 0.0s = 1000.0, at 8.3s = 600.0, at 16.7s = 600.0, at 25.0s = 600.0, at 33.3s = 600.0, at 41.7s = 600.0, at 50.0s = 600.0; Robustness value of 34.820 for this sample originates from state values at time = 5.0s: speed = 13.2; rpm = 888.4\nSample 9: ['60.000', '40.000', '0.000', '0.000', '0.000', '0.000', '0.000', '0.000', '0.000', '0.000'] -> Robustness: 329.914\n    Output of Sample 9: speed: at 0.0s = 0.0, at 8.3s = 59.3, at 16.7s = 61.4, at 25.0s = 56.1, at 33.3s = 51.3, at 41.7s = 47.0, at 50.0s = 43.0; rpm: at 0.0s = 1000.0, at 8.3s = 2297.8, at 16.7s = 600.0, at 25.0s = 600.0, at 33.3s = 600.0, at 41.7s = 600.0, at 50.0s = 600.0; Robustness value of 329.914 for this sample originates from state values at time = 1.8s: speed = 27.4; rpm = 3229.9\n\nBased on this history, the specification requirements, the dimension meanings, and the observed system outputs, generate a new sample point that is different from all points above and is likely to achieve a lower robustness value (violation).\nConsider:\n1. Which parameter combinations led to lower robustness values in the history\n2. How the system outputs changed with different input parameters\n3. The physical/logical meaning of each parameter and how it affects the output variables\n4. How the specification constrains the output variables and what inputs might violate these constraints\n5. Patterns in the output states that might indicate approaching or achieving violations\nThink step by step and generate the new sample point as a comma-separated list of numeric numbers within the bounds. Do not write code. At the end of your response, put the new sample with 10 dimensions. The sample point should start with '<point>' then the comma-separated list of numbers and end with '</point>'.\n"}], 'model': 'gpt-5-mini', 'reasoning': {'effort': 'high', 'summary': None}}}
+DEBUG:openai._base_client:Sending HTTP Request: POST https://api.openai.com/v1/responses
+DEBUG:httpcore.connection:connect_tcp.started host='api.openai.com' port=443 local_address=None timeout=5.0 socket_options=None
+DEBUG:httpcore.connection:connect_tcp.failed exception=ConnectError(gaierror(11001, 'getaddrinfo failed'))
+DEBUG:openai._base_client:Encountered Exception
+Traceback (most recent call last):
+  File "C:\Users\omen\sil_bench\surrogate_falsif\.venv-llmfals\Lib\site-packages\httpx\_transports\default.py", line 101, in map_httpcore_exceptions
+    yield
+  File "C:\Users\omen\sil_bench\surrogate_falsif\.venv-llmfals\Lib\site-packages\httpx\_transports\default.py", line 250, in handle_request
+    resp = self._pool.handle_request(req)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\omen\sil_bench\surrogate_falsif\.venv-llmfals\Lib\site-packages\httpcore\_sync\connection_pool.py", line 256, in handle_request
+    raise exc from None
+  File "C:\Users\omen\sil_bench\surrogate_falsif\.venv-llmfals\Lib\site-packages\httpcore\_sync\connection_pool.py", line 236, in handle_request
+    response = connection.handle_request(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\omen\sil_bench\surrogate_falsif\.venv-llmfals\Lib\site-packages\httpcore\_sync\connection.py", line 101, in handle_request
+    raise exc
+  File "C:\Users\omen\sil_bench\surrogate_falsif\.venv-llmfals\Lib\site-packages\httpcore\_sync\connection.py", line 78, in handle_request
+    stream = self._connect(request)
+             ^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\omen\sil_bench\surrogate_falsif\.venv-llmfals\Lib\site-packages\httpcore\_sync\connection.py", line 124, in _connect
+    stream = self._network_backend.connect_tcp(**kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\omen\sil_bench\surrogate_falsif\.venv-llmfals\Lib\site-packages\httpcore\_backends\sync.py", line 207, in connect_tcp
+    with map_exceptions(exc_map):
+  File "C:\Users\omen\AppData\Local\Programs\Python\Python311\Lib\contextlib.py", line 158, in __exit__
+    self.gen.throw(typ, value, traceback)
+  File "C:\Users\omen\sil_bench\surrogate_falsif\.venv-llmfals\Lib\site-packages\httpcore\_exceptions.py", line 14, in map_exceptions
+    raise to_exc(exc) from exc
+httpcore.ConnectError: [Errno 11001] getaddrinfo failed
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "C:\Users\omen\sil_bench\surrogate_falsif\.venv-llmfals\Lib\site-packages\openai\_base_client.py", line 982, in request
+    response = self._client.send(
+               ^^^^^^^^^^^^^^^^^^
+  File "C:\Users\omen\sil_bench\surrogate_falsif\.venv-llmfals\Lib\site-packages\httpx\_client.py", line 914, in send
+    response = self._send_handling_auth(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\omen\sil_bench\surrogate_falsif\.venv-llmfals\Lib\site-packages\httpx\_client.py", line 942, in _send_handling_auth
+    response = self._send_handling_redirects(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\omen\sil_bench\surrogate_falsif\.venv-llmfals\Lib\site-packages\httpx\_client.py", line 979, in _send_handling_redirects
+    response = self._send_single_request(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\omen\sil_bench\surrogate_falsif\.venv-llmfals\Lib\site-packages\httpx\_client.py", line 1014, in _send_single_request
+    response = transport.handle_request(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\omen\sil_bench\surrogate_falsif\.venv-llmfals\Lib\site-packages\httpx\_transports\default.py", line 249, in handle_request
+    with map_httpcore_exceptions():
+  File "C:\Users\omen\AppData\Local\Programs\Python\Python311\Lib\contextlib.py", line 158, in __exit__
+    self.gen.throw(typ, value, traceback)
+  File "C:\Users\omen\sil_bench\surrogate_falsif\.venv-llmfals\Lib\site-packages\httpx\_transports\default.py", line 118, in map_httpcore_exceptions
+    raise mapped_exc(message) from exc
+httpx.ConnectError: [Errno 11001] getaddrinfo failed
+DEBUG:openai._base_client:1 retry left
+INFO:openai._base_client:Retrying request to /responses in 0.872023 seconds
+DEBUG:openai._base_client:Request options: {'method': 'post', 'url': '/responses', 'files': None, 'idempotency_key': 'stainless-python-retry-f3588ddd-83af-4b69-bd1a-4c2e8664fbf9', 'json_data': {'input': [{'role': 'system', 'content': 'You are an expert optimization assistant that understands system behavior and generates a new sample point.'}, {'role': 'user', 'content': "You are an optimization assistant for a system falsification task. Your goal is to find input parameters that violate system specifications (negative robustness values indicate violations).\n\nSYSTEM SPECIFICATION TO VIOLATE:\nSTL Formula: ((G[0, 30] (rpm <= 2900)) -> (G[0,8] (speed <= 48)))\n\n\nOUTPUT VARIABLES:\nspeed\nrpm\n\nINPUT CONTROL PARAMETERS:\nThe input space has 10 dimensions representing control parameters:\nDimension 1: [0.0, 100.0] - Throttle level at t=0.0s\nDimension 2: [0.0, 100.0] - Throttle level at t=8.3s\nDimension 3: [0.0, 100.0] - Throttle level at t=16.7s\nDimension 4: [0.0, 100.0] - Throttle level at t=25.0s\nDimension 5: [0.0, 100.0] - Throttle level at t=33.3s\nDimension 6: [0.0, 100.0] - Throttle level at t=41.7s\nDimension 7: [0.0, 100.0] - Throttle level at t=50.0s\nDimension 8: [0.0, 325.0] - Brake pressure at t=0.0s\nDimension 9: [0.0, 325.0] - Brake pressure at t=25.0s\nDimension 10: [0.0, 325.0] - Brake pressure at t=50.0s\n\nOPTIMIZATION CONTEXT:\n- Lower robustness values are better (negative values indicate specification violations)\n- Use the semantic meaning of each dimension and the specification requirements to make informed decisions\n- Pay attention to the system output states to understand how inputs affect system behavior\n\nRECENT OPTIMIZATION HISTORY (last 9 samples):\nSample 1: ['70.000', '70.000', '25.000', '10.000', '0.000', '0.000', '0.000', '0.000', '50.000', '100.000'] -> Robustness: 1025.857\n    Output of Sample 1: speed: at 0.0s = 0.0, at 8.3s = 71.4, at 16.7s = 86.7, at 25.0s = 79.3, at 33.3s = 69.2, at 41.7s = 59.5, at 50.0s = 50.0; rpm: at 0.0s = 1000.0, at 8.3s = 3529.8, at 16.7s = 2685.6, at 25.0s = 1994.4, at 33.3s = 600.0, at 41.7s = 600.0, at 50.0s = 600.0; Robustness value of 1025.857 for this sample originates from state values at time = 5.2s: speed = 56.2; rpm = 3925.9\nSample 2: ['40.137', '13.015', '82.030', '49.393', '78.617', '14.728', '78.611', '269.251', '36.830', '176.700'] -> Robustness: 1521.313\n    Output of Sample 2: speed: at 0.0s = 0.0, at 8.3s = 21.0, at 16.7s = 59.1, at 25.0s = 88.0, at 33.3s = 104.0, at 41.7s = 105.6, at 50.0s = 100.4; rpm: at 0.0s = 1000.0, at 8.3s = 1490.8, at 16.7s = 4123.8, at 25.0s = 2989.1, at 33.3s = 3527.4, at 41.7s = 2589.3, at 50.0s = 3430.7; Robustness value of 1521.313 for this sample originates from state values at time = 17.5s: speed = 64.5; rpm = 4421.3\nSample 3: ['18.533', '62.973', '3.435', '86.345', '15.278', '86.846', '35.166', '120.906', '234.277', '131.661'] -> Robustness: 913.194\n    Output of Sample 3: speed: at 0.0s = 0.0, at 8.3s = 54.5, at 16.7s = 58.8, at 25.0s = 68.6, at 33.3s = 76.6, at 41.7s = 81.8, at 50.0s = 94.6; rpm: at 0.0s = 1000.0, at 8.3s = 2890.2, at 16.7s = 997.3, at 25.0s = 3467.7, at 33.3s = 2222.8, at 41.7s = 3020.8, at 50.0s = 3038.5; Robustness value of 913.194 for this sample originates from state values at time = 27.8s: speed = 78.6; rpm = 3813.2\nSample 4: ['27.501', '63.259', '32.729', '89.335', '63.334', '31.426', '68.907', '294.364', '285.788', '47.687'] -> Robustness: 1403.552\n    Output of Sample 4: speed: at 0.0s = 0.0, at 8.3s = 53.1, at 16.7s = 63.8, at 25.0s = 77.6, at 33.3s = 94.8, at 41.7s = 93.5, at 50.0s = 96.9; rpm: at 0.0s = 1000.0, at 8.3s = 2852.9, at 16.7s = 2235.6, at 25.0s = 3818.7, at 33.3s = 3231.3, at 41.7s = 2953.5, at 50.0s = 3306.2; Robustness value of 1403.552 for this sample originates from state values at time = 29.2s: speed = 90.2; rpm = 4303.6\nSample 5: ['20.000', '62.000', '15.000', '5.000', '0.000', '0.000', '0.000', '0.000', '0.000', '0.000'] -> Robustness: 567.298\n    Output of Sample 5: speed: at 0.0s = 0.0, at 8.3s = 57.8, at 16.7s = 73.4, at 25.0s = 67.6, at 33.3s = 61.6, at 41.7s = 56.2, at 50.0s = 51.4; rpm: at 0.0s = 1000.0, at 8.3s = 2988.3, at 16.7s = 2161.5, at 25.0s = 1186.7, at 33.3s = 600.0, at 41.7s = 600.0, at 50.0s = 600.0; Robustness value of 567.298 for this sample originates from state values at time = 6.5s: speed = 48.8; rpm = 3467.3\nSample 6: ['18.000', '58.000', '0.000', '0.000', '0.000', '0.000', '0.000', '0.000', '0.000', '0.000'] -> Robustness: 381.351\n    Output of Sample 6: speed: at 0.0s = 0.0, at 8.3s = 55.5, at 16.7s = 66.2, at 25.0s = 60.3, at 33.3s = 55.1, at 41.7s = 50.4, at 50.0s = 46.2; rpm: at 0.0s = 1000.0, at 8.3s = 2891.3, at 16.7s = 600.0, at 25.0s = 600.0, at 33.3s = 600.0, at 41.7s = 600.0, at 50.0s = 600.0; Robustness value of 381.351 for this sample originates from state values at time = 6.4s: speed = 45.9; rpm = 3281.4\nSample 7: ['52.000', '52.000', '0.000', '0.000', '0.000', '0.000', '0.000', '0.000', '0.000', '0.000'] -> Robustness: 203.851\n    Output of Sample 7: speed: at 0.0s = 0.0, at 8.3s = 60.6, at 16.7s = 67.8, at 25.0s = 61.7, at 33.3s = 56.3, at 41.7s = 51.5, at 50.0s = 47.1; rpm: at 0.0s = 1000.0, at 8.3s = 3039.2, at 16.7s = 600.0, at 25.0s = 600.0, at 33.3s = 600.0, at 41.7s = 600.0, at 50.0s = 600.0; Robustness value of 203.851 for this sample originates from state values at time = 4.3s: speed = 43.0; rpm = 3103.9\nSample 8: ['19.000', '0.000', '0.000', '0.000', '0.000', '0.000', '0.000', '0.000', '0.000', '0.000'] -> Robustness: 34.820\n    Output of Sample 8: speed: at 0.0s = 0.0, at 8.3s = 12.5, at 16.7s = 10.5, at 25.0s = 9.0, at 33.3s = 8.4, at 41.7s = 8.3, at 50.0s = 8.3; rpm: at 0.0s = 1000.0, at 8.3s = 600.0, at 16.7s = 600.0, at 25.0s = 600.0, at 33.3s = 600.0, at 41.7s = 600.0, at 50.0s = 600.0; Robustness value of 34.820 for this sample originates from state values at time = 5.0s: speed = 13.2; rpm = 888.4\nSample 9: ['60.000', '40.000', '0.000', '0.000', '0.000', '0.000', '0.000', '0.000', '0.000', '0.000'] -> Robustness: 329.914\n    Output of Sample 9: speed: at 0.0s = 0.0, at 8.3s = 59.3, at 16.7s = 61.4, at 25.0s = 56.1, at 33.3s = 51.3, at 41.7s = 47.0, at 50.0s = 43.0; rpm: at 0.0s = 1000.0, at 8.3s = 2297.8, at 16.7s = 600.0, at 25.0s = 600.0, at 33.3s = 600.0, at 41.7s = 600.0, at 50.0s = 600.0; Robustness value of 329.914 for this sample originates from state values at time = 1.8s: speed = 27.4; rpm = 3229.9\n\nBased on this history, the specification requirements, the dimension meanings, and the observed system outputs, generate a new sample point that is different from all points above and is likely to achieve a lower robustness value (violation).\nConsider:\n1. Which parameter combinations led to lower robustness values in the history\n2. How the system outputs changed with different input parameters\n3. The physical/logical meaning of each parameter and how it affects the output variables\n4. How the specification constrains the output variables and what inputs might violate these constraints\n5. Patterns in the output states that might indicate approaching or achieving violations\nThink step by step and generate the new sample point as a comma-separated list of numeric numbers within the bounds. Do not write code. At the end of your response, put the new sample with 10 dimensions. The sample point should start with '<point>' then the comma-separated list of numbers and end with '</point>'.\n"}], 'model': 'gpt-5-mini', 'reasoning': {'effort': 'high', 'summary': None}}}
+DEBUG:openai._base_client:Sending HTTP Request: POST https://api.openai.com/v1/responses
+DEBUG:httpcore.connection:connect_tcp.started host='api.openai.com' port=443 local_address=None timeout=5.0 socket_options=None
+DEBUG:httpcore.connection:connect_tcp.failed exception=ConnectError(gaierror(11001, 'getaddrinfo failed'))
+DEBUG:openai._base_client:Encountered Exception
+Traceback (most recent call last):
+  File "C:\Users\omen\sil_bench\surrogate_falsif\.venv-llmfals\Lib\site-packages\httpx\_transports\default.py", line 101, in map_httpcore_exceptions
+    yield
+  File "C:\Users\omen\sil_bench\surrogate_falsif\.venv-llmfals\Lib\site-packages\httpx\_transports\default.py", line 250, in handle_request
+    resp = self._pool.handle_request(req)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\omen\sil_bench\surrogate_falsif\.venv-llmfals\Lib\site-packages\httpcore\_sync\connection_pool.py", line 256, in handle_request
+    raise exc from None
+  File "C:\Users\omen\sil_bench\surrogate_falsif\.venv-llmfals\Lib\site-packages\httpcore\_sync\connection_pool.py", line 236, in handle_request
+    response = connection.handle_request(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\omen\sil_bench\surrogate_falsif\.venv-llmfals\Lib\site-packages\httpcore\_sync\connection.py", line 101, in handle_request
+    raise exc
+  File "C:\Users\omen\sil_bench\surrogate_falsif\.venv-llmfals\Lib\site-packages\httpcore\_sync\connection.py", line 78, in handle_request
+    stream = self._connect(request)
+             ^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\omen\sil_bench\surrogate_falsif\.venv-llmfals\Lib\site-packages\httpcore\_sync\connection.py", line 124, in _connect
+    stream = self._network_backend.connect_tcp(**kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\omen\sil_bench\surrogate_falsif\.venv-llmfals\Lib\site-packages\httpcore\_backends\sync.py", line 207, in connect_tcp
+    with map_exceptions(exc_map):
+  File "C:\Users\omen\AppData\Local\Programs\Python\Python311\Lib\contextlib.py", line 158, in __exit__
+    self.gen.throw(typ, value, traceback)
+  File "C:\Users\omen\sil_bench\surrogate_falsif\.venv-llmfals\Lib\site-packages\httpcore\_exceptions.py", line 14, in map_exceptions
+    raise to_exc(exc) from exc
+httpcore.ConnectError: [Errno 11001] getaddrinfo failed
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "C:\Users\omen\sil_bench\surrogate_falsif\.venv-llmfals\Lib\site-packages\openai\_base_client.py", line 982, in request
+    response = self._client.send(
+               ^^^^^^^^^^^^^^^^^^
+  File "C:\Users\omen\sil_bench\surrogate_falsif\.venv-llmfals\Lib\site-packages\httpx\_client.py", line 914, in send
+    response = self._send_handling_auth(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\omen\sil_bench\surrogate_falsif\.venv-llmfals\Lib\site-packages\httpx\_client.py", line 942, in _send_handling_auth
+    response = self._send_handling_redirects(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\omen\sil_bench\surrogate_falsif\.venv-llmfals\Lib\site-packages\httpx\_client.py", line 979, in _send_handling_redirects
+    response = self._send_single_request(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\omen\sil_bench\surrogate_falsif\.venv-llmfals\Lib\site-packages\httpx\_client.py", line 1014, in _send_single_request
+    response = transport.handle_request(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\omen\sil_bench\surrogate_falsif\.venv-llmfals\Lib\site-packages\httpx\_transports\default.py", line 249, in handle_request
+    with map_httpcore_exceptions():
+  File "C:\Users\omen\AppData\Local\Programs\Python\Python311\Lib\contextlib.py", line 158, in __exit__
+    self.gen.throw(typ, value, traceback)
+  File "C:\Users\omen\sil_bench\surrogate_falsif\.venv-llmfals\Lib\site-packages\httpx\_transports\default.py", line 118, in map_httpcore_exceptions
+    raise mapped_exc(message) from exc
+httpx.ConnectError: [Errno 11001] getaddrinfo failed
+DEBUG:openai._base_client:Raising connection error
+DEBUG:staliro.core.cost:Evaluating sample Sample(values=(55.11793066064242, 54.09172260372406, 62.10844298135354, 55.98784490031038, 6.929013891184765, 59.6617132324031, 62.116227848704376, 217.58298811600247, 313.14264575508304, 1.182116653778792))
+°æ°í: ±¸¼º ÆÄ¶ó¹ÌÅÍ °ú¼Ò ÁöÁ¤µÈ ÃÊ±âÈ­ °¨ÁöÀÇ 'Classic' ¿É¼ÇÀº ÇâÈÄ ¸±¸®½º¿¡¼­ Á¦°ÅµÉ ¿¹Á¤ÀÔ´Ï´Ù. ¸ðµ¨ 'Autotrans_shift'¿¡ ´ëÇØ ¿É¼ÇÀ» '´Ü¼ø ¹æ½Ä'À¸·Î ¼³Á¤ÇØ º¸½Ê½Ã¿À. ¸ðµ¨À» '°íÀü ¹æ½Ä'¿¡¼­ '´Ü¼ø ¹æ½Ä'À¸·Î º¯È¯ÇÏ·Á¸é <a href="matlab:helpview('simulink','ConvertClassicSimplifiedInitializationMode');">¹®¼­</a>¸¦ ÂüÁ¶ÇÏ½Ê½Ã¿À.
+DEBUG:openai._base_client:Request options: {'method': 'post', 'url': '/responses', 'files': None, 'idempotency_key': 'stainless-python-retry-3320df09-e6bd-4814-b7e2-178d73e5db37', 'json_data': {'input': [{'role': 'system', 'content': 'You are an expert optimization assistant that understands system behavior and generates a new sample point.'}, {'role': 'user', 'content': "You are an optimization assistant for a system falsification task. Your goal is to find input parameters that violate system specifications (negative robustness values indicate violations).\n\nSYSTEM SPECIFICATION TO VIOLATE:\nSTL Formula: ((G[0, 30] (rpm <= 2900)) -> (G[0,8] (speed <= 48)))\n\n\nOUTPUT VARIABLES:\nspeed\nrpm\n\nINPUT CONTROL PARAMETERS:\nThe input space has 10 dimensions representing control parameters:\nDimension 1: [0.0, 100.0] - Throttle level at t=0.0s\nDimension 2: [0.0, 100.0] - Throttle level at t=8.3s\nDimension 3: [0.0, 100.0] - Throttle level at t=16.7s\nDimension 4: [0.0, 100.0] - Throttle level at t=25.0s\nDimension 5: [0.0, 100.0] - Throttle level at t=33.3s\nDimension 6: [0.0, 100.0] - Throttle level at t=41.7s\nDimension 7: [0.0, 100.0] - Throttle level at t=50.0s\nDimension 8: [0.0, 325.0] - Brake pressure at t=0.0s\nDimension 9: [0.0, 325.0] - Brake pressure at t=25.0s\nDimension 10: [0.0, 325.0] - Brake pressure at t=50.0s\n\nOPTIMIZATION CONTEXT:\n- Lower robustness values are better (negative values indicate specification violations)\n- Use the semantic meaning of each dimension and the specification requirements to make informed decisions\n- Pay attention to the system output states to understand how inputs affect system behavior\n\nRECENT OPTIMIZATION HISTORY (last 10 samples):\nSample 1: ['70.000', '70.000', '25.000', '10.000', '0.000', '0.000', '0.000', '0.000', '50.000', '100.000'] -> Robustness: 1025.857\n    Output of Sample 1: speed: at 0.0s = 0.0, at 8.3s = 71.4, at 16.7s = 86.7, at 25.0s = 79.3, at 33.3s = 69.2, at 41.7s = 59.5, at 50.0s = 50.0; rpm: at 0.0s = 1000.0, at 8.3s = 3529.8, at 16.7s = 2685.6, at 25.0s = 1994.4, at 33.3s = 600.0, at 41.7s = 600.0, at 50.0s = 600.0; Robustness value of 1025.857 for this sample originates from state values at time = 5.2s: speed = 56.2; rpm = 3925.9\nSample 2: ['40.137', '13.015', '82.030', '49.393', '78.617', '14.728', '78.611', '269.251', '36.830', '176.700'] -> Robustness: 1521.313\n    Output of Sample 2: speed: at 0.0s = 0.0, at 8.3s = 21.0, at 16.7s = 59.1, at 25.0s = 88.0, at 33.3s = 104.0, at 41.7s = 105.6, at 50.0s = 100.4; rpm: at 0.0s = 1000.0, at 8.3s = 1490.8, at 16.7s = 4123.8, at 25.0s = 2989.1, at 33.3s = 3527.4, at 41.7s = 2589.3, at 50.0s = 3430.7; Robustness value of 1521.313 for this sample originates from state values at time = 17.5s: speed = 64.5; rpm = 4421.3\nSample 3: ['18.533', '62.973', '3.435', '86.345', '15.278', '86.846', '35.166', '120.906', '234.277', '131.661'] -> Robustness: 913.194\n    Output of Sample 3: speed: at 0.0s = 0.0, at 8.3s = 54.5, at 16.7s = 58.8, at 25.0s = 68.6, at 33.3s = 76.6, at 41.7s = 81.8, at 50.0s = 94.6; rpm: at 0.0s = 1000.0, at 8.3s = 2890.2, at 16.7s = 997.3, at 25.0s = 3467.7, at 33.3s = 2222.8, at 41.7s = 3020.8, at 50.0s = 3038.5; Robustness value of 913.194 for this sample originates from state values at time = 27.8s: speed = 78.6; rpm = 3813.2\nSample 4: ['27.501', '63.259', '32.729', '89.335', '63.334', '31.426', '68.907', '294.364', '285.788', '47.687'] -> Robustness: 1403.552\n    Output of Sample 4: speed: at 0.0s = 0.0, at 8.3s = 53.1, at 16.7s = 63.8, at 25.0s = 77.6, at 33.3s = 94.8, at 41.7s = 93.5, at 50.0s = 96.9; rpm: at 0.0s = 1000.0, at 8.3s = 2852.9, at 16.7s = 2235.6, at 25.0s = 3818.7, at 33.3s = 3231.3, at 41.7s = 2953.5, at 50.0s = 3306.2; Robustness value of 1403.552 for this sample originates from state values at time = 29.2s: speed = 90.2; rpm = 4303.6\nSample 5: ['20.000', '62.000', '15.000', '5.000', '0.000', '0.000', '0.000', '0.000', '0.000', '0.000'] -> Robustness: 567.298\n    Output of Sample 5: speed: at 0.0s = 0.0, at 8.3s = 57.8, at 16.7s = 73.4, at 25.0s = 67.6, at 33.3s = 61.6, at 41.7s = 56.2, at 50.0s = 51.4; rpm: at 0.0s = 1000.0, at 8.3s = 2988.3, at 16.7s = 2161.5, at 25.0s = 1186.7, at 33.3s = 600.0, at 41.7s = 600.0, at 50.0s = 600.0; Robustness value of 567.298 for this sample originates from state values at time = 6.5s: speed = 48.8; rpm = 3467.3\nSample 6: ['18.000', '58.000', '0.000', '0.000', '0.000', '0.000', '0.000', '0.000', '0.000', '0.000'] -> Robustness: 381.351\n    Output of Sample 6: speed: at 0.0s = 0.0, at 8.3s = 55.5, at 16.7s = 66.2, at 25.0s = 60.3, at 33.3s = 55.1, at 41.7s = 50.4, at 50.0s = 46.2; rpm: at 0.0s = 1000.0, at 8.3s = 2891.3, at 16.7s = 600.0, at 25.0s = 600.0, at 33.3s = 600.0, at 41.7s = 600.0, at 50.0s = 600.0; Robustness value of 381.351 for this sample originates from state values at time = 6.4s: speed = 45.9; rpm = 3281.4\nSample 7: ['52.000', '52.000', '0.000', '0.000', '0.000', '0.000', '0.000', '0.000', '0.000', '0.000'] -> Robustness: 203.851\n    Output of Sample 7: speed: at 0.0s = 0.0, at 8.3s = 60.6, at 16.7s = 67.8, at 25.0s = 61.7, at 33.3s = 56.3, at 41.7s = 51.5, at 50.0s = 47.1; rpm: at 0.0s = 1000.0, at 8.3s = 3039.2, at 16.7s = 600.0, at 25.0s = 600.0, at 33.3s = 600.0, at 41.7s = 600.0, at 50.0s = 600.0; Robustness value of 203.851 for this sample originates from state values at time = 4.3s: speed = 43.0; rpm = 3103.9\nSample 8: ['19.000', '0.000', '0.000', '0.000', '0.000', '0.000', '0.000', '0.000', '0.000', '0.000'] -> Robustness: 34.820\n    Output of Sample 8: speed: at 0.0s = 0.0, at 8.3s = 12.5, at 16.7s = 10.5, at 25.0s = 9.0, at 33.3s = 8.4, at 41.7s = 8.3, at 50.0s = 8.3; rpm: at 0.0s = 1000.0, at 8.3s = 600.0, at 16.7s = 600.0, at 25.0s = 600.0, at 33.3s = 600.0, at 41.7s = 600.0, at 50.0s = 600.0; Robustness value of 34.820 for this sample originates from state values at time = 5.0s: speed = 13.2; rpm = 888.4\nSample 9: ['60.000', '40.000', '0.000', '0.000', '0.000', '0.000', '0.000', '0.000', '0.000', '0.000'] -> Robustness: 329.914\n    Output of Sample 9: speed: at 0.0s = 0.0, at 8.3s = 59.3, at 16.7s = 61.4, at 25.0s = 56.1, at 33.3s = 51.3, at 41.7s = 47.0, at 50.0s = 43.0; rpm: at 0.0s = 1000.0, at 8.3s = 2297.8, at 16.7s = 600.0, at 25.0s = 600.0, at 33.3s = 600.0, at 41.7s = 600.0, at 50.0s = 600.0; Robustness value of 329.914 for this sample originates from state values at time = 1.8s: speed = 27.4; rpm = 3229.9\nSample 10: ['55.118', '54.092', '62.108', '55.988', '6.929', '59.662', '62.116', '217.583', '313.143', '1.182'] -> Robustness: 639.534\n    Output of Sample 10: speed: at 0.0s = 0.0, at 8.3s = 53.9, at 16.7s = 73.2, at 25.0s = 80.3, at 33.3s = 70.9, at 41.7s = 70.0, at 50.0s = 88.3; rpm: at 0.0s = 1000.0, at 8.3s = 2817.0, at 16.7s = 2761.0, at 25.0s = 2845.9, at 33.3s = 1572.4, at 41.7s = 2701.1, at 50.0s = 3059.7; Robustness value of 639.534 for this sample originates from state values at time = 16.1s: speed = 72.2; rpm = 3539.5\n\nBased on this history, the specification requirements, the dimension meanings, and the observed system outputs, generate a new sample point that is different from all points above and is likely to achieve a lower robustness value (violation).\nConsider:\n1. Which parameter combinations led to lower robustness values in the history\n2. How the system outputs changed with different input parameters\n3. The physical/logical meaning of each parameter and how it affects the output variables\n4. How the specification constrains the output variables and what inputs might violate these constraints\n5. Patterns in the output states that might indicate approaching or achieving violations\nThink step by step and generate the new sample point as a comma-separated list of numeric numbers within the bounds. Do not write code. At the end of your response, put the new sample with 10 dimensions. The sample point should start with '<point>' then the comma-separated list of numbers and end with '</point>'.\n"}], 'model': 'gpt-5-mini', 'reasoning': {'effort': 'high', 'summary': None}}}
+DEBUG:openai._base_client:Sending HTTP Request: POST https://api.openai.com/v1/responses
+DEBUG:httpcore.connection:connect_tcp.started host='api.openai.com' port=443 local_address=None timeout=5.0 socket_options=None
+DEBUG:httpcore.connection:connect_tcp.complete return_value=<httpcore._backends.sync.SyncStream object at 0x0000025E353E8AD0>
+DEBUG:httpcore.connection:start_tls.started ssl_context=<ssl.SSLContext object at 0x0000025E2C6E8D40> server_hostname='api.openai.com' timeout=5.0
+DEBUG:httpcore.connection:start_tls.complete return_value=<httpcore._backends.sync.SyncStream object at 0x0000025E353E8DD0>
+DEBUG:httpcore.http11:send_request_headers.started request=<Request [b'POST']>
+DEBUG:httpcore.http11:send_request_headers.complete
+DEBUG:httpcore.http11:send_request_body.started request=<Request [b'POST']>
+DEBUG:httpcore.http11:send_request_body.complete
+DEBUG:httpcore.http11:receive_response_headers.started request=<Request [b'POST']>
+DEBUG:httpcore.http11:receive_response_headers.complete return_value=(b'HTTP/1.1', 200, b'OK', [(b'Date', b'Sat, 28 Nov 2026 02:48:17 GMT'), (b'Content-Type', b'application/json'), (b'Transfer-Encoding', b'chunked'), (b'Connection', b'keep-alive'), (b'CF-Ray', b'a6160bf8dee7fa4d-DFW'), (b'CF-Cache-Status', b'DYNAMIC'), (b'Server', b'cloudflare'), (b'Strict-Transport-Security', b'max-age=31536000; includeSubDomains; preload'), (b'X-Content-Type-Options', b'nosniff'), (b'access-control-expose-headers', b'X-Request-ID, Server-Timing-Total, X-OpenAI-Inference-Capacity-Reason'), (b'access-control-expose-headers', b'CF-Ray'), (b'Access-Control-Expose-Headers', b'CF-Ray'), (b'openai-organization', b'kmu-ejfdki'), (b'openai-processing-ms', b'63360'), (b'openai-project', b'proj_cNsfoXJftOvALXirhes7lUrH'), (b'openai-version', b'2020-10-01'), (b'x-ratelimit-limit-requests', b'30000'), (b'x-ratelimit-limit-tokens', b'180000000'), (b'x-ratelimit-remaining-requests', b'29999'), (b'x-ratelimit-remaining-tokens', b'179993889'), (b'x-ratelimit-reset-requests', b'2ms'), (b'x-ratelimit-reset-tokens', b'2ms'), (b'x-request-id', b'req_d7f57373204b4fc9bc2ffd130d88ee46'), (b'Content-Encoding', b'gzip'), (b'alt-svc', b'h3=":443"; ma=86400')])
+INFO:httpx:HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+DEBUG:httpcore.http11:receive_response_body.started request=<Request [b'POST']>
+DEBUG:httpcore.http11:receive_response_body.complete
+DEBUG:httpcore.http11:response_closed.started
+DEBUG:httpcore.http11:response_closed.complete
+DEBUG:openai._base_client:HTTP Response: POST https://api.openai.com/v1/responses "200 OK" Headers([('date', 'Sat, 28 Nov 2026 02:48:17 GMT'), ('content-type', 'application/json'), ('transfer-encoding', 'chunked'), ('connection', 'keep-alive'), ('cf-ray', 'a6160bf8dee7fa4d-DFW'), ('cf-cache-status', 'DYNAMIC'), ('server', 'cloudflare'), ('strict-transport-security', 'max-age=31536000; includeSubDomains; preload'), ('x-content-type-options', 'nosniff'), ('access-control-expose-headers', 'X-Request-ID, Server-Timing-Total, X-OpenAI-Inference-Capacity-Reason'), ('access-control-expose-headers', 'CF-Ray'), ('access-control-expose-headers', 'CF-Ray'), ('openai-organization', 'kmu-ejfdki'), ('openai-processing-ms', '63360'), ('openai-project', 'proj_cNsfoXJftOvALXirhes7lUrH'), ('openai-version', '2020-10-01'), ('x-ratelimit-limit-requests', '30000'), ('x-ratelimit-limit-tokens', '180000000'), ('x-ratelimit-remaining-requests', '29999'), ('x-ratelimit-remaining-tokens', '179993889'), ('x-ratelimit-reset-requests', '2ms'), ('x-ratelimit-reset-tokens', '2ms'), ('x-request-id', 'req_d7f57373204b4fc9bc2ffd130d88ee46'), ('content-encoding', 'gzip'), ('alt-svc', 'h3=":443"; ma=86400')])
+DEBUG:openai._base_client:request_id: req_d7f57373204b4fc9bc2ffd130d88ee46
+DEBUG:staliro.core.cost:Evaluating sample Sample(values=(44.0, 44.0, 44.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0))
+°æ°í: ±¸¼º ÆÄ¶ó¹ÌÅÍ °ú¼Ò ÁöÁ¤µÈ ÃÊ±âÈ­ °¨ÁöÀÇ 'Classic' ¿É¼ÇÀº ÇâÈÄ ¸±¸®½º¿¡¼­ Á¦°ÅµÉ ¿¹Á¤ÀÔ´Ï´Ù. ¸ðµ¨ 'Autotrans_shift'¿¡ ´ëÇØ ¿É¼ÇÀ» '´Ü¼ø ¹æ½Ä'À¸·Î ¼³Á¤ÇØ º¸½Ê½Ã¿À. ¸ðµ¨À» '°íÀü ¹æ½Ä'¿¡¼­ '´Ü¼ø ¹æ½Ä'À¸·Î º¯È¯ÇÏ·Á¸é <a href="matlab:helpview('simulink','ConvertClassicSimplifiedInitializationMode');">¹®¼­</a>¸¦ ÂüÁ¶ÇÏ½Ê½Ã¿À.
+°æ°í: ±¸¼º ÆÄ¶ó¹ÌÅÍ °ú¼Ò ÁöÁ¤µÈ ÃÊ±âÈ­ °¨ÁöÀÇ 'Classic' ¿É¼ÇÀº ÇâÈÄ ¸±¸®½º¿¡¼­ Á¦°ÅµÉ ¿¹Á¤ÀÔ´Ï´Ù. ¸ðµ¨ 'Autotrans_shift'¿¡ ´ëÇØ ¿É¼ÇÀ» '´Ü¼ø ¹æ½Ä'À¸·Î ¼³Á¤ÇØ º¸½Ê½Ã¿À. ¸ðµ¨À» '°íÀü ¹æ½Ä'¿¡¼­ '´Ü¼ø ¹æ½Ä'À¸·Î º¯È¯ÇÏ·Á¸é <a href="matlab:helpview('simulink','ConvertClassicSimplifiedInitializationMode');">¹®¼­</a>¸¦ ÂüÁ¶ÇÏ½Ê½Ã¿À.
+DEBUG:PIL.PngImagePlugin:STREAM b'IHDR' 16 13
+DEBUG:PIL.PngImagePlugin:STREAM b'sBIT' 41 4
+DEBUG:PIL.PngImagePlugin:b'sBIT' 41 4 (unknown)
+DEBUG:PIL.PngImagePlugin:STREAM b'pHYs' 57 9
+DEBUG:PIL.PngImagePlugin:STREAM b'IDAT' 78 1189
+DEBUG:PIL.PngImagePlugin:STREAM b'IHDR' 16 13
+DEBUG:PIL.PngImagePlugin:STREAM b'sBIT' 41 4
+DEBUG:PIL.PngImagePlugin:b'sBIT' 41 4 (unknown)
+DEBUG:PIL.PngImagePlugin:STREAM b'pHYs' 57 9
+DEBUG:PIL.PngImagePlugin:STREAM b'IDAT' 78 2994
+DEBUG:PIL.PngImagePlugin:STREAM b'IHDR' 16 13
+DEBUG:PIL.PngImagePlugin:STREAM b'sBIT' 41 4
+DEBUG:PIL.PngImagePlugin:b'sBIT' 41 4 (unknown)
+DEBUG:PIL.PngImagePlugin:STREAM b'pHYs' 57 9
+DEBUG:PIL.PngImagePlugin:STREAM b'IDAT' 78 696
+DEBUG:PIL.PngImagePlugin:STREAM b'IHDR' 16 13
+DEBUG:PIL.PngImagePlugin:STREAM b'sBIT' 41 4
+DEBUG:PIL.PngImagePlugin:b'sBIT' 41 4 (unknown)
+DEBUG:PIL.PngImagePlugin:STREAM b'pHYs' 57 9
+DEBUG:PIL.PngImagePlugin:STREAM b'IDAT' 78 526
+DEBUG:PIL.PngImagePlugin:STREAM b'IHDR' 16 13
+DEBUG:PIL.PngImagePlugin:STREAM b'sBIT' 41 4
+DEBUG:PIL.PngImagePlugin:b'sBIT' 41 4 (unknown)
+DEBUG:PIL.PngImagePlugin:STREAM b'pHYs' 57 9
+DEBUG:PIL.PngImagePlugin:STREAM b'IDAT' 78 499
+DEBUG:PIL.PngImagePlugin:STREAM b'IHDR' 16 13
+DEBUG:PIL.PngImagePlugin:STREAM b'sBIT' 41 4
+DEBUG:PIL.PngImagePlugin:b'sBIT' 41 4 (unknown)
+DEBUG:PIL.PngImagePlugin:STREAM b'pHYs' 57 9
+DEBUG:PIL.PngImagePlugin:STREAM b'IDAT' 78 673
+DEBUG:PIL.PngImagePlugin:STREAM b'IHDR' 16 13
+DEBUG:PIL.PngImagePlugin:STREAM b'sBIT' 41 4
+DEBUG:PIL.PngImagePlugin:b'sBIT' 41 4 (unknown)
+DEBUG:PIL.PngImagePlugin:STREAM b'pHYs' 57 9
+DEBUG:PIL.PngImagePlugin:STREAM b'IDAT' 78 922
+DEBUG:PIL.PngImagePlugin:STREAM b'IHDR' 16 13
+DEBUG:PIL.PngImagePlugin:STREAM b'sBIT' 41 4
+DEBUG:PIL.PngImagePlugin:b'sBIT' 41 4 (unknown)
+DEBUG:PIL.PngImagePlugin:STREAM b'pHYs' 57 9
+DEBUG:PIL.PngImagePlugin:STREAM b'IDAT' 78 568
+DEBUG:PIL.PngImagePlugin:STREAM b'IHDR' 16 13
+DEBUG:PIL.PngImagePlugin:STREAM b'sBIT' 41 4
+DEBUG:PIL.PngImagePlugin:b'sBIT' 41 4 (unknown)
+DEBUG:PIL.PngImagePlugin:STREAM b'pHYs' 57 9
+DEBUG:PIL.PngImagePlugin:STREAM b'IDAT' 78 626
+Model Initialized
+DEBUG: Found only generic names ['t__', 'u__'], checking other sources
+DEBUG: Found GraphicalInterface inputs: ['throttle', 'brake']
+DEBUG: Extracted inputs from Autotrans_shift.mdl: [{'name': 'throttle', 'type': 'graphical_interface_inport'}, {'name': 'brake', 'type': 'graphical_interface_inport'}]
+DEBUG: Processing input 0: throttle
+DEBUG: Processing input 1: brake
+Analyzing specification: AT6b_thr
+Formula: ((G[0, 30] (rpm <= 2900)) -> (G[0,8] (speed <= 48)))
+Variables: {'speed': 0, 'rpm': 1}
+Random seed: 11
+--------------------------------------------------
+Warning: Failed to load optimization state from None: expected str, bytes or os.PathLike object, not NoneType
+No saved state found at None, starting fresh
+Error generating sample with LLM: Connection error.
+Error generating sample with LLM: Connection error.
+Error generating sample with LLM: Connection error.
+Error generating sample with LLM: Connection error.
+Analysis execution time: 2320.67 seconds
+Results saved to CSV: ./autotrans_all_specs/results_LLMGB.csv
+
+==================================================
+ROBUSTNESS ANALYSIS
+==================================================
+Robustness value: -4.265503
+ðŸš¨ SPECIFICATION VIOLATED! Counterexample found.
+Violation severity: 4.265503
+
+Violation analysis:
+Specification: ((G[0, 30] (rpm <= 2900)) -> (G[0,8] (speed <= 48)))
+Variable mappings: {'speed': 0, 'rpm': 1}
+
+Trace analysis around potential violation points:
+  t=0.00s: speed=0.00 rpm=1000.00
+  t=12.50s: speed=64.65 rpm=2432.01
+  t=25.00s: speed=74.51 rpm=600.00
+  t=37.50s: speed=64.46 rpm=600.00
+  t=50.00s: speed=56.16 rpm=600.00
+
+Variable ranges during simulation:
+  speed: min=0.00 at t=0.00s, max=77.55 at t=20.66s
+  rpm: min=600.00 at t=24.33s, max=2812.83 at t=9.28s
+
+Counterexample input sample: Sample(values=(44.0, 44.0, 44.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0))
+
+Analysis report saved as: ./autotrans_all_specs/LLMGB/AT6b_thr_LLMGB_seed11_report.txt
+LLM prompts saved as: ./autotrans_all_specs/LLMGB/AT6b_thr_LLMGB_seed11_prompts.txt
+Trace values saved to CSV: ./autotrans_all_specs/LLMGB/AT6b_thr_LLMGB_seed11_report.csv
+Overall robustness: -4.2655
+Analyzing formula: ((G[0, 30] (rpm <= 2900)) -> (G[0,8] (speed <= 48)))
+
+Analyzing node: implies
+  Formula: (G[0, 30] (rpm <= 2900)) -> (G[0,8] (speed <= 48))
+  Antecedent (Â¬p) robustness: -87.1686
+  Consequent (q) robustness: -4.2655
+  Consequent is limiting
+
+Analyzing node: always
+  Formula: G[0,8] (speed <= 48)
+  Interval: [0.0, 8.0]
+  Critical time: 8.00 (index 800)
+  Child robustness at critical time: -4.2655
+
+Analyzing node: atomic
+  Formula: speed <= 48
+
+Critical time found at t=8.000s
+Robustness: -4.2655
+
+Plot saved as: ./autotrans_all_specs/LLMGB/AT6b_thr_LLMGB_seed11_report.jpeg
+DEBUG:httpcore.connection:close.started
+DEBUG:httpcore.connection:close.complete
