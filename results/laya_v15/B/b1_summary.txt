@@ -1,0 +1,12 @@
+n 2000 status Counter({'valid': 2000}) errors 0
+entry frac 1823 0.9115
+d_min min 2.800 p1 6.618 p5 12.442 med 33.650 p95 41.690
+censored 1515 uncensored 308
+hist uncensored {'0-2.5': 0, '2.5-3': 2, '3-4': 2, '4-6': 10, '6-10': 21, '10-20': 144, '>=20': 129}
+d<3.0 2 d<=2.5 0
+rho<0 0 rho dist [(0.5, 1987), (1.5, 13)]
+gmax Counter({4: 1823, 3: 164, 2: 13})
+sim_s mean 0.859
+noentry 177 pos -upm 174 p95 pos 17.52482043652021
+bad upm3<-1 0 0.0
+PARAMS D_CAP 20 M_SCALE 18 BRANCH gray V_REF 51 p95 d 41.69
