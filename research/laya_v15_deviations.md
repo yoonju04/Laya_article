@@ -63,3 +63,16 @@
   jobs); the normal cap 5 applies again when ② stops; (d) on start, still-running A1/A2 children are adopted by command line instead
   of being relaunched, finished campaigns are skipped by their `.done` files as before; (e) `results/laya_v15/A/PAUSE` blocks new launches.
   The 0.9× slowdown rule, cost cap ($40), gate order and A1/A2 definitions are unchanged.
+
+## [A] 2026-11-27 21:40 CST — v15.2 orchestrator crash fix (Korean console encoding)
+(Covered by 윤주 님's standing instruction of 21:22 CST "don't ask, get it running". Protocol docs untouched; no A1/A2 result or analysis rule changed.)
+- **What happened:** the v15.1 orchestrator (pid 58788) exited at 21:19:01 CST, right after `END A2 rc=0`. `matlab_count()` read
+  `tasklist` output with `text=True` (UTF-8 under PYTHONUTF8), but Korean Windows prints CP949; with 0 MATLAB.exe running, tasklist
+  prints a Korean "no matching task" message → UnicodeDecodeError (byte 0xc1) → `stdout=None` → AttributeError in `gate("A1")`.
+  It had never triggered before because a MATLAB engine was always running (CSV rows are ASCII).
+- **State at crash:** A2 finished (A2_DONE, 20 jsonl). A1 finished: `AT6b_thr` s11, `AT6c_thr` s11, `AT6b_ren` s11; 37 left; $0.340 spent.
+  No campaign was running, so nothing was lost or interrupted; between 21:19 and the relaunch no campaign started.
+- **Fix (commit "v15.2 orchestrator"):** console output (tasklist, PowerShell process list) is captured as bytes and decoded with the
+  locale code page → cp949 → utf-8 (never raising); `gate()` and `poll_train()` catch any exception, log a WARNING and retry at the next
+  poll instead of exiting. New test `tests/test_v15_orchestrator_cp949.py` (4 tests). Finished campaigns are skipped by `.done` /
+  `A2_DONE` exactly as before; nothing is rerun.

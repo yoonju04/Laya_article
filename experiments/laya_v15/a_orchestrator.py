@@ -71,10 +71,33 @@ def mem_mb():
     return m.ullAvailPhys / 2**20, m.ullAvailPageFile / 2**20
 
 
+def decode_console(b):
+    """v15.2: console output of tasklist/powershell is in the OEM/ANSI code page (CP949 on Korean Windows), not UTF-8.
+    Decode bytes with the locale encoding, falling back to cp949/utf-8, never raising."""
+    if b is None:
+        return ""
+    if isinstance(b, str):
+        return b
+    import locale
+    for enc in (locale.getpreferredencoding(False), "cp949", "utf-8"):
+        try:
+            return b.decode(enc)
+        except (UnicodeDecodeError, LookupError):
+            continue
+    return b.decode("utf-8", "replace")
+
+
+def run_console(args):
+    r = subprocess.run(args, capture_output=True, creationflags=CREATE_NO_WINDOW)
+    return decode_console(r.stdout)
+
+
+def count_matlab_lines(text):
+    return sum(1 for ln in text.splitlines() if ln.strip().lower().startswith('"matlab.exe"'))
+
+
 def matlab_count():
-    r = subprocess.run(["tasklist", "/FI", "IMAGENAME eq MATLAB.exe", "/FO", "CSV", "/NH"], capture_output=True, text=True,
-                       creationflags=CREATE_NO_WINDOW)
-    return sum(1 for ln in r.stdout.splitlines() if ln.lower().startswith('"matlab.exe"'))
+    return count_matlab_lines(run_console(["tasklist", "/FI", "IMAGENAME eq MATLAB.exe", "/FO", "CSV", "/NH"]))
 
 
 def newest_train_log(chain: Path = CHAIN):
@@ -179,11 +202,10 @@ class _NullFH:
 
 def list_processes():
     """[(pid, commandline)] of python.exe processes (PowerShell CIM; no wmic on current Windows)."""
-    r = subprocess.run(["powershell", "-NoProfile", "-Command",
-                        "Get-CimInstance Win32_Process -Filter \"Name='python.exe'\" | ForEach-Object { \"$($_.ProcessId)`t$($_.CommandLine)\" }"],
-                       capture_output=True, text=True, creationflags=CREATE_NO_WINDOW)
+    txt = run_console(["powershell", "-NoProfile", "-Command",
+                       "Get-CimInstance Win32_Process -Filter \"Name='python.exe'\" | ForEach-Object { \"$($_.ProcessId)`t$($_.CommandLine)\" }"])
     out = []
-    for ln in r.stdout.splitlines():
+    for ln in txt.splitlines():
         pid, _, cmd = ln.partition("\t")
         if pid.strip().isdigit():
             out.append((int(pid), cmd))
@@ -245,6 +267,14 @@ class Orchestrator:
         return MAX_MATLAB_TRAINING if self.tr.running() else MAX_MATLAB
 
     def gate(self, kind):
+        """v15.2: a transient error in a gate check must never kill the orchestrator; treat it as 'not now'."""
+        try:
+            return self._gate(kind)
+        except Exception as e:  # noqa: BLE001
+            log(f"WARNING gate({kind}) error {type(e).__name__}: {e}; retry next poll")
+            return f"G9 gate error {type(e).__name__}"
+
+    def _gate(self, kind):
         if (OUT / PAUSE_FILE_NAME).exists():
             return "G0 PAUSE file present"
         if not (CHAIN / "s1_stage3_r3s5.DONE").exists():
@@ -284,7 +314,12 @@ class Orchestrator:
 
     def poll_train(self):
         """Poll the newest training log; a new log (restart) resets the baseline and the slowdown clock."""
-        if self.tr.poll():
+        try:
+            changed = self.tr.poll()
+        except Exception as e:  # noqa: BLE001  (v15.2: never die on a transient read error)
+            log(f"WARNING poll_train error {type(e).__name__}: {e}")
+            return
+        if changed:
             log(f"training log changed -> {self.tr.path.name} (micro_batch {self.tr.mb}); baseline reset")
             self.base_rate = None
             self.last_limit_change = time.time()
