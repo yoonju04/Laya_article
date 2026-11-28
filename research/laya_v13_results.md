@@ -150,3 +150,47 @@ This appendix is not a protocol change. `research/laya_v13_protocol.md` is untou
   - For reference, the main R3 is reported on the same 55 steps.
 - **Known limitation, declared before running:** there are only 5 AT6c campaigns with steps on seeds 6–10. The smallest attainable two-sided campaign sign-test p is 0.0625, so the campaign-level p < 0.05 part of the pass rule **cannot** be met by construction. A.2 is therefore read descriptively (mean rank ≤ 4.0, step-level test) and cannot produce a PASS.
 - This direction (train seeds 1–5 → score seeds 6–10) differs from the protocol's cross-spec definition (AT6b seeds 1–10 → AT6c seeds 1–10). It is exploratory as well.
+
+### A.2 results (run 2026-11-28, 08:52–08:59 CST)
+
+Source: `results/gpu_chain_nov27/s4_analysis.out` (`cross_b2c`), scores `results/laya_v13/r3xb2c_scores_at6c_s6_10.json`, and the scoring log `results/gpu_chain_nov27/s3_score_r3xb2c_at6c_s6_10.out` (55/55 steps in 335 s; token check clean: trunc=0, oc=0, cap48=0). These results are **descriptive only**, as declared in A.2 before the run (5 AT6c campaigns; the smallest attainable two-sided campaign sign-test p is 0.0625, so campaign-level p < 0.05 cannot be met). The analysis flag `passed` is false.
+
+| | A.2: train AT6b seeds 1–5, score AT6c seeds 6–10 | Uniform (16 candidates) |
+|---|---|---|
+| Steps / campaigns | 55 / 5 | — |
+| Mean rank | 6.05 | ≈ 8.5 |
+| Median rank | 7 | — |
+| Top-1 | 12/55 (0.218) | ≈ 0.062 |
+| Top-3 | 31/55 (0.564) | ≈ 0.188 |
+| Median regret | 11.71 | — |
+| Campaign sign vs U | 4 better, 1 worse, 0 ties, p = 0.375 | — |
+| Step sign vs U | 30 better, 24 worse, 1 tie, p = 0.497 | — |
+
+Mean rank 6.05 is better than uniform but well above the descriptive mean-rank ≤ 4.0 bar, and worse than the main same-spec R3 mean rank of 3.28 on the Stage 1 primary range (120 steps, AT6b+AT6c, seeds 6–10; that figure is not restricted to these 55 AT6c steps). Some of what R3 learned transfers to the other spec; a large part is specific to the spec it was trained on.
+
+---
+
+## Appendix B — Hold on the preregistered seeds 1–10 retrain and the Stage 3 R3 arm
+
+Recorded 2026-11-28, 13:17 CST, by decision of 윤주 님 (t555u). Prior text in this file, including the section "Follow-ups required by the protocol after an R3 pass" and Appendix A, is unchanged.
+
+**Status: ON HOLD.** The preregistered R3 retrain on seeds 1–10, and the Stage 3 R3 arm that uses that retrain, are not run. The reason, verbatim:
+
+> on-policy 순위 2.90, 개선 후보 존재 비율 100%→59% — 순위가 병목이 아니어서 보류
+
+Supporting numbers are from the R3-s5 diagnosis, commit `87896e2`, `results/laya_v13/r3s5_diag/part_b_summary.txt` and part a (`part_a_tables.md`).
+
+**Part b (on-policy rank).** 85 steps, 1,166 probe simulations, counted separately from the Stage 3 budget.
+
+- Mean rank 2.90 (median 2; uniform-expected 7.36; oracle-trajectory 3.28).
+- Top-1 0.435, top-3 0.741.
+- Fraction of steps whose best-of-16 candidate improves the parent, by sample position: 1.00 / 1.00 / 0.59 / 0.65 / 0.59.
+- Fraction whose chosen candidate improves the parent, by the same positions: 0.82 → 0.41.
+
+**Part a (edit diversity, seeds 11–20, AT6b+AT6c).**
+
+- Joint edit-candidate entropy: 1.53 bits (R3-s5) vs 3.62 bits (U). The maximum is 4 bits.
+- Probability of repeating the previous step's candidate: 0.70 vs 0.07.
+- Mean number of lineages among the top-4 parents: 1.28 vs 1.26. Lineage concentration is similar in both arms and does not explain the difference.
+
+R3-s5 ranks the candidates it is given well (on-policy mean rank 2.90, close to the oracle-trajectory 3.28). What falls off is whether any of the 16 candidates still improves the parent (100% at the first router step, 59% by the third). The bottleneck is therefore candidate generation and search diversity, not the ranker, which is why the seeds 1–10 retrain and the Stage 3 R3 arm are deferred.

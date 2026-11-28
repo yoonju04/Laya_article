@@ -1,0 +1,138 @@
+{
+ "stage3_r3s5": [
+  {
+   "U": {
+    "n": 20,
+    "successes": 16,
+    "mean_ttff_c101": 51.55,
+    "sims": 1027,
+    "per_spec": {
+     "AT6b": {
+      "successes": 7,
+      "mean_ttff_c101": 61.6
+     },
+     "AT6c": {
+      "successes": 9,
+      "mean_ttff_c101": 41.5
+     }
+    }
+   },
+   "A": {
+    "n": 20,
+    "successes": 16,
+    "mean_ttff_c101": 62.1,
+    "sims": 1238,
+    "per_spec": {
+     "AT6b": {
+      "successes": 7,
+      "mean_ttff_c101": 69.7
+     },
+     "AT6c": {
+      "successes": 9,
+      "mean_ttff_c101": 54.5
+     }
+    }
+   },
+   "R4-online": {
+    "n": 20,
+    "successes": 13,
+    "mean_ttff_c101": 60.95,
+    "sims": 1212,
+    "per_spec": {
+     "AT6b": {
+      "successes": 6,
+      "mean_ttff_c101": 62.9
+     },
+     "AT6c": {
+      "successes": 7,
+      "mean_ttff_c101": 59.0
+     }
+    }
+   },
+   "R3-s5": {
+    "n": 20,
+    "successes": 10,
+    "mean_ttff_c101": 60.7,
+    "sims": 1204,
+    "per_spec": {
+     "AT6b": {
+      "successes": 5,
+      "mean_ttff_c101": 61.7
+     },
+     "AT6c": {
+      "successes": 5,
+      "mean_ttff_c101": 59.7
+     }
+    }
+   }
+  },
+  {
+   "R3-s5 vs U": {
+    "n": 20,
+    "faster": 7,
+    "slower": 6,
+    "ties": 7,
+    "p_raw": 1.0,
+    "p_holm": 1.0
+   },
+   "R3-s5 vs A": {
+    "n": 20,
+    "faster": 7,
+    "slower": 9,
+    "ties": 4,
+    "p_raw": 0.803619384765625,
+    "p_holm": 1.0
+   },
+   "R4-online vs U": {
+    "n": 20,
+    "faster": 7,
+    "slower": 8,
+    "ties": 5,
+    "p_raw": 1.0,
+    "p_holm": 1.0
+   },
+   "R4-online vs A": {
+    "n": 20,
+    "faster": 9,
+    "slower": 6,
+    "ties": 5,
+    "p_raw": 0.6072387695312499,
+    "p_holm": 1.0
+   }
+  },
+  {
+   "(탐색적) R3-s5 라우팅이 무작위 편집보다 빠르다": false,
+   "(탐색적) R3-s5 라우팅이 GP를 대체할 수 있다": false
+  }
+ ],
+ "cross_b2c": {
+  "pooled": {
+   "n_steps": 55,
+   "mean_rank": 6.0545,
+   "median_rank": 7.0,
+   "top1_hit_rate": 0.2182,
+   "top1_hits": 12,
+   "top3_hit_rate": 0.5636,
+   "top3_hits": 31,
+   "regret_median": 11.7057,
+   "regret_mean": 45.7986
+  },
+  "campaign_sign_vs_U": {
+   "n": 5,
+   "lt": 4,
+   "gt": 1,
+   "eq": 0,
+   "n_eff": 5,
+   "p_two_sided": 0.375
+  },
+  "step_sign_vs_U": {
+   "n": 55,
+   "lt": 30,
+   "gt": 24,
+   "eq": 1,
+   "n_eff": 54,
+   "p_two_sided": 0.496617
+  },
+  "passed": false
+ }
+}
