@@ -17,7 +17,7 @@ No new simulations and no LLM calls. Official counterexample = STL robustness ρ
 - Logged proposals: **89** evals, 88 unique 10-d inputs, 20 of which already falsify `_thr` (one per campaign, always the last eval). Fallback-random: 4. Duplicates flag: 0.
 - Each `.evals.jsonl` stores the 10-d input and the scalar ρ under the *eval* spec only. It does not store traces, atom margins, or ρ_orig.
 - LLM-F did write one report CSV per campaign (`…/autotrans_all_specs/LLMGB/<spec>_LLMGB_seed<s>_report.csv`): a single 0.01 s trace (time, speed, rpm) for the **final, already-falsifying** eval. Those 20 CSVs are on the PC and were rescored offline. Intermediate proposals have no saved trace.
-- **65** of the 69 non-`_thr`-falsifying proposals have no reuseable score or trace (64 unique inputs). Completing (a) for every LLM proposal would take **64 unique MATLAB simulations** (or 65 if each logged eval is resimulated even when the input repeats). No LLM calls. Those simulations were not run.
+- **65** of the 69 non-`_thr`-falsifying proposals have no reuseable score or trace (64 unique inputs). Completing (a) for every LLM proposal would take **64 unique MATLAB simulations** (or 65 if each logged eval is resimulated even when the input repeats). No LLM calls. Those simulations were later run as a deterministic replay (t559u; see the completion section below). No LLM calls.
 
 ### Partial scores that could be reused (still no new sims)
 
@@ -33,9 +33,29 @@ No new simulations and no LLM calls. Official counterexample = STL robustness ρ
 
 The one `orig_not_thr` hit is AT6b_thr seed 14, eval 3: the input is exactly AT6b seed 1's first v2_b3 counterexample (A0 T-set). It breaks the original spec (ρ_orig = −6.16) and does not break `_thr` (ρ_thr = +49.74). That is the event being counted. It is **not** the campaign's first proposal (eval 3 of 4).
 
-### LLM share — not estimable from the logs
+### LLM share — completed by deterministic replay (t559u)
 
-Pooled share of `orig_not_thr` among all 89 LLM `_thr` proposals cannot be computed: 65 proposals (64 unique inputs) are unscored. Among the 24 proposals that could be scored offline, 1 is `orig_not_thr` (the overlap above) and 0 of the 20 `_thr` counterexamples are (by definition). Among first proposals, only AT6b_thr seed 12 eval 1 has an A0 score (ρ_orig = +3.31, not a counterexample); the other 19 first proposals are unscored. No campaign falsified `_thr` on eval 1.
+윤주 님 authorised a MATLAB replay of the 64 unscored unique inputs (deviations [B], 2026-11-28 23:38 CST, reason: 궤적 미저장으로 재생 필요). Inputs were used exactly as logged; no LLM calls. Each unique input was simulated once (143 unique inputs together with the v16-A `_thr2` jobs; 98 s wall). The same trace was scored under the original spec and `_thr`. Logged ρ_thr vs our SUT on the 65 replayed evals: 0 verdict disagreements, max |Δρ| = 9.1×10⁻¹³. The 20 final `_thr` counterexample traces and the 4 A0-overlapping non-falsifying proposals were not resimulated. All 89 proposals now have a score (0 unknown).
+
+This is descriptive post-hoc. The pre-registered v15 A verdict rules were not changed or re-applied.
+
+**LLM-F `_thr` (89 proposals, seeds 11–20)**
+
+| | n | orig_not_thr | share | campaigns with any | first appearance at eval 1 | median first eval | first-eval indices |
+|---|---:|---:|---:|---:|---:|---:|---|
+| AT6b_thr | 46 | 6 | 13.0% | 4/10 | 0/10 | 3.5 | 2, 3, 4, 8 |
+| AT6c_thr | 43 | 6 | 14.0% | 5/10 | 0/10 | 3.0 | 3, 3, 3, 4, 4 |
+| **Pooled LLM-F** | **89** | **12** | **13.5%** | **9/20** | **0/20** | **3** | 2, 3, 3, 3, 3, 4, 4, 4, 8 |
+
+Per campaign (n_event / n, first eval):
+AT6b_thr — s11 0/11; s12 0/2; s13 0/3; s14 2/4 (first 2); s15 0/2; s16 1/5 (first 4); s17 0/2; s18 1/4 (first 3); s19 2/10 (first 8); s20 0/3.
+AT6c_thr — s11 1/5 (first 4); s12 1/4 (first 3); s13 2/6 (first 3); s14 0/4; s15 0/3; s16 0/2; s17 1/5 (first 4); s18 0/7; s19 1/4 (first 3); s20 0/3.
+
+The previously known A0 overlap (AT6b_thr s14 eval 3, exact copy of AT6b s1 e1) is one of the 12. No campaign has the event on the first proposal.
+
+**Compare to the U baseline** (complete from A2 margins, unchanged: 16/1,104 = 1.4%, first-appearance median 25, event at eval 1 in 2/20 campaigns). LLM-F proposes an original-spec-only counterexample much more often than U (13.5% vs 1.4%), and when it does, it appears early (median first eval 3 vs 25). That is consistent with reuse of original-spec answers that the new rpm cap then rejects, but it is not a pre-registered verdict.
+
+Raw rows and the replay plan: `results/laya_v15/A/analysis/replay/v15_replay_summary.json`.
 
 ## U reference (complete, from logged A2 margins, 0 extra sims)
 
@@ -76,7 +96,7 @@ Per spec (pooled over seeds 11–20):
 | AT6b_thr | 594 | 7 | 1.2% | 2/10 | 1/10 |
 | AT6c_thr | 510 | 9 | 1.8% | 4/10 | 1/10 |
 
-Plain reading: in the U reference the event is rare (about 1.4% of logged evals) and usually does not appear at the first proposal (2 of 20 campaigns). This is a complete log-only baseline for (a). The matching LLM-F share is not available without the 64 missing unique simulations.
+Plain reading: in the U reference the event is rare (about 1.4% of logged evals) and usually does not appear at the first proposal (2 of 20 campaigns). This is a complete log-only baseline for (a). The matching LLM-F share is now available from that replay (12/89 = 13.5%; see the completion section above).
 
 ## `_thr` counterexample traces (supplement, not the target event)
 

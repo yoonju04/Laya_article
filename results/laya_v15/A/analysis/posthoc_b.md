@@ -122,6 +122,11 @@ Because the first U input is the shared Sobol point, d(U_1) is identical for `_t
 
 This sits alongside, and does not replace, the pre-registered TTFF verdicts: with the original names kept, LLM-F's opening guess is already nearer a known original counterexample; after the names are neutralised it still opens closer than U, but not as close as `_thr`.
 
+
+## 한계
+
+거리 분석의 기준 반례는 공개 정답이 아니라 v2_b3에서 LLM-F가 낸 자기 답이다. 따라서 "가깝다"는 공개 정답 암기가 아니라, 같은 영역을 다시 찍는 경향으로 읽어야 한다.
+
 ## Plain reading
 
 On the `_thr` campaigns, first-proposal median d is 0.255 (LLM) vs 1.118 (U); LLM closer on 20 seeds, U closer on 0, ties 0 (sign-test p = 1.91e-06). On the `_ren` campaigns, first-proposal median d is 0.763 (LLM) vs 1.118 (U); LLM closer on 20 seeds, U closer on 0, ties 0 (sign-test p = 1.91e-06). A smaller distance means the proposal sits closer, in the normalised throttle/brake cube, to some already-known original-spec counterexample from the v2_b3 T-set. The first `_thr` proposal is closer to the T-set than the first `_ren` proposal on 20/20 seeds (U closer: 0, ties 0; sign-test p = 1.91e-06); medians 0.255 (_thr) vs 0.763 (_ren) vs 1.118 (U). No first proposal is an exact copy of a T-set counterexample (0/20 `_thr`, 0/20 `_ren`). Exact copies appear later in 2 `_thr` evals and 5 `_ren` evals. These figures are descriptive only: they do not change the v15 A verdicts (_thr: no signal; _ren: memorisation signal).
