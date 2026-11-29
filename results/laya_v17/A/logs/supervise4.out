@@ -1,0 +1,8 @@
+{"event": "wait", "reason": "free_mb=5711 would drop below 4096", "pending": 8, "running": 0}
+{"event": "skip_running", "lane": ["AT6b", "U", "21-30"], "running": [], "file_busy": true}
+{"event": "skip_running", "lane": ["AT6c", "U", "21-30"], "running": [], "file_busy": true}
+{"event": "skip_done", "lane": ["AT6b", "U", "31-40"]}
+{"event": "start", "lane": ["AT6c", "U", "31-40"], "why": "free_mb=8568 matlab=2", "cmd": ["C:\\Users\\omen\\sil_bench\\.venv-bench\\Scripts\\python.exe", "-u", "-m", "experiments.laya_v17.a_run", "--spec", "AT6c", "--seeds", "31-40", "--arm", "U", "--out", "results\\laya_v17\\A", "--i-am-launching"]}
+{"event": "start", "lane": ["AT6b", "U-D", "21-30"], "why": "free_mb=8196 matlab=3", "cmd": ["C:\\Users\\omen\\sil_bench\\.venv-bench\\Scripts\\python.exe", "-u", "-m", "experiments.laya_v17.a_run", "--spec", "AT6b", "--seeds", "21-30", "--arm", "U-D", "--out", "results\\laya_v17\\A", "--i-am-launching"]}
+{"event": "start", "lane": ["AT6c", "U-D", "21-30"], "why": "free_mb=7210 matlab=4", "cmd": ["C:\\Users\\omen\\sil_bench\\.venv-bench\\Scripts\\python.exe", "-u", "-m", "experiments.laya_v17.a_run", "--spec", "AT6c", "--seeds", "21-30", "--arm", "U-D", "--out", "results\\laya_v17\\A", "--i-am-launching"]}
+{"event": "wait", "reason": "matlab=5 cap=5", "pending": 2, "running": 3}

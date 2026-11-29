@@ -1,0 +1,6 @@
+CHAIN start AT6b R3-D 21-40
+{"warning": "A4_not_bit_identical", "use": "r3_score_server --chunk 1"}
+{"property": "AT6b", "arm": "R3-D", "seed": 21, "budget": 100, "protocol": "laya_v17_A", "outcome": "budget", "ttff": null, "ttff_censored101": 101, "attempted": 100, "best_rho": 5.643734163764272, "n_invalid": 0, "sim_s": 126.09, "wall_s": 1634.75, "n_fresh": 0, "n_exhausted_events": 0, "engine_start_s": 10.6, "a4_bit_identical": false}
+{"property": "AT6b", "arm": "R3-D", "seed": 22, "budget": 100, "protocol": "laya_v17_A", "outcome": "falsified", "ttff": 39, "ttff_censored101": 39, "attempted": 39, "best_rho": -2.8895334769098113, "n_invalid": 0, "sim_s": 38.85, "wall_s": 505.88, "n_fresh": 0, "n_exhausted_events": 0}
+{"property": "AT6b", "arm": "R3-D", "seed": 23, "budget": 100, "protocol": "laya_v17_A", "outcome": "budget", "ttff": null, "ttff_censored101": 101, "attempted": 100, "best_rho": 19.447250791002922, "n_invalid": 0, "sim_s": 96.96, "wall_s": 1509.82, "n_fresh": 0, "n_exhausted_events": 0}
+{"property": "AT6b", "arm": "R3-D", "seed": 24, "budget": 100, "protocol": "laya_v17_A", "outcome": "budget", "ttff": null, "ttff_censored101": 101, "attempted": 100, "best_rho": 0.8714439524674447, "n_invalid": 0, "sim_s": 82.26, "wall_s": 1213.19, "n_fresh": 1, "n_exhausted_events": 1}

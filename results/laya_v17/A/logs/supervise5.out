@@ -1,0 +1,34 @@
+{"event": "skip_running", "lane": ["AT6b", "U", "21-30"], "running": [], "file_busy": true}
+{"event": "skip_running", "lane": ["AT6c", "U", "21-30"], "running": [], "file_busy": true}
+{"event": "skip_done", "lane": ["AT6b", "U", "31-40"]}
+{"event": "skip_running", "lane": ["AT6c", "U", "31-40"], "running": [], "file_busy": true}
+{"event": "skip_running", "lane": ["AT6b", "U-D", "21-30"], "running": [], "file_busy": true}
+{"event": "skip_running", "lane": ["AT6c", "U-D", "21-30"], "running": [], "file_busy": true}
+{"event": "wait", "reason": "matlab=5 cap=5", "pending": 2, "running": 0, "next_lane": ["AT6b", "U-D", "31-40"]}
+{"event": "wait", "reason": "matlab=5 cap=5", "pending": 2, "running": 0, "next_lane": ["AT6b", "U-D", "31-40"]}
+{"event": "wait", "reason": "matlab=5 cap=5", "pending": 2, "running": 0, "next_lane": ["AT6b", "U-D", "31-40"]}
+{"event": "wait", "reason": "matlab=5 cap=5", "pending": 2, "running": 0, "next_lane": ["AT6b", "U-D", "31-40"]}
+{"event": "wait", "reason": "matlab=5 cap=5", "pending": 2, "running": 0, "next_lane": ["AT6b", "U-D", "31-40"]}
+{"event": "wait", "reason": "matlab=5 cap=5", "pending": 2, "running": 0, "next_lane": ["AT6b", "U-D", "31-40"]}
+{"event": "wait", "reason": "matlab=5 cap=5", "pending": 2, "running": 0, "next_lane": ["AT6b", "U-D", "31-40"]}
+{"event": "wait", "reason": "matlab=5 cap=5", "pending": 2, "running": 0, "next_lane": ["AT6b", "U-D", "31-40"]}
+{"event": "wait", "reason": "matlab=5 cap=5", "pending": 2, "running": 0, "next_lane": ["AT6b", "U-D", "31-40"]}
+{"event": "wait", "reason": "matlab=5 cap=5", "pending": 2, "running": 0, "next_lane": ["AT6b", "U-D", "31-40"]}
+{"event": "wait", "reason": "matlab=5 cap=5", "pending": 2, "running": 0, "next_lane": ["AT6b", "U-D", "31-40"]}
+{"event": "wait", "reason": "free_mb=3568 would drop below 4096", "pending": 2, "running": 0, "next_lane": ["AT6b", "U-D", "31-40"]}
+{"event": "wait", "reason": "free_mb=3724 would drop below 4096", "pending": 2, "running": 0, "next_lane": ["AT6b", "U-D", "31-40"]}
+{"event": "wait", "reason": "free_mb=6413 would drop below 4096", "pending": 2, "running": 0, "next_lane": ["AT6b", "U-D", "31-40"]}
+{"event": "wait", "reason": "free_mb=6400 would drop below 4096", "pending": 2, "running": 0, "next_lane": ["AT6b", "U-D", "31-40"]}
+{"event": "wait", "reason": "free_mb=6393 would drop below 4096", "pending": 2, "running": 0, "next_lane": ["AT6b", "U-D", "31-40"]}
+{"event": "wait", "reason": "free_mb=6346 would drop below 4096", "pending": 2, "running": 0, "next_lane": ["AT6b", "U-D", "31-40"]}
+{"event": "wait", "reason": "free_mb=6323 would drop below 4096", "pending": 2, "running": 0, "next_lane": ["AT6b", "U-D", "31-40"]}
+{"event": "wait", "reason": "free_mb=6302 would drop below 4096", "pending": 2, "running": 0, "next_lane": ["AT6b", "U-D", "31-40"]}
+{"event": "wait", "reason": "free_mb=6293 would drop below 4096", "pending": 2, "running": 0, "next_lane": ["AT6b", "U-D", "31-40"]}
+{"event": "wait", "reason": "free_mb=6267 would drop below 4096", "pending": 2, "running": 0, "next_lane": ["AT6b", "U-D", "31-40"]}
+{"event": "wait", "reason": "free_mb=6274 would drop below 4096", "pending": 2, "running": 0, "next_lane": ["AT6b", "U-D", "31-40"]}
+{"event": "wait", "reason": "free_mb=6267 would drop below 4096", "pending": 2, "running": 0, "next_lane": ["AT6b", "U-D", "31-40"]}
+{"event": "start", "lane": ["AT6b", "U-D", "31-40"], "why": "free_mb=8866 matlab=3", "cmd": ["C:\\Users\\omen\\sil_bench\\.venv-bench\\Scripts\\python.exe", "-u", "-m", "experiments.laya_v17.a_run", "--spec", "AT6b", "--seeds", "31-40", "--arm", "U-D", "--out", "results\\laya_v17\\A", "--i-am-launching"]}
+{"event": "start", "lane": ["AT6c", "U-D", "31-40"], "why": "free_mb=8680 matlab=3", "cmd": ["C:\\Users\\omen\\sil_bench\\.venv-bench\\Scripts\\python.exe", "-u", "-m", "experiments.laya_v17.a_run", "--spec", "AT6c", "--seeds", "31-40", "--arm", "U-D", "--out", "results\\laya_v17\\A", "--i-am-launching"]}
+{"event": "lane_exit", "lane": ["AT6c", "U-D", "31-40"], "rc": 0, "wall": 1110.6}
+{"event": "lane_exit", "lane": ["AT6b", "U-D", "31-40"], "rc": 0, "wall": 1270.6}
+{"event": "all_done", "wall_s": 1270.6}

@@ -1,0 +1,5 @@
+{"event": "start", "lane": ["AT6b", "U", "21-30"], "why": "free_mb=13150 matlab=0", "cmd": ["C:\\Users\\omen\\sil_bench\\.venv-bench\\Scripts\\python.exe", "-u", "-m", "experiments.laya_v17.a_run", "--spec", "AT6b", "--seeds", "21-30", "--arm", "U", "--out", "results\\laya_v17\\A", "--i-am-launching"]}
+{"event": "start", "lane": ["AT6c", "U", "21-30"], "why": "free_mb=11878 matlab=2", "cmd": ["C:\\Users\\omen\\sil_bench\\.venv-bench\\Scripts\\python.exe", "-u", "-m", "experiments.laya_v17.a_run", "--spec", "AT6c", "--seeds", "21-30", "--arm", "U", "--out", "results\\laya_v17\\A", "--i-am-launching"]}
+{"event": "start", "lane": ["AT6b", "U", "31-40"], "why": "free_mb=10398 matlab=4", "cmd": ["C:\\Users\\omen\\sil_bench\\.venv-bench\\Scripts\\python.exe", "-u", "-m", "experiments.laya_v17.a_run", "--spec", "AT6b", "--seeds", "31-40", "--arm", "U", "--out", "results\\laya_v17\\A", "--i-am-launching"]}
+{"event": "wait", "reason": "matlab=6 cap=5", "pending": 5, "running": 3}
+{"event": "wait", "reason": "matlab=6 cap=5", "pending": 5, "running": 3}
