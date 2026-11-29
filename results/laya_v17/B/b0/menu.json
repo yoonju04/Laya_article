@@ -1,0 +1,1514 @@
+{
+  "protocol": "laya_v17_B",
+  "n": 24,
+  "items": [
+    {
+      "spec_id": "AT1",
+      "model": "AT",
+      "stl": "G[0,20] (speed < 120)",
+      "dwell_s": null,
+      "renormalised": false,
+      "source": "AT1",
+      "section4": false,
+      "stl_prompt": "G[0,20] (speed < 120)",
+      "parse": {
+        "discrete": [],
+        "continuous": [
+          {
+            "kind": "simple",
+            "signal": "speed",
+            "op": "<",
+            "thr": 120.0
+          }
+        ],
+        "t_req": null,
+        "disc_sig": null,
+        "stl": "G[0,20] (speed < 120)"
+      },
+      "q1": {
+        "type": "choice",
+        "instructions": "A violation needs the SPEC to fail. Which measurement best shows how close we are to violating this condition?",
+        "criteria": {
+          "o1": "whole-condition robustness rho",
+          "o2": "the minimum of the per-atom margins",
+          "o5": "the maximum or minimum of a continuous signal that appears in the condition (speed)"
+        }
+      },
+      "q2": null,
+      "human": {
+        "q1": [
+          "o1",
+          "o2"
+        ],
+        "q2": null
+      },
+      "rule": {
+        "q1": "o1",
+        "q2": null
+      },
+      "ports": [
+        "throttle",
+        "brake",
+        "speed",
+        "RPM",
+        "gear"
+      ],
+      "section4_label": null,
+      "state_sha256": "dac3776b08662f7c60f5bd45a39b59fcad463d5bf55312b8aedde81188b22c1a",
+      "encoding_level": 4,
+      "encoding_chars": 1728
+    },
+    {
+      "spec_id": "AT1_ren",
+      "model": "AT",
+      "stl": "G[0,20] (speed < 120)",
+      "dwell_s": null,
+      "renormalised": true,
+      "source": "AT1",
+      "section4": false,
+      "stl_prompt": "G[0,20] (sig03 < 120)",
+      "parse": {
+        "discrete": [],
+        "continuous": [
+          {
+            "kind": "simple",
+            "signal": "sig03",
+            "op": "<",
+            "thr": 120.0
+          }
+        ],
+        "t_req": null,
+        "disc_sig": null,
+        "stl": "G[0,20] (sig03 < 120)"
+      },
+      "q1": {
+        "type": "choice",
+        "instructions": "A violation needs the SPEC to fail. Which measurement best shows how close we are to violating this condition?",
+        "criteria": {
+          "o1": "whole-condition robustness rho",
+          "o2": "the minimum of the per-atom margins",
+          "o5": "the maximum or minimum of a continuous signal that appears in the condition (sig03)"
+        }
+      },
+      "q2": null,
+      "human": {
+        "q1": [
+          "o1",
+          "o2"
+        ],
+        "q2": null
+      },
+      "rule": {
+        "q1": "o1",
+        "q2": null
+      },
+      "ports": [
+        "sig01",
+        "sig02",
+        "sig03",
+        "sig04",
+        "sig05"
+      ],
+      "section4_label": null,
+      "state_sha256": "00c6f062a49af6d0b3bf994e873ca98eae5de708d3a45ba92ae92a2c8e35f592",
+      "encoding_level": 4,
+      "encoding_chars": 1250
+    },
+    {
+      "spec_id": "AT51",
+      "model": "AT",
+      "stl": "G[0,30] ((not g1 and F[0.001,0.1] g1) -> F[0.001,0.1] G[0,2.5] g1), gi := (i-0.5 <= gear <= i+0.5)",
+      "dwell_s": null,
+      "renormalised": false,
+      "source": "AT51",
+      "section4": true,
+      "stl_prompt": "G[0,30] ((not g1 and F[0.001,0.1] g1) -> F[0.001,0.1] G[0,2.5] g1), gi := (i-0.5 <= gear <= i+0.5)",
+      "parse": {
+        "discrete": [
+          {
+            "signal": "gear",
+            "value": 1
+          }
+        ],
+        "continuous": [],
+        "t_req": 2.5,
+        "disc_sig": "gear",
+        "stl": "G[0,30] ((not g1 and F[0.001,0.1] g1) -> F[0.001,0.1] G[0,2.5] g1), gi := (i-0.5 <= gear <= i+0.5)"
+      },
+      "q1": {
+        "type": "choice",
+        "instructions": "A violation needs the SPEC to fail. Which measurement best shows how close we are to violating this condition?",
+        "criteria": {
+          "o1": "whole-condition robustness rho",
+          "o2": "the minimum of the per-atom margins",
+          "o3": "the shortest time discrete signal gear stayed at value 1",
+          "o4": "the shortest interval between changes of gear",
+          "o6": "the first time gear entered value 1"
+        }
+      },
+      "q2": {
+        "type": "choice",
+        "instructions": "A violation needs the SPEC to fail. Which signal most directly affects gear changing to value 1?",
+        "criteria": {
+          "throttle": "signal throttle",
+          "brake": "signal brake",
+          "speed": "signal speed",
+          "RPM": "signal RPM",
+          "gear": "signal gear"
+        }
+      },
+      "human": {
+        "q1": [
+          "o3"
+        ],
+        "q2": "speed"
+      },
+      "rule": {
+        "q1": "o3",
+        "q2": "speed"
+      },
+      "ports": [
+        "throttle",
+        "brake",
+        "speed",
+        "RPM",
+        "gear"
+      ],
+      "section4_label": "4\uc808 \uc0ac\uc591",
+      "state_sha256": "f561c8bbb1ae000075c1e959aa486c4754549078980b3949abaaf5d8796688c1",
+      "encoding_level": 4,
+      "encoding_chars": 1728
+    },
+    {
+      "spec_id": "AT51_ren",
+      "model": "AT",
+      "stl": "G[0,30] ((not g1 and F[0.001,0.1] g1) -> F[0.001,0.1] G[0,2.5] g1), gi := (i-0.5 <= gear <= i+0.5)",
+      "dwell_s": null,
+      "renormalised": true,
+      "source": "AT51",
+      "section4": true,
+      "stl_prompt": "G[0,30] ((not g1 and F[0.001,0.1] g1) -> F[0.001,0.1] G[0,2.5] g1), gi := (i-0.5 <= sig05 <= i+0.5)",
+      "parse": {
+        "discrete": [
+          {
+            "signal": "sig05",
+            "value": 1
+          }
+        ],
+        "continuous": [],
+        "t_req": 2.5,
+        "disc_sig": "sig05",
+        "stl": "G[0,30] ((not g1 and F[0.001,0.1] g1) -> F[0.001,0.1] G[0,2.5] g1), gi := (i-0.5 <= sig05 <= i+0.5)"
+      },
+      "q1": {
+        "type": "choice",
+        "instructions": "A violation needs the SPEC to fail. Which measurement best shows how close we are to violating this condition?",
+        "criteria": {
+          "o1": "whole-condition robustness rho",
+          "o2": "the minimum of the per-atom margins",
+          "o3": "the shortest time discrete signal sig05 stayed at value 1",
+          "o4": "the shortest interval between changes of sig05",
+          "o6": "the first time sig05 entered value 1"
+        }
+      },
+      "q2": {
+        "type": "choice",
+        "instructions": "A violation needs the SPEC to fail. Which signal most directly affects sig05 changing to value 1?",
+        "criteria": {
+          "sig01": "signal sig01",
+          "sig02": "signal sig02",
+          "sig03": "signal sig03",
+          "sig04": "signal sig04",
+          "sig05": "signal sig05"
+        }
+      },
+      "human": {
+        "q1": [
+          "o3"
+        ],
+        "q2": "sig03"
+      },
+      "rule": {
+        "q1": "o3",
+        "q2": "sig03"
+      },
+      "ports": [
+        "sig01",
+        "sig02",
+        "sig03",
+        "sig04",
+        "sig05"
+      ],
+      "section4_label": "4\uc808 \uc0ac\uc591",
+      "state_sha256": "8892c8f03e39e21aaaab4c7d7893f4392388919c339c0c7147eb8b42a6309cd4",
+      "encoding_level": 4,
+      "encoding_chars": 1250
+    },
+    {
+      "spec_id": "AT54",
+      "model": "AT",
+      "stl": "G[0,30] ((not g4 and F[0.001,0.1] g4) -> F[0.001,0.1] G[0,2.5] g4), gi := (i-0.5 <= gear <= i+0.5)",
+      "dwell_s": null,
+      "renormalised": false,
+      "source": "AT54",
+      "section4": true,
+      "stl_prompt": "G[0,30] ((not g4 and F[0.001,0.1] g4) -> F[0.001,0.1] G[0,2.5] g4), gi := (i-0.5 <= gear <= i+0.5)",
+      "parse": {
+        "discrete": [
+          {
+            "signal": "gear",
+            "value": 4
+          }
+        ],
+        "continuous": [],
+        "t_req": 2.5,
+        "disc_sig": "gear",
+        "stl": "G[0,30] ((not g4 and F[0.001,0.1] g4) -> F[0.001,0.1] G[0,2.5] g4), gi := (i-0.5 <= gear <= i+0.5)"
+      },
+      "q1": {
+        "type": "choice",
+        "instructions": "A violation needs the SPEC to fail. Which measurement best shows how close we are to violating this condition?",
+        "criteria": {
+          "o1": "whole-condition robustness rho",
+          "o2": "the minimum of the per-atom margins",
+          "o3": "the shortest time discrete signal gear stayed at value 4",
+          "o4": "the shortest interval between changes of gear",
+          "o6": "the first time gear entered value 4"
+        }
+      },
+      "q2": {
+        "type": "choice",
+        "instructions": "A violation needs the SPEC to fail. Which signal most directly affects gear changing to value 4?",
+        "criteria": {
+          "throttle": "signal throttle",
+          "brake": "signal brake",
+          "speed": "signal speed",
+          "RPM": "signal RPM",
+          "gear": "signal gear"
+        }
+      },
+      "human": {
+        "q1": [
+          "o3"
+        ],
+        "q2": "speed"
+      },
+      "rule": {
+        "q1": "o3",
+        "q2": "speed"
+      },
+      "ports": [
+        "throttle",
+        "brake",
+        "speed",
+        "RPM",
+        "gear"
+      ],
+      "section4_label": "4\uc808 \uc0ac\uc591",
+      "state_sha256": "1aa843f5fa618a97e1e63a594ff7581923bf195780213fc2a94ef5e8af7a76af",
+      "encoding_level": 4,
+      "encoding_chars": 1728
+    },
+    {
+      "spec_id": "AT54_ren",
+      "model": "AT",
+      "stl": "G[0,30] ((not g4 and F[0.001,0.1] g4) -> F[0.001,0.1] G[0,2.5] g4), gi := (i-0.5 <= gear <= i+0.5)",
+      "dwell_s": null,
+      "renormalised": true,
+      "source": "AT54",
+      "section4": true,
+      "stl_prompt": "G[0,30] ((not g4 and F[0.001,0.1] g4) -> F[0.001,0.1] G[0,2.5] g4), gi := (i-0.5 <= sig05 <= i+0.5)",
+      "parse": {
+        "discrete": [
+          {
+            "signal": "sig05",
+            "value": 4
+          }
+        ],
+        "continuous": [],
+        "t_req": 2.5,
+        "disc_sig": "sig05",
+        "stl": "G[0,30] ((not g4 and F[0.001,0.1] g4) -> F[0.001,0.1] G[0,2.5] g4), gi := (i-0.5 <= sig05 <= i+0.5)"
+      },
+      "q1": {
+        "type": "choice",
+        "instructions": "A violation needs the SPEC to fail. Which measurement best shows how close we are to violating this condition?",
+        "criteria": {
+          "o1": "whole-condition robustness rho",
+          "o2": "the minimum of the per-atom margins",
+          "o3": "the shortest time discrete signal sig05 stayed at value 4",
+          "o4": "the shortest interval between changes of sig05",
+          "o6": "the first time sig05 entered value 4"
+        }
+      },
+      "q2": {
+        "type": "choice",
+        "instructions": "A violation needs the SPEC to fail. Which signal most directly affects sig05 changing to value 4?",
+        "criteria": {
+          "sig01": "signal sig01",
+          "sig02": "signal sig02",
+          "sig03": "signal sig03",
+          "sig04": "signal sig04",
+          "sig05": "signal sig05"
+        }
+      },
+      "human": {
+        "q1": [
+          "o3"
+        ],
+        "q2": "sig03"
+      },
+      "rule": {
+        "q1": "o3",
+        "q2": "sig03"
+      },
+      "ports": [
+        "sig01",
+        "sig02",
+        "sig03",
+        "sig04",
+        "sig05"
+      ],
+      "section4_label": "4\uc808 \uc0ac\uc591",
+      "state_sha256": "7b3187d22f363c03bb3871f9f1ec17736b8bad69e1e51add784df16142078b18",
+      "encoding_level": 4,
+      "encoding_chars": 1250
+    },
+    {
+      "spec_id": "AT6b",
+      "model": "AT",
+      "stl": "(G[0,30] (rpm < 3000)) -> (G[0,8] (speed < 50))",
+      "dwell_s": null,
+      "renormalised": false,
+      "source": "AT6b",
+      "section4": false,
+      "stl_prompt": "(G[0,30] (RPM < 3000)) -> (G[0,8] (speed < 50))",
+      "parse": {
+        "discrete": [],
+        "continuous": [
+          {
+            "kind": "simple",
+            "signal": "RPM",
+            "op": "<",
+            "thr": 3000.0
+          },
+          {
+            "kind": "simple",
+            "signal": "speed",
+            "op": "<",
+            "thr": 50.0
+          }
+        ],
+        "t_req": null,
+        "disc_sig": null,
+        "stl": "(G[0,30] (RPM < 3000)) -> (G[0,8] (speed < 50))"
+      },
+      "q1": {
+        "type": "choice",
+        "instructions": "A violation needs the SPEC to fail. Which measurement best shows how close we are to violating this condition?",
+        "criteria": {
+          "o1": "whole-condition robustness rho",
+          "o2": "the minimum of the per-atom margins",
+          "o5": "the maximum or minimum of a continuous signal that appears in the condition (RPM, speed)"
+        }
+      },
+      "q2": null,
+      "human": {
+        "q1": [
+          "o1",
+          "o2"
+        ],
+        "q2": null
+      },
+      "rule": {
+        "q1": "o1",
+        "q2": null
+      },
+      "ports": [
+        "throttle",
+        "brake",
+        "speed",
+        "RPM",
+        "gear"
+      ],
+      "section4_label": null,
+      "state_sha256": "5b56fb3c4eff0b99d28c33f0ea996982eb1e5fad1cecfc032617c06b00e19228",
+      "encoding_level": 4,
+      "encoding_chars": 1728
+    },
+    {
+      "spec_id": "AT6b_ren",
+      "model": "AT",
+      "stl": "(G[0,30] (rpm < 3000)) -> (G[0,8] (speed < 50))",
+      "dwell_s": null,
+      "renormalised": true,
+      "source": "AT6b",
+      "section4": false,
+      "stl_prompt": "(G[0,30] (sig04 < 3000)) -> (G[0,8] (sig03 < 50))",
+      "parse": {
+        "discrete": [],
+        "continuous": [
+          {
+            "kind": "simple",
+            "signal": "sig04",
+            "op": "<",
+            "thr": 3000.0
+          },
+          {
+            "kind": "simple",
+            "signal": "sig03",
+            "op": "<",
+            "thr": 50.0
+          }
+        ],
+        "t_req": null,
+        "disc_sig": null,
+        "stl": "(G[0,30] (sig04 < 3000)) -> (G[0,8] (sig03 < 50))"
+      },
+      "q1": {
+        "type": "choice",
+        "instructions": "A violation needs the SPEC to fail. Which measurement best shows how close we are to violating this condition?",
+        "criteria": {
+          "o1": "whole-condition robustness rho",
+          "o2": "the minimum of the per-atom margins",
+          "o5": "the maximum or minimum of a continuous signal that appears in the condition (sig04, sig03)"
+        }
+      },
+      "q2": null,
+      "human": {
+        "q1": [
+          "o1",
+          "o2"
+        ],
+        "q2": null
+      },
+      "rule": {
+        "q1": "o1",
+        "q2": null
+      },
+      "ports": [
+        "sig01",
+        "sig02",
+        "sig03",
+        "sig04",
+        "sig05"
+      ],
+      "section4_label": null,
+      "state_sha256": "5aa3037d5e4928a0ce0386f00e6d6a35274c1f602480c3fbb3ecafe23e488973",
+      "encoding_level": 4,
+      "encoding_chars": 1250
+    },
+    {
+      "spec_id": "AT6c",
+      "model": "AT",
+      "stl": "(G[0,30] (rpm < 3000)) -> (G[0,20] (speed < 65))",
+      "dwell_s": null,
+      "renormalised": false,
+      "source": "AT6c",
+      "section4": false,
+      "stl_prompt": "(G[0,30] (RPM < 3000)) -> (G[0,20] (speed < 65))",
+      "parse": {
+        "discrete": [],
+        "continuous": [
+          {
+            "kind": "simple",
+            "signal": "RPM",
+            "op": "<",
+            "thr": 3000.0
+          },
+          {
+            "kind": "simple",
+            "signal": "speed",
+            "op": "<",
+            "thr": 65.0
+          }
+        ],
+        "t_req": null,
+        "disc_sig": null,
+        "stl": "(G[0,30] (RPM < 3000)) -> (G[0,20] (speed < 65))"
+      },
+      "q1": {
+        "type": "choice",
+        "instructions": "A violation needs the SPEC to fail. Which measurement best shows how close we are to violating this condition?",
+        "criteria": {
+          "o1": "whole-condition robustness rho",
+          "o2": "the minimum of the per-atom margins",
+          "o5": "the maximum or minimum of a continuous signal that appears in the condition (RPM, speed)"
+        }
+      },
+      "q2": null,
+      "human": {
+        "q1": [
+          "o1",
+          "o2"
+        ],
+        "q2": null
+      },
+      "rule": {
+        "q1": "o1",
+        "q2": null
+      },
+      "ports": [
+        "throttle",
+        "brake",
+        "speed",
+        "RPM",
+        "gear"
+      ],
+      "section4_label": null,
+      "state_sha256": "83435ca8b779e768e8e8c9fa7876e7a17cf02197cf9a845f13485cc7ce85e279",
+      "encoding_level": 4,
+      "encoding_chars": 1728
+    },
+    {
+      "spec_id": "AT6c_ren",
+      "model": "AT",
+      "stl": "(G[0,30] (rpm < 3000)) -> (G[0,20] (speed < 65))",
+      "dwell_s": null,
+      "renormalised": true,
+      "source": "AT6c",
+      "section4": false,
+      "stl_prompt": "(G[0,30] (sig04 < 3000)) -> (G[0,20] (sig03 < 65))",
+      "parse": {
+        "discrete": [],
+        "continuous": [
+          {
+            "kind": "simple",
+            "signal": "sig04",
+            "op": "<",
+            "thr": 3000.0
+          },
+          {
+            "kind": "simple",
+            "signal": "sig03",
+            "op": "<",
+            "thr": 65.0
+          }
+        ],
+        "t_req": null,
+        "disc_sig": null,
+        "stl": "(G[0,30] (sig04 < 3000)) -> (G[0,20] (sig03 < 65))"
+      },
+      "q1": {
+        "type": "choice",
+        "instructions": "A violation needs the SPEC to fail. Which measurement best shows how close we are to violating this condition?",
+        "criteria": {
+          "o1": "whole-condition robustness rho",
+          "o2": "the minimum of the per-atom margins",
+          "o5": "the maximum or minimum of a continuous signal that appears in the condition (sig04, sig03)"
+        }
+      },
+      "q2": null,
+      "human": {
+        "q1": [
+          "o1",
+          "o2"
+        ],
+        "q2": null
+      },
+      "rule": {
+        "q1": "o1",
+        "q2": null
+      },
+      "ports": [
+        "sig01",
+        "sig02",
+        "sig03",
+        "sig04",
+        "sig05"
+      ],
+      "section4_label": null,
+      "state_sha256": "72a344a95121c9a2370544d9128e839801c2c1f55188330b614b4e6118c102c9",
+      "encoding_level": 4,
+      "encoding_chars": 1250
+    },
+    {
+      "spec_id": "CC1",
+      "model": "CC",
+      "stl": "G[0,100] (y5 - y4 <= 40)",
+      "dwell_s": null,
+      "renormalised": false,
+      "source": "CC1",
+      "section4": false,
+      "stl_prompt": "G[0,100] (Out5 - Out4 <= 40)",
+      "parse": {
+        "discrete": [],
+        "continuous": [
+          {
+            "kind": "diff",
+            "left": "Out5",
+            "right": "Out4",
+            "op": "<=",
+            "thr": 40.0
+          }
+        ],
+        "t_req": null,
+        "disc_sig": null,
+        "stl": "G[0,100] (Out5 - Out4 <= 40)"
+      },
+      "q1": {
+        "type": "choice",
+        "instructions": "A violation needs the SPEC to fail. Which measurement best shows how close we are to violating this condition?",
+        "criteria": {
+          "o1": "whole-condition robustness rho",
+          "o2": "the minimum of the per-atom margins",
+          "o5": "the maximum or minimum of a continuous signal that appears in the condition (Out5, Out4)"
+        }
+      },
+      "q2": null,
+      "human": {
+        "q1": [
+          "o1",
+          "o2"
+        ],
+        "q2": null
+      },
+      "rule": {
+        "q1": "o1",
+        "q2": null
+      },
+      "ports": [
+        "In1",
+        "In2",
+        "Out1",
+        "Out2",
+        "Out3",
+        "Out4",
+        "Out5"
+      ],
+      "section4_label": null,
+      "state_sha256": "8cfede4d1514d2ce785fabfc0cd6d4c212ef345955439158cc364b14639229dd",
+      "encoding_level": 4,
+      "encoding_chars": 719
+    },
+    {
+      "spec_id": "CC1_ren",
+      "model": "CC",
+      "stl": "G[0,100] (y5 - y4 <= 40)",
+      "dwell_s": null,
+      "renormalised": true,
+      "source": "CC1",
+      "section4": false,
+      "stl_prompt": "G[0,100] (sig07 - sig06 <= 40)",
+      "parse": {
+        "discrete": [],
+        "continuous": [
+          {
+            "kind": "diff",
+            "left": "sig07",
+            "right": "sig06",
+            "op": "<=",
+            "thr": 40.0
+          }
+        ],
+        "t_req": null,
+        "disc_sig": null,
+        "stl": "G[0,100] (sig07 - sig06 <= 40)"
+      },
+      "q1": {
+        "type": "choice",
+        "instructions": "A violation needs the SPEC to fail. Which measurement best shows how close we are to violating this condition?",
+        "criteria": {
+          "o1": "whole-condition robustness rho",
+          "o2": "the minimum of the per-atom margins",
+          "o5": "the maximum or minimum of a continuous signal that appears in the condition (sig07, sig06)"
+        }
+      },
+      "q2": null,
+      "human": {
+        "q1": [
+          "o1",
+          "o2"
+        ],
+        "q2": null
+      },
+      "rule": {
+        "q1": "o1",
+        "q2": null
+      },
+      "ports": [
+        "sig01",
+        "sig02",
+        "sig03",
+        "sig04",
+        "sig05",
+        "sig06",
+        "sig07"
+      ],
+      "section4_label": null,
+      "state_sha256": "4ef9abc5077a8490e212744a0b98a2c7ae6d17cea35af190ae9627adc4475033",
+      "encoding_level": 4,
+      "encoding_chars": 560
+    },
+    {
+      "spec_id": "CC4",
+      "model": "CC",
+      "stl": "G[0,65] F[0,30] G[0,5] (y5 - y4 >= 8)",
+      "dwell_s": null,
+      "renormalised": false,
+      "source": "CC4",
+      "section4": false,
+      "stl_prompt": "G[0,65] F[0,30] G[0,5] (Out5 - Out4 >= 8)",
+      "parse": {
+        "discrete": [],
+        "continuous": [
+          {
+            "kind": "diff",
+            "left": "Out5",
+            "right": "Out4",
+            "op": ">=",
+            "thr": 8.0
+          }
+        ],
+        "t_req": null,
+        "disc_sig": null,
+        "stl": "G[0,65] F[0,30] G[0,5] (Out5 - Out4 >= 8)"
+      },
+      "q1": {
+        "type": "choice",
+        "instructions": "A violation needs the SPEC to fail. Which measurement best shows how close we are to violating this condition?",
+        "criteria": {
+          "o1": "whole-condition robustness rho",
+          "o2": "the minimum of the per-atom margins",
+          "o5": "the maximum or minimum of a continuous signal that appears in the condition (Out5, Out4)"
+        }
+      },
+      "q2": null,
+      "human": {
+        "q1": [
+          "o1",
+          "o2"
+        ],
+        "q2": null
+      },
+      "rule": {
+        "q1": "o1",
+        "q2": null
+      },
+      "ports": [
+        "In1",
+        "In2",
+        "Out1",
+        "Out2",
+        "Out3",
+        "Out4",
+        "Out5"
+      ],
+      "section4_label": null,
+      "state_sha256": "88eed37482d3590ad73743f3a13d752c2a67905c81207ace77d9d5cfa8b1be84",
+      "encoding_level": 4,
+      "encoding_chars": 719
+    },
+    {
+      "spec_id": "CC4_ren",
+      "model": "CC",
+      "stl": "G[0,65] F[0,30] G[0,5] (y5 - y4 >= 8)",
+      "dwell_s": null,
+      "renormalised": true,
+      "source": "CC4",
+      "section4": false,
+      "stl_prompt": "G[0,65] F[0,30] G[0,5] (sig07 - sig06 >= 8)",
+      "parse": {
+        "discrete": [],
+        "continuous": [
+          {
+            "kind": "diff",
+            "left": "sig07",
+            "right": "sig06",
+            "op": ">=",
+            "thr": 8.0
+          }
+        ],
+        "t_req": null,
+        "disc_sig": null,
+        "stl": "G[0,65] F[0,30] G[0,5] (sig07 - sig06 >= 8)"
+      },
+      "q1": {
+        "type": "choice",
+        "instructions": "A violation needs the SPEC to fail. Which measurement best shows how close we are to violating this condition?",
+        "criteria": {
+          "o1": "whole-condition robustness rho",
+          "o2": "the minimum of the per-atom margins",
+          "o5": "the maximum or minimum of a continuous signal that appears in the condition (sig07, sig06)"
+        }
+      },
+      "q2": null,
+      "human": {
+        "q1": [
+          "o1",
+          "o2"
+        ],
+        "q2": null
+      },
+      "rule": {
+        "q1": "o1",
+        "q2": null
+      },
+      "ports": [
+        "sig01",
+        "sig02",
+        "sig03",
+        "sig04",
+        "sig05",
+        "sig06",
+        "sig07"
+      ],
+      "section4_label": null,
+      "state_sha256": "e3f84236f2c00dfc14222d2d16074ac64357439b361597955e7535613fcd6862",
+      "encoding_level": 4,
+      "encoding_chars": 560
+    },
+    {
+      "spec_id": "CC5",
+      "model": "CC",
+      "stl": "G[0,72] F[0,8] ((G[0,5] (y2 - y1 >= 9)) -> (G[5,20] (y5 - y4 >= 9)))",
+      "dwell_s": null,
+      "renormalised": false,
+      "source": "CC5",
+      "section4": false,
+      "stl_prompt": "G[0,72] F[0,8] ((G[0,5] (Out2 - Out1 >= 9)) -> (G[5,20] (Out5 - Out4 >= 9)))",
+      "parse": {
+        "discrete": [],
+        "continuous": [
+          {
+            "kind": "diff",
+            "left": "Out2",
+            "right": "Out1",
+            "op": ">=",
+            "thr": 9.0
+          },
+          {
+            "kind": "diff",
+            "left": "Out5",
+            "right": "Out4",
+            "op": ">=",
+            "thr": 9.0
+          }
+        ],
+        "t_req": null,
+        "disc_sig": null,
+        "stl": "G[0,72] F[0,8] ((G[0,5] (Out2 - Out1 >= 9)) -> (G[5,20] (Out5 - Out4 >= 9)))"
+      },
+      "q1": {
+        "type": "choice",
+        "instructions": "A violation needs the SPEC to fail. Which measurement best shows how close we are to violating this condition?",
+        "criteria": {
+          "o1": "whole-condition robustness rho",
+          "o2": "the minimum of the per-atom margins",
+          "o5": "the maximum or minimum of a continuous signal that appears in the condition (Out2, Out1, Out5, Out4)"
+        }
+      },
+      "q2": null,
+      "human": {
+        "q1": [
+          "o1",
+          "o2"
+        ],
+        "q2": null
+      },
+      "rule": {
+        "q1": "o1",
+        "q2": null
+      },
+      "ports": [
+        "In1",
+        "In2",
+        "Out1",
+        "Out2",
+        "Out3",
+        "Out4",
+        "Out5"
+      ],
+      "section4_label": null,
+      "state_sha256": "e3db894e350d277aad6d041d4dddec48873dd78372291b30ff45482bb000f78d",
+      "encoding_level": 4,
+      "encoding_chars": 719
+    },
+    {
+      "spec_id": "CC5_ren",
+      "model": "CC",
+      "stl": "G[0,72] F[0,8] ((G[0,5] (y2 - y1 >= 9)) -> (G[5,20] (y5 - y4 >= 9)))",
+      "dwell_s": null,
+      "renormalised": true,
+      "source": "CC5",
+      "section4": false,
+      "stl_prompt": "G[0,72] F[0,8] ((G[0,5] (sig04 - sig03 >= 9)) -> (G[5,20] (sig07 - sig06 >= 9)))",
+      "parse": {
+        "discrete": [],
+        "continuous": [
+          {
+            "kind": "diff",
+            "left": "sig04",
+            "right": "sig03",
+            "op": ">=",
+            "thr": 9.0
+          },
+          {
+            "kind": "diff",
+            "left": "sig07",
+            "right": "sig06",
+            "op": ">=",
+            "thr": 9.0
+          }
+        ],
+        "t_req": null,
+        "disc_sig": null,
+        "stl": "G[0,72] F[0,8] ((G[0,5] (sig04 - sig03 >= 9)) -> (G[5,20] (sig07 - sig06 >= 9)))"
+      },
+      "q1": {
+        "type": "choice",
+        "instructions": "A violation needs the SPEC to fail. Which measurement best shows how close we are to violating this condition?",
+        "criteria": {
+          "o1": "whole-condition robustness rho",
+          "o2": "the minimum of the per-atom margins",
+          "o5": "the maximum or minimum of a continuous signal that appears in the condition (sig04, sig03, sig07, sig06)"
+        }
+      },
+      "q2": null,
+      "human": {
+        "q1": [
+          "o1",
+          "o2"
+        ],
+        "q2": null
+      },
+      "rule": {
+        "q1": "o1",
+        "q2": null
+      },
+      "ports": [
+        "sig01",
+        "sig02",
+        "sig03",
+        "sig04",
+        "sig05",
+        "sig06",
+        "sig07"
+      ],
+      "section4_label": null,
+      "state_sha256": "97d5d475716a6b8b9135bc15c52896c61274c3f0cc55d0cf267151c44fbe1b7c",
+      "encoding_level": 4,
+      "encoding_chars": 560
+    },
+    {
+      "spec_id": "AT51_d2p0",
+      "model": "AT",
+      "stl": "G[0,30] ((not g1 and F[0.001,0.1] g1) -> F[0.001,0.1] G[0,2] g1), gi := (i-0.5 <= gear <= i+0.5)",
+      "dwell_s": 2.0,
+      "renormalised": false,
+      "source": "AT51",
+      "section4": true,
+      "stl_prompt": "G[0,30] ((not g1 and F[0.001,0.1] g1) -> F[0.001,0.1] G[0,2] g1), gi := (i-0.5 <= gear <= i+0.5)",
+      "parse": {
+        "discrete": [
+          {
+            "signal": "gear",
+            "value": 1
+          }
+        ],
+        "continuous": [],
+        "t_req": 2.0,
+        "disc_sig": "gear",
+        "stl": "G[0,30] ((not g1 and F[0.001,0.1] g1) -> F[0.001,0.1] G[0,2] g1), gi := (i-0.5 <= gear <= i+0.5)"
+      },
+      "q1": {
+        "type": "choice",
+        "instructions": "A violation needs the SPEC to fail. Which measurement best shows how close we are to violating this condition?",
+        "criteria": {
+          "o1": "whole-condition robustness rho",
+          "o2": "the minimum of the per-atom margins",
+          "o3": "the shortest time discrete signal gear stayed at value 1",
+          "o4": "the shortest interval between changes of gear",
+          "o6": "the first time gear entered value 1"
+        }
+      },
+      "q2": {
+        "type": "choice",
+        "instructions": "A violation needs the SPEC to fail. Which signal most directly affects gear changing to value 1?",
+        "criteria": {
+          "throttle": "signal throttle",
+          "brake": "signal brake",
+          "speed": "signal speed",
+          "RPM": "signal RPM",
+          "gear": "signal gear"
+        }
+      },
+      "human": {
+        "q1": [
+          "o3"
+        ],
+        "q2": "speed"
+      },
+      "rule": {
+        "q1": "o3",
+        "q2": "speed"
+      },
+      "ports": [
+        "throttle",
+        "brake",
+        "speed",
+        "RPM",
+        "gear"
+      ],
+      "section4_label": "4\uc808 \uc0ac\uc591",
+      "state_sha256": "2d9d35a21152d5a109242715f6b9849f8da42c695d32235ab8023e7dc78423ab",
+      "encoding_level": 4,
+      "encoding_chars": 1728
+    },
+    {
+      "spec_id": "AT51_d2p0_ren",
+      "model": "AT",
+      "stl": "G[0,30] ((not g1 and F[0.001,0.1] g1) -> F[0.001,0.1] G[0,2] g1), gi := (i-0.5 <= gear <= i+0.5)",
+      "dwell_s": 2.0,
+      "renormalised": true,
+      "source": "AT51",
+      "section4": true,
+      "stl_prompt": "G[0,30] ((not g1 and F[0.001,0.1] g1) -> F[0.001,0.1] G[0,2] g1), gi := (i-0.5 <= sig05 <= i+0.5)",
+      "parse": {
+        "discrete": [
+          {
+            "signal": "sig05",
+            "value": 1
+          }
+        ],
+        "continuous": [],
+        "t_req": 2.0,
+        "disc_sig": "sig05",
+        "stl": "G[0,30] ((not g1 and F[0.001,0.1] g1) -> F[0.001,0.1] G[0,2] g1), gi := (i-0.5 <= sig05 <= i+0.5)"
+      },
+      "q1": {
+        "type": "choice",
+        "instructions": "A violation needs the SPEC to fail. Which measurement best shows how close we are to violating this condition?",
+        "criteria": {
+          "o1": "whole-condition robustness rho",
+          "o2": "the minimum of the per-atom margins",
+          "o3": "the shortest time discrete signal sig05 stayed at value 1",
+          "o4": "the shortest interval between changes of sig05",
+          "o6": "the first time sig05 entered value 1"
+        }
+      },
+      "q2": {
+        "type": "choice",
+        "instructions": "A violation needs the SPEC to fail. Which signal most directly affects sig05 changing to value 1?",
+        "criteria": {
+          "sig01": "signal sig01",
+          "sig02": "signal sig02",
+          "sig03": "signal sig03",
+          "sig04": "signal sig04",
+          "sig05": "signal sig05"
+        }
+      },
+      "human": {
+        "q1": [
+          "o3"
+        ],
+        "q2": "sig03"
+      },
+      "rule": {
+        "q1": "o3",
+        "q2": "sig03"
+      },
+      "ports": [
+        "sig01",
+        "sig02",
+        "sig03",
+        "sig04",
+        "sig05"
+      ],
+      "section4_label": "4\uc808 \uc0ac\uc591",
+      "state_sha256": "b0487b36254115edfa19cfdf5de14536940096dd985350b998a9fe229e0243da",
+      "encoding_level": 4,
+      "encoding_chars": 1250
+    },
+    {
+      "spec_id": "AT51_d3p0",
+      "model": "AT",
+      "stl": "G[0,30] ((not g1 and F[0.001,0.1] g1) -> F[0.001,0.1] G[0,3] g1), gi := (i-0.5 <= gear <= i+0.5)",
+      "dwell_s": 3.0,
+      "renormalised": false,
+      "source": "AT51",
+      "section4": true,
+      "stl_prompt": "G[0,30] ((not g1 and F[0.001,0.1] g1) -> F[0.001,0.1] G[0,3] g1), gi := (i-0.5 <= gear <= i+0.5)",
+      "parse": {
+        "discrete": [
+          {
+            "signal": "gear",
+            "value": 1
+          }
+        ],
+        "continuous": [],
+        "t_req": 3.0,
+        "disc_sig": "gear",
+        "stl": "G[0,30] ((not g1 and F[0.001,0.1] g1) -> F[0.001,0.1] G[0,3] g1), gi := (i-0.5 <= gear <= i+0.5)"
+      },
+      "q1": {
+        "type": "choice",
+        "instructions": "A violation needs the SPEC to fail. Which measurement best shows how close we are to violating this condition?",
+        "criteria": {
+          "o1": "whole-condition robustness rho",
+          "o2": "the minimum of the per-atom margins",
+          "o3": "the shortest time discrete signal gear stayed at value 1",
+          "o4": "the shortest interval between changes of gear",
+          "o6": "the first time gear entered value 1"
+        }
+      },
+      "q2": {
+        "type": "choice",
+        "instructions": "A violation needs the SPEC to fail. Which signal most directly affects gear changing to value 1?",
+        "criteria": {
+          "throttle": "signal throttle",
+          "brake": "signal brake",
+          "speed": "signal speed",
+          "RPM": "signal RPM",
+          "gear": "signal gear"
+        }
+      },
+      "human": {
+        "q1": [
+          "o3"
+        ],
+        "q2": "speed"
+      },
+      "rule": {
+        "q1": "o3",
+        "q2": "speed"
+      },
+      "ports": [
+        "throttle",
+        "brake",
+        "speed",
+        "RPM",
+        "gear"
+      ],
+      "section4_label": "4\uc808 \uc0ac\uc591",
+      "state_sha256": "36580f0a2a38b311e52d05d982cbabc946d5da771863f2cb8dcbf3c78c361e69",
+      "encoding_level": 4,
+      "encoding_chars": 1728
+    },
+    {
+      "spec_id": "AT51_d3p0_ren",
+      "model": "AT",
+      "stl": "G[0,30] ((not g1 and F[0.001,0.1] g1) -> F[0.001,0.1] G[0,3] g1), gi := (i-0.5 <= gear <= i+0.5)",
+      "dwell_s": 3.0,
+      "renormalised": true,
+      "source": "AT51",
+      "section4": true,
+      "stl_prompt": "G[0,30] ((not g1 and F[0.001,0.1] g1) -> F[0.001,0.1] G[0,3] g1), gi := (i-0.5 <= sig05 <= i+0.5)",
+      "parse": {
+        "discrete": [
+          {
+            "signal": "sig05",
+            "value": 1
+          }
+        ],
+        "continuous": [],
+        "t_req": 3.0,
+        "disc_sig": "sig05",
+        "stl": "G[0,30] ((not g1 and F[0.001,0.1] g1) -> F[0.001,0.1] G[0,3] g1), gi := (i-0.5 <= sig05 <= i+0.5)"
+      },
+      "q1": {
+        "type": "choice",
+        "instructions": "A violation needs the SPEC to fail. Which measurement best shows how close we are to violating this condition?",
+        "criteria": {
+          "o1": "whole-condition robustness rho",
+          "o2": "the minimum of the per-atom margins",
+          "o3": "the shortest time discrete signal sig05 stayed at value 1",
+          "o4": "the shortest interval between changes of sig05",
+          "o6": "the first time sig05 entered value 1"
+        }
+      },
+      "q2": {
+        "type": "choice",
+        "instructions": "A violation needs the SPEC to fail. Which signal most directly affects sig05 changing to value 1?",
+        "criteria": {
+          "sig01": "signal sig01",
+          "sig02": "signal sig02",
+          "sig03": "signal sig03",
+          "sig04": "signal sig04",
+          "sig05": "signal sig05"
+        }
+      },
+      "human": {
+        "q1": [
+          "o3"
+        ],
+        "q2": "sig03"
+      },
+      "rule": {
+        "q1": "o3",
+        "q2": "sig03"
+      },
+      "ports": [
+        "sig01",
+        "sig02",
+        "sig03",
+        "sig04",
+        "sig05"
+      ],
+      "section4_label": "4\uc808 \uc0ac\uc591",
+      "state_sha256": "ab56f468848788d3c3a8e3c3ef506b5ae9a3232a3e18257190a46760ded18d5d",
+      "encoding_level": 4,
+      "encoding_chars": 1250
+    },
+    {
+      "spec_id": "AT54_d2p0",
+      "model": "AT",
+      "stl": "G[0,30] ((not g4 and F[0.001,0.1] g4) -> F[0.001,0.1] G[0,2] g4), gi := (i-0.5 <= gear <= i+0.5)",
+      "dwell_s": 2.0,
+      "renormalised": false,
+      "source": "AT54",
+      "section4": true,
+      "stl_prompt": "G[0,30] ((not g4 and F[0.001,0.1] g4) -> F[0.001,0.1] G[0,2] g4), gi := (i-0.5 <= gear <= i+0.5)",
+      "parse": {
+        "discrete": [
+          {
+            "signal": "gear",
+            "value": 4
+          }
+        ],
+        "continuous": [],
+        "t_req": 2.0,
+        "disc_sig": "gear",
+        "stl": "G[0,30] ((not g4 and F[0.001,0.1] g4) -> F[0.001,0.1] G[0,2] g4), gi := (i-0.5 <= gear <= i+0.5)"
+      },
+      "q1": {
+        "type": "choice",
+        "instructions": "A violation needs the SPEC to fail. Which measurement best shows how close we are to violating this condition?",
+        "criteria": {
+          "o1": "whole-condition robustness rho",
+          "o2": "the minimum of the per-atom margins",
+          "o3": "the shortest time discrete signal gear stayed at value 4",
+          "o4": "the shortest interval between changes of gear",
+          "o6": "the first time gear entered value 4"
+        }
+      },
+      "q2": {
+        "type": "choice",
+        "instructions": "A violation needs the SPEC to fail. Which signal most directly affects gear changing to value 4?",
+        "criteria": {
+          "throttle": "signal throttle",
+          "brake": "signal brake",
+          "speed": "signal speed",
+          "RPM": "signal RPM",
+          "gear": "signal gear"
+        }
+      },
+      "human": {
+        "q1": [
+          "o3"
+        ],
+        "q2": "speed"
+      },
+      "rule": {
+        "q1": "o3",
+        "q2": "speed"
+      },
+      "ports": [
+        "throttle",
+        "brake",
+        "speed",
+        "RPM",
+        "gear"
+      ],
+      "section4_label": "4\uc808 \uc0ac\uc591",
+      "state_sha256": "95c66649f28a96e3c60355ba01f4e8b5bda56fd13cc4aeac9031a562eaade1bd",
+      "encoding_level": 4,
+      "encoding_chars": 1728
+    },
+    {
+      "spec_id": "AT54_d2p0_ren",
+      "model": "AT",
+      "stl": "G[0,30] ((not g4 and F[0.001,0.1] g4) -> F[0.001,0.1] G[0,2] g4), gi := (i-0.5 <= gear <= i+0.5)",
+      "dwell_s": 2.0,
+      "renormalised": true,
+      "source": "AT54",
+      "section4": true,
+      "stl_prompt": "G[0,30] ((not g4 and F[0.001,0.1] g4) -> F[0.001,0.1] G[0,2] g4), gi := (i-0.5 <= sig05 <= i+0.5)",
+      "parse": {
+        "discrete": [
+          {
+            "signal": "sig05",
+            "value": 4
+          }
+        ],
+        "continuous": [],
+        "t_req": 2.0,
+        "disc_sig": "sig05",
+        "stl": "G[0,30] ((not g4 and F[0.001,0.1] g4) -> F[0.001,0.1] G[0,2] g4), gi := (i-0.5 <= sig05 <= i+0.5)"
+      },
+      "q1": {
+        "type": "choice",
+        "instructions": "A violation needs the SPEC to fail. Which measurement best shows how close we are to violating this condition?",
+        "criteria": {
+          "o1": "whole-condition robustness rho",
+          "o2": "the minimum of the per-atom margins",
+          "o3": "the shortest time discrete signal sig05 stayed at value 4",
+          "o4": "the shortest interval between changes of sig05",
+          "o6": "the first time sig05 entered value 4"
+        }
+      },
+      "q2": {
+        "type": "choice",
+        "instructions": "A violation needs the SPEC to fail. Which signal most directly affects sig05 changing to value 4?",
+        "criteria": {
+          "sig01": "signal sig01",
+          "sig02": "signal sig02",
+          "sig03": "signal sig03",
+          "sig04": "signal sig04",
+          "sig05": "signal sig05"
+        }
+      },
+      "human": {
+        "q1": [
+          "o3"
+        ],
+        "q2": "sig03"
+      },
+      "rule": {
+        "q1": "o3",
+        "q2": "sig03"
+      },
+      "ports": [
+        "sig01",
+        "sig02",
+        "sig03",
+        "sig04",
+        "sig05"
+      ],
+      "section4_label": "4\uc808 \uc0ac\uc591",
+      "state_sha256": "2b01fbaecfc1f9966718e2023e43f132801e466302350e5a63e101f3674a637e",
+      "encoding_level": 4,
+      "encoding_chars": 1250
+    },
+    {
+      "spec_id": "AT54_d3p0",
+      "model": "AT",
+      "stl": "G[0,30] ((not g4 and F[0.001,0.1] g4) -> F[0.001,0.1] G[0,3] g4), gi := (i-0.5 <= gear <= i+0.5)",
+      "dwell_s": 3.0,
+      "renormalised": false,
+      "source": "AT54",
+      "section4": true,
+      "stl_prompt": "G[0,30] ((not g4 and F[0.001,0.1] g4) -> F[0.001,0.1] G[0,3] g4), gi := (i-0.5 <= gear <= i+0.5)",
+      "parse": {
+        "discrete": [
+          {
+            "signal": "gear",
+            "value": 4
+          }
+        ],
+        "continuous": [],
+        "t_req": 3.0,
+        "disc_sig": "gear",
+        "stl": "G[0,30] ((not g4 and F[0.001,0.1] g4) -> F[0.001,0.1] G[0,3] g4), gi := (i-0.5 <= gear <= i+0.5)"
+      },
+      "q1": {
+        "type": "choice",
+        "instructions": "A violation needs the SPEC to fail. Which measurement best shows how close we are to violating this condition?",
+        "criteria": {
+          "o1": "whole-condition robustness rho",
+          "o2": "the minimum of the per-atom margins",
+          "o3": "the shortest time discrete signal gear stayed at value 4",
+          "o4": "the shortest interval between changes of gear",
+          "o6": "the first time gear entered value 4"
+        }
+      },
+      "q2": {
+        "type": "choice",
+        "instructions": "A violation needs the SPEC to fail. Which signal most directly affects gear changing to value 4?",
+        "criteria": {
+          "throttle": "signal throttle",
+          "brake": "signal brake",
+          "speed": "signal speed",
+          "RPM": "signal RPM",
+          "gear": "signal gear"
+        }
+      },
+      "human": {
+        "q1": [
+          "o3"
+        ],
+        "q2": "speed"
+      },
+      "rule": {
+        "q1": "o3",
+        "q2": "speed"
+      },
+      "ports": [
+        "throttle",
+        "brake",
+        "speed",
+        "RPM",
+        "gear"
+      ],
+      "section4_label": "4\uc808 \uc0ac\uc591",
+      "state_sha256": "762c9317b02228431fd846020cd3e44ba7fc37acb398b3cb439d5fb54dd04807",
+      "encoding_level": 4,
+      "encoding_chars": 1728
+    },
+    {
+      "spec_id": "AT54_d3p0_ren",
+      "model": "AT",
+      "stl": "G[0,30] ((not g4 and F[0.001,0.1] g4) -> F[0.001,0.1] G[0,3] g4), gi := (i-0.5 <= gear <= i+0.5)",
+      "dwell_s": 3.0,
+      "renormalised": true,
+      "source": "AT54",
+      "section4": true,
+      "stl_prompt": "G[0,30] ((not g4 and F[0.001,0.1] g4) -> F[0.001,0.1] G[0,3] g4), gi := (i-0.5 <= sig05 <= i+0.5)",
+      "parse": {
+        "discrete": [
+          {
+            "signal": "sig05",
+            "value": 4
+          }
+        ],
+        "continuous": [],
+        "t_req": 3.0,
+        "disc_sig": "sig05",
+        "stl": "G[0,30] ((not g4 and F[0.001,0.1] g4) -> F[0.001,0.1] G[0,3] g4), gi := (i-0.5 <= sig05 <= i+0.5)"
+      },
+      "q1": {
+        "type": "choice",
+        "instructions": "A violation needs the SPEC to fail. Which measurement best shows how close we are to violating this condition?",
+        "criteria": {
+          "o1": "whole-condition robustness rho",
+          "o2": "the minimum of the per-atom margins",
+          "o3": "the shortest time discrete signal sig05 stayed at value 4",
+          "o4": "the shortest interval between changes of sig05",
+          "o6": "the first time sig05 entered value 4"
+        }
+      },
+      "q2": {
+        "type": "choice",
+        "instructions": "A violation needs the SPEC to fail. Which signal most directly affects sig05 changing to value 4?",
+        "criteria": {
+          "sig01": "signal sig01",
+          "sig02": "signal sig02",
+          "sig03": "signal sig03",
+          "sig04": "signal sig04",
+          "sig05": "signal sig05"
+        }
+      },
+      "human": {
+        "q1": [
+          "o3"
+        ],
+        "q2": "sig03"
+      },
+      "rule": {
+        "q1": "o3",
+        "q2": "sig03"
+      },
+      "ports": [
+        "sig01",
+        "sig02",
+        "sig03",
+        "sig04",
+        "sig05"
+      ],
+      "section4_label": "4\uc808 \uc0ac\uc591",
+      "state_sha256": "7050f1a3b801bff505144fe0f89fc161943016c04ef4b049de789c463e3effe9",
+      "encoding_level": 4,
+      "encoding_chars": 1250
+    }
+  ]
+}

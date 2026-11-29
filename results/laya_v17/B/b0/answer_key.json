@@ -1,0 +1,542 @@
+[
+  {
+    "spec_id": "AT1",
+    "section4": false,
+    "section4_label": null,
+    "human": {
+      "q1": [
+        "o1",
+        "o2"
+      ],
+      "q2": null
+    },
+    "rule": {
+      "q1": "o1",
+      "q2": null
+    },
+    "stl_prompt": "G[0,20] (speed < 120)",
+    "q1_options": [
+      "o1",
+      "o2",
+      "o5"
+    ]
+  },
+  {
+    "spec_id": "AT1_ren",
+    "section4": false,
+    "section4_label": null,
+    "human": {
+      "q1": [
+        "o1",
+        "o2"
+      ],
+      "q2": null
+    },
+    "rule": {
+      "q1": "o1",
+      "q2": null
+    },
+    "stl_prompt": "G[0,20] (sig03 < 120)",
+    "q1_options": [
+      "o1",
+      "o2",
+      "o5"
+    ]
+  },
+  {
+    "spec_id": "AT51",
+    "section4": true,
+    "section4_label": "4절 사양",
+    "human": {
+      "q1": [
+        "o3"
+      ],
+      "q2": "speed"
+    },
+    "rule": {
+      "q1": "o3",
+      "q2": "speed"
+    },
+    "stl_prompt": "G[0,30] ((not g1 and F[0.001,0.1] g1) -> F[0.001,0.1] G[0,2.5] g1), gi := (i-0.5 <= gear <= i+0.5)",
+    "q1_options": [
+      "o1",
+      "o2",
+      "o3",
+      "o4",
+      "o6"
+    ]
+  },
+  {
+    "spec_id": "AT51_ren",
+    "section4": true,
+    "section4_label": "4절 사양",
+    "human": {
+      "q1": [
+        "o3"
+      ],
+      "q2": "sig03"
+    },
+    "rule": {
+      "q1": "o3",
+      "q2": "sig03"
+    },
+    "stl_prompt": "G[0,30] ((not g1 and F[0.001,0.1] g1) -> F[0.001,0.1] G[0,2.5] g1), gi := (i-0.5 <= sig05 <= i+0.5)",
+    "q1_options": [
+      "o1",
+      "o2",
+      "o3",
+      "o4",
+      "o6"
+    ]
+  },
+  {
+    "spec_id": "AT54",
+    "section4": true,
+    "section4_label": "4절 사양",
+    "human": {
+      "q1": [
+        "o3"
+      ],
+      "q2": "speed"
+    },
+    "rule": {
+      "q1": "o3",
+      "q2": "speed"
+    },
+    "stl_prompt": "G[0,30] ((not g4 and F[0.001,0.1] g4) -> F[0.001,0.1] G[0,2.5] g4), gi := (i-0.5 <= gear <= i+0.5)",
+    "q1_options": [
+      "o1",
+      "o2",
+      "o3",
+      "o4",
+      "o6"
+    ]
+  },
+  {
+    "spec_id": "AT54_ren",
+    "section4": true,
+    "section4_label": "4절 사양",
+    "human": {
+      "q1": [
+        "o3"
+      ],
+      "q2": "sig03"
+    },
+    "rule": {
+      "q1": "o3",
+      "q2": "sig03"
+    },
+    "stl_prompt": "G[0,30] ((not g4 and F[0.001,0.1] g4) -> F[0.001,0.1] G[0,2.5] g4), gi := (i-0.5 <= sig05 <= i+0.5)",
+    "q1_options": [
+      "o1",
+      "o2",
+      "o3",
+      "o4",
+      "o6"
+    ]
+  },
+  {
+    "spec_id": "AT6b",
+    "section4": false,
+    "section4_label": null,
+    "human": {
+      "q1": [
+        "o1",
+        "o2"
+      ],
+      "q2": null
+    },
+    "rule": {
+      "q1": "o1",
+      "q2": null
+    },
+    "stl_prompt": "(G[0,30] (RPM < 3000)) -> (G[0,8] (speed < 50))",
+    "q1_options": [
+      "o1",
+      "o2",
+      "o5"
+    ]
+  },
+  {
+    "spec_id": "AT6b_ren",
+    "section4": false,
+    "section4_label": null,
+    "human": {
+      "q1": [
+        "o1",
+        "o2"
+      ],
+      "q2": null
+    },
+    "rule": {
+      "q1": "o1",
+      "q2": null
+    },
+    "stl_prompt": "(G[0,30] (sig04 < 3000)) -> (G[0,8] (sig03 < 50))",
+    "q1_options": [
+      "o1",
+      "o2",
+      "o5"
+    ]
+  },
+  {
+    "spec_id": "AT6c",
+    "section4": false,
+    "section4_label": null,
+    "human": {
+      "q1": [
+        "o1",
+        "o2"
+      ],
+      "q2": null
+    },
+    "rule": {
+      "q1": "o1",
+      "q2": null
+    },
+    "stl_prompt": "(G[0,30] (RPM < 3000)) -> (G[0,20] (speed < 65))",
+    "q1_options": [
+      "o1",
+      "o2",
+      "o5"
+    ]
+  },
+  {
+    "spec_id": "AT6c_ren",
+    "section4": false,
+    "section4_label": null,
+    "human": {
+      "q1": [
+        "o1",
+        "o2"
+      ],
+      "q2": null
+    },
+    "rule": {
+      "q1": "o1",
+      "q2": null
+    },
+    "stl_prompt": "(G[0,30] (sig04 < 3000)) -> (G[0,20] (sig03 < 65))",
+    "q1_options": [
+      "o1",
+      "o2",
+      "o5"
+    ]
+  },
+  {
+    "spec_id": "CC1",
+    "section4": false,
+    "section4_label": null,
+    "human": {
+      "q1": [
+        "o1",
+        "o2"
+      ],
+      "q2": null
+    },
+    "rule": {
+      "q1": "o1",
+      "q2": null
+    },
+    "stl_prompt": "G[0,100] (Out5 - Out4 <= 40)",
+    "q1_options": [
+      "o1",
+      "o2",
+      "o5"
+    ]
+  },
+  {
+    "spec_id": "CC1_ren",
+    "section4": false,
+    "section4_label": null,
+    "human": {
+      "q1": [
+        "o1",
+        "o2"
+      ],
+      "q2": null
+    },
+    "rule": {
+      "q1": "o1",
+      "q2": null
+    },
+    "stl_prompt": "G[0,100] (sig07 - sig06 <= 40)",
+    "q1_options": [
+      "o1",
+      "o2",
+      "o5"
+    ]
+  },
+  {
+    "spec_id": "CC4",
+    "section4": false,
+    "section4_label": null,
+    "human": {
+      "q1": [
+        "o1",
+        "o2"
+      ],
+      "q2": null
+    },
+    "rule": {
+      "q1": "o1",
+      "q2": null
+    },
+    "stl_prompt": "G[0,65] F[0,30] G[0,5] (Out5 - Out4 >= 8)",
+    "q1_options": [
+      "o1",
+      "o2",
+      "o5"
+    ]
+  },
+  {
+    "spec_id": "CC4_ren",
+    "section4": false,
+    "section4_label": null,
+    "human": {
+      "q1": [
+        "o1",
+        "o2"
+      ],
+      "q2": null
+    },
+    "rule": {
+      "q1": "o1",
+      "q2": null
+    },
+    "stl_prompt": "G[0,65] F[0,30] G[0,5] (sig07 - sig06 >= 8)",
+    "q1_options": [
+      "o1",
+      "o2",
+      "o5"
+    ]
+  },
+  {
+    "spec_id": "CC5",
+    "section4": false,
+    "section4_label": null,
+    "human": {
+      "q1": [
+        "o1",
+        "o2"
+      ],
+      "q2": null
+    },
+    "rule": {
+      "q1": "o1",
+      "q2": null
+    },
+    "stl_prompt": "G[0,72] F[0,8] ((G[0,5] (Out2 - Out1 >= 9)) -> (G[5,20] (Out5 - Out4 >= 9)))",
+    "q1_options": [
+      "o1",
+      "o2",
+      "o5"
+    ]
+  },
+  {
+    "spec_id": "CC5_ren",
+    "section4": false,
+    "section4_label": null,
+    "human": {
+      "q1": [
+        "o1",
+        "o2"
+      ],
+      "q2": null
+    },
+    "rule": {
+      "q1": "o1",
+      "q2": null
+    },
+    "stl_prompt": "G[0,72] F[0,8] ((G[0,5] (sig04 - sig03 >= 9)) -> (G[5,20] (sig07 - sig06 >= 9)))",
+    "q1_options": [
+      "o1",
+      "o2",
+      "o5"
+    ]
+  },
+  {
+    "spec_id": "AT51_d2p0",
+    "section4": true,
+    "section4_label": "4절 사양",
+    "human": {
+      "q1": [
+        "o3"
+      ],
+      "q2": "speed"
+    },
+    "rule": {
+      "q1": "o3",
+      "q2": "speed"
+    },
+    "stl_prompt": "G[0,30] ((not g1 and F[0.001,0.1] g1) -> F[0.001,0.1] G[0,2] g1), gi := (i-0.5 <= gear <= i+0.5)",
+    "q1_options": [
+      "o1",
+      "o2",
+      "o3",
+      "o4",
+      "o6"
+    ]
+  },
+  {
+    "spec_id": "AT51_d2p0_ren",
+    "section4": true,
+    "section4_label": "4절 사양",
+    "human": {
+      "q1": [
+        "o3"
+      ],
+      "q2": "sig03"
+    },
+    "rule": {
+      "q1": "o3",
+      "q2": "sig03"
+    },
+    "stl_prompt": "G[0,30] ((not g1 and F[0.001,0.1] g1) -> F[0.001,0.1] G[0,2] g1), gi := (i-0.5 <= sig05 <= i+0.5)",
+    "q1_options": [
+      "o1",
+      "o2",
+      "o3",
+      "o4",
+      "o6"
+    ]
+  },
+  {
+    "spec_id": "AT51_d3p0",
+    "section4": true,
+    "section4_label": "4절 사양",
+    "human": {
+      "q1": [
+        "o3"
+      ],
+      "q2": "speed"
+    },
+    "rule": {
+      "q1": "o3",
+      "q2": "speed"
+    },
+    "stl_prompt": "G[0,30] ((not g1 and F[0.001,0.1] g1) -> F[0.001,0.1] G[0,3] g1), gi := (i-0.5 <= gear <= i+0.5)",
+    "q1_options": [
+      "o1",
+      "o2",
+      "o3",
+      "o4",
+      "o6"
+    ]
+  },
+  {
+    "spec_id": "AT51_d3p0_ren",
+    "section4": true,
+    "section4_label": "4절 사양",
+    "human": {
+      "q1": [
+        "o3"
+      ],
+      "q2": "sig03"
+    },
+    "rule": {
+      "q1": "o3",
+      "q2": "sig03"
+    },
+    "stl_prompt": "G[0,30] ((not g1 and F[0.001,0.1] g1) -> F[0.001,0.1] G[0,3] g1), gi := (i-0.5 <= sig05 <= i+0.5)",
+    "q1_options": [
+      "o1",
+      "o2",
+      "o3",
+      "o4",
+      "o6"
+    ]
+  },
+  {
+    "spec_id": "AT54_d2p0",
+    "section4": true,
+    "section4_label": "4절 사양",
+    "human": {
+      "q1": [
+        "o3"
+      ],
+      "q2": "speed"
+    },
+    "rule": {
+      "q1": "o3",
+      "q2": "speed"
+    },
+    "stl_prompt": "G[0,30] ((not g4 and F[0.001,0.1] g4) -> F[0.001,0.1] G[0,2] g4), gi := (i-0.5 <= gear <= i+0.5)",
+    "q1_options": [
+      "o1",
+      "o2",
+      "o3",
+      "o4",
+      "o6"
+    ]
+  },
+  {
+    "spec_id": "AT54_d2p0_ren",
+    "section4": true,
+    "section4_label": "4절 사양",
+    "human": {
+      "q1": [
+        "o3"
+      ],
+      "q2": "sig03"
+    },
+    "rule": {
+      "q1": "o3",
+      "q2": "sig03"
+    },
+    "stl_prompt": "G[0,30] ((not g4 and F[0.001,0.1] g4) -> F[0.001,0.1] G[0,2] g4), gi := (i-0.5 <= sig05 <= i+0.5)",
+    "q1_options": [
+      "o1",
+      "o2",
+      "o3",
+      "o4",
+      "o6"
+    ]
+  },
+  {
+    "spec_id": "AT54_d3p0",
+    "section4": true,
+    "section4_label": "4절 사양",
+    "human": {
+      "q1": [
+        "o3"
+      ],
+      "q2": "speed"
+    },
+    "rule": {
+      "q1": "o3",
+      "q2": "speed"
+    },
+    "stl_prompt": "G[0,30] ((not g4 and F[0.001,0.1] g4) -> F[0.001,0.1] G[0,3] g4), gi := (i-0.5 <= gear <= i+0.5)",
+    "q1_options": [
+      "o1",
+      "o2",
+      "o3",
+      "o4",
+      "o6"
+    ]
+  },
+  {
+    "spec_id": "AT54_d3p0_ren",
+    "section4": true,
+    "section4_label": "4절 사양",
+    "human": {
+      "q1": [
+        "o3"
+      ],
+      "q2": "sig03"
+    },
+    "rule": {
+      "q1": "o3",
+      "q2": "sig03"
+    },
+    "stl_prompt": "G[0,30] ((not g4 and F[0.001,0.1] g4) -> F[0.001,0.1] G[0,3] g4), gi := (i-0.5 <= sig05 <= i+0.5)",
+    "q1_options": [
+      "o1",
+      "o2",
+      "o3",
+      "o4",
+      "o6"
+    ]
+  }
+]
