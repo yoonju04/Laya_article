@@ -188,12 +188,6 @@ def main(argv=None) -> None:
     while pending or procs:
         procs = reap()
         while pending:
-            ok, why = can_start_new()
-            if a.max_engines is not None and len(procs) >= a.max_engines:
-                ok, why = False, f"supervise max_engines={a.max_engines}"
-            if not ok:
-                print(json.dumps(dict(event="wait", reason=why, pending=len(pending), running=len(procs))), flush=True)
-                break
             spec, arm, seeds = pending[0]
             running = running_a_run_lanes()
             if lane_all_done(out, spec, arm, seeds):
@@ -207,6 +201,13 @@ def main(argv=None) -> None:
                                       running=sorted(running), file_busy=lane_in_progress(out, spec, arm, seeds))),
                       flush=True)
                 continue
+            ok, why = can_start_new()
+            if a.max_engines is not None and len(procs) >= a.max_engines:
+                ok, why = False, f"supervise max_engines={a.max_engines}"
+            if not ok:
+                print(json.dumps(dict(event="wait", reason=why, pending=len(pending), running=len(procs),
+                                      next_lane=(spec, arm, seeds))), flush=True)
+                break
             pending.pop(0)
             tag = f"{spec}_{arm}_{seeds}"
             lp = logd / f"{tag}.out"
