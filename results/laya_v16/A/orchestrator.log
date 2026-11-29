@@ -1,0 +1,48 @@
+2026-11-28T19:25:41 ORCH START pid=19580 lanes=3 cap=15.0
+2026-11-28T19:25:41 key=present
+2026-11-28T19:25:42 START LLM-F AT6b_thr2 s11 pid=23296 spent_before=0.000 running=1
+2026-11-28T19:27:03 START U pid=38480
+2026-11-28T19:28:23 START LLM-F AT6c_thr2 s11 pid=70908 spent_before=0.022 running=2
+2026-11-28T19:29:43 END LLM-F AT6b_thr2 s11 rc=0 wall_s=241 n=3 ttff=3 cost=0.033 spent=0.033
+2026-11-28T19:29:43 START LLM-F AT6b_thr2 s12 pid=69768 spent_before=0.033 running=2
+2026-11-28T19:31:04 waiting (LLM-F): G3 RAM avail=6469MB commit_avail=18940MB floor=4096
+2026-11-28T19:33:48 END LLM-F AT6c_thr2 s11 rc=0 wall_s=325 n=4 ttff=4 cost=0.049 spent=0.108
+2026-11-28T19:33:48 START LLM-F AT6c_thr2 s12 pid=4052 spent_before=0.108 running=2
+2026-11-28T19:36:51 END LLM-F AT6c_thr2 s12 rc=0 wall_s=183 n=3 ttff=3 cost=0.025 spent=0.173
+2026-11-28T19:37:12 START LLM-F AT6b_thr2 s13 pid=51308 spent_before=0.183 running=2
+2026-11-28T19:41:16 END LLM-F AT6b_thr2 s12 rc=0 wall_s=692 n=10 ttff=10 cost=0.129 spent=0.268
+2026-11-28T19:41:16 START LLM-F AT6c_thr2 s13 pid=57372 spent_before=0.268 running=2
+2026-11-28T19:42:36 END LLM-F AT6b_thr2 s13 rc=0 wall_s=324 n=4 ttff=4 cost=0.046 spent=0.282
+2026-11-28T19:42:36 START LLM-F AT6b_thr2 s14 pid=53732 spent_before=0.282 running=2
+2026-11-28T19:46:20 END LLM-F AT6c_thr2 s13 rc=0 wall_s=304 n=4 ttff=4 cost=0.047 spent=0.354
+2026-11-28T19:46:40 END U rc=0
+2026-11-28T19:46:41 START LLM-F AT6c_thr2 s14 pid=57492 spent_before=0.354 running=2
+2026-11-28T19:48:01 START LLM-F AT6b_thr2 s15 pid=53384 spent_before=0.374 running=3
+2026-11-28T19:49:21 END LLM-F AT6b_thr2 s14 rc=0 wall_s=405 n=4 ttff=4 cost=0.065 spent=0.411
+2026-11-28T19:49:22 START LLM-F AT6c_thr2 s15 pid=25144 spent_before=0.411 running=3
+2026-11-28T19:50:42 END LLM-F AT6c_thr2 s14 rc=0 wall_s=241 n=3 ttff=3 cost=0.032 spent=0.441
+2026-11-28T19:50:42 START LLM-F AT6b_thr2 s16 pid=47448 spent_before=0.441 running=3
+2026-11-28T19:53:22 END LLM-F AT6c_thr2 s15 rc=0 wall_s=241 n=3 ttff=3 cost=0.039 spent=0.527
+2026-11-28T19:53:23 START LLM-F AT6c_thr2 s16 pid=29876 spent_before=0.527 running=3
+2026-11-28T19:59:03 END LLM-F AT6c_thr2 s16 rc=0 wall_s=340 n=5 ttff=5 cost=0.057 spent=0.721
+2026-11-28T19:59:24 START LLM-F AT6b_thr2 s17 pid=18304 spent_before=0.721 running=3
+2026-11-28T20:01:44 END LLM-F AT6b_thr2 s15 rc=0 wall_s=823 n=10 ttff=10 cost=0.151 spent=0.794
+2026-11-28T20:01:45 START LLM-F AT6c_thr2 s17 pid=67148 spent_before=0.794 running=3
+2026-11-28T20:06:05 END LLM-F AT6b_thr2 s16 rc=0 wall_s=923 n=13 ttff=13 cost=0.176 spent=0.954
+2026-11-28T20:06:05 END LLM-F AT6c_thr2 s17 rc=0 wall_s=260 n=4 ttff=4 cost=0.041 spent=0.954
+2026-11-28T20:06:06 START LLM-F AT6b_thr2 s18 pid=50660 spent_before=0.954 running=2
+2026-11-28T20:07:26 START LLM-F AT6c_thr2 s18 pid=72940 spent_before=0.966 running=3
+2026-11-28T20:08:46 END LLM-F AT6b_thr2 s17 rc=0 wall_s=562 n=7 ttff=7 cost=0.091 spent=1.003
+2026-11-28T20:08:47 START LLM-F AT6b_thr2 s19 pid=31996 spent_before=1.003 running=3
+2026-11-28T20:10:07 END LLM-F AT6b_thr2 s18 rc=0 wall_s=241 n=2 ttff=2 cost=0.022 spent=1.011
+2026-11-28T20:10:07 START LLM-F AT6c_thr2 s19 pid=33972 spent_before=1.011 running=3
+2026-11-28T20:13:47 END LLM-F AT6b_thr2 s19 rc=0 wall_s=301 n=4 ttff=4 cost=0.044 spent=1.135
+2026-11-28T20:13:47 END LLM-F AT6c_thr2 s19 rc=0 wall_s=220 n=3 ttff=3 cost=0.032 spent=1.135
+2026-11-28T20:13:48 START LLM-F AT6b_thr2 s20 pid=25160 spent_before=1.135 running=2
+2026-11-28T20:15:08 START LLM-F AT6c_thr2 s20 pid=41116 spent_before=1.149 running=3
+2026-11-28T20:16:28 END LLM-F AT6c_thr2 s18 rc=0 wall_s=542 n=6 ttff=6 cost=0.085 spent=1.193
+2026-11-28T20:16:48 END LLM-F AT6b_thr2 s20 rc=0 wall_s=181 n=2 ttff=2 cost=0.021 spent=1.193
+2026-11-28T20:22:29 END LLM-F AT6c_thr2 s20 rc=0 wall_s=440 n=5 ttff=5 cost=0.068 spent=1.254
+2026-11-28T20:22:49 START replay
+2026-11-28T20:24:09 END replay rc=0
+2026-11-28T20:24:09 ORCH DONE

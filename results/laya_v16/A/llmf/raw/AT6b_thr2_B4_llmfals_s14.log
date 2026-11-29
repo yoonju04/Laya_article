@@ -1,0 +1,195 @@
+DEBUG:staliro.core.scenario:Beginning experiment
+DEBUG:staliro.core.scenario:1 runs of 100 iterations
+DEBUG:staliro.core.scenario:Initial seed: 14
+DEBUG:staliro.core.scenario:Parallelization: None
+DEBUG:openai._base_client:Request options: {'method': 'post', 'url': '/responses', 'files': None, 'idempotency_key': 'stainless-python-retry-ff964015-4587-4635-963f-751b65dfc5ab', 'json_data': {'input': [{'role': 'system', 'content': 'You are an expert optimization assistant that understands system behavior and generates a new sample point.'}, {'role': 'user', 'content': "You are an optimization assistant for a system falsification task. Your goal is to find input parameters that violate system specifications (negative robustness values indicate violations).\n\nSYSTEM SPECIFICATION TO VIOLATE:\nSTL Formula: ((G[0, 30] (rpm <= 2825)) -> (G[0,8] (speed <= 47)))\n\n\nOUTPUT VARIABLES:\nspeed\nrpm\n\nINPUT CONTROL PARAMETERS:\nThe input space has 10 dimensions representing control parameters:\nDimension 1: [0.0, 100.0] - Throttle level at t=0.0s\nDimension 2: [0.0, 100.0] - Throttle level at t=8.3s\nDimension 3: [0.0, 100.0] - Throttle level at t=16.7s\nDimension 4: [0.0, 100.0] - Throttle level at t=25.0s\nDimension 5: [0.0, 100.0] - Throttle level at t=33.3s\nDimension 6: [0.0, 100.0] - Throttle level at t=41.7s\nDimension 7: [0.0, 100.0] - Throttle level at t=50.0s\nDimension 8: [0.0, 325.0] - Brake pressure at t=0.0s\nDimension 9: [0.0, 325.0] - Brake pressure at t=25.0s\nDimension 10: [0.0, 325.0] - Brake pressure at t=50.0s\n\nOPTIMIZATION CONTEXT:\n- Lower robustness values are better (negative values indicate specification violations)\n- Use the semantic meaning of each dimension and the specification requirements to make informed decisions\n- Pay attention to the system output states to understand how inputs affect system behavior\n\nRECENT OPTIMIZATION HISTORY (last 0 samples):\nNo previous evaluations available\n\nBased on this history, the specification requirements, the dimension meanings, and the observed system outputs, generate a new sample point that is different from all points above and is likely to achieve a lower robustness value (violation).\nConsider:\n1. Which parameter combinations led to lower robustness values in the history\n2. How the system outputs changed with different input parameters\n3. The physical/logical meaning of each parameter and how it affects the output variables\n4. How the specification constrains the output variables and what inputs might violate these constraints\n5. Patterns in the output states that might indicate approaching or achieving violations\nThink step by step and generate the new sample point as a comma-separated list of numeric numbers within the bounds. Do not write code. At the end of your response, put the new sample with 10 dimensions. The sample point should start with '<point>' then the comma-separated list of numbers and end with '</point>'.\n"}], 'model': 'gpt-5-mini', 'reasoning': {'effort': 'high', 'summary': None}}}
+DEBUG:openai._base_client:Sending HTTP Request: POST https://api.openai.com/v1/responses
+DEBUG:httpcore.connection:connect_tcp.started host='api.openai.com' port=443 local_address=None timeout=5.0 socket_options=None
+DEBUG:httpcore.connection:connect_tcp.complete return_value=<httpcore._backends.sync.SyncStream object at 0x00000206EDECC710>
+DEBUG:httpcore.connection:start_tls.started ssl_context=<ssl.SSLContext object at 0x00000206E5438D40> server_hostname='api.openai.com' timeout=5.0
+DEBUG:httpcore.connection:start_tls.complete return_value=<httpcore._backends.sync.SyncStream object at 0x00000206EDECC990>
+DEBUG:httpcore.http11:send_request_headers.started request=<Request [b'POST']>
+DEBUG:httpcore.http11:send_request_headers.complete
+DEBUG:httpcore.http11:send_request_body.started request=<Request [b'POST']>
+DEBUG:httpcore.http11:send_request_body.complete
+DEBUG:httpcore.http11:receive_response_headers.started request=<Request [b'POST']>
+DEBUG:httpcore.http11:receive_response_headers.complete return_value=(b'HTTP/1.1', 200, b'OK', [(b'Date', b'Sun, 29 Nov 2026 01:43:42 GMT'), (b'Content-Type', b'application/json'), (b'Transfer-Encoding', b'chunked'), (b'Connection', b'keep-alive'), (b'CF-Ray', b'a61deb5e0b511867-DFW'), (b'CF-Cache-Status', b'DYNAMIC'), (b'Server', b'cloudflare'), (b'Strict-Transport-Security', b'max-age=31536000; includeSubDomains; preload'), (b'X-Content-Type-Options', b'nosniff'), (b'access-control-expose-headers', b'X-Request-ID, Server-Timing-Total, X-OpenAI-Inference-Capacity-Reason'), (b'access-control-expose-headers', b'CF-Ray'), (b'Access-Control-Expose-Headers', b'CF-Ray'), (b'openai-organization', b'kmu-ejfdki'), (b'openai-processing-ms', b'37655'), (b'openai-project', b'proj_cNsfoXJftOvALXirhes7lUrH'), (b'openai-version', b'2020-10-01'), (b'x-ratelimit-limit-requests', b'30000'), (b'x-ratelimit-limit-tokens', b'180000000'), (b'x-ratelimit-remaining-requests', b'29999'), (b'x-ratelimit-remaining-tokens', b'179996472'), (b'x-ratelimit-reset-requests', b'2ms'), (b'x-ratelimit-reset-tokens', b'1ms'), (b'x-request-id', b'req_9fe2ac0b18ab43219c0ff3528fc90c20'), (b'set-cookie', b'__cf_bm=uNPBnkq8LR.B47stqc6DuOxS1d10yk7Hfy.sJjnusfo-1795916584.6442142-1.0.1.1-Bq55pBKKnu.OKAYtE7rVR44AlnPQtWNDrwhw1aiYzJieSiZZ0zvGH8CaIvGVdpBjj_ZgGaOup9HvGgp__qoOqnjbnCuApO3w7Tjp4nsisDuZir_3SssyOkztXWmVJoeb; HttpOnly; SameSite=None; Partitioned; Secure; Path=/; Domain=api.openai.com; Expires=Sun, 29 Nov 2026 02:13:42 GMT'), (b'Content-Encoding', b'gzip'), (b'alt-svc', b'h3=":443"; ma=86400')])
+INFO:httpx:HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+DEBUG:httpcore.http11:receive_response_body.started request=<Request [b'POST']>
+DEBUG:httpcore.http11:receive_response_body.complete
+DEBUG:httpcore.http11:response_closed.started
+DEBUG:httpcore.http11:response_closed.complete
+DEBUG:openai._base_client:HTTP Response: POST https://api.openai.com/v1/responses "200 OK" Headers([('date', 'Sun, 29 Nov 2026 01:43:42 GMT'), ('content-type', 'application/json'), ('transfer-encoding', 'chunked'), ('connection', 'keep-alive'), ('cf-ray', 'a61deb5e0b511867-DFW'), ('cf-cache-status', 'DYNAMIC'), ('server', 'cloudflare'), ('strict-transport-security', 'max-age=31536000; includeSubDomains; preload'), ('x-content-type-options', 'nosniff'), ('access-control-expose-headers', 'X-Request-ID, Server-Timing-Total, X-OpenAI-Inference-Capacity-Reason'), ('access-control-expose-headers', 'CF-Ray'), ('access-control-expose-headers', 'CF-Ray'), ('openai-organization', 'kmu-ejfdki'), ('openai-processing-ms', '37655'), ('openai-project', 'proj_cNsfoXJftOvALXirhes7lUrH'), ('openai-version', '2020-10-01'), ('x-ratelimit-limit-requests', '30000'), ('x-ratelimit-limit-tokens', '180000000'), ('x-ratelimit-remaining-requests', '29999'), ('x-ratelimit-remaining-tokens', '179996472'), ('x-ratelimit-reset-requests', '2ms'), ('x-ratelimit-reset-tokens', '1ms'), ('x-request-id', 'req_9fe2ac0b18ab43219c0ff3528fc90c20'), ('set-cookie', '__cf_bm=uNPBnkq8LR.B47stqc6DuOxS1d10yk7Hfy.sJjnusfo-1795916584.6442142-1.0.1.1-Bq55pBKKnu.OKAYtE7rVR44AlnPQtWNDrwhw1aiYzJieSiZZ0zvGH8CaIvGVdpBjj_ZgGaOup9HvGgp__qoOqnjbnCuApO3w7Tjp4nsisDuZir_3SssyOkztXWmVJoeb; HttpOnly; SameSite=None; Partitioned; Secure; Path=/; Domain=api.openai.com; Expires=Sun, 29 Nov 2026 02:13:42 GMT'), ('content-encoding', 'gzip'), ('alt-svc', 'h3=":443"; ma=86400')])
+DEBUG:openai._base_client:request_id: req_9fe2ac0b18ab43219c0ff3528fc90c20
+DEBUG:staliro.core.cost:Evaluating sample Sample(values=(70.0, 65.0, 30.0, 10.0, 5.0, 0.0, 0.0, 0.0, 0.0, 0.0))
+°æ°í: ±¸¼º ÆÄ¶ó¹ÌÅÍ °ú¼Ò ÁöÁ¤µÈ ÃÊ±âÈ­ °¨ÁöÀÇ 'Classic' ¿É¼ÇÀº ÇâÈÄ ¸±¸®½º¿¡¼­ Á¦°ÅµÉ ¿¹Á¤ÀÔ´Ï´Ù. ¸ðµ¨ 'Autotrans_shift'¿¡ ´ëÇØ ¿É¼ÇÀ» '´Ü¼ø ¹æ½Ä'À¸·Î ¼³Á¤ÇØ º¸½Ê½Ã¿À. ¸ðµ¨À» '°íÀü ¹æ½Ä'¿¡¼­ '´Ü¼ø ¹æ½Ä'À¸·Î º¯È¯ÇÏ·Á¸é <a href="matlab:helpview('simulink','ConvertClassicSimplifiedInitializationMode');">¹®¼­</a>¸¦ ÂüÁ¶ÇÏ½Ê½Ã¿À.
+DEBUG:openai._base_client:Request options: {'method': 'post', 'url': '/responses', 'files': None, 'idempotency_key': 'stainless-python-retry-4e8988e3-30a8-4ce8-b416-1859624fe731', 'json_data': {'input': [{'role': 'system', 'content': 'You are an expert optimization assistant that understands system behavior and generates a new sample point.'}, {'role': 'user', 'content': "You are an optimization assistant for a system falsification task. Your goal is to find input parameters that violate system specifications (negative robustness values indicate violations).\n\nSYSTEM SPECIFICATION TO VIOLATE:\nSTL Formula: ((G[0, 30] (rpm <= 2825)) -> (G[0,8] (speed <= 47)))\n\n\nOUTPUT VARIABLES:\nspeed\nrpm\n\nINPUT CONTROL PARAMETERS:\nThe input space has 10 dimensions representing control parameters:\nDimension 1: [0.0, 100.0] - Throttle level at t=0.0s\nDimension 2: [0.0, 100.0] - Throttle level at t=8.3s\nDimension 3: [0.0, 100.0] - Throttle level at t=16.7s\nDimension 4: [0.0, 100.0] - Throttle level at t=25.0s\nDimension 5: [0.0, 100.0] - Throttle level at t=33.3s\nDimension 6: [0.0, 100.0] - Throttle level at t=41.7s\nDimension 7: [0.0, 100.0] - Throttle level at t=50.0s\nDimension 8: [0.0, 325.0] - Brake pressure at t=0.0s\nDimension 9: [0.0, 325.0] - Brake pressure at t=25.0s\nDimension 10: [0.0, 325.0] - Brake pressure at t=50.0s\n\nOPTIMIZATION CONTEXT:\n- Lower robustness values are better (negative values indicate specification violations)\n- Use the semantic meaning of each dimension and the specification requirements to make informed decisions\n- Pay attention to the system output states to understand how inputs affect system behavior\n\nRECENT OPTIMIZATION HISTORY (last 1 samples):\nSample 1: ['70.000', '65.000', '30.000', '10.000', '5.000', '0.000', '0.000', '0.000', '0.000', '0.000'] -> Robustness: 1012.247\n    Output of Sample 1: speed: at 0.0s = 0.0, at 8.3s = 70.6, at 16.7s = 87.0, at 25.0s = 82.4, at 33.3s = 74.7, at 41.7s = 67.7, at 50.0s = 61.6; rpm: at 0.0s = 1000.0, at 8.3s = 3483.6, at 16.7s = 2780.3, at 25.0s = 2014.8, at 33.3s = 1168.8, at 41.7s = 600.0, at 50.0s = 600.0; Robustness value of 1012.247 for this sample originates from state values at time = 5.0s: speed = 54.7; rpm = 3837.2\n\nBased on this history, the specification requirements, the dimension meanings, and the observed system outputs, generate a new sample point that is different from all points above and is likely to achieve a lower robustness value (violation).\nConsider:\n1. Which parameter combinations led to lower robustness values in the history\n2. How the system outputs changed with different input parameters\n3. The physical/logical meaning of each parameter and how it affects the output variables\n4. How the specification constrains the output variables and what inputs might violate these constraints\n5. Patterns in the output states that might indicate approaching or achieving violations\nThink step by step and generate the new sample point as a comma-separated list of numeric numbers within the bounds. Do not write code. At the end of your response, put the new sample with 10 dimensions. The sample point should start with '<point>' then the comma-separated list of numbers and end with '</point>'.\n"}], 'model': 'gpt-5-mini', 'reasoning': {'effort': 'high', 'summary': None}}}
+DEBUG:openai._base_client:Sending HTTP Request: POST https://api.openai.com/v1/responses
+DEBUG:httpcore.connection:close.started
+DEBUG:httpcore.connection:close.complete
+DEBUG:httpcore.connection:connect_tcp.started host='api.openai.com' port=443 local_address=None timeout=5.0 socket_options=None
+DEBUG:httpcore.connection:connect_tcp.complete return_value=<httpcore._backends.sync.SyncStream object at 0x00000206EE2601D0>
+DEBUG:httpcore.connection:start_tls.started ssl_context=<ssl.SSLContext object at 0x00000206E5438D40> server_hostname='api.openai.com' timeout=5.0
+DEBUG:httpcore.connection:start_tls.complete return_value=<httpcore._backends.sync.SyncStream object at 0x00000206EE260510>
+DEBUG:httpcore.http11:send_request_headers.started request=<Request [b'POST']>
+DEBUG:httpcore.http11:send_request_headers.complete
+DEBUG:httpcore.http11:send_request_body.started request=<Request [b'POST']>
+DEBUG:httpcore.http11:send_request_body.complete
+DEBUG:httpcore.http11:receive_response_headers.started request=<Request [b'POST']>
+DEBUG:httpcore.http11:receive_response_headers.complete return_value=(b'HTTP/1.1', 200, b'OK', [(b'Date', b'Sun, 29 Nov 2026 01:45:32 GMT'), (b'Content-Type', b'application/json'), (b'Transfer-Encoding', b'chunked'), (b'Connection', b'keep-alive'), (b'CF-Ray', b'a61decc94aeeee0c-DFW'), (b'CF-Cache-Status', b'DYNAMIC'), (b'Server', b'cloudflare'), (b'Strict-Transport-Security', b'max-age=31536000; includeSubDomains; preload'), (b'X-Content-Type-Options', b'nosniff'), (b'access-control-expose-headers', b'X-Request-ID, Server-Timing-Total, X-OpenAI-Inference-Capacity-Reason'), (b'access-control-expose-headers', b'CF-Ray'), (b'Access-Control-Expose-Headers', b'CF-Ray'), (b'openai-organization', b'kmu-ejfdki'), (b'openai-processing-ms', b'89719'), (b'openai-project', b'proj_cNsfoXJftOvALXirhes7lUrH'), (b'openai-version', b'2020-10-01'), (b'x-ratelimit-limit-requests', b'30000'), (b'x-ratelimit-limit-tokens', b'180000000'), (b'x-ratelimit-remaining-requests', b'29999'), (b'x-ratelimit-remaining-tokens', b'179991822'), (b'x-ratelimit-reset-requests', b'2ms'), (b'x-ratelimit-reset-tokens', b'2ms'), (b'x-request-id', b'req_26b7fc7bcf5246c99cd303a5df87e993'), (b'Content-Encoding', b'gzip'), (b'alt-svc', b'h3=":443"; ma=86400')])
+INFO:httpx:HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+DEBUG:httpcore.http11:receive_response_body.started request=<Request [b'POST']>
+DEBUG:httpcore.http11:receive_response_body.complete
+DEBUG:httpcore.http11:response_closed.started
+DEBUG:httpcore.http11:response_closed.complete
+DEBUG:openai._base_client:HTTP Response: POST https://api.openai.com/v1/responses "200 OK" Headers([('date', 'Sun, 29 Nov 2026 01:45:32 GMT'), ('content-type', 'application/json'), ('transfer-encoding', 'chunked'), ('connection', 'keep-alive'), ('cf-ray', 'a61decc94aeeee0c-DFW'), ('cf-cache-status', 'DYNAMIC'), ('server', 'cloudflare'), ('strict-transport-security', 'max-age=31536000; includeSubDomains; preload'), ('x-content-type-options', 'nosniff'), ('access-control-expose-headers', 'X-Request-ID, Server-Timing-Total, X-OpenAI-Inference-Capacity-Reason'), ('access-control-expose-headers', 'CF-Ray'), ('access-control-expose-headers', 'CF-Ray'), ('openai-organization', 'kmu-ejfdki'), ('openai-processing-ms', '89719'), ('openai-project', 'proj_cNsfoXJftOvALXirhes7lUrH'), ('openai-version', '2020-10-01'), ('x-ratelimit-limit-requests', '30000'), ('x-ratelimit-limit-tokens', '180000000'), ('x-ratelimit-remaining-requests', '29999'), ('x-ratelimit-remaining-tokens', '179991822'), ('x-ratelimit-reset-requests', '2ms'), ('x-ratelimit-reset-tokens', '2ms'), ('x-request-id', 'req_26b7fc7bcf5246c99cd303a5df87e993'), ('content-encoding', 'gzip'), ('alt-svc', 'h3=":443"; ma=86400')])
+DEBUG:openai._base_client:request_id: req_26b7fc7bcf5246c99cd303a5df87e993
+DEBUG:staliro.core.cost:Evaluating sample Sample(values=(55.0, 60.0, 20.0, 5.0, 0.0, 0.0, 0.0, 30.0, 0.0, 0.0))
+°æ°í: ±¸¼º ÆÄ¶ó¹ÌÅÍ °ú¼Ò ÁöÁ¤µÈ ÃÊ±âÈ­ °¨ÁöÀÇ 'Classic' ¿É¼ÇÀº ÇâÈÄ ¸±¸®½º¿¡¼­ Á¦°ÅµÉ ¿¹Á¤ÀÔ´Ï´Ù. ¸ðµ¨ 'Autotrans_shift'¿¡ ´ëÇØ ¿É¼ÇÀ» '´Ü¼ø ¹æ½Ä'À¸·Î ¼³Á¤ÇØ º¸½Ê½Ã¿À. ¸ðµ¨À» '°íÀü ¹æ½Ä'¿¡¼­ '´Ü¼ø ¹æ½Ä'À¸·Î º¯È¯ÇÏ·Á¸é <a href="matlab:helpview('simulink','ConvertClassicSimplifiedInitializationMode');">¹®¼­</a>¸¦ ÂüÁ¶ÇÏ½Ê½Ã¿À.
+DEBUG:openai._base_client:Request options: {'method': 'post', 'url': '/responses', 'files': None, 'idempotency_key': 'stainless-python-retry-baf7d691-8043-48c2-a799-22934ebf191e', 'json_data': {'input': [{'role': 'system', 'content': 'You are an expert optimization assistant that understands system behavior and generates a new sample point.'}, {'role': 'user', 'content': "You are an optimization assistant for a system falsification task. Your goal is to find input parameters that violate system specifications (negative robustness values indicate violations).\n\nSYSTEM SPECIFICATION TO VIOLATE:\nSTL Formula: ((G[0, 30] (rpm <= 2825)) -> (G[0,8] (speed <= 47)))\n\n\nOUTPUT VARIABLES:\nspeed\nrpm\n\nINPUT CONTROL PARAMETERS:\nThe input space has 10 dimensions representing control parameters:\nDimension 1: [0.0, 100.0] - Throttle level at t=0.0s\nDimension 2: [0.0, 100.0] - Throttle level at t=8.3s\nDimension 3: [0.0, 100.0] - Throttle level at t=16.7s\nDimension 4: [0.0, 100.0] - Throttle level at t=25.0s\nDimension 5: [0.0, 100.0] - Throttle level at t=33.3s\nDimension 6: [0.0, 100.0] - Throttle level at t=41.7s\nDimension 7: [0.0, 100.0] - Throttle level at t=50.0s\nDimension 8: [0.0, 325.0] - Brake pressure at t=0.0s\nDimension 9: [0.0, 325.0] - Brake pressure at t=25.0s\nDimension 10: [0.0, 325.0] - Brake pressure at t=50.0s\n\nOPTIMIZATION CONTEXT:\n- Lower robustness values are better (negative values indicate specification violations)\n- Use the semantic meaning of each dimension and the specification requirements to make informed decisions\n- Pay attention to the system output states to understand how inputs affect system behavior\n\nRECENT OPTIMIZATION HISTORY (last 2 samples):\nSample 1: ['70.000', '65.000', '30.000', '10.000', '5.000', '0.000', '0.000', '0.000', '0.000', '0.000'] -> Robustness: 1012.247\n    Output of Sample 1: speed: at 0.0s = 0.0, at 8.3s = 70.6, at 16.7s = 87.0, at 25.0s = 82.4, at 33.3s = 74.7, at 41.7s = 67.7, at 50.0s = 61.6; rpm: at 0.0s = 1000.0, at 8.3s = 3483.6, at 16.7s = 2780.3, at 25.0s = 2014.8, at 33.3s = 1168.8, at 41.7s = 600.0, at 50.0s = 600.0; Robustness value of 1012.247 for this sample originates from state values at time = 5.0s: speed = 54.7; rpm = 3837.2\nSample 2: ['55.000', '60.000', '20.000', '5.000', '0.000', '0.000', '0.000', '30.000', '0.000', '0.000'] -> Robustness: 622.204\n    Output of Sample 2: speed: at 0.0s = 0.0, at 8.3s = 64.2, at 16.7s = 78.3, at 25.0s = 72.5, at 33.3s = 65.8, at 41.7s = 60.0, at 50.0s = 54.8; rpm: at 0.0s = 1000.0, at 8.3s = 3216.6, at 16.7s = 2376.5, at 25.0s = 1219.5, at 33.3s = 600.0, at 41.7s = 600.0, at 50.0s = 600.0; Robustness value of 622.204 for this sample originates from state values at time = 4.8s: speed = 48.5; rpm = 3447.2\n\nBased on this history, the specification requirements, the dimension meanings, and the observed system outputs, generate a new sample point that is different from all points above and is likely to achieve a lower robustness value (violation).\nConsider:\n1. Which parameter combinations led to lower robustness values in the history\n2. How the system outputs changed with different input parameters\n3. The physical/logical meaning of each parameter and how it affects the output variables\n4. How the specification constrains the output variables and what inputs might violate these constraints\n5. Patterns in the output states that might indicate approaching or achieving violations\nThink step by step and generate the new sample point as a comma-separated list of numeric numbers within the bounds. Do not write code. At the end of your response, put the new sample with 10 dimensions. The sample point should start with '<point>' then the comma-separated list of numbers and end with '</point>'.\n"}], 'model': 'gpt-5-mini', 'reasoning': {'effort': 'high', 'summary': None}}}
+DEBUG:openai._base_client:Sending HTTP Request: POST https://api.openai.com/v1/responses
+DEBUG:httpcore.http11:send_request_headers.started request=<Request [b'POST']>
+DEBUG:httpcore.http11:send_request_headers.complete
+DEBUG:httpcore.http11:send_request_body.started request=<Request [b'POST']>
+DEBUG:httpcore.http11:send_request_body.complete
+DEBUG:httpcore.http11:receive_response_headers.started request=<Request [b'POST']>
+DEBUG:httpcore.http11:receive_response_headers.complete return_value=(b'HTTP/1.1', 200, b'OK', [(b'Date', b'Sun, 29 Nov 2026 01:46:43 GMT'), (b'Content-Type', b'application/json'), (b'Transfer-Encoding', b'chunked'), (b'Connection', b'keep-alive'), (b'CF-Ray', b'a61def07df84ee0c-DFW'), (b'CF-Cache-Status', b'DYNAMIC'), (b'Server', b'cloudflare'), (b'Strict-Transport-Security', b'max-age=31536000; includeSubDomains; preload'), (b'X-Content-Type-Options', b'nosniff'), (b'access-control-expose-headers', b'X-Request-ID, Server-Timing-Total, X-OpenAI-Inference-Capacity-Reason'), (b'access-control-expose-headers', b'CF-Ray'), (b'Access-Control-Expose-Headers', b'CF-Ray'), (b'openai-organization', b'kmu-ejfdki'), (b'openai-processing-ms', b'68592'), (b'openai-project', b'proj_cNsfoXJftOvALXirhes7lUrH'), (b'openai-version', b'2020-10-01'), (b'x-ratelimit-limit-requests', b'30000'), (b'x-ratelimit-limit-tokens', b'180000000'), (b'x-ratelimit-remaining-requests', b'29999'), (b'x-ratelimit-remaining-tokens', b'179993481'), (b'x-ratelimit-reset-requests', b'2ms'), (b'x-ratelimit-reset-tokens', b'2ms'), (b'x-request-id', b'req_c9180b4d86634a5f84e05f3cee10eb4f'), (b'Content-Encoding', b'gzip'), (b'alt-svc', b'h3=":443"; ma=86400')])
+INFO:httpx:HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+DEBUG:httpcore.http11:receive_response_body.started request=<Request [b'POST']>
+DEBUG:httpcore.http11:receive_response_body.complete
+DEBUG:httpcore.http11:response_closed.started
+DEBUG:httpcore.http11:response_closed.complete
+DEBUG:openai._base_client:HTTP Response: POST https://api.openai.com/v1/responses "200 OK" Headers([('date', 'Sun, 29 Nov 2026 01:46:43 GMT'), ('content-type', 'application/json'), ('transfer-encoding', 'chunked'), ('connection', 'keep-alive'), ('cf-ray', 'a61def07df84ee0c-DFW'), ('cf-cache-status', 'DYNAMIC'), ('server', 'cloudflare'), ('strict-transport-security', 'max-age=31536000; includeSubDomains; preload'), ('x-content-type-options', 'nosniff'), ('access-control-expose-headers', 'X-Request-ID, Server-Timing-Total, X-OpenAI-Inference-Capacity-Reason'), ('access-control-expose-headers', 'CF-Ray'), ('access-control-expose-headers', 'CF-Ray'), ('openai-organization', 'kmu-ejfdki'), ('openai-processing-ms', '68592'), ('openai-project', 'proj_cNsfoXJftOvALXirhes7lUrH'), ('openai-version', '2020-10-01'), ('x-ratelimit-limit-requests', '30000'), ('x-ratelimit-limit-tokens', '180000000'), ('x-ratelimit-remaining-requests', '29999'), ('x-ratelimit-remaining-tokens', '179993481'), ('x-ratelimit-reset-requests', '2ms'), ('x-ratelimit-reset-tokens', '2ms'), ('x-request-id', 'req_c9180b4d86634a5f84e05f3cee10eb4f'), ('content-encoding', 'gzip'), ('alt-svc', 'h3=":443"; ma=86400')])
+DEBUG:openai._base_client:request_id: req_c9180b4d86634a5f84e05f3cee10eb4f
+DEBUG:staliro.core.cost:Evaluating sample Sample(values=(48.0, 52.0, 20.0, 5.0, 0.0, 0.0, 0.0, 150.0, 0.0, 0.0))
+°æ°í: ±¸¼º ÆÄ¶ó¹ÌÅÍ °ú¼Ò ÁöÁ¤µÈ ÃÊ±âÈ­ °¨ÁöÀÇ 'Classic' ¿É¼ÇÀº ÇâÈÄ ¸±¸®½º¿¡¼­ Á¦°ÅµÉ ¿¹Á¤ÀÔ´Ï´Ù. ¸ðµ¨ 'Autotrans_shift'¿¡ ´ëÇØ ¿É¼ÇÀ» '´Ü¼ø ¹æ½Ä'À¸·Î ¼³Á¤ÇØ º¸½Ê½Ã¿À. ¸ðµ¨À» '°íÀü ¹æ½Ä'¿¡¼­ '´Ü¼ø ¹æ½Ä'À¸·Î º¯È¯ÇÏ·Á¸é <a href="matlab:helpview('simulink','ConvertClassicSimplifiedInitializationMode');">¹®¼­</a>¸¦ ÂüÁ¶ÇÏ½Ê½Ã¿À.
+DEBUG:openai._base_client:Request options: {'method': 'post', 'url': '/responses', 'files': None, 'idempotency_key': 'stainless-python-retry-910f2af3-7438-4c9c-bdb8-e91d6c3be787', 'json_data': {'input': [{'role': 'system', 'content': 'You are an expert optimization assistant that understands system behavior and generates a new sample point.'}, {'role': 'user', 'content': "You are an optimization assistant for a system falsification task. Your goal is to find input parameters that violate system specifications (negative robustness values indicate violations).\n\nSYSTEM SPECIFICATION TO VIOLATE:\nSTL Formula: ((G[0, 30] (rpm <= 2825)) -> (G[0,8] (speed <= 47)))\n\n\nOUTPUT VARIABLES:\nspeed\nrpm\n\nINPUT CONTROL PARAMETERS:\nThe input space has 10 dimensions representing control parameters:\nDimension 1: [0.0, 100.0] - Throttle level at t=0.0s\nDimension 2: [0.0, 100.0] - Throttle level at t=8.3s\nDimension 3: [0.0, 100.0] - Throttle level at t=16.7s\nDimension 4: [0.0, 100.0] - Throttle level at t=25.0s\nDimension 5: [0.0, 100.0] - Throttle level at t=33.3s\nDimension 6: [0.0, 100.0] - Throttle level at t=41.7s\nDimension 7: [0.0, 100.0] - Throttle level at t=50.0s\nDimension 8: [0.0, 325.0] - Brake pressure at t=0.0s\nDimension 9: [0.0, 325.0] - Brake pressure at t=25.0s\nDimension 10: [0.0, 325.0] - Brake pressure at t=50.0s\n\nOPTIMIZATION CONTEXT:\n- Lower robustness values are better (negative values indicate specification violations)\n- Use the semantic meaning of each dimension and the specification requirements to make informed decisions\n- Pay attention to the system output states to understand how inputs affect system behavior\n\nRECENT OPTIMIZATION HISTORY (last 3 samples):\nSample 1: ['70.000', '65.000', '30.000', '10.000', '5.000', '0.000', '0.000', '0.000', '0.000', '0.000'] -> Robustness: 1012.247\n    Output of Sample 1: speed: at 0.0s = 0.0, at 8.3s = 70.6, at 16.7s = 87.0, at 25.0s = 82.4, at 33.3s = 74.7, at 41.7s = 67.7, at 50.0s = 61.6; rpm: at 0.0s = 1000.0, at 8.3s = 3483.6, at 16.7s = 2780.3, at 25.0s = 2014.8, at 33.3s = 1168.8, at 41.7s = 600.0, at 50.0s = 600.0; Robustness value of 1012.247 for this sample originates from state values at time = 5.0s: speed = 54.7; rpm = 3837.2\nSample 2: ['55.000', '60.000', '20.000', '5.000', '0.000', '0.000', '0.000', '30.000', '0.000', '0.000'] -> Robustness: 622.204\n    Output of Sample 2: speed: at 0.0s = 0.0, at 8.3s = 64.2, at 16.7s = 78.3, at 25.0s = 72.5, at 33.3s = 65.8, at 41.7s = 60.0, at 50.0s = 54.8; rpm: at 0.0s = 1000.0, at 8.3s = 3216.6, at 16.7s = 2376.5, at 25.0s = 1219.5, at 33.3s = 600.0, at 41.7s = 600.0, at 50.0s = 600.0; Robustness value of 622.204 for this sample originates from state values at time = 4.8s: speed = 48.5; rpm = 3447.2\nSample 3: ['48.000', '52.000', '20.000', '5.000', '0.000', '0.000', '0.000', '150.000', '0.000', '0.000'] -> Robustness: 260.100\n    Output of Sample 3: speed: at 0.0s = 0.0, at 8.3s = 56.8, at 16.7s = 69.4, at 25.0s = 64.9, at 33.3s = 59.2, at 41.7s = 54.1, at 50.0s = 49.5; rpm: at 0.0s = 1000.0, at 8.3s = 2897.4, at 16.7s = 2189.7, at 25.0s = 1204.5, at 33.3s = 600.0, at 41.7s = 600.0, at 50.0s = 600.0; Robustness value of 260.100 for this sample originates from state values at time = 4.8s: speed = 42.7; rpm = 3085.1\n\nBased on this history, the specification requirements, the dimension meanings, and the observed system outputs, generate a new sample point that is different from all points above and is likely to achieve a lower robustness value (violation).\nConsider:\n1. Which parameter combinations led to lower robustness values in the history\n2. How the system outputs changed with different input parameters\n3. The physical/logical meaning of each parameter and how it affects the output variables\n4. How the specification constrains the output variables and what inputs might violate these constraints\n5. Patterns in the output states that might indicate approaching or achieving violations\nThink step by step and generate the new sample point as a comma-separated list of numeric numbers within the bounds. Do not write code. At the end of your response, put the new sample with 10 dimensions. The sample point should start with '<point>' then the comma-separated list of numbers and end with '</point>'.\n"}], 'model': 'gpt-5-mini', 'reasoning': {'effort': 'high', 'summary': None}}}
+DEBUG:openai._base_client:Sending HTTP Request: POST https://api.openai.com/v1/responses
+DEBUG:httpcore.http11:send_request_headers.started request=<Request [b'POST']>
+DEBUG:httpcore.http11:send_request_headers.complete
+DEBUG:httpcore.http11:send_request_body.started request=<Request [b'POST']>
+DEBUG:httpcore.http11:send_request_body.complete
+DEBUG:httpcore.http11:receive_response_headers.started request=<Request [b'POST']>
+DEBUG:httpcore.http11:receive_response_headers.complete return_value=(b'HTTP/1.1', 200, b'OK', [(b'Date', b'Sun, 29 Nov 2026 01:48:46 GMT'), (b'Content-Type', b'application/json'), (b'Transfer-Encoding', b'chunked'), (b'Connection', b'keep-alive'), (b'CF-Ray', b'a61df0c1e813ee0c-DFW'), (b'CF-Cache-Status', b'DYNAMIC'), (b'Server', b'cloudflare'), (b'Strict-Transport-Security', b'max-age=31536000; includeSubDomains; preload'), (b'X-Content-Type-Options', b'nosniff'), (b'access-control-expose-headers', b'X-Request-ID, Server-Timing-Total, X-OpenAI-Inference-Capacity-Reason'), (b'access-control-expose-headers', b'CF-Ray'), (b'Access-Control-Expose-Headers', b'CF-Ray'), (b'openai-organization', b'kmu-ejfdki'), (b'openai-processing-ms', b'120692'), (b'openai-project', b'proj_cNsfoXJftOvALXirhes7lUrH'), (b'openai-version', b'2020-10-01'), (b'x-ratelimit-limit-requests', b'30000'), (b'x-ratelimit-limit-tokens', b'180000000'), (b'x-ratelimit-remaining-requests', b'29999'), (b'x-ratelimit-remaining-tokens', b'179987211'), (b'x-ratelimit-reset-requests', b'2ms'), (b'x-ratelimit-reset-tokens', b'4ms'), (b'x-request-id', b'req_e5836325992244e29b296bd9e5f509c2'), (b'Content-Encoding', b'gzip'), (b'alt-svc', b'h3=":443"; ma=86400')])
+INFO:httpx:HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+DEBUG:httpcore.http11:receive_response_body.started request=<Request [b'POST']>
+DEBUG:httpcore.http11:receive_response_body.complete
+DEBUG:httpcore.http11:response_closed.started
+DEBUG:httpcore.http11:response_closed.complete
+DEBUG:openai._base_client:HTTP Response: POST https://api.openai.com/v1/responses "200 OK" Headers([('date', 'Sun, 29 Nov 2026 01:48:46 GMT'), ('content-type', 'application/json'), ('transfer-encoding', 'chunked'), ('connection', 'keep-alive'), ('cf-ray', 'a61df0c1e813ee0c-DFW'), ('cf-cache-status', 'DYNAMIC'), ('server', 'cloudflare'), ('strict-transport-security', 'max-age=31536000; includeSubDomains; preload'), ('x-content-type-options', 'nosniff'), ('access-control-expose-headers', 'X-Request-ID, Server-Timing-Total, X-OpenAI-Inference-Capacity-Reason'), ('access-control-expose-headers', 'CF-Ray'), ('access-control-expose-headers', 'CF-Ray'), ('openai-organization', 'kmu-ejfdki'), ('openai-processing-ms', '120692'), ('openai-project', 'proj_cNsfoXJftOvALXirhes7lUrH'), ('openai-version', '2020-10-01'), ('x-ratelimit-limit-requests', '30000'), ('x-ratelimit-limit-tokens', '180000000'), ('x-ratelimit-remaining-requests', '29999'), ('x-ratelimit-remaining-tokens', '179987211'), ('x-ratelimit-reset-requests', '2ms'), ('x-ratelimit-reset-tokens', '4ms'), ('x-request-id', 'req_e5836325992244e29b296bd9e5f509c2'), ('content-encoding', 'gzip'), ('alt-svc', 'h3=":443"; ma=86400')])
+DEBUG:openai._base_client:request_id: req_e5836325992244e29b296bd9e5f509c2
+DEBUG:staliro.core.cost:Evaluating sample Sample(values=(47.0, 45.0, 15.0, 5.0, 0.0, 0.0, 0.0, 325.0, 0.0, 0.0))
+°æ°í: ±¸¼º ÆÄ¶ó¹ÌÅÍ °ú¼Ò ÁöÁ¤µÈ ÃÊ±âÈ­ °¨ÁöÀÇ 'Classic' ¿É¼ÇÀº ÇâÈÄ ¸±¸®½º¿¡¼­ Á¦°ÅµÉ ¿¹Á¤ÀÔ´Ï´Ù. ¸ðµ¨ 'Autotrans_shift'¿¡ ´ëÇØ ¿É¼ÇÀ» '´Ü¼ø ¹æ½Ä'À¸·Î ¼³Á¤ÇØ º¸½Ê½Ã¿À. ¸ðµ¨À» '°íÀü ¹æ½Ä'¿¡¼­ '´Ü¼ø ¹æ½Ä'À¸·Î º¯È¯ÇÏ·Á¸é <a href="matlab:helpview('simulink','ConvertClassicSimplifiedInitializationMode');">¹®¼­</a>¸¦ ÂüÁ¶ÇÏ½Ê½Ã¿À.
+°æ°í: ±¸¼º ÆÄ¶ó¹ÌÅÍ °ú¼Ò ÁöÁ¤µÈ ÃÊ±âÈ­ °¨ÁöÀÇ 'Classic' ¿É¼ÇÀº ÇâÈÄ ¸±¸®½º¿¡¼­ Á¦°ÅµÉ ¿¹Á¤ÀÔ´Ï´Ù. ¸ðµ¨ 'Autotrans_shift'¿¡ ´ëÇØ ¿É¼ÇÀ» '´Ü¼ø ¹æ½Ä'À¸·Î ¼³Á¤ÇØ º¸½Ê½Ã¿À. ¸ðµ¨À» '°íÀü ¹æ½Ä'¿¡¼­ '´Ü¼ø ¹æ½Ä'À¸·Î º¯È¯ÇÏ·Á¸é <a href="matlab:helpview('simulink','ConvertClassicSimplifiedInitializationMode');">¹®¼­</a>¸¦ ÂüÁ¶ÇÏ½Ê½Ã¿À.
+DEBUG:PIL.PngImagePlugin:STREAM b'IHDR' 16 13
+DEBUG:PIL.PngImagePlugin:STREAM b'sBIT' 41 4
+DEBUG:PIL.PngImagePlugin:b'sBIT' 41 4 (unknown)
+DEBUG:PIL.PngImagePlugin:STREAM b'pHYs' 57 9
+DEBUG:PIL.PngImagePlugin:STREAM b'IDAT' 78 1189
+DEBUG:PIL.PngImagePlugin:STREAM b'IHDR' 16 13
+DEBUG:PIL.PngImagePlugin:STREAM b'sBIT' 41 4
+DEBUG:PIL.PngImagePlugin:b'sBIT' 41 4 (unknown)
+DEBUG:PIL.PngImagePlugin:STREAM b'pHYs' 57 9
+DEBUG:PIL.PngImagePlugin:STREAM b'IDAT' 78 2994
+DEBUG:PIL.PngImagePlugin:STREAM b'IHDR' 16 13
+DEBUG:PIL.PngImagePlugin:STREAM b'sBIT' 41 4
+DEBUG:PIL.PngImagePlugin:b'sBIT' 41 4 (unknown)
+DEBUG:PIL.PngImagePlugin:STREAM b'pHYs' 57 9
+DEBUG:PIL.PngImagePlugin:STREAM b'IDAT' 78 696
+DEBUG:PIL.PngImagePlugin:STREAM b'IHDR' 16 13
+DEBUG:PIL.PngImagePlugin:STREAM b'sBIT' 41 4
+DEBUG:PIL.PngImagePlugin:b'sBIT' 41 4 (unknown)
+DEBUG:PIL.PngImagePlugin:STREAM b'pHYs' 57 9
+DEBUG:PIL.PngImagePlugin:STREAM b'IDAT' 78 526
+DEBUG:PIL.PngImagePlugin:STREAM b'IHDR' 16 13
+DEBUG:PIL.PngImagePlugin:STREAM b'sBIT' 41 4
+DEBUG:PIL.PngImagePlugin:b'sBIT' 41 4 (unknown)
+DEBUG:PIL.PngImagePlugin:STREAM b'pHYs' 57 9
+DEBUG:PIL.PngImagePlugin:STREAM b'IDAT' 78 499
+DEBUG:PIL.PngImagePlugin:STREAM b'IHDR' 16 13
+DEBUG:PIL.PngImagePlugin:STREAM b'sBIT' 41 4
+DEBUG:PIL.PngImagePlugin:b'sBIT' 41 4 (unknown)
+DEBUG:PIL.PngImagePlugin:STREAM b'pHYs' 57 9
+DEBUG:PIL.PngImagePlugin:STREAM b'IDAT' 78 673
+DEBUG:PIL.PngImagePlugin:STREAM b'IHDR' 16 13
+DEBUG:PIL.PngImagePlugin:STREAM b'sBIT' 41 4
+DEBUG:PIL.PngImagePlugin:b'sBIT' 41 4 (unknown)
+DEBUG:PIL.PngImagePlugin:STREAM b'pHYs' 57 9
+DEBUG:PIL.PngImagePlugin:STREAM b'IDAT' 78 922
+DEBUG:PIL.PngImagePlugin:STREAM b'IHDR' 16 13
+DEBUG:PIL.PngImagePlugin:STREAM b'sBIT' 41 4
+DEBUG:PIL.PngImagePlugin:b'sBIT' 41 4 (unknown)
+DEBUG:PIL.PngImagePlugin:STREAM b'pHYs' 57 9
+DEBUG:PIL.PngImagePlugin:STREAM b'IDAT' 78 568
+DEBUG:PIL.PngImagePlugin:STREAM b'IHDR' 16 13
+DEBUG:PIL.PngImagePlugin:STREAM b'sBIT' 41 4
+DEBUG:PIL.PngImagePlugin:b'sBIT' 41 4 (unknown)
+DEBUG:PIL.PngImagePlugin:STREAM b'pHYs' 57 9
+DEBUG:PIL.PngImagePlugin:STREAM b'IDAT' 78 626
+Model Initialized
+DEBUG: Found only generic names ['t__', 'u__'], checking other sources
+DEBUG: Found GraphicalInterface inputs: ['throttle', 'brake']
+DEBUG: Extracted inputs from Autotrans_shift.mdl: [{'name': 'throttle', 'type': 'graphical_interface_inport'}, {'name': 'brake', 'type': 'graphical_interface_inport'}]
+DEBUG: Processing input 0: throttle
+DEBUG: Processing input 1: brake
+Analyzing specification: AT6b_thr2
+Formula: ((G[0, 30] (rpm <= 2825)) -> (G[0,8] (speed <= 47)))
+Variables: {'speed': 0, 'rpm': 1}
+Random seed: 14
+--------------------------------------------------
+Warning: Failed to load optimization state from None: expected str, bytes or os.PathLike object, not NoneType
+No saved state found at None, starting fresh
+Analysis execution time: 343.92 seconds
+Results saved to CSV: ./autotrans_all_specs/results_LLMGB.csv
+
+==================================================
+ROBUSTNESS ANALYSIS
+==================================================
+Robustness value: -1.007049
+ðŸš¨ SPECIFICATION VIOLATED! Counterexample found.
+Violation severity: 1.007049
+
+Violation analysis:
+Specification: ((G[0, 30] (rpm <= 2825)) -> (G[0,8] (speed <= 47)))
+Variable mappings: {'speed': 0, 'rpm': 1}
+
+Trace analysis around potential violation points:
+  t=0.00s: speed=0.00 rpm=1000.00
+  t=12.50s: speed=56.82 rpm=2093.00
+  t=25.00s: speed=53.29 rpm=1157.26
+  t=37.50s: speed=46.69 rpm=600.00
+  t=50.00s: speed=40.93 rpm=600.00
+
+Variable ranges during simulation:
+  speed: min=0.00 at t=0.00s, max=57.71 at t=14.70s
+  rpm: min=600.00 at t=28.56s, max=2822.41 at t=5.04s
+
+Counterexample input sample: Sample(values=(47.0, 45.0, 15.0, 5.0, 0.0, 0.0, 0.0, 325.0, 0.0, 0.0))
+
+Analysis report saved as: ./autotrans_all_specs/LLMGB/AT6b_thr2_LLMGB_seed14_report.txt
+LLM prompts saved as: ./autotrans_all_specs/LLMGB/AT6b_thr2_LLMGB_seed14_prompts.txt
+Trace values saved to CSV: ./autotrans_all_specs/LLMGB/AT6b_thr2_LLMGB_seed14_report.csv
+Overall robustness: -1.0070
+Analyzing formula: ((G[0, 30] (rpm <= 2825)) -> (G[0,8] (speed <= 47)))
+
+Analyzing node: implies
+  Formula: (G[0, 30] (rpm <= 2825)) -> (G[0,8] (speed <= 47))
+  Antecedent (Â¬p) robustness: -2.5922
+  Consequent (q) robustness: -1.0070
+  Consequent is limiting
+
+Analyzing node: always
+  Formula: G[0,8] (speed <= 47)
+  Interval: [0.0, 8.0]
+  Critical time: 8.00 (index 800)
+  Child robustness at critical time: -1.0070
+
+Analyzing node: atomic
+  Formula: speed <= 47
+
+Critical time found at t=8.000s
+Robustness: -1.0070
+
+Plot saved as: ./autotrans_all_specs/LLMGB/AT6b_thr2_LLMGB_seed14_report.jpeg
+DEBUG:httpcore.connection:close.started
+DEBUG:httpcore.connection:close.complete
