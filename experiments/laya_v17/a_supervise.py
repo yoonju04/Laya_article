@@ -46,21 +46,57 @@ def free_ram_mb() -> int:
         return -1
 
 
+def _decode_w(b: bytes) -> str:
+    if not b:
+        return ""
+    for enc in ("utf-8", "mbcs", "cp949", "latin-1"):
+        try:
+            return b.decode(enc)
+        except UnicodeDecodeError:
+            continue
+    return b.decode("latin-1", errors="replace")
+
+
 def matlab_count() -> int:
-    """Count MATLAB.exe / matlab.exe via tasklist (no powershell -Command)."""
+    """Count MATLAB.exe / matlab.exe via tasklist bytes (Korean Windows tasklist is not UTF-8)."""
     if os.name != "nt":
         return 0
     n = 0
     for name in ("MATLAB.exe", "matlab.exe"):
         try:
             r = subprocess.run(["tasklist", "/FI", f"IMAGENAME eq {name}", "/FO", "CSV", "/NH"],
-                               capture_output=True, text=True, timeout=30)
-            for line in (r.stdout or "").splitlines():
+                               capture_output=True, timeout=30)
+            text = _decode_w(r.stdout or b"")
+            for line in text.splitlines():
                 if name.lower() in line.lower() and "INFO:" not in line:
                     n += 1
         except Exception:
             pass
     return n
+
+
+def running_a_run_lanes() -> set[tuple[str, str, str]]:
+    """(spec, arm, seeds) already being served by a live a_run process (avoid duplicate engines)."""
+    found: set[tuple[str, str, str]] = set()
+    if os.name != "nt":
+        return found
+    try:
+        r = subprocess.run(["wmic", "process", "where", "name='python.exe'", "get", "CommandLine"],
+                           capture_output=True, timeout=30)
+        text = _decode_w(r.stdout or b"")
+    except Exception:
+        text = ""
+    # fallback: already parsed from command line tokens
+    import re
+    for line in text.splitlines():
+        if "experiments.laya_v17.a_run" not in line:
+            continue
+        ms = re.search(r"--spec\s+(\S+)", line)
+        ma = re.search(r"--arm\s+(\S+)", line)
+        md = re.search(r"--seeds\s+(\S+)", line)
+        if ms and ma and md:
+            found.add((ms.group(1), ma.group(1), md.group(1)))
+    return found
 
 
 def can_start_new() -> tuple[bool, str]:
@@ -130,7 +166,13 @@ def main(argv=None) -> None:
             if not ok:
                 print(json.dumps(dict(event="wait", reason=why, pending=len(pending), running=len(procs))), flush=True)
                 break
-            spec, arm, seeds = pending.pop(0)
+            spec, arm, seeds = pending[0]
+            running = running_a_run_lanes()
+            if (spec, arm, seeds) in running:
+                pending.pop(0)
+                print(json.dumps(dict(event="skip_running", lane=(spec, arm, seeds), running=sorted(running))), flush=True)
+                continue
+            pending.pop(0)
             tag = f"{spec}_{arm}_{seeds}"
             lp = logd / f"{tag}.out"
             cmd = [PY, "-u", "-m", "experiments.laya_v17.a_run",

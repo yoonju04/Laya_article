@@ -16,16 +16,33 @@ import sys
 import time
 from pathlib import Path
 
-import numpy as np
-
 os.environ.setdefault("HF_HUB_OFFLINE", "1")
 
-from experiments.laya_v10.prompts import aggregate_pairwise_scores
 from experiments.laya_v17 import refuse_spec, SECTION4_SPECS
 
 
 def tie_key(spec_id: str, qid: str, option_id: str) -> str:
     return hashlib.sha256(f"{spec_id}|{qid}|{option_id}".encode("utf-8")).hexdigest()
+
+
+def aggregate_pairwise_scores(pair_probs: dict[tuple[int, int], tuple[float, float]], n: int) -> dict:
+    """Same formula as experiments.laya_v10.prompts.aggregate_pairwise_scores (inlined: GPU venv has no scipy)."""
+    win = [[0.0] * n for _ in range(n)]
+    for i in range(n):
+        for j in range(i + 1, n):
+            pA_ij, pB_ij = pair_probs[(i, j)]
+            pA_ji, pB_ji = pair_probs[(j, i)]
+            p_i = 0.5 * (float(pA_ij) + float(pB_ji))
+            p_j = 0.5 * (float(pB_ij) + float(pA_ji))
+            tot = p_i + p_j
+            if tot > 0:
+                p_i /= tot
+                p_j /= tot
+            win[i][j] = p_i
+            win[j][i] = p_j
+    scores = [float(sum(win[i]) / (n - 1)) for i in range(n)]
+    return dict(scores=scores, win_matrix=win)
+
 
 
 def rank_options(spec_id: str, qid: str, option_ids: list[str], scores: list[float]) -> dict:
