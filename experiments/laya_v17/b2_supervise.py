@@ -73,6 +73,7 @@ def main(argv=None) -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--out", default="results/laya_v17/B/b2")
     ap.add_argument("--i-am-launching", action="store_true")
+    ap.add_argument("--max-engines", type=int, default=3, help="cap this supervisor's live MATLAB lanes (leave room for R3)")
     a = ap.parse_args(argv)
     if not a.i_am_launching:
         raise SystemExit("refusing: needs --i-am-launching")
@@ -112,6 +113,8 @@ def main(argv=None) -> None:
                 print(json.dumps(dict(event="skip_running", lane=(spec, arm, seeds))), flush=True)
                 continue
             ok, why = can_start_new()
+            if a.max_engines is not None and len(procs) >= a.max_engines:
+                ok, why = False, f"b2 max_engines={a.max_engines} running={len(procs)}"
             if not ok:
                 print(json.dumps(dict(event="wait", reason=why, pending=len(pending), running=len(procs),
                                       next_lane=(spec, arm, seeds))), flush=True)

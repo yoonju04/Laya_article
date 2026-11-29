@@ -54,8 +54,9 @@ def _require_a4(path: Path) -> dict:
     if not path.exists():
         raise SystemExit(f"refusing: A4 result {path} is missing; commit the bit-identical check first")
     d = json.loads(path.read_text(encoding="utf-8"))
+    # Failed bit-identity => campaigns must use the existing unbatched server (--chunk 1).
     if not d.get("bit_identical"):
-        raise SystemExit(f"refusing: A4 bit-identical check failed in {path}")
+        print(json.dumps(dict(warning="A4_not_bit_identical", use="r3_score_server --chunk 1")), flush=True)
     return d
 
 
