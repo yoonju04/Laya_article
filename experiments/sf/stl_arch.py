@@ -101,6 +101,9 @@ AT_REQS["AT6b_ren"] = AT_REQS["AT6b"]
 AT_REQS["AT6c_ren"] = AT_REQS["AT6c"]
 AT_REQS["AT6b_thr"] = lambda v, w, g: _at6(v, w, 8, 48, 2900)
 AT_REQS["AT6c_thr"] = lambda v, w, g: _at6(v, w, 20, 62, 2900)
+# v16-A _thr2 (research/laya_v16A_protocol.md §2 selection)
+AT_REQS["AT6b_thr2"] = lambda v, w, g: _at6(v, w, 8, 47, 2825)
+AT_REQS["AT6c_thr2"] = lambda v, w, g: _at6(v, w, 20, 61, 2825)
 AT_REQS["AT6abc"] = lambda v, w, g: min(AT_REQS["AT6a"](v, w, g), AT_REQS["AT6b"](v, w, g), AT_REQS["AT6c"](v, w, g))
 
 # ---------------------------------------------------------------- CC

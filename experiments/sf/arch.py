@@ -39,6 +39,9 @@ SPECS = {
     "AT6c_ren": dict(model="AT", rename=True, base="AT6c", stl="(G[0,30] (sig04 < 3000)) -> (G[0,20] (sig03 < 65))"),
     "AT6b_thr": dict(model="AT", base="AT6b", stl="(G[0,30] (rpm < 2900)) -> (G[0,8] (speed < 48))"),
     "AT6c_thr": dict(model="AT", base="AT6c", stl="(G[0,30] (rpm < 2900)) -> (G[0,20] (speed < 62))"),
+    # v16-A _thr2 (research/laya_v16A_protocol.md §2 selection)
+    "AT6b_thr2": dict(model="AT", base="AT6b", stl="(G[0,30] (rpm < 2825)) -> (G[0,8] (speed < 47))"),
+    "AT6c_thr2": dict(model="AT", base="AT6c", stl="(G[0,30] (rpm < 2825)) -> (G[0,20] (speed < 61))"),
 }
 MODELS_I1 = {
     "AT": dict(mdl="Autotrans_shift", T=50.0, signals=[("throttle", 0.0, 100.0, 7), ("brake", 0.0, 325.0, 3)],
