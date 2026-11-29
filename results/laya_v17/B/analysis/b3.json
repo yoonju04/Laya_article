@@ -1,0 +1,745 @@
+{
+  "protocol": "laya_v17_B",
+  "section": "B3",
+  "section4_label": "4절 사양",
+  "integrity": {
+    "ok": true,
+    "n_done": 240,
+    "n_jsonl": 240,
+    "n_campaigns": 240
+  },
+  "arms": {
+    "AT51 GP-rho": {
+      "n": 40,
+      "successes": 0,
+      "mean_ttff": 101.0,
+      "section4_label": "4절 사양",
+      "dwell": {
+        "n_campaigns": 40,
+        "n_with_d_min": 35,
+        "n_without_d_min": 5,
+        "all_campaigns": {
+          "n": 35,
+          "min": 2.88,
+          "max": 28.57,
+          "mean": 11.30857142857143,
+          "median": 9.36
+        },
+        "counterexamples": null,
+        "cx_rows": []
+      }
+    },
+    "AT51 GP-J": {
+      "n": 40,
+      "successes": 8,
+      "mean_ttff": 95.8,
+      "section4_label": "4절 사양",
+      "dwell": {
+        "n_campaigns": 40,
+        "n_with_d_min": 32,
+        "n_without_d_min": 8,
+        "all_campaigns": {
+          "n": 32,
+          "min": 2.28,
+          "max": 37.05,
+          "mean": 4.7825,
+          "median": 3.7350000000000003
+        },
+        "counterexamples": {
+          "n": 8,
+          "min": 2.28,
+          "max": 2.49,
+          "mean": 2.38125,
+          "median": 2.4
+        },
+        "cx_rows": [
+          {
+            "seed": 11,
+            "ttff": 80,
+            "shortest_dwell": 2.4,
+            "best_rho": -0.5
+          },
+          {
+            "seed": 27,
+            "ttff": 75,
+            "shortest_dwell": 2.49,
+            "best_rho": -0.5
+          },
+          {
+            "seed": 28,
+            "ttff": 68,
+            "shortest_dwell": 2.48,
+            "best_rho": -0.5
+          },
+          {
+            "seed": 30,
+            "ttff": 87,
+            "shortest_dwell": 2.28,
+            "best_rho": -0.5
+          },
+          {
+            "seed": 35,
+            "ttff": 71,
+            "shortest_dwell": 2.28,
+            "best_rho": -0.5
+          },
+          {
+            "seed": 40,
+            "ttff": 75,
+            "shortest_dwell": 2.44,
+            "best_rho": -0.5
+          },
+          {
+            "seed": 45,
+            "ttff": 78,
+            "shortest_dwell": 2.28,
+            "best_rho": -0.5
+          },
+          {
+            "seed": 48,
+            "ttff": 66,
+            "shortest_dwell": 2.4,
+            "best_rho": -0.5
+          }
+        ]
+      }
+    },
+    "AT51 GP-LJ": {
+      "n": 40,
+      "successes": 1,
+      "mean_ttff": 100.425,
+      "section4_label": "4절 사양",
+      "dwell": {
+        "n_campaigns": 40,
+        "n_with_d_min": 35,
+        "n_without_d_min": 5,
+        "all_campaigns": {
+          "n": 35,
+          "min": 2.04,
+          "max": 20.53,
+          "mean": 5.684857142857143,
+          "median": 4.32
+        },
+        "counterexamples": {
+          "n": 1,
+          "min": 2.04,
+          "max": 2.04,
+          "mean": 2.04,
+          "median": 2.04
+        },
+        "cx_rows": [
+          {
+            "seed": 27,
+            "ttff": 78,
+            "shortest_dwell": 2.04,
+            "best_rho": -0.5
+          }
+        ]
+      }
+    },
+    "AT51 GP-RJ": {
+      "n": 40,
+      "successes": 1,
+      "mean_ttff": 100.35,
+      "section4_label": "4절 사양",
+      "dwell": {
+        "n_campaigns": 40,
+        "n_with_d_min": 28,
+        "n_without_d_min": 12,
+        "all_campaigns": {
+          "n": 28,
+          "min": 2.49,
+          "max": 30.81,
+          "mean": 10.258928571428571,
+          "median": 9.36
+        },
+        "counterexamples": {
+          "n": 1,
+          "min": 2.49,
+          "max": 2.49,
+          "mean": 2.49,
+          "median": 2.49
+        },
+        "cx_rows": [
+          {
+            "seed": 27,
+            "ttff": 75,
+            "shortest_dwell": 2.49,
+            "best_rho": -0.5
+          }
+        ]
+      }
+    },
+    "AT54 GP-rho": {
+      "n": 20,
+      "successes": 3,
+      "mean_ttff": 93.65,
+      "section4_label": "4절 사양",
+      "dwell": {
+        "n_campaigns": 20,
+        "n_with_d_min": 20,
+        "n_without_d_min": 0,
+        "all_campaigns": {
+          "n": 20,
+          "min": 2.12,
+          "max": 10.24,
+          "mean": 5.6659999999999995,
+          "median": 4.93
+        },
+        "counterexamples": {
+          "n": 3,
+          "min": 2.12,
+          "max": 2.4,
+          "mean": 2.236666666666667,
+          "median": 2.19
+        },
+        "cx_rows": [
+          {
+            "seed": 23,
+            "ttff": 54,
+            "shortest_dwell": 2.4,
+            "best_rho": -0.5
+          },
+          {
+            "seed": 27,
+            "ttff": 25,
+            "shortest_dwell": 2.19,
+            "best_rho": -0.5
+          },
+          {
+            "seed": 28,
+            "ttff": 77,
+            "shortest_dwell": 2.12,
+            "best_rho": -0.5
+          }
+        ]
+      }
+    },
+    "AT54 GP-J": {
+      "n": 20,
+      "successes": 2,
+      "mean_ttff": 96.6,
+      "section4_label": "4절 사양",
+      "dwell": {
+        "n_campaigns": 20,
+        "n_with_d_min": 20,
+        "n_without_d_min": 0,
+        "all_campaigns": {
+          "n": 20,
+          "min": 2.04,
+          "max": 11.04,
+          "mean": 5.604,
+          "median": 5.405
+        },
+        "counterexamples": {
+          "n": 2,
+          "min": 2.04,
+          "max": 2.44,
+          "mean": 2.24,
+          "median": 2.24
+        },
+        "cx_rows": [
+          {
+            "seed": 26,
+            "ttff": 66,
+            "shortest_dwell": 2.44,
+            "best_rho": -0.5
+          },
+          {
+            "seed": 30,
+            "ttff": 48,
+            "shortest_dwell": 2.04,
+            "best_rho": -0.5
+          }
+        ]
+      }
+    },
+    "AT54 GP-LJ": {
+      "n": 20,
+      "successes": 3,
+      "mean_ttff": 95.75,
+      "section4_label": "4절 사양",
+      "dwell": {
+        "n_campaigns": 20,
+        "n_with_d_min": 20,
+        "n_without_d_min": 0,
+        "all_campaigns": {
+          "n": 20,
+          "min": 2.12,
+          "max": 10.56,
+          "mean": 5.7555,
+          "median": 5.455
+        },
+        "counterexamples": {
+          "n": 3,
+          "min": 2.12,
+          "max": 2.36,
+          "mean": 2.2666666666666666,
+          "median": 2.32
+        },
+        "cx_rows": [
+          {
+            "seed": 14,
+            "ttff": 47,
+            "shortest_dwell": 2.36,
+            "best_rho": -0.5
+          },
+          {
+            "seed": 23,
+            "ttff": 77,
+            "shortest_dwell": 2.32,
+            "best_rho": -0.5
+          },
+          {
+            "seed": 27,
+            "ttff": 74,
+            "shortest_dwell": 2.12,
+            "best_rho": -0.5
+          }
+        ]
+      }
+    },
+    "AT54 GP-RJ": {
+      "n": 20,
+      "successes": 1,
+      "mean_ttff": 97.4,
+      "section4_label": "4절 사양",
+      "dwell": {
+        "n_campaigns": 20,
+        "n_with_d_min": 20,
+        "n_without_d_min": 0,
+        "all_campaigns": {
+          "n": 20,
+          "min": 2.19,
+          "max": 11.64,
+          "mean": 7.2125,
+          "median": 8.24
+        },
+        "counterexamples": {
+          "n": 1,
+          "min": 2.19,
+          "max": 2.19,
+          "mean": 2.19,
+          "median": 2.19
+        },
+        "cx_rows": [
+          {
+            "seed": 27,
+            "ttff": 29,
+            "shortest_dwell": 2.19,
+            "best_rho": -0.5
+          }
+        ]
+      }
+    }
+  },
+  "primaries": {
+    "primary_1_GP-J_vs_GP-rho_AT51": {
+      "W": 8,
+      "L": 0,
+      "T": 32,
+      "n_tested": 8,
+      "p": 0.0078125,
+      "p_holm": 0.015625,
+      "pass": true,
+      "note": "W = GP-J faster (smaller TTFF) than GP-rho; AT51 seeds 11–50; 4절 사양",
+      "keys": 40
+    },
+    "primary_2_GP-LJ_vs_GP-RJ_AT51": {
+      "W": 0,
+      "L": 1,
+      "T": 39,
+      "n_tested": 1,
+      "p": 1.0,
+      "p_holm": 1.0,
+      "pass": false,
+      "note": "W = GP-LJ faster (smaller TTFF) than GP-RJ; AT51 seeds 11–50; 4절 사양",
+      "keys": 40
+    },
+    "aux_GP-J_vs_GP-rho_AT54": {
+      "W": 2,
+      "L": 3,
+      "T": 15,
+      "n_tested": 5,
+      "p": 1.0,
+      "note": "W = GP-J faster than GP-rho; AT54 seeds 11–30; 4절 사양; descriptive, no verdict",
+      "keys": 20
+    },
+    "aux_GP-LJ_vs_GP-RJ_AT54": {
+      "W": 2,
+      "L": 1,
+      "T": 17,
+      "n_tested": 3,
+      "p": 1.0,
+      "note": "W = GP-LJ faster than GP-RJ; AT54 seeds 11–30; 4절 사양; descriptive, no verdict",
+      "keys": 20
+    }
+  },
+  "pairs": {
+    "AT51": {
+      "11": {
+        "GP-rho": 101,
+        "GP-J": 80,
+        "GP-LJ": 101,
+        "GP-RJ": 101
+      },
+      "12": {
+        "GP-rho": 101,
+        "GP-J": 101,
+        "GP-LJ": 101,
+        "GP-RJ": 101
+      },
+      "13": {
+        "GP-rho": 101,
+        "GP-J": 101,
+        "GP-LJ": 101,
+        "GP-RJ": 101
+      },
+      "14": {
+        "GP-rho": 101,
+        "GP-J": 101,
+        "GP-LJ": 101,
+        "GP-RJ": 101
+      },
+      "15": {
+        "GP-rho": 101,
+        "GP-J": 101,
+        "GP-LJ": 101,
+        "GP-RJ": 101
+      },
+      "16": {
+        "GP-rho": 101,
+        "GP-J": 101,
+        "GP-LJ": 101,
+        "GP-RJ": 101
+      },
+      "17": {
+        "GP-rho": 101,
+        "GP-J": 101,
+        "GP-LJ": 101,
+        "GP-RJ": 101
+      },
+      "18": {
+        "GP-rho": 101,
+        "GP-J": 101,
+        "GP-LJ": 101,
+        "GP-RJ": 101
+      },
+      "19": {
+        "GP-rho": 101,
+        "GP-J": 101,
+        "GP-LJ": 101,
+        "GP-RJ": 101
+      },
+      "20": {
+        "GP-rho": 101,
+        "GP-J": 101,
+        "GP-LJ": 101,
+        "GP-RJ": 101
+      },
+      "21": {
+        "GP-rho": 101,
+        "GP-J": 101,
+        "GP-LJ": 101,
+        "GP-RJ": 101
+      },
+      "22": {
+        "GP-rho": 101,
+        "GP-J": 101,
+        "GP-LJ": 101,
+        "GP-RJ": 101
+      },
+      "23": {
+        "GP-rho": 101,
+        "GP-J": 101,
+        "GP-LJ": 101,
+        "GP-RJ": 101
+      },
+      "24": {
+        "GP-rho": 101,
+        "GP-J": 101,
+        "GP-LJ": 101,
+        "GP-RJ": 101
+      },
+      "25": {
+        "GP-rho": 101,
+        "GP-J": 101,
+        "GP-LJ": 101,
+        "GP-RJ": 101
+      },
+      "26": {
+        "GP-rho": 101,
+        "GP-J": 101,
+        "GP-LJ": 101,
+        "GP-RJ": 101
+      },
+      "27": {
+        "GP-rho": 101,
+        "GP-J": 75,
+        "GP-LJ": 78,
+        "GP-RJ": 75
+      },
+      "28": {
+        "GP-rho": 101,
+        "GP-J": 68,
+        "GP-LJ": 101,
+        "GP-RJ": 101
+      },
+      "29": {
+        "GP-rho": 101,
+        "GP-J": 101,
+        "GP-LJ": 101,
+        "GP-RJ": 101
+      },
+      "30": {
+        "GP-rho": 101,
+        "GP-J": 87,
+        "GP-LJ": 101,
+        "GP-RJ": 101
+      },
+      "31": {
+        "GP-rho": 101,
+        "GP-J": 101,
+        "GP-LJ": 101,
+        "GP-RJ": 101
+      },
+      "32": {
+        "GP-rho": 101,
+        "GP-J": 101,
+        "GP-LJ": 101,
+        "GP-RJ": 101
+      },
+      "33": {
+        "GP-rho": 101,
+        "GP-J": 101,
+        "GP-LJ": 101,
+        "GP-RJ": 101
+      },
+      "34": {
+        "GP-rho": 101,
+        "GP-J": 101,
+        "GP-LJ": 101,
+        "GP-RJ": 101
+      },
+      "35": {
+        "GP-rho": 101,
+        "GP-J": 71,
+        "GP-LJ": 101,
+        "GP-RJ": 101
+      },
+      "36": {
+        "GP-rho": 101,
+        "GP-J": 101,
+        "GP-LJ": 101,
+        "GP-RJ": 101
+      },
+      "37": {
+        "GP-rho": 101,
+        "GP-J": 101,
+        "GP-LJ": 101,
+        "GP-RJ": 101
+      },
+      "38": {
+        "GP-rho": 101,
+        "GP-J": 101,
+        "GP-LJ": 101,
+        "GP-RJ": 101
+      },
+      "39": {
+        "GP-rho": 101,
+        "GP-J": 101,
+        "GP-LJ": 101,
+        "GP-RJ": 101
+      },
+      "40": {
+        "GP-rho": 101,
+        "GP-J": 75,
+        "GP-LJ": 101,
+        "GP-RJ": 101
+      },
+      "41": {
+        "GP-rho": 101,
+        "GP-J": 101,
+        "GP-LJ": 101,
+        "GP-RJ": 101
+      },
+      "42": {
+        "GP-rho": 101,
+        "GP-J": 101,
+        "GP-LJ": 101,
+        "GP-RJ": 101
+      },
+      "43": {
+        "GP-rho": 101,
+        "GP-J": 101,
+        "GP-LJ": 101,
+        "GP-RJ": 101
+      },
+      "44": {
+        "GP-rho": 101,
+        "GP-J": 101,
+        "GP-LJ": 101,
+        "GP-RJ": 101
+      },
+      "45": {
+        "GP-rho": 101,
+        "GP-J": 78,
+        "GP-LJ": 101,
+        "GP-RJ": 101
+      },
+      "46": {
+        "GP-rho": 101,
+        "GP-J": 101,
+        "GP-LJ": 101,
+        "GP-RJ": 101
+      },
+      "47": {
+        "GP-rho": 101,
+        "GP-J": 101,
+        "GP-LJ": 101,
+        "GP-RJ": 101
+      },
+      "48": {
+        "GP-rho": 101,
+        "GP-J": 66,
+        "GP-LJ": 101,
+        "GP-RJ": 101
+      },
+      "49": {
+        "GP-rho": 101,
+        "GP-J": 101,
+        "GP-LJ": 101,
+        "GP-RJ": 101
+      },
+      "50": {
+        "GP-rho": 101,
+        "GP-J": 101,
+        "GP-LJ": 101,
+        "GP-RJ": 101
+      }
+    },
+    "AT54": {
+      "11": {
+        "GP-rho": 101,
+        "GP-J": 101,
+        "GP-LJ": 101,
+        "GP-RJ": 101
+      },
+      "12": {
+        "GP-rho": 101,
+        "GP-J": 101,
+        "GP-LJ": 101,
+        "GP-RJ": 101
+      },
+      "13": {
+        "GP-rho": 101,
+        "GP-J": 101,
+        "GP-LJ": 101,
+        "GP-RJ": 101
+      },
+      "14": {
+        "GP-rho": 101,
+        "GP-J": 101,
+        "GP-LJ": 47,
+        "GP-RJ": 101
+      },
+      "15": {
+        "GP-rho": 101,
+        "GP-J": 101,
+        "GP-LJ": 101,
+        "GP-RJ": 101
+      },
+      "16": {
+        "GP-rho": 101,
+        "GP-J": 101,
+        "GP-LJ": 101,
+        "GP-RJ": 101
+      },
+      "17": {
+        "GP-rho": 101,
+        "GP-J": 101,
+        "GP-LJ": 101,
+        "GP-RJ": 101
+      },
+      "18": {
+        "GP-rho": 101,
+        "GP-J": 101,
+        "GP-LJ": 101,
+        "GP-RJ": 101
+      },
+      "19": {
+        "GP-rho": 101,
+        "GP-J": 101,
+        "GP-LJ": 101,
+        "GP-RJ": 101
+      },
+      "20": {
+        "GP-rho": 101,
+        "GP-J": 101,
+        "GP-LJ": 101,
+        "GP-RJ": 101
+      },
+      "21": {
+        "GP-rho": 101,
+        "GP-J": 101,
+        "GP-LJ": 101,
+        "GP-RJ": 101
+      },
+      "22": {
+        "GP-rho": 101,
+        "GP-J": 101,
+        "GP-LJ": 101,
+        "GP-RJ": 101
+      },
+      "23": {
+        "GP-rho": 54,
+        "GP-J": 101,
+        "GP-LJ": 77,
+        "GP-RJ": 101
+      },
+      "24": {
+        "GP-rho": 101,
+        "GP-J": 101,
+        "GP-LJ": 101,
+        "GP-RJ": 101
+      },
+      "25": {
+        "GP-rho": 101,
+        "GP-J": 101,
+        "GP-LJ": 101,
+        "GP-RJ": 101
+      },
+      "26": {
+        "GP-rho": 101,
+        "GP-J": 66,
+        "GP-LJ": 101,
+        "GP-RJ": 101
+      },
+      "27": {
+        "GP-rho": 25,
+        "GP-J": 101,
+        "GP-LJ": 74,
+        "GP-RJ": 29
+      },
+      "28": {
+        "GP-rho": 77,
+        "GP-J": 101,
+        "GP-LJ": 101,
+        "GP-RJ": 101
+      },
+      "29": {
+        "GP-rho": 101,
+        "GP-J": 101,
+        "GP-LJ": 101,
+        "GP-RJ": 101
+      },
+      "30": {
+        "GP-rho": 101,
+        "GP-J": 48,
+        "GP-LJ": 101,
+        "GP-RJ": 101
+      }
+    }
+  },
+  "note": "Official verdict is the two AT51 Holm-adjusted primaries only. AT54 tests are descriptive."
+}
