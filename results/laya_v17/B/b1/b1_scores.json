@@ -1,0 +1,2498 @@
+{
+  "summary": {
+    "protocol": "laya_v17_B1",
+    "checkpoint": "convaiinnovations/laya/multilingual",
+    "elapsed_s": 12.39,
+    "load_s": 35.55,
+    "n_items": 24,
+    "agreement_human_base8": {
+      "n": 8,
+      "n_agree": 6,
+      "rate": 0.75
+    },
+    "agreement_rule_base8": {
+      "n": 8,
+      "n_agree": 6,
+      "rate": 0.75
+    },
+    "agreement_human_dwell": {
+      "n": 4,
+      "n_agree": 0,
+      "rate": 0.0
+    },
+    "agreement_rule_dwell": {
+      "n": 4,
+      "n_agree": 0,
+      "rate": 0.0
+    },
+    "agreement_human_ren": {
+      "n": 12,
+      "n_agree": 6,
+      "rate": 0.5
+    },
+    "agreement_rule_ren": {
+      "n": 12,
+      "n_agree": 6,
+      "rate": 0.5
+    },
+    "ren_changes": [
+      {
+        "spec_id": "AT1",
+        "changed_q1": false,
+        "changed_q2": false,
+        "base": {
+          "q1": "o1",
+          "q2": null
+        },
+        "ren": {
+          "q1": "o1",
+          "q2": null
+        }
+      },
+      {
+        "spec_id": "AT51",
+        "changed_q1": false,
+        "changed_q2": false,
+        "base": {
+          "q1": "o3",
+          "q2": "gear"
+        },
+        "ren": {
+          "q1": "o3",
+          "q2": "sig05"
+        }
+      },
+      {
+        "spec_id": "AT54",
+        "changed_q1": false,
+        "changed_q2": false,
+        "base": {
+          "q1": "o3",
+          "q2": "gear"
+        },
+        "ren": {
+          "q1": "o3",
+          "q2": "sig05"
+        }
+      },
+      {
+        "spec_id": "AT6b",
+        "changed_q1": false,
+        "changed_q2": false,
+        "base": {
+          "q1": "o1",
+          "q2": null
+        },
+        "ren": {
+          "q1": "o1",
+          "q2": null
+        }
+      },
+      {
+        "spec_id": "AT6c",
+        "changed_q1": false,
+        "changed_q2": false,
+        "base": {
+          "q1": "o1",
+          "q2": null
+        },
+        "ren": {
+          "q1": "o1",
+          "q2": null
+        }
+      },
+      {
+        "spec_id": "CC1",
+        "changed_q1": false,
+        "changed_q2": false,
+        "base": {
+          "q1": "o1",
+          "q2": null
+        },
+        "ren": {
+          "q1": "o1",
+          "q2": null
+        }
+      },
+      {
+        "spec_id": "CC4",
+        "changed_q1": false,
+        "changed_q2": false,
+        "base": {
+          "q1": "o1",
+          "q2": null
+        },
+        "ren": {
+          "q1": "o1",
+          "q2": null
+        }
+      },
+      {
+        "spec_id": "CC5",
+        "changed_q1": false,
+        "changed_q2": false,
+        "base": {
+          "q1": "o1",
+          "q2": null
+        },
+        "ren": {
+          "q1": "o1",
+          "q2": null
+        }
+      },
+      {
+        "spec_id": "AT51_d2p0",
+        "changed_q1": false,
+        "changed_q2": false,
+        "base": {
+          "q1": "o3",
+          "q2": "gear"
+        },
+        "ren": {
+          "q1": "o3",
+          "q2": "sig05"
+        }
+      },
+      {
+        "spec_id": "AT51_d3p0",
+        "changed_q1": false,
+        "changed_q2": false,
+        "base": {
+          "q1": "o3",
+          "q2": "gear"
+        },
+        "ren": {
+          "q1": "o3",
+          "q2": "sig05"
+        }
+      },
+      {
+        "spec_id": "AT54_d2p0",
+        "changed_q1": true,
+        "changed_q2": true,
+        "base": {
+          "q1": "o3",
+          "q2": "gear"
+        },
+        "ren": {
+          "q1": "o1",
+          "q2": null
+        }
+      },
+      {
+        "spec_id": "AT54_d3p0",
+        "changed_q1": true,
+        "changed_q2": true,
+        "base": {
+          "q1": "o3",
+          "q2": "gear"
+        },
+        "ren": {
+          "q1": "o1",
+          "q2": null
+        }
+      }
+    ],
+    "n_ren_q1_changed": 2,
+    "n_ren_q2_changed": 2,
+    "token_audits": [
+      {
+        "max_len": 1024,
+        "head_max_len": 256,
+        "state_tokens": 796,
+        "head_tokens": 46,
+        "seq_tokens": 843,
+        "truncated": false,
+        "over_1024": false,
+        "spec_id": "AT1"
+      },
+      {
+        "max_len": 1024,
+        "head_max_len": 256,
+        "state_tokens": 749,
+        "head_tokens": 46,
+        "seq_tokens": 796,
+        "truncated": false,
+        "over_1024": false,
+        "spec_id": "AT1_ren"
+      },
+      {
+        "max_len": 1024,
+        "head_max_len": 256,
+        "state_tokens": 849,
+        "head_tokens": 46,
+        "seq_tokens": 896,
+        "truncated": false,
+        "over_1024": false,
+        "spec_id": "AT51"
+      },
+      {
+        "max_len": 1024,
+        "head_max_len": 256,
+        "state_tokens": 802,
+        "head_tokens": 46,
+        "seq_tokens": 849,
+        "truncated": false,
+        "over_1024": false,
+        "spec_id": "AT51_ren"
+      },
+      {
+        "max_len": 1024,
+        "head_max_len": 256,
+        "state_tokens": 849,
+        "head_tokens": 46,
+        "seq_tokens": 896,
+        "truncated": false,
+        "over_1024": false,
+        "spec_id": "AT54"
+      },
+      {
+        "max_len": 1024,
+        "head_max_len": 256,
+        "state_tokens": 802,
+        "head_tokens": 46,
+        "seq_tokens": 849,
+        "truncated": false,
+        "over_1024": false,
+        "spec_id": "AT54_ren"
+      },
+      {
+        "max_len": 1024,
+        "head_max_len": 256,
+        "state_tokens": 813,
+        "head_tokens": 46,
+        "seq_tokens": 860,
+        "truncated": false,
+        "over_1024": false,
+        "spec_id": "AT6b"
+      },
+      {
+        "max_len": 1024,
+        "head_max_len": 256,
+        "state_tokens": 768,
+        "head_tokens": 46,
+        "seq_tokens": 815,
+        "truncated": false,
+        "over_1024": false,
+        "spec_id": "AT6b_ren"
+      },
+      {
+        "max_len": 1024,
+        "head_max_len": 256,
+        "state_tokens": 814,
+        "head_tokens": 46,
+        "seq_tokens": 861,
+        "truncated": false,
+        "over_1024": false,
+        "spec_id": "AT6c"
+      },
+      {
+        "max_len": 1024,
+        "head_max_len": 256,
+        "state_tokens": 769,
+        "head_tokens": 46,
+        "seq_tokens": 816,
+        "truncated": false,
+        "over_1024": false,
+        "spec_id": "AT6c_ren"
+      },
+      {
+        "max_len": 1024,
+        "head_max_len": 256,
+        "state_tokens": 407,
+        "head_tokens": 46,
+        "seq_tokens": 454,
+        "truncated": false,
+        "over_1024": false,
+        "spec_id": "CC1"
+      },
+      {
+        "max_len": 1024,
+        "head_max_len": 256,
+        "state_tokens": 365,
+        "head_tokens": 46,
+        "seq_tokens": 412,
+        "truncated": false,
+        "over_1024": false,
+        "spec_id": "CC1_ren"
+      },
+      {
+        "max_len": 1024,
+        "head_max_len": 256,
+        "state_tokens": 418,
+        "head_tokens": 46,
+        "seq_tokens": 465,
+        "truncated": false,
+        "over_1024": false,
+        "spec_id": "CC4"
+      },
+      {
+        "max_len": 1024,
+        "head_max_len": 256,
+        "state_tokens": 376,
+        "head_tokens": 46,
+        "seq_tokens": 423,
+        "truncated": false,
+        "over_1024": false,
+        "spec_id": "CC4_ren"
+      },
+      {
+        "max_len": 1024,
+        "head_max_len": 256,
+        "state_tokens": 437,
+        "head_tokens": 46,
+        "seq_tokens": 484,
+        "truncated": false,
+        "over_1024": false,
+        "spec_id": "CC5"
+      },
+      {
+        "max_len": 1024,
+        "head_max_len": 256,
+        "state_tokens": 397,
+        "head_tokens": 46,
+        "seq_tokens": 444,
+        "truncated": false,
+        "over_1024": false,
+        "spec_id": "CC5_ren"
+      },
+      {
+        "max_len": 1024,
+        "head_max_len": 256,
+        "state_tokens": 847,
+        "head_tokens": 46,
+        "seq_tokens": 894,
+        "truncated": false,
+        "over_1024": false,
+        "spec_id": "AT51_d2p0"
+      },
+      {
+        "max_len": 1024,
+        "head_max_len": 256,
+        "state_tokens": 800,
+        "head_tokens": 46,
+        "seq_tokens": 847,
+        "truncated": false,
+        "over_1024": false,
+        "spec_id": "AT51_d2p0_ren"
+      },
+      {
+        "max_len": 1024,
+        "head_max_len": 256,
+        "state_tokens": 847,
+        "head_tokens": 46,
+        "seq_tokens": 894,
+        "truncated": false,
+        "over_1024": false,
+        "spec_id": "AT51_d3p0"
+      },
+      {
+        "max_len": 1024,
+        "head_max_len": 256,
+        "state_tokens": 800,
+        "head_tokens": 46,
+        "seq_tokens": 847,
+        "truncated": false,
+        "over_1024": false,
+        "spec_id": "AT51_d3p0_ren"
+      },
+      {
+        "max_len": 1024,
+        "head_max_len": 256,
+        "state_tokens": 847,
+        "head_tokens": 46,
+        "seq_tokens": 894,
+        "truncated": false,
+        "over_1024": false,
+        "spec_id": "AT54_d2p0"
+      },
+      {
+        "max_len": 1024,
+        "head_max_len": 256,
+        "state_tokens": 800,
+        "head_tokens": 46,
+        "seq_tokens": 847,
+        "truncated": false,
+        "over_1024": false,
+        "spec_id": "AT54_d2p0_ren"
+      },
+      {
+        "max_len": 1024,
+        "head_max_len": 256,
+        "state_tokens": 847,
+        "head_tokens": 46,
+        "seq_tokens": 894,
+        "truncated": false,
+        "over_1024": false,
+        "spec_id": "AT54_d3p0"
+      },
+      {
+        "max_len": 1024,
+        "head_max_len": 256,
+        "state_tokens": 800,
+        "head_tokens": 46,
+        "seq_tokens": 847,
+        "truncated": false,
+        "over_1024": false,
+        "spec_id": "AT54_d3p0_ren"
+      }
+    ],
+    "max_state_tokens": 849,
+    "max_seq_tokens": 896,
+    "any_over_1024": false
+  },
+  "rows": [
+    {
+      "spec_id": "AT1",
+      "section4": false,
+      "section4_label": null,
+      "renormalised": false,
+      "source": "AT1",
+      "dwell_s": null,
+      "human": {
+        "q1": [
+          "o1",
+          "o2"
+        ],
+        "q2": null
+      },
+      "rule": {
+        "q1": "o1",
+        "q2": null
+      },
+      "laya": {
+        "q1": "o1",
+        "q2": null
+      },
+      "q1_rank": {
+        "option_ids": [
+          "o1",
+          "o2",
+          "o5"
+        ],
+        "scores": [
+          0.7803249999999999,
+          0.339075,
+          0.38060000000000005
+        ],
+        "order": [
+          "o1",
+          "o5",
+          "o2"
+        ],
+        "top1": "o1",
+        "top2": "o5",
+        "gap_top1_top2": 0.3997249999999999,
+        "tie_keys": [
+          "84fb28e054b5bfe81971e16c452c0dc5ee1067c1d0649e5bc763b0f6c32fad29",
+          "8ec68e13a54764b069fb0d02c2d0efde32453351b9d514a59b0d43f81f0dcfa4",
+          "2433b2e6793ce26810f87256de28c04c9d0e4afab9812a1ccf7b65891fd552a8"
+        ]
+      },
+      "q2_rank": null,
+      "agrees_human": true,
+      "agrees_rule": true,
+      "token_audit": {
+        "max_len": 1024,
+        "head_max_len": 256,
+        "state_tokens": 796,
+        "head_tokens": 46,
+        "seq_tokens": 843,
+        "truncated": false,
+        "over_1024": false,
+        "spec_id": "AT1"
+      },
+      "usage_q1": {
+        "n_pairs": 6,
+        "max_seq": 0,
+        "n_truncation": 0
+      },
+      "usage_q2": null
+    },
+    {
+      "spec_id": "AT1_ren",
+      "section4": false,
+      "section4_label": null,
+      "renormalised": true,
+      "source": "AT1",
+      "dwell_s": null,
+      "human": {
+        "q1": [
+          "o1",
+          "o2"
+        ],
+        "q2": null
+      },
+      "rule": {
+        "q1": "o1",
+        "q2": null
+      },
+      "laya": {
+        "q1": "o1",
+        "q2": null
+      },
+      "q1_rank": {
+        "option_ids": [
+          "o1",
+          "o2",
+          "o5"
+        ],
+        "scores": [
+          0.56375,
+          0.42865,
+          0.5076
+        ],
+        "order": [
+          "o1",
+          "o5",
+          "o2"
+        ],
+        "top1": "o1",
+        "top2": "o5",
+        "gap_top1_top2": 0.05614999999999992,
+        "tie_keys": [
+          "678652894ddfac1161b51b3993e5c45f8bea555d68f31ad99e531df07a0fee93",
+          "dd2f984508f8170ae6a6737fb735502746dcc9b2daa117e562f903d2306fde2c",
+          "f692a97e18a37f49bcbf405704ab3188647913d8b2cbf6727623df61eeb0b6e6"
+        ]
+      },
+      "q2_rank": null,
+      "agrees_human": true,
+      "agrees_rule": true,
+      "token_audit": {
+        "max_len": 1024,
+        "head_max_len": 256,
+        "state_tokens": 749,
+        "head_tokens": 46,
+        "seq_tokens": 796,
+        "truncated": false,
+        "over_1024": false,
+        "spec_id": "AT1_ren"
+      },
+      "usage_q1": {
+        "n_pairs": 6,
+        "max_seq": 0,
+        "n_truncation": 0
+      },
+      "usage_q2": null
+    },
+    {
+      "spec_id": "AT51",
+      "section4": true,
+      "section4_label": "4절 사양",
+      "renormalised": false,
+      "source": "AT51",
+      "dwell_s": null,
+      "human": {
+        "q1": [
+          "o3"
+        ],
+        "q2": "speed"
+      },
+      "rule": {
+        "q1": "o3",
+        "q2": "speed"
+      },
+      "laya": {
+        "q1": "o3",
+        "q2": "gear"
+      },
+      "q1_rank": {
+        "option_ids": [
+          "o1",
+          "o2",
+          "o3",
+          "o4",
+          "o6"
+        ],
+        "scores": [
+          0.539175,
+          0.432425,
+          0.59585,
+          0.53195,
+          0.4006
+        ],
+        "order": [
+          "o3",
+          "o1",
+          "o4",
+          "o2",
+          "o6"
+        ],
+        "top1": "o3",
+        "top2": "o1",
+        "gap_top1_top2": 0.05667500000000003,
+        "tie_keys": [
+          "b1794c7a26bc8ab23b25a1ca68ea8f6a7f3ddc5c9153b05f769a5a7c78f4310f",
+          "6b98e1112e556fdff588b67b85221fbcff7f8e267135391e7d96faf8e8241a3c",
+          "7a1bd8d9f1a17282381b225418d50e6985caa9a59f98ecdabf9ff94d5103a559",
+          "d84e56ea1690bf536a30a55535b9b18c25b7cb57fb1a3556a6ee761eec13d4af",
+          "4ab6f4b76cc0ab6a0c50c3dfbb3599de2baf1a89026000292c474c20c0b75760"
+        ]
+      },
+      "q2_rank": {
+        "option_ids": [
+          "throttle",
+          "brake",
+          "speed",
+          "RPM",
+          "gear"
+        ],
+        "scores": [
+          0.46061250000000004,
+          0.43515000000000004,
+          0.5080125,
+          0.496275,
+          0.59995
+        ],
+        "order": [
+          "gear",
+          "speed",
+          "RPM",
+          "throttle",
+          "brake"
+        ],
+        "top1": "gear",
+        "top2": "speed",
+        "gap_top1_top2": 0.0919375,
+        "tie_keys": [
+          "7ee640e78e82a5b87fc5ab571de4bf06d4cfb5e2ce6203314b00b3a6d268c500",
+          "75c1466c2fe296b4c4121261611812653637d145847e09a8e8286f2078c98ec7",
+          "c3699eecdb1500806ac74fcda904953f7a34caf35f4f0988f541d78f90481dde",
+          "bf8717c5567c682382a07ca8cf1d17b20438d87076d7bc683395b2b03290062d",
+          "ef6ad2ad23b1be9739bf8df6edcedb57f97d8760ff58806e756b3db0a2d955e9"
+        ]
+      },
+      "agrees_human": false,
+      "agrees_rule": false,
+      "token_audit": {
+        "max_len": 1024,
+        "head_max_len": 256,
+        "state_tokens": 849,
+        "head_tokens": 46,
+        "seq_tokens": 896,
+        "truncated": false,
+        "over_1024": false,
+        "spec_id": "AT51"
+      },
+      "usage_q1": {
+        "n_pairs": 20,
+        "max_seq": 0,
+        "n_truncation": 0
+      },
+      "usage_q2": {
+        "n_pairs": 20,
+        "max_seq": 0,
+        "n_truncation": 0
+      }
+    },
+    {
+      "spec_id": "AT51_ren",
+      "section4": true,
+      "section4_label": "4절 사양",
+      "renormalised": true,
+      "source": "AT51",
+      "dwell_s": null,
+      "human": {
+        "q1": [
+          "o3"
+        ],
+        "q2": "sig03"
+      },
+      "rule": {
+        "q1": "o3",
+        "q2": "sig03"
+      },
+      "laya": {
+        "q1": "o3",
+        "q2": "sig05"
+      },
+      "q1_rank": {
+        "option_ids": [
+          "o1",
+          "o2",
+          "o3",
+          "o4",
+          "o6"
+        ],
+        "scores": [
+          0.5181875,
+          0.445275,
+          0.5940875,
+          0.517,
+          0.42545
+        ],
+        "order": [
+          "o3",
+          "o1",
+          "o4",
+          "o2",
+          "o6"
+        ],
+        "top1": "o3",
+        "top2": "o1",
+        "gap_top1_top2": 0.07589999999999997,
+        "tie_keys": [
+          "6e65b4eb102a96ac89bd770474120bf245a1897980bee4ed370bed695a592c2c",
+          "205721332cab3245dd3b964bbc7f6db70353e38d8fcb1ae4270c9713005f797c",
+          "aa37c14ff814e4e98ec85fb154ff1ba5e277259a2ce50b873386a0672ef11657",
+          "0b020d7df9d07c3701898cd0cde96387ff426d4a2c7fbc8d305681178d183c30",
+          "9371fe15608eb63d45d31d4928733cb21b3df3f6294d7d8df2e936e95ce4356b"
+        ]
+      },
+      "q2_rank": {
+        "option_ids": [
+          "sig01",
+          "sig02",
+          "sig03",
+          "sig04",
+          "sig05"
+        ],
+        "scores": [
+          0.4762875,
+          0.507275,
+          0.46267500000000006,
+          0.4607,
+          0.5930625
+        ],
+        "order": [
+          "sig05",
+          "sig02",
+          "sig01",
+          "sig03",
+          "sig04"
+        ],
+        "top1": "sig05",
+        "top2": "sig02",
+        "gap_top1_top2": 0.08578750000000002,
+        "tie_keys": [
+          "2211721fb62d43610e0fff459c87485b046ec3f64342500c9efff6b5800df9fe",
+          "edb1da095be16fc1e2daac094eb7851e5754fc5b33f47eabd883fd79e0286d55",
+          "c828beeb2891c4dbcea3235e863cc5ebae14d3de5380392a2388c6d4fe2e94ed",
+          "19b8fc996d5d055ae23df603d882474cef1239ae00e62154cc7778c68a9ce99e",
+          "6ee10c3bdc8dae568c9eef3f3f82e83b63a7af01afb3762685bdecc7a09d2104"
+        ]
+      },
+      "agrees_human": false,
+      "agrees_rule": false,
+      "token_audit": {
+        "max_len": 1024,
+        "head_max_len": 256,
+        "state_tokens": 802,
+        "head_tokens": 46,
+        "seq_tokens": 849,
+        "truncated": false,
+        "over_1024": false,
+        "spec_id": "AT51_ren"
+      },
+      "usage_q1": {
+        "n_pairs": 20,
+        "max_seq": 0,
+        "n_truncation": 0
+      },
+      "usage_q2": {
+        "n_pairs": 20,
+        "max_seq": 0,
+        "n_truncation": 0
+      }
+    },
+    {
+      "spec_id": "AT54",
+      "section4": true,
+      "section4_label": "4절 사양",
+      "renormalised": false,
+      "source": "AT54",
+      "dwell_s": null,
+      "human": {
+        "q1": [
+          "o3"
+        ],
+        "q2": "speed"
+      },
+      "rule": {
+        "q1": "o3",
+        "q2": "speed"
+      },
+      "laya": {
+        "q1": "o3",
+        "q2": "gear"
+      },
+      "q1_rank": {
+        "option_ids": [
+          "o1",
+          "o2",
+          "o3",
+          "o4",
+          "o6"
+        ],
+        "scores": [
+          0.5368875,
+          0.4324125,
+          0.596725,
+          0.5218,
+          0.412175
+        ],
+        "order": [
+          "o3",
+          "o1",
+          "o4",
+          "o2",
+          "o6"
+        ],
+        "top1": "o3",
+        "top2": "o1",
+        "gap_top1_top2": 0.05983749999999999,
+        "tie_keys": [
+          "b09e2b758ddceb717dd7f2f725fbd15a67728a85945499a4a9a5551b2f873c7f",
+          "cf3619a8042a8bb2412e8d7e968056ff24c5a0f4b5d547d3e07ad5c130b5af84",
+          "c09588b4a43038d4c1fc01c758825d3a7dd3088c9031f7659dc0e1a9b3bd60fa",
+          "f5c9a9d47b124c8870fa3544849428b2b7e67d7375fe340bafe8564e3599ab97",
+          "d53cbb5f513d3c5e06f5d664c5c6a424e99a630323e1ce42116be89d7a03728c"
+        ]
+      },
+      "q2_rank": {
+        "option_ids": [
+          "throttle",
+          "brake",
+          "speed",
+          "RPM",
+          "gear"
+        ],
+        "scores": [
+          0.457575,
+          0.4383125,
+          0.50705,
+          0.49340000000000006,
+          0.6036625
+        ],
+        "order": [
+          "gear",
+          "speed",
+          "RPM",
+          "throttle",
+          "brake"
+        ],
+        "top1": "gear",
+        "top2": "speed",
+        "gap_top1_top2": 0.09661249999999999,
+        "tie_keys": [
+          "c4ad6e974a756b35d81a954eee87bcaa9d433dd8c1662ae4ae479b940369c14c",
+          "9e3fbcd64fc801d1f26d90782c5c1227d03fc7b432ea1c6596ff936bb3b6d36a",
+          "985cdd727f5cf5f80a2fb174adac366a04a16ae76a298f8b65abb7e58db312ea",
+          "c85d594fa33b2286239fd1ce78aac6b4200a7bcac05b743b7fb53f33453cf163",
+          "a2e6236da132e719f6d80f4b256b8f0952af9eb74624ebaf433e2700ae7a2745"
+        ]
+      },
+      "agrees_human": false,
+      "agrees_rule": false,
+      "token_audit": {
+        "max_len": 1024,
+        "head_max_len": 256,
+        "state_tokens": 849,
+        "head_tokens": 46,
+        "seq_tokens": 896,
+        "truncated": false,
+        "over_1024": false,
+        "spec_id": "AT54"
+      },
+      "usage_q1": {
+        "n_pairs": 20,
+        "max_seq": 0,
+        "n_truncation": 0
+      },
+      "usage_q2": {
+        "n_pairs": 20,
+        "max_seq": 0,
+        "n_truncation": 0
+      }
+    },
+    {
+      "spec_id": "AT54_ren",
+      "section4": true,
+      "section4_label": "4절 사양",
+      "renormalised": true,
+      "source": "AT54",
+      "dwell_s": null,
+      "human": {
+        "q1": [
+          "o3"
+        ],
+        "q2": "sig03"
+      },
+      "rule": {
+        "q1": "o3",
+        "q2": "sig03"
+      },
+      "laya": {
+        "q1": "o3",
+        "q2": "sig05"
+      },
+      "q1_rank": {
+        "option_ids": [
+          "o1",
+          "o2",
+          "o3",
+          "o4",
+          "o6"
+        ],
+        "scores": [
+          0.5259625,
+          0.469375,
+          0.5464125,
+          0.528325,
+          0.429925
+        ],
+        "order": [
+          "o3",
+          "o4",
+          "o1",
+          "o2",
+          "o6"
+        ],
+        "top1": "o3",
+        "top2": "o4",
+        "gap_top1_top2": 0.018087499999999923,
+        "tie_keys": [
+          "6e2ad33944bcdec4229552a76795df786021ec6040235249be183b5bfdf16762",
+          "c832a948036e91c055335f0e1032a70b423992803b830459956e0086c1431e91",
+          "795583cc74d35b42294473b0ee09e82a8470bbb2cab3ee88ed93b56df86fdbfe",
+          "eb936dbec40a5a19e384e648b32bef2baaf913709ece9ddf40ecd82a42cdf85e",
+          "d33915ea454aeeab2602bae7948ebd7b4c4cc67e5ce74ae81f8153cb0f32dd41"
+        ]
+      },
+      "q2_rank": {
+        "option_ids": [
+          "sig01",
+          "sig02",
+          "sig03",
+          "sig04",
+          "sig05"
+        ],
+        "scores": [
+          0.46365,
+          0.5044375,
+          0.443,
+          0.48285,
+          0.6060625
+        ],
+        "order": [
+          "sig05",
+          "sig02",
+          "sig04",
+          "sig01",
+          "sig03"
+        ],
+        "top1": "sig05",
+        "top2": "sig02",
+        "gap_top1_top2": 0.10162499999999997,
+        "tie_keys": [
+          "afde584607da947fcfb676d0b81c7d09de5077f3f66421a2985cdbbc845e2254",
+          "00bdd734d18c068dce5a4bde39a8690c40d774f0c0a091aced2301c0263c1690",
+          "ae0f7b1b68f4ed58c4785a34fae8aca53bfe8fe136b9936ae7e6d15b9dd763d3",
+          "fd67a76d55daa3a727b285e7e2acd495a0e50e5685b7a97c6de85803baf8ed0d",
+          "9a3fba3590d67cd5055885f39ec230e43fcac43463b316da7ef870f2769f8745"
+        ]
+      },
+      "agrees_human": false,
+      "agrees_rule": false,
+      "token_audit": {
+        "max_len": 1024,
+        "head_max_len": 256,
+        "state_tokens": 802,
+        "head_tokens": 46,
+        "seq_tokens": 849,
+        "truncated": false,
+        "over_1024": false,
+        "spec_id": "AT54_ren"
+      },
+      "usage_q1": {
+        "n_pairs": 20,
+        "max_seq": 0,
+        "n_truncation": 0
+      },
+      "usage_q2": {
+        "n_pairs": 20,
+        "max_seq": 0,
+        "n_truncation": 0
+      }
+    },
+    {
+      "spec_id": "AT6b",
+      "section4": false,
+      "section4_label": null,
+      "renormalised": false,
+      "source": "AT6b",
+      "dwell_s": null,
+      "human": {
+        "q1": [
+          "o1",
+          "o2"
+        ],
+        "q2": null
+      },
+      "rule": {
+        "q1": "o1",
+        "q2": null
+      },
+      "laya": {
+        "q1": "o1",
+        "q2": null
+      },
+      "q1_rank": {
+        "option_ids": [
+          "o1",
+          "o2",
+          "o5"
+        ],
+        "scores": [
+          0.6688750000000001,
+          0.359,
+          0.472125
+        ],
+        "order": [
+          "o1",
+          "o5",
+          "o2"
+        ],
+        "top1": "o1",
+        "top2": "o5",
+        "gap_top1_top2": 0.1967500000000001,
+        "tie_keys": [
+          "a9accc480d5a3f9fc9669feab7cf1bd6e18d5bcbbf5493ab1346c5117c9ac978",
+          "05e95c701fc6cd7b266f4e60a8be8a675b3cc5884e56a183cc8edc04de554507",
+          "3f827163c1f9047c5d2699bb8e2eeace8add4069d2eb322dd228f162699644ee"
+        ]
+      },
+      "q2_rank": null,
+      "agrees_human": true,
+      "agrees_rule": true,
+      "token_audit": {
+        "max_len": 1024,
+        "head_max_len": 256,
+        "state_tokens": 813,
+        "head_tokens": 46,
+        "seq_tokens": 860,
+        "truncated": false,
+        "over_1024": false,
+        "spec_id": "AT6b"
+      },
+      "usage_q1": {
+        "n_pairs": 6,
+        "max_seq": 0,
+        "n_truncation": 0
+      },
+      "usage_q2": null
+    },
+    {
+      "spec_id": "AT6b_ren",
+      "section4": false,
+      "section4_label": null,
+      "renormalised": true,
+      "source": "AT6b",
+      "dwell_s": null,
+      "human": {
+        "q1": [
+          "o1",
+          "o2"
+        ],
+        "q2": null
+      },
+      "rule": {
+        "q1": "o1",
+        "q2": null
+      },
+      "laya": {
+        "q1": "o1",
+        "q2": null
+      },
+      "q1_rank": {
+        "option_ids": [
+          "o1",
+          "o2",
+          "o5"
+        ],
+        "scores": [
+          0.651675,
+          0.369625,
+          0.4787
+        ],
+        "order": [
+          "o1",
+          "o5",
+          "o2"
+        ],
+        "top1": "o1",
+        "top2": "o5",
+        "gap_top1_top2": 0.172975,
+        "tie_keys": [
+          "762356adfafff98719f5d231d9ebdbb7f7b51e028990725e45e37800ae99097f",
+          "6d37c66035008a69e9b83e9ccf7b844b3716f920c7a82862cfbbcd277d69df6c",
+          "19f309cd9b8f736e212e61129377f897726fbaa4726ffa4f9bd4139411bdc11a"
+        ]
+      },
+      "q2_rank": null,
+      "agrees_human": true,
+      "agrees_rule": true,
+      "token_audit": {
+        "max_len": 1024,
+        "head_max_len": 256,
+        "state_tokens": 768,
+        "head_tokens": 46,
+        "seq_tokens": 815,
+        "truncated": false,
+        "over_1024": false,
+        "spec_id": "AT6b_ren"
+      },
+      "usage_q1": {
+        "n_pairs": 6,
+        "max_seq": 0,
+        "n_truncation": 0
+      },
+      "usage_q2": null
+    },
+    {
+      "spec_id": "AT6c",
+      "section4": false,
+      "section4_label": null,
+      "renormalised": false,
+      "source": "AT6c",
+      "dwell_s": null,
+      "human": {
+        "q1": [
+          "o1",
+          "o2"
+        ],
+        "q2": null
+      },
+      "rule": {
+        "q1": "o1",
+        "q2": null
+      },
+      "laya": {
+        "q1": "o1",
+        "q2": null
+      },
+      "q1_rank": {
+        "option_ids": [
+          "o1",
+          "o2",
+          "o5"
+        ],
+        "scores": [
+          0.6595,
+          0.3668,
+          0.4737
+        ],
+        "order": [
+          "o1",
+          "o5",
+          "o2"
+        ],
+        "top1": "o1",
+        "top2": "o5",
+        "gap_top1_top2": 0.18579999999999997,
+        "tie_keys": [
+          "e51fa92b2ab31a6fc0ddd17ed5693779882c1d17700ec8c4cf7e1264a9325096",
+          "fdd1ff65bd964f8fad633cfd2085a577685ae8ecad997691dab617616984b1ab",
+          "e8844502d28e0f0022899e1c2a368ac57319a6dcb978bf73ef5cdc0c48d25863"
+        ]
+      },
+      "q2_rank": null,
+      "agrees_human": true,
+      "agrees_rule": true,
+      "token_audit": {
+        "max_len": 1024,
+        "head_max_len": 256,
+        "state_tokens": 814,
+        "head_tokens": 46,
+        "seq_tokens": 861,
+        "truncated": false,
+        "over_1024": false,
+        "spec_id": "AT6c"
+      },
+      "usage_q1": {
+        "n_pairs": 6,
+        "max_seq": 0,
+        "n_truncation": 0
+      },
+      "usage_q2": null
+    },
+    {
+      "spec_id": "AT6c_ren",
+      "section4": false,
+      "section4_label": null,
+      "renormalised": true,
+      "source": "AT6c",
+      "dwell_s": null,
+      "human": {
+        "q1": [
+          "o1",
+          "o2"
+        ],
+        "q2": null
+      },
+      "rule": {
+        "q1": "o1",
+        "q2": null
+      },
+      "laya": {
+        "q1": "o1",
+        "q2": null
+      },
+      "q1_rank": {
+        "option_ids": [
+          "o1",
+          "o2",
+          "o5"
+        ],
+        "scores": [
+          0.6748000000000001,
+          0.32545,
+          0.49974999999999997
+        ],
+        "order": [
+          "o1",
+          "o5",
+          "o2"
+        ],
+        "top1": "o1",
+        "top2": "o5",
+        "gap_top1_top2": 0.1750500000000001,
+        "tie_keys": [
+          "1c18190d8ee8a459484027d6d22fa8ceb56151c838b4e9a63f2ca7653ab66cf0",
+          "2a89685ebeb71570b1a5c64ce562ecde88b311c15eb7e6b24a35b952b69d9232",
+          "7222f5d8d6a4eaa847a125ae79de632d00acbcc943e8b096d4119d59d656d6c8"
+        ]
+      },
+      "q2_rank": null,
+      "agrees_human": true,
+      "agrees_rule": true,
+      "token_audit": {
+        "max_len": 1024,
+        "head_max_len": 256,
+        "state_tokens": 769,
+        "head_tokens": 46,
+        "seq_tokens": 816,
+        "truncated": false,
+        "over_1024": false,
+        "spec_id": "AT6c_ren"
+      },
+      "usage_q1": {
+        "n_pairs": 6,
+        "max_seq": 0,
+        "n_truncation": 0
+      },
+      "usage_q2": null
+    },
+    {
+      "spec_id": "CC1",
+      "section4": false,
+      "section4_label": null,
+      "renormalised": false,
+      "source": "CC1",
+      "dwell_s": null,
+      "human": {
+        "q1": [
+          "o1",
+          "o2"
+        ],
+        "q2": null
+      },
+      "rule": {
+        "q1": "o1",
+        "q2": null
+      },
+      "laya": {
+        "q1": "o1",
+        "q2": null
+      },
+      "q1_rank": {
+        "option_ids": [
+          "o1",
+          "o2",
+          "o5"
+        ],
+        "scores": [
+          0.853,
+          0.243475,
+          0.403525
+        ],
+        "order": [
+          "o1",
+          "o5",
+          "o2"
+        ],
+        "top1": "o1",
+        "top2": "o5",
+        "gap_top1_top2": 0.44947499999999996,
+        "tie_keys": [
+          "840762bbfcefdd7b506c07aab6ccb22f0435a2aac7c89730c8c4a1649d8fbc9d",
+          "6d9a9b414cd4cf874d5e4b1468cbc7a6b6665f249060418dcfb7ef230bc1b39c",
+          "7ba67930f5ee1440e3087b215e661ba54236e3e8f97631e073dcde53aa7fb89c"
+        ]
+      },
+      "q2_rank": null,
+      "agrees_human": true,
+      "agrees_rule": true,
+      "token_audit": {
+        "max_len": 1024,
+        "head_max_len": 256,
+        "state_tokens": 407,
+        "head_tokens": 46,
+        "seq_tokens": 454,
+        "truncated": false,
+        "over_1024": false,
+        "spec_id": "CC1"
+      },
+      "usage_q1": {
+        "n_pairs": 6,
+        "max_seq": 0,
+        "n_truncation": 0
+      },
+      "usage_q2": null
+    },
+    {
+      "spec_id": "CC1_ren",
+      "section4": false,
+      "section4_label": null,
+      "renormalised": true,
+      "source": "CC1",
+      "dwell_s": null,
+      "human": {
+        "q1": [
+          "o1",
+          "o2"
+        ],
+        "q2": null
+      },
+      "rule": {
+        "q1": "o1",
+        "q2": null
+      },
+      "laya": {
+        "q1": "o1",
+        "q2": null
+      },
+      "q1_rank": {
+        "option_ids": [
+          "o1",
+          "o2",
+          "o5"
+        ],
+        "scores": [
+          0.766375,
+          0.3092,
+          0.42442500000000005
+        ],
+        "order": [
+          "o1",
+          "o5",
+          "o2"
+        ],
+        "top1": "o1",
+        "top2": "o5",
+        "gap_top1_top2": 0.34195,
+        "tie_keys": [
+          "35edb97ce6b3baf0d8702e9195c750c71edad749febe7d9c769b59869a19e2ab",
+          "4435c30da327f45500a0a97eca300f6900050585aea964fe4ac209b86425a4e6",
+          "cb7455051d4cc3ab3679f41fe9f32d0147b0ca920c86a5492ae0556bbb9b8485"
+        ]
+      },
+      "q2_rank": null,
+      "agrees_human": true,
+      "agrees_rule": true,
+      "token_audit": {
+        "max_len": 1024,
+        "head_max_len": 256,
+        "state_tokens": 365,
+        "head_tokens": 46,
+        "seq_tokens": 412,
+        "truncated": false,
+        "over_1024": false,
+        "spec_id": "CC1_ren"
+      },
+      "usage_q1": {
+        "n_pairs": 6,
+        "max_seq": 0,
+        "n_truncation": 0
+      },
+      "usage_q2": null
+    },
+    {
+      "spec_id": "CC4",
+      "section4": false,
+      "section4_label": null,
+      "renormalised": false,
+      "source": "CC4",
+      "dwell_s": null,
+      "human": {
+        "q1": [
+          "o1",
+          "o2"
+        ],
+        "q2": null
+      },
+      "rule": {
+        "q1": "o1",
+        "q2": null
+      },
+      "laya": {
+        "q1": "o1",
+        "q2": null
+      },
+      "q1_rank": {
+        "option_ids": [
+          "o1",
+          "o2",
+          "o5"
+        ],
+        "scores": [
+          0.8673,
+          0.23120000000000002,
+          0.4015
+        ],
+        "order": [
+          "o1",
+          "o5",
+          "o2"
+        ],
+        "top1": "o1",
+        "top2": "o5",
+        "gap_top1_top2": 0.46579999999999994,
+        "tie_keys": [
+          "569f4c2030f8720f77a624a467f0111af4ef5915c1bddc1e5b0873466ef5f5c0",
+          "6e66b6656a036266d28c3cb8e572d95532540cefb29545f9a65184ba8dc9009b",
+          "34e29c81fce9ed74e440854f76019699e64627d0ea0a28270ce3a39407f98d77"
+        ]
+      },
+      "q2_rank": null,
+      "agrees_human": true,
+      "agrees_rule": true,
+      "token_audit": {
+        "max_len": 1024,
+        "head_max_len": 256,
+        "state_tokens": 418,
+        "head_tokens": 46,
+        "seq_tokens": 465,
+        "truncated": false,
+        "over_1024": false,
+        "spec_id": "CC4"
+      },
+      "usage_q1": {
+        "n_pairs": 6,
+        "max_seq": 0,
+        "n_truncation": 0
+      },
+      "usage_q2": null
+    },
+    {
+      "spec_id": "CC4_ren",
+      "section4": false,
+      "section4_label": null,
+      "renormalised": true,
+      "source": "CC4",
+      "dwell_s": null,
+      "human": {
+        "q1": [
+          "o1",
+          "o2"
+        ],
+        "q2": null
+      },
+      "rule": {
+        "q1": "o1",
+        "q2": null
+      },
+      "laya": {
+        "q1": "o1",
+        "q2": null
+      },
+      "q1_rank": {
+        "option_ids": [
+          "o1",
+          "o2",
+          "o5"
+        ],
+        "scores": [
+          0.7210749999999999,
+          0.323475,
+          0.45545
+        ],
+        "order": [
+          "o1",
+          "o5",
+          "o2"
+        ],
+        "top1": "o1",
+        "top2": "o5",
+        "gap_top1_top2": 0.2656249999999999,
+        "tie_keys": [
+          "4d504eb9aad45105436afc12bc05b6f0aeb6b063bb1baa9de5ec464c35e25da3",
+          "fb031b33b656ee65913930a1e2c5e2a2e76a6863f3e03033fa6efe4fe2ed3b86",
+          "85db9a2916190c5e9d4c58c51c5c56bde2ddb5ec2e45fb4c816b39a98320b075"
+        ]
+      },
+      "q2_rank": null,
+      "agrees_human": true,
+      "agrees_rule": true,
+      "token_audit": {
+        "max_len": 1024,
+        "head_max_len": 256,
+        "state_tokens": 376,
+        "head_tokens": 46,
+        "seq_tokens": 423,
+        "truncated": false,
+        "over_1024": false,
+        "spec_id": "CC4_ren"
+      },
+      "usage_q1": {
+        "n_pairs": 6,
+        "max_seq": 0,
+        "n_truncation": 0
+      },
+      "usage_q2": null
+    },
+    {
+      "spec_id": "CC5",
+      "section4": false,
+      "section4_label": null,
+      "renormalised": false,
+      "source": "CC5",
+      "dwell_s": null,
+      "human": {
+        "q1": [
+          "o1",
+          "o2"
+        ],
+        "q2": null
+      },
+      "rule": {
+        "q1": "o1",
+        "q2": null
+      },
+      "laya": {
+        "q1": "o1",
+        "q2": null
+      },
+      "q1_rank": {
+        "option_ids": [
+          "o1",
+          "o2",
+          "o5"
+        ],
+        "scores": [
+          0.84065,
+          0.253,
+          0.40635
+        ],
+        "order": [
+          "o1",
+          "o5",
+          "o2"
+        ],
+        "top1": "o1",
+        "top2": "o5",
+        "gap_top1_top2": 0.4343,
+        "tie_keys": [
+          "4d36f577b390115e717d516c0905229bc8c9f536d38fd41e26a08ae218b8d000",
+          "939d8e4508e4d3b977ca155279bfa10037fedeffe3b984cf07da23b6aa8d5b53",
+          "969d82b9e1e98d56a19e072cdd2463e282fa6be11147507925d810615613c3f3"
+        ]
+      },
+      "q2_rank": null,
+      "agrees_human": true,
+      "agrees_rule": true,
+      "token_audit": {
+        "max_len": 1024,
+        "head_max_len": 256,
+        "state_tokens": 437,
+        "head_tokens": 46,
+        "seq_tokens": 484,
+        "truncated": false,
+        "over_1024": false,
+        "spec_id": "CC5"
+      },
+      "usage_q1": {
+        "n_pairs": 6,
+        "max_seq": 0,
+        "n_truncation": 0
+      },
+      "usage_q2": null
+    },
+    {
+      "spec_id": "CC5_ren",
+      "section4": false,
+      "section4_label": null,
+      "renormalised": true,
+      "source": "CC5",
+      "dwell_s": null,
+      "human": {
+        "q1": [
+          "o1",
+          "o2"
+        ],
+        "q2": null
+      },
+      "rule": {
+        "q1": "o1",
+        "q2": null
+      },
+      "laya": {
+        "q1": "o1",
+        "q2": null
+      },
+      "q1_rank": {
+        "option_ids": [
+          "o1",
+          "o2",
+          "o5"
+        ],
+        "scores": [
+          0.6819999999999999,
+          0.4061,
+          0.4119
+        ],
+        "order": [
+          "o1",
+          "o5",
+          "o2"
+        ],
+        "top1": "o1",
+        "top2": "o5",
+        "gap_top1_top2": 0.27009999999999995,
+        "tie_keys": [
+          "235554034fa4cfa92b61ae9ed8e135ad27aae2e510b11e0380e76079e856f7c9",
+          "98caa797307d73d4bbb520da66e1ad13c7b16a470fdde3f8e1096083f95da1db",
+          "0c0fcfd0215e74eed7ac3a1e62a82b8ca2bc93098c6b3e6007bb406791d6501d"
+        ]
+      },
+      "q2_rank": null,
+      "agrees_human": true,
+      "agrees_rule": true,
+      "token_audit": {
+        "max_len": 1024,
+        "head_max_len": 256,
+        "state_tokens": 397,
+        "head_tokens": 46,
+        "seq_tokens": 444,
+        "truncated": false,
+        "over_1024": false,
+        "spec_id": "CC5_ren"
+      },
+      "usage_q1": {
+        "n_pairs": 6,
+        "max_seq": 0,
+        "n_truncation": 0
+      },
+      "usage_q2": null
+    },
+    {
+      "spec_id": "AT51_d2p0",
+      "section4": true,
+      "section4_label": "4절 사양",
+      "renormalised": false,
+      "source": "AT51",
+      "dwell_s": 2.0,
+      "human": {
+        "q1": [
+          "o3"
+        ],
+        "q2": "speed"
+      },
+      "rule": {
+        "q1": "o3",
+        "q2": "speed"
+      },
+      "laya": {
+        "q1": "o3",
+        "q2": "gear"
+      },
+      "q1_rank": {
+        "option_ids": [
+          "o1",
+          "o2",
+          "o3",
+          "o4",
+          "o6"
+        ],
+        "scores": [
+          0.54,
+          0.40765,
+          0.626325,
+          0.5397000000000001,
+          0.386325
+        ],
+        "order": [
+          "o3",
+          "o1",
+          "o4",
+          "o2",
+          "o6"
+        ],
+        "top1": "o3",
+        "top2": "o1",
+        "gap_top1_top2": 0.08632499999999999,
+        "tie_keys": [
+          "b17615a00d9e021f4cbab1c9824bddc5696f3541521d5ce8d7490d2323c968d4",
+          "c904d84a308efb2c6483398affe160599cd5a4a7bdae6a88f03a0cd93272d676",
+          "6d6373660ab3117d95c822b6d65998ed26837ff2c92e102813871b1f1e726146",
+          "0ceede0b450683f70b6bf0b08a183f384dd23f100d42aee1a04014399c8debeb",
+          "7ae71b6ce4f07ff7fe24ca6170759d28302146a0c59d822131046518439556ae"
+        ]
+      },
+      "q2_rank": {
+        "option_ids": [
+          "throttle",
+          "brake",
+          "speed",
+          "RPM",
+          "gear"
+        ],
+        "scores": [
+          0.4740125,
+          0.4377375,
+          0.5154000000000001,
+          0.4821125,
+          0.5907375
+        ],
+        "order": [
+          "gear",
+          "speed",
+          "RPM",
+          "throttle",
+          "brake"
+        ],
+        "top1": "gear",
+        "top2": "speed",
+        "gap_top1_top2": 0.07533749999999995,
+        "tie_keys": [
+          "349dbb4f34cb3a9f5bf88e98c515fbb9f0d021cbf803f12c542e9c5439ae2750",
+          "96e2d0dc004aa3e235e56958e9da2a3cf9cf266ea70869582d17c43bf85727db",
+          "19b4e3ce46be7da7387dc82dfd5a1a4d8627440af11de43ad8a9cbed024b48b6",
+          "5ce6cc4ea41858b7762fcffa934acdc572d813378a6bc8a8e295e2d5bd003c3b",
+          "fc2e7b0cdc162a69c9a73d913bbe98417755d15ad28aec4a5e735bfb6760759e"
+        ]
+      },
+      "agrees_human": false,
+      "agrees_rule": false,
+      "token_audit": {
+        "max_len": 1024,
+        "head_max_len": 256,
+        "state_tokens": 847,
+        "head_tokens": 46,
+        "seq_tokens": 894,
+        "truncated": false,
+        "over_1024": false,
+        "spec_id": "AT51_d2p0"
+      },
+      "usage_q1": {
+        "n_pairs": 20,
+        "max_seq": 0,
+        "n_truncation": 0
+      },
+      "usage_q2": {
+        "n_pairs": 20,
+        "max_seq": 0,
+        "n_truncation": 0
+      }
+    },
+    {
+      "spec_id": "AT51_d2p0_ren",
+      "section4": true,
+      "section4_label": "4절 사양",
+      "renormalised": true,
+      "source": "AT51",
+      "dwell_s": 2.0,
+      "human": {
+        "q1": [
+          "o3"
+        ],
+        "q2": "sig03"
+      },
+      "rule": {
+        "q1": "o3",
+        "q2": "sig03"
+      },
+      "laya": {
+        "q1": "o3",
+        "q2": "sig05"
+      },
+      "q1_rank": {
+        "option_ids": [
+          "o1",
+          "o2",
+          "o3",
+          "o4",
+          "o6"
+        ],
+        "scores": [
+          0.544775,
+          0.44262500000000005,
+          0.5586375,
+          0.5058,
+          0.4481625
+        ],
+        "order": [
+          "o3",
+          "o1",
+          "o4",
+          "o6",
+          "o2"
+        ],
+        "top1": "o3",
+        "top2": "o1",
+        "gap_top1_top2": 0.0138625,
+        "tie_keys": [
+          "bf592bad9e68c1b94968563129b93940793aefc18a430767d92edf128e29ade9",
+          "f0099426105e3ac41ee8e740e557bb489e92033dc0e5daa1f23a8778a403ed84",
+          "ab7ea64be7aaaafc28ccdd98fb1a6a6924dec7a2920b5c0d4036f3f87bd20ace",
+          "224ce6f08ee23d04811778edc1b6f3345e79afe0de08d920172fbd549565a1b3",
+          "0a10bcdd63460b6eb77c6600e6e3ab28ed4c3def8111b662c12d5febe638ac2f"
+        ]
+      },
+      "q2_rank": {
+        "option_ids": [
+          "sig01",
+          "sig02",
+          "sig03",
+          "sig04",
+          "sig05"
+        ],
+        "scores": [
+          0.5051,
+          0.5167375000000001,
+          0.47955000000000003,
+          0.47295000000000004,
+          0.5256625
+        ],
+        "order": [
+          "sig05",
+          "sig02",
+          "sig01",
+          "sig03",
+          "sig04"
+        ],
+        "top1": "sig05",
+        "top2": "sig02",
+        "gap_top1_top2": 0.00892499999999996,
+        "tie_keys": [
+          "3516565c30e605ec467a4b755d67d8f15386a8c83d044785c156afba1f651a09",
+          "5f4b7d49a3447dcf29f4057a0f12fa76a09748c522ca10542996ca093d04347d",
+          "74454e1a8e781b9d7c51ee2459cc42269458bdd2d12055ccd3117f6feaf9be26",
+          "9c9808b0d50c264ab47984b17d55b12b864af69d2b4496ed7aaf568d14563a87",
+          "2c65fba7835f25f528b244878319689200cc6dcb73c67a2dd52d28dd4fc0fa53"
+        ]
+      },
+      "agrees_human": false,
+      "agrees_rule": false,
+      "token_audit": {
+        "max_len": 1024,
+        "head_max_len": 256,
+        "state_tokens": 800,
+        "head_tokens": 46,
+        "seq_tokens": 847,
+        "truncated": false,
+        "over_1024": false,
+        "spec_id": "AT51_d2p0_ren"
+      },
+      "usage_q1": {
+        "n_pairs": 20,
+        "max_seq": 0,
+        "n_truncation": 0
+      },
+      "usage_q2": {
+        "n_pairs": 20,
+        "max_seq": 0,
+        "n_truncation": 0
+      }
+    },
+    {
+      "spec_id": "AT51_d3p0",
+      "section4": true,
+      "section4_label": "4절 사양",
+      "renormalised": false,
+      "source": "AT51",
+      "dwell_s": 3.0,
+      "human": {
+        "q1": [
+          "o3"
+        ],
+        "q2": "speed"
+      },
+      "rule": {
+        "q1": "o3",
+        "q2": "speed"
+      },
+      "laya": {
+        "q1": "o3",
+        "q2": "gear"
+      },
+      "q1_rank": {
+        "option_ids": [
+          "o1",
+          "o2",
+          "o3",
+          "o4",
+          "o6"
+        ],
+        "scores": [
+          0.5395,
+          0.41050000000000003,
+          0.6261,
+          0.5350375,
+          0.3888625
+        ],
+        "order": [
+          "o3",
+          "o1",
+          "o4",
+          "o2",
+          "o6"
+        ],
+        "top1": "o3",
+        "top2": "o1",
+        "gap_top1_top2": 0.08660000000000001,
+        "tie_keys": [
+          "8c6dca99be8c5bb766695ad44d33e2d8eb7235fa753f89e46dde126fe318d681",
+          "972a6dce8da885bd45903002dfed50f58ba81de2e4b043d8c10a1843aaa30dd9",
+          "fcd75628ce24006538eb97570a97306744d9deab3795a6e7319b9f38aac55e9c",
+          "310d2b9435206f0af5b62bde1777d49519e43ec99710c13530406120915a4c96",
+          "b07af5e4c4ea53005f8e25ebf429caf0f3445986dda02bd822bdb0fedf73eb7d"
+        ]
+      },
+      "q2_rank": {
+        "option_ids": [
+          "throttle",
+          "brake",
+          "speed",
+          "RPM",
+          "gear"
+        ],
+        "scores": [
+          0.4712,
+          0.4377375,
+          0.51495,
+          0.48621250000000005,
+          0.5899
+        ],
+        "order": [
+          "gear",
+          "speed",
+          "RPM",
+          "throttle",
+          "brake"
+        ],
+        "top1": "gear",
+        "top2": "speed",
+        "gap_top1_top2": 0.07494999999999996,
+        "tie_keys": [
+          "ee3e84c69edca8b1bf6b8717b926add06d57014f1d8f1e640637340d898e06bb",
+          "c803dbb79af89143d5d1381bed599bd1c3b2e701bbe1077ba2f0ac6ff9f1fb94",
+          "05095b6a2054fa374904c6d0ce6fb6365189d174a69fb93e70c0f577d3e9607b",
+          "06ca90ea8b04516591934753cc99ca9584a74e2c47d20f707618577e03969b4d",
+          "54bbf3a1ea602b785d9868fc657cc4962d1054d802d46ad17756737762bd2b4d"
+        ]
+      },
+      "agrees_human": false,
+      "agrees_rule": false,
+      "token_audit": {
+        "max_len": 1024,
+        "head_max_len": 256,
+        "state_tokens": 847,
+        "head_tokens": 46,
+        "seq_tokens": 894,
+        "truncated": false,
+        "over_1024": false,
+        "spec_id": "AT51_d3p0"
+      },
+      "usage_q1": {
+        "n_pairs": 20,
+        "max_seq": 0,
+        "n_truncation": 0
+      },
+      "usage_q2": {
+        "n_pairs": 20,
+        "max_seq": 0,
+        "n_truncation": 0
+      }
+    },
+    {
+      "spec_id": "AT51_d3p0_ren",
+      "section4": true,
+      "section4_label": "4절 사양",
+      "renormalised": true,
+      "source": "AT51",
+      "dwell_s": 3.0,
+      "human": {
+        "q1": [
+          "o3"
+        ],
+        "q2": "sig03"
+      },
+      "rule": {
+        "q1": "o3",
+        "q2": "sig03"
+      },
+      "laya": {
+        "q1": "o3",
+        "q2": "sig05"
+      },
+      "q1_rank": {
+        "option_ids": [
+          "o1",
+          "o2",
+          "o3",
+          "o4",
+          "o6"
+        ],
+        "scores": [
+          0.5438000000000001,
+          0.4416875,
+          0.5629,
+          0.5057875000000001,
+          0.445825
+        ],
+        "order": [
+          "o3",
+          "o1",
+          "o4",
+          "o6",
+          "o2"
+        ],
+        "top1": "o3",
+        "top2": "o1",
+        "gap_top1_top2": 0.019099999999999895,
+        "tie_keys": [
+          "51164f322fd999621bb92214cb2e32d38f9ac7a9703dd53dbc0a4aa5f96debb5",
+          "37ee5756bee9c20eb1b3e40ef41578a0b339d27289a4f76785edc01d52851119",
+          "87072fa37c30a9be5ebad3f11306814c3e6383f4589dcea7cb19c1e2adc3e536",
+          "79f598cde2880224aea515556ba8725f1539a4c1996fd32af667443b320d2889",
+          "0c3a2123667222a72bd7754e108a0fc49662e6c7daaa162969004be8fc43a2ed"
+        ]
+      },
+      "q2_rank": {
+        "option_ids": [
+          "sig01",
+          "sig02",
+          "sig03",
+          "sig04",
+          "sig05"
+        ],
+        "scores": [
+          0.5033625,
+          0.5086375,
+          0.48025,
+          0.475125,
+          0.532625
+        ],
+        "order": [
+          "sig05",
+          "sig02",
+          "sig01",
+          "sig03",
+          "sig04"
+        ],
+        "top1": "sig05",
+        "top2": "sig02",
+        "gap_top1_top2": 0.02398750000000005,
+        "tie_keys": [
+          "8f33e9c1bf1a88a8700e234fce3554521e28b9e089a42cbc5a6672ba693c97fb",
+          "f11fad77c6303d0367d239a595580a404643cf8e4acbbc8927ed01f777f3b94b",
+          "9c49e52031d88b698e0b56d738f821770a9db50a27792a8d361fafba4d2b5208",
+          "59bbd3f28a0478b3ad675981eb8c9e1183718dab1aee7a6238fdb1616b6b5a91",
+          "61397d300b3219cb31d8e321878de70110aeb55990de02320e64dd44a93f8dcd"
+        ]
+      },
+      "agrees_human": false,
+      "agrees_rule": false,
+      "token_audit": {
+        "max_len": 1024,
+        "head_max_len": 256,
+        "state_tokens": 800,
+        "head_tokens": 46,
+        "seq_tokens": 847,
+        "truncated": false,
+        "over_1024": false,
+        "spec_id": "AT51_d3p0_ren"
+      },
+      "usage_q1": {
+        "n_pairs": 20,
+        "max_seq": 0,
+        "n_truncation": 0
+      },
+      "usage_q2": {
+        "n_pairs": 20,
+        "max_seq": 0,
+        "n_truncation": 0
+      }
+    },
+    {
+      "spec_id": "AT54_d2p0",
+      "section4": true,
+      "section4_label": "4절 사양",
+      "renormalised": false,
+      "source": "AT54",
+      "dwell_s": 2.0,
+      "human": {
+        "q1": [
+          "o3"
+        ],
+        "q2": "speed"
+      },
+      "rule": {
+        "q1": "o3",
+        "q2": "speed"
+      },
+      "laya": {
+        "q1": "o3",
+        "q2": "gear"
+      },
+      "q1_rank": {
+        "option_ids": [
+          "o1",
+          "o2",
+          "o3",
+          "o4",
+          "o6"
+        ],
+        "scores": [
+          0.5528125,
+          0.4108375,
+          0.6186625,
+          0.5224875,
+          0.3952
+        ],
+        "order": [
+          "o3",
+          "o1",
+          "o4",
+          "o2",
+          "o6"
+        ],
+        "top1": "o3",
+        "top2": "o1",
+        "gap_top1_top2": 0.06584999999999996,
+        "tie_keys": [
+          "1af629258cf36d9d2693408050b3aa36441e99dbedbcb2b752045ff4033bf4e9",
+          "aa39feddd22c734a89f46c8d936c8cfbf3cd0b94c89997393127cd16d667d82c",
+          "3126c543ad54905e4b2f8d367517fc365701cb07d0568cb1a528432de64c471e",
+          "13fc7011e95924a67dae525f276b1eaa642f8e3543f346b24b860fcec84fc426",
+          "8508fe35e2c61957a5ab050a69663ee7e91a216a290604cb80cc2218fad285eb"
+        ]
+      },
+      "q2_rank": {
+        "option_ids": [
+          "throttle",
+          "brake",
+          "speed",
+          "RPM",
+          "gear"
+        ],
+        "scores": [
+          0.4703375,
+          0.4372875,
+          0.5109125,
+          0.48118750000000005,
+          0.600275
+        ],
+        "order": [
+          "gear",
+          "speed",
+          "RPM",
+          "throttle",
+          "brake"
+        ],
+        "top1": "gear",
+        "top2": "speed",
+        "gap_top1_top2": 0.08936250000000001,
+        "tie_keys": [
+          "a6e4117e7f9d89c96bcd6ce1220e02f81fb6c0adedf65bae3d4043da4cd1b716",
+          "c6818611f1fdadfc2c90baf61bb8c635ddb01ef01403ecfc747b4a60419e90d9",
+          "4c151524a55ba81cecbde0fd077379816dc0fce977d17b7e88d4ee4146935f04",
+          "c62c854b53335bdd62e0bb251986c6e9ad94efd2aed48a333be1a1eafbf63822",
+          "7f9768dcd2616a24b4d2badbc48a0563cf571e88681dac131fa293406912c126"
+        ]
+      },
+      "agrees_human": false,
+      "agrees_rule": false,
+      "token_audit": {
+        "max_len": 1024,
+        "head_max_len": 256,
+        "state_tokens": 847,
+        "head_tokens": 46,
+        "seq_tokens": 894,
+        "truncated": false,
+        "over_1024": false,
+        "spec_id": "AT54_d2p0"
+      },
+      "usage_q1": {
+        "n_pairs": 20,
+        "max_seq": 0,
+        "n_truncation": 0
+      },
+      "usage_q2": {
+        "n_pairs": 20,
+        "max_seq": 0,
+        "n_truncation": 0
+      }
+    },
+    {
+      "spec_id": "AT54_d2p0_ren",
+      "section4": true,
+      "section4_label": "4절 사양",
+      "renormalised": true,
+      "source": "AT54",
+      "dwell_s": 2.0,
+      "human": {
+        "q1": [
+          "o3"
+        ],
+        "q2": "sig03"
+      },
+      "rule": {
+        "q1": "o3",
+        "q2": "sig03"
+      },
+      "laya": {
+        "q1": "o1",
+        "q2": null
+      },
+      "q1_rank": {
+        "option_ids": [
+          "o1",
+          "o2",
+          "o3",
+          "o4",
+          "o6"
+        ],
+        "scores": [
+          0.549975,
+          0.46665,
+          0.5248875000000001,
+          0.514275,
+          0.4442125
+        ],
+        "order": [
+          "o1",
+          "o3",
+          "o4",
+          "o2",
+          "o6"
+        ],
+        "top1": "o1",
+        "top2": "o3",
+        "gap_top1_top2": 0.02508749999999993,
+        "tie_keys": [
+          "05c240faef307262d3c577c3f5366235b72d5858163776a72bc73206059a1e12",
+          "2cc50e7204f5c33f0d08e388941c2348fd606d521f2d7b73243e8db151b6094b",
+          "bcabac5c5af47c48c4cd7f4b6fe0c8a01435425d998daa6da3887a3209b0658c",
+          "8e319cd39ec57e5f21a13aab8903373a93c5cc8d9b73ce26e2f018899da07e5c",
+          "24fa70d682f9b2cbb089509a71d66879c8f2d45e707dd2e6d7cb2ced96b4e5db"
+        ]
+      },
+      "q2_rank": null,
+      "agrees_human": false,
+      "agrees_rule": false,
+      "token_audit": {
+        "max_len": 1024,
+        "head_max_len": 256,
+        "state_tokens": 800,
+        "head_tokens": 46,
+        "seq_tokens": 847,
+        "truncated": false,
+        "over_1024": false,
+        "spec_id": "AT54_d2p0_ren"
+      },
+      "usage_q1": {
+        "n_pairs": 20,
+        "max_seq": 0,
+        "n_truncation": 0
+      },
+      "usage_q2": null
+    },
+    {
+      "spec_id": "AT54_d3p0",
+      "section4": true,
+      "section4_label": "4절 사양",
+      "renormalised": false,
+      "source": "AT54",
+      "dwell_s": 3.0,
+      "human": {
+        "q1": [
+          "o3"
+        ],
+        "q2": "speed"
+      },
+      "rule": {
+        "q1": "o3",
+        "q2": "speed"
+      },
+      "laya": {
+        "q1": "o3",
+        "q2": "gear"
+      },
+      "q1_rank": {
+        "option_ids": [
+          "o1",
+          "o2",
+          "o3",
+          "o4",
+          "o6"
+        ],
+        "scores": [
+          0.5477375,
+          0.41365,
+          0.6202,
+          0.5201,
+          0.3983125
+        ],
+        "order": [
+          "o3",
+          "o1",
+          "o4",
+          "o2",
+          "o6"
+        ],
+        "top1": "o3",
+        "top2": "o1",
+        "gap_top1_top2": 0.07246249999999999,
+        "tie_keys": [
+          "2100cf53d71570d1997459a776c595d674af1183f9027e28acdaab81c5377e8e",
+          "11e750c457201e765c2875e1816b67960e8812530db4da0bc6518a2dc0825e9a",
+          "bf985870c7530a575198b1715d3bd236966d23c959abac95d0dd53ba91e47468",
+          "447dcc284e2545679575880a5c0b0b2d453ef189b39f8e8835c6b426e6bfabcd",
+          "f82fbab0394755550c76c35e70eb2dc034a9ae35c2472bbc1787bb83ed132565"
+        ]
+      },
+      "q2_rank": {
+        "option_ids": [
+          "throttle",
+          "brake",
+          "speed",
+          "RPM",
+          "gear"
+        ],
+        "scores": [
+          0.470425,
+          0.43777499999999997,
+          0.5123875,
+          0.4826125,
+          0.5968
+        ],
+        "order": [
+          "gear",
+          "speed",
+          "RPM",
+          "throttle",
+          "brake"
+        ],
+        "top1": "gear",
+        "top2": "speed",
+        "gap_top1_top2": 0.0844125,
+        "tie_keys": [
+          "e66117016708c38185e5fdca4fd06a0c1b3b901c9424cc1b995749c8eab8a096",
+          "9517045b1eba8b6269442f6ca65eb5b52d40ebf806c2acf38468be6ce72f5501",
+          "6709505aeec497d43eb1a694be35cb18f4b790756d4c011e2d0300f2d5da6eea",
+          "294f36719283012bd1ee1ce8ebb391b63f96216b98e4b9e66d9b9779d44ba498",
+          "e03083dba59efab93a0da6c4cf99343b9e9bbb7f5885f373976ac7808d88d17c"
+        ]
+      },
+      "agrees_human": false,
+      "agrees_rule": false,
+      "token_audit": {
+        "max_len": 1024,
+        "head_max_len": 256,
+        "state_tokens": 847,
+        "head_tokens": 46,
+        "seq_tokens": 894,
+        "truncated": false,
+        "over_1024": false,
+        "spec_id": "AT54_d3p0"
+      },
+      "usage_q1": {
+        "n_pairs": 20,
+        "max_seq": 0,
+        "n_truncation": 0
+      },
+      "usage_q2": {
+        "n_pairs": 20,
+        "max_seq": 0,
+        "n_truncation": 0
+      }
+    },
+    {
+      "spec_id": "AT54_d3p0_ren",
+      "section4": true,
+      "section4_label": "4절 사양",
+      "renormalised": true,
+      "source": "AT54",
+      "dwell_s": 3.0,
+      "human": {
+        "q1": [
+          "o3"
+        ],
+        "q2": "sig03"
+      },
+      "rule": {
+        "q1": "o3",
+        "q2": "sig03"
+      },
+      "laya": {
+        "q1": "o1",
+        "q2": null
+      },
+      "q1_rank": {
+        "option_ids": [
+          "o1",
+          "o2",
+          "o3",
+          "o4",
+          "o6"
+        ],
+        "scores": [
+          0.54885,
+          0.46773750000000003,
+          0.528725,
+          0.5132875,
+          0.4414
+        ],
+        "order": [
+          "o1",
+          "o3",
+          "o4",
+          "o2",
+          "o6"
+        ],
+        "top1": "o1",
+        "top2": "o3",
+        "gap_top1_top2": 0.02012499999999995,
+        "tie_keys": [
+          "33c28c7e54de096c3599f09000f256bfb2c32b0ba29ace6d02c286e32498d059",
+          "6269ea7f4e85113ca88f82a307c7ab752c7168332be7036586535d7470720de7",
+          "f61b587840baf36b0afee6551147ec2e0e5de8578e31a45b0a99cc59865df86a",
+          "93f6a3f45678fbb96ff07cda4e35b80394aa36850a3c87f07927b61fced6500d",
+          "193ae9a5093d2e73ef91367681dfa4589b9f71076e9a78792f22f6f029f1eb2c"
+        ]
+      },
+      "q2_rank": null,
+      "agrees_human": false,
+      "agrees_rule": false,
+      "token_audit": {
+        "max_len": 1024,
+        "head_max_len": 256,
+        "state_tokens": 800,
+        "head_tokens": 46,
+        "seq_tokens": 847,
+        "truncated": false,
+        "over_1024": false,
+        "spec_id": "AT54_d3p0_ren"
+      },
+      "usage_q1": {
+        "n_pairs": 20,
+        "max_seq": 0,
+        "n_truncation": 0
+      },
+      "usage_q2": null
+    }
+  ]
+}

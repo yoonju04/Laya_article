@@ -5,3 +5,9 @@ Protocols `research/laya_v17_A_protocol.md`, `laya_v17_B_protocol.md`, `laya_v17
 (and D, if committed later) are never edited after their commits; departures go here.
 
 This file is created together with the A/B/C protocol commit, with no departures yet.
+
+[A] 2026-11-29 12:07 CST. The first B1 launch in `.venv-laya-gpu` failed before any scores were written: `experiments.laya_v10.prompts` imports `arch_questions` / SciPy, which that venv does not have. Pairwise aggregation was inlined in `b1_score.py` (same formula as v10). B1 was then rerun successfully. No protocol change; no scores from the failed launch were kept.
+
+[A] 2026-11-29 12:07–12:10 CST. `a_supervise` `matlab_count` first used `tasklist` with `text=True` (UTF-8), which raises on Korean Windows OEM output, then counted `MATLAB.exe` and `matlab.exe` as two lists of the same three processes (reported 6, cap 5). Only the supervisor PIDs started by this run (33992, then 12492) were stopped; MATLAB engines and `a_run` workers were left running. A unique-PID count and file-based in-progress / already-done lane skip were added. The RAM floor already prevented a fourth engine (free RAM 3537–5203 MB). Three U lanes continued without a rerun.
+
+[A] 2026-11-29 (disclosure, not a procedure change). AT6b/AT6c seeds 21–24 were used in v2_b3 LLM-F; the v17 seed list is used as written (already frozen in the part A protocol).

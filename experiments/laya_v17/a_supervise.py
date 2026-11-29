@@ -58,21 +58,21 @@ def _decode_w(b: bytes) -> str:
 
 
 def matlab_count() -> int:
-    """Count MATLAB.exe / matlab.exe via tasklist bytes (Korean Windows tasklist is not UTF-8)."""
+    """Unique MATLAB process count (Windows tasklist is case-insensitive; query once)."""
     if os.name != "nt":
         return 0
-    n = 0
-    for name in ("MATLAB.exe", "matlab.exe"):
-        try:
-            r = subprocess.run(["tasklist", "/FI", f"IMAGENAME eq {name}", "/FO", "CSV", "/NH"],
-                               capture_output=True, timeout=30)
-            text = _decode_w(r.stdout or b"")
-            for line in text.splitlines():
-                if name.lower() in line.lower() and "INFO:" not in line:
-                    n += 1
-        except Exception:
-            pass
-    return n
+    try:
+        r = subprocess.run(["tasklist", "/FI", "IMAGENAME eq MATLAB.exe", "/FO", "CSV", "/NH"],
+                           capture_output=True, timeout=30)
+        text = _decode_w(r.stdout or b"")
+    except Exception:
+        return 0
+    import csv, io
+    pids = set()
+    for row in csv.reader(io.StringIO(text)):
+        if len(row) >= 2 and "matlab" in row[0].lower() and "INFO:" not in row[0]:
+            pids.add(row[1])
+    return len(pids)
 
 
 def running_a_run_lanes() -> set[tuple[str, str, str]]:
@@ -97,6 +97,34 @@ def running_a_run_lanes() -> set[tuple[str, str, str]]:
         if ms and ma and md:
             found.add((ms.group(1), ma.group(1), md.group(1)))
     return found
+
+
+def parse_seed_range(seeds: str) -> list[int]:
+    if "-" in seeds and "," not in seeds:
+        a, b = seeds.split("-", 1)
+        return list(range(int(a), int(b) + 1))
+    return [int(x) for x in seeds.split(",") if x]
+
+
+def lane_in_progress(out: Path, spec: str, arm: str, seeds: str, stale_s: float = 900.0) -> bool:
+    """True if this lane still has a jsonl being written (no .done) with a recent mtime.
+    Used when WMIC is unavailable so process-list occupancy can miss venv-wrapper pids."""
+    now = time.time()
+    for s in parse_seed_range(seeds):
+        jsonl = out / f"{spec}_{arm}_s{s}.jsonl"
+        done = out / f"{spec}_{arm}_s{s}.done"
+        if done.exists():
+            continue
+        if jsonl.exists():
+            age = now - jsonl.stat().st_mtime
+            if age <= stale_s:
+                return True
+    return False
+
+
+def lane_all_done(out: Path, spec: str, arm: str, seeds: str) -> bool:
+    seeds_l = parse_seed_range(seeds)
+    return bool(seeds_l) and all((out / f"{spec}_{arm}_s{s}.done").exists() for s in seeds_l)
 
 
 def can_start_new() -> tuple[bool, str]:
@@ -168,9 +196,16 @@ def main(argv=None) -> None:
                 break
             spec, arm, seeds = pending[0]
             running = running_a_run_lanes()
-            if (spec, arm, seeds) in running:
+            if lane_all_done(out, spec, arm, seeds):
                 pending.pop(0)
-                print(json.dumps(dict(event="skip_running", lane=(spec, arm, seeds), running=sorted(running))), flush=True)
+                print(json.dumps(dict(event="skip_done", lane=(spec, arm, seeds))), flush=True)
+                continue
+            busy = (spec, arm, seeds) in running or lane_in_progress(out, spec, arm, seeds)
+            if busy:
+                pending.pop(0)
+                print(json.dumps(dict(event="skip_running", lane=(spec, arm, seeds),
+                                      running=sorted(running), file_busy=lane_in_progress(out, spec, arm, seeds))),
+                      flush=True)
                 continue
             pending.pop(0)
             tag = f"{spec}_{arm}_{seeds}"
