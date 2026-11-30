@@ -93,3 +93,8 @@ earlier. Reason (user): "v19 E2를 앞당겨 GPU 학습을 일찍 시작하기 �
   `{"max_lanes": 4, "pause": false}` and the time to `results/laya_v19/E2/L_resume.json`. L's job order (`jobs()`:
   seeds 11–30, LLM-F / LLM-F-GB alternation) is deterministic and unchanged. The resume time is appended here when it
   happens. Seeds, arms, budget, cost cap and the verdict rule are unchanged. Deadline: L must end by 2026-12-08 CST.
+
+[L2] 2026-11-30 12:46 PST / 14:46 CST. PC suspended about 11:30–12:44 PST (13:30–14:44 CST). L orchestrator pid 32892
+and the 4 draining campaigns (LLM-F s12, s13; LLM-F-GB s12, s13) resumed by themselves with no lost process; no
+campaign ended or was aborted; L stays paused (G0) per t585u. Each of these campaigns' wall_s will include the
+~74-minute suspension (relevant for K-style time-per-CE numbers).

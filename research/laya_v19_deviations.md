@@ -30,3 +30,10 @@ MATLAB order per user: v18 L > v19 E2 > v20 R2 online > v19 E5 online.
 reads it live (heartbeat showed max_lanes 5 at 11:00:23 PST) and adds a lane per freed slot through its gates.
 L resumes automatically when E2_DONE exists (watcher task `sil_bench_laya_v19_L_drain_watcher`, latest 2026-12-01
 12:00 PST). E2 labels, plan and rules unchanged.
+
+[6] 2026-11-30 12:46 PST. PC suspended (no reboot; last boot 2026-11-14) from about 11:30 to 12:44 PST: the E2 lane's
+state 88 (AT6b_s5_e20) shows wall 4,466 s, and every heartbeat (E2, L, watcher) has a 74-minute gap. All processes
+resumed by themselves (E2 orchestrator pid 9052, worker pid 67008, watcher pid 46676); nothing restarted, nothing
+rerun. State 88 is a normal completed state (the suspension only lengthened its wall time; labels unaffected).
+Power plan (read-only): sleep on AC = never, on battery = 180 s, hibernate never; the PC has a battery (on AC at
+12:45 PST). Settings not changed.
