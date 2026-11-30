@@ -124,3 +124,23 @@ U, P = C, P-flat = C-flat, E; one Holm family of 4 (P vs U, P vs P-flat, per spe
 - Reporting (descriptive only): successes/80, mean TTFF (101 censored), median paired TTFF difference and W/L/T vs U and
   vs C per spec, with unadjusted one-sided sign-test p labelled "exploratory, not in the Holm family". No verdict
   sentence is attached to LOGIT.
+
+---
+
+## Addendum 2 (user t590u, 2026-11-30 12:46 PST) — exploratory R2 arm C-BASE (R1 결과를 본 뒤 추가한 탐색적 분석)
+Appended before any R2 campaign; sections 0–5 and Addendum 1 are unchanged. **The R2 decision structure is unchanged**
+(U, P = C, P-flat = C-flat, E; one Holm family of 4).
+- **Arm C-BASE** (exploratory, outside the decision family, never entered into Holm): router C (adaptive pursuit basic
+  form, report §"C · AOS", identical code `experiments/laya_v20/routers.AOS`) with the **base-Laya** expert table
+  `results/laya_v6/direct_edit/tables/l0_base_table.jsonl` (sha256 a51f1500ee328019dded3bfc87b8f02826c5cfffa68e8be2d4c2475e36fa63fb)
+  in place of the S1 table; support and group prior computed exactly as §3 (same scaling as offline C-baseLaya,
+  deviation [19]). Frozen per-spec tables (templates, supports, groups, prior m_g) in
+  `results/laya_v20/R2/cbase_frozen.json` (sha256 `b12e55c175e141271109e0c78cbea842dd96c9ee9c6add052ece60dcbb6dca2c`), produced by `experiments/laya_v20/r1x3_offline.py`.
+- Same controls as the other arms (§5): seeds 10001–10080 per spec, shared Sobol-12 init and order, budget 100, top-4
+  parent rotation, the U-arm generator and δ stream, early stop if the init finds ρ < 0. Router stream:
+  SeedSequence([20520, spec_idx, seed, step]) (used nowhere else).
+- Scheduling: queued with LOGIT after every decision-arm campaign of R2 (never delays the decision family). MATLAB order
+  unchanged: v18 L > v19 E2 > v20 R2 > v19 E5; ≤ 4 R2 lanes. Extra cost ≤ 16,000 sims.
+- Reporting (descriptive only): successes/80, mean TTFF (101 censored), median paired TTFF difference and W/L/T vs U and
+  vs C-flat per spec, with unadjusted one-sided sign-test p labelled "exploratory, not in the Holm family". No verdict
+  sentence is attached to C-BASE.

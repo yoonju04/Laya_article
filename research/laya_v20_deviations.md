@@ -94,3 +94,25 @@ with S1: per-family option distributions (AT6b, AT6c, per condition) and the bra
 chosen child, mean over states of max(0, ρ_parent − ρ_child) (same RNG → state → seed → spec averaging), shown with
 top-3; references: oracle-best (max over the pool) and uniform (mean over the pool). R1 rows are re-replayed with their
 original streams/indices (20100) and R1x rows with theirs (20400), so mean rank / top-k reproduce the committed numbers.
+
+## R1 결과를 본 뒤 추가한 탐색적 분석, batch 3 (user t590u; exploratory, added after seeing R1)
+Decision structure unchanged (U, C, C-flat, E; Holm family of 4). Definitions written before computing.
+
+[21] 2026-11-30 12:45 PST. R1 결과를 본 뒤 추가한 탐색적 분석 — offline **capture** metric. Per state s and replay rep:
+capture = max(0, ρ_parent − ρ_chosen) / max(0, ρ_parent − ρ_best), ρ_best = min over the pool; states with
+max(0, ρ_parent − ρ_best) = 0 are excluded. Mean over reps per state → mean over eligible states per (spec, seed)
+→ mean over seeds per spec (seeds with no eligible state drop out) → macro = mean of the two specs. Uniform reference =
+mean capture over the pool; oracle = 1. **Median improvement** (absolute, ρ units): median over all (state, rep) values
+of max(0, ρ_parent − ρ_chosen) pooled per spec (all states, incl. non-improvable ones); macro = mean of the two spec
+medians; uniform reference = median over all (state, child) pairs; oracle = median over states of the best improvement.
+Rows: every R1 and R1x row (same streams and row indices as committed, so mean rank reproduces), C-BASE (= C-baseLaya,
+stream 20400 index 6) and the single fixed edit FIX-T1 = template 1 (throttle mean [0,25] lower; the argmax-logistic
+template) chosen whenever it is in the pool, otherwise a uniform choice (stream 20400 index 7). Seeds 6–10.
+
+[22] 2026-11-30 12:45 PST. R1 결과를 본 뒤 추가한 탐색적 분석 — protocol Addendum 2: exploratory R2 arm **C-BASE** (C with the base-Laya
+table `l0_base_table.jsonl` as the expert table; same §3 scaling as offline C-baseLaya), frozen in
+`results/laya_v20/R2/cbase_frozen.json`; router stream SeedSequence([20520, spec_idx, seed, step]); outside Holm; runs
+after the decision-arm campaigns together with LOGIT. Committed before any R2 run. R2 not started.
+
+[23] 2026-11-30 12:45 PST. R1 결과를 본 뒤 추가한 탐색적 분석 — documentation `results/laya_v20/findings_f1_label_skew.md` (offline,
+exploratory finding for the paper's methods lessons); linked from `results/laya_v20/README.md` (new).
