@@ -1,0 +1,38 @@
+{
+ "states": {
+  "oracle_train": 179,
+  "direct": 200,
+  "oracle_val": 120
+ },
+ "direct_dead_end_log": 75,
+ "true_dead_end": {
+  "train": 69,
+  "val": 6
+ },
+ "pairs": {
+  "R7a_train": 38722,
+  "R7b_train": 38688,
+  "R7a_val": 13902,
+  "R7b_val": 13898
+ },
+ "pairs_all_train": 38770,
+ "dropped": {
+  "R7a": 48,
+  "R7b": 82
+ },
+ "pref_differ": {
+  "train": {
+   "differ": 8908,
+   "both_kept": 38648,
+   "share": 0.2305
+  },
+  "val": {
+   "differ": 3399,
+   "both_kept": 13889,
+   "share": 0.2447
+  }
+ },
+ "parent_check_mismatch": 0,
+ "verify_mismatch": 0,
+ "invalid_children": 0
+}

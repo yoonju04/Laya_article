@@ -37,3 +37,8 @@ resumed by themselves (E2 orchestrator pid 9052, worker pid 67008, watcher pid 4
 rerun. State 88 is a normal completed state (the suspension only lengthened its wall time; labels unaffected).
 Power plan (read-only): sleep on AC = never, on battery = 180 s, hibernate never; the PC has a battery (on AC at
 12:45 PST). Settings not changed.
+
+[7] 2026-11-30 15:40 PST. E2 finished at 15:21:30 PST (499/499 states, 32,439 sims). No deviation in the labels; the
+121 fewer simulations than planned are within-lane cache hits of identical inputs as the protocol allows
+(`results/laya_v19/E2/verification.md`). For the E3 training JSONL the R3 trainer `experiments/laya_v13/pc_stage2_train.py`
+is used unchanged (`--micro-batch 2`, as R3), so the config is identical by construction.

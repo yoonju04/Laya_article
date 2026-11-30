@@ -98,3 +98,9 @@ earlier. Reason (user): "v19 E2를 앞당겨 GPU 학습을 일찍 시작하기 �
 and the 4 draining campaigns (LLM-F s12, s13; LLM-F-GB s12, s13) resumed by themselves with no lost process; no
 campaign ended or was aborted; L stays paused (G0) per t585u. Each of these campaigns' wall_s will include the
 ~74-minute suspension (relevant for K-style time-per-CE numbers).
+
+[L3] 2026-11-30 15:40 PST / 17:40 CST. **L resumed** at 15:22:09 PST (17:22:09 CST) by the drain watcher after v19 E2
+finished (E2_DONE 15:21:30 PST): `control.json` → `{"max_lanes": 4, "pause": false}`. Paused 10:59:57–15:22:09 PST
+(4 h 22 min, of which ~74 min the PC was suspended). The 4 drained campaigns had finished normally (failed: none).
+The orchestrator (pid 32892) started LLM-F s14 (17:22:28 CST), LLM-F-GB s14, LLM-F s15 and LLM-F-GB s15 (17:28:01 CST),
+the original alternation; 30 jobs left, $10.87 spent at 15:34 PST; eval counts advancing (7/7/5/3 at 15:34 PST).
