@@ -135,6 +135,14 @@ share of pairs whose ρ1 and V2 preferences differ (among pairs kept by both).
   is not worse than the all-pairs mean V2-rank by 0.3 or more (difference < 0.3), the online R7 arm uses base-option
   scoring; otherwise all pairs (240 for 16).
 
+- **Addendum (user t584u, 2026-11-30 10:58 PST; auxiliary, non-decisive; existing E4 rules unchanged):** R3 is also
+  scored on the 120 validation states with its own prompt (R2 spec sentence, PARENT line, R3 `PARENT RESULT` line,
+  R3 question and options, same checkpoint, all ordered pairs, chunk 1) but with the model summary at the R7 level
+  **5C** instead of L4, **without** the SEARCH STATE block ("R3-5C"). Reported: mean top-1 rank under ρ1 and under V2
+  (and top-1/top-3 hits) for R3-5C vs R3 (L4), seeds 6–10, with the same campaign-level sign test as descriptive
+  output only. Purpose: separate the summary-shortening effect from the R7 results. It enters neither the online
+  model choice, the scoring-speed rule, nor any verdict. 0-truncation audit as E1.3 before scoring.
+
 ## E5. Online evaluation (AT6b, AT6c; seeds 61–80; budget 100)
 - Base loop (rule of spec §E5 = v18 S1): the v17 A arm U or U-D with more successes on seeds 21–40, U on a tie. From
   the committed v17 A results (`results/laya_v17/A/analysis/a_summary.json`, commit d225042): U 28/40, U-D 27/40 ⇒

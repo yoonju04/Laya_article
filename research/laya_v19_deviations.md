@@ -17,3 +17,10 @@ campaigns (4 MATLAB engines; user rule ≤ 5) with about 7.9 GB available RAM, s
 (5th engine; RAM − 2.4 GB ≥ 4 GB). L is not reduced (L has priority; parent instruction). The E2 orchestrator
 (`sil_bench_laya_v19_E2` scheduled task, `control.json` max_lanes 1) adds lanes only through the §0 gates; raising
 max_lanes is possible once L finishes. Label definitions, plan and seeds are unchanged; only wall time is affected.
+
+[4] 2026-11-30 10:58 PST. User t584u: one auxiliary, non-decisive E4 metric is added — R3 scored with the 5C model
+summary and without the SEARCH STATE block ("R3-5C"), compared with R3 (L4) on seeds 6–10 mean rank, to separate the
+summary-shortening effect from the R7 results. Added to the protocol's E4 section as a marked addendum (the protocol
+text is otherwise unchanged; no existing rule altered; not used for model choice, scoring method, or any verdict).
+Also from t584u: the earlier "hold v19 GPU training" note (v20 prompt) is cancelled; E3 proceeds after E2 as planned.
+MATLAB order per user: v18 L > v19 E2 > v20 R2 online > v19 E5 online.
