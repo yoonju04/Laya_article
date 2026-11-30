@@ -41,3 +41,10 @@ Reason: seed 11 cost $0.213 for its first 11 calls (~$0.019 per call, rising wit
 campaign costs about $1.9–2.0 and a $1.50 reserve could let the $60 cap be overshot. The cap itself is unchanged.
 Consequence (projection, not a result): about 28–31 of the 40 campaigns fit under $60 if most AT51 campaigns use all
 100 calls; with the interleaved job order both arms stay balanced up to the seed where the cap stops new launches.
+
+[A] 2026-11-30 00:27 CST (clarification of the entry above). The updated file is on the PC, but the orchestrator
+already running (pid 50556, started 00:02 CST) still holds the $1.50 reserve in memory. It is not restarted now: the
+orchestrator, its LLM-F child and the v17 watchdog all run inside Task Scheduler job objects, and ending the task
+instance could take the running LLM-F campaign down with it. The $2.20 reserve takes effect at the next orchestrator
+start. Until then the cap can be overshot only once spending is within about $0.70 × running campaigns of $60
+(far off: $0.21 spent now).
