@@ -1,0 +1,27 @@
+{
+ "n_states": 499,
+ "n_oracle_train": 179,
+ "n_direct": 200,
+ "n_direct_dead_end_log": 75,
+ "n_direct_by_source": {
+  "R3-s5": 127,
+  "R3-D": 73
+ },
+ "n_direct_pool": 3581,
+ "n_direct_pool_dead_end_log": 75,
+ "n_oracle_val": 120,
+ "n_oracle_dead_end": {
+  "train": 1,
+  "val": 6
+ },
+ "n_candidates": 7454,
+ "sims_planned": {
+  "parent_resim": 200,
+  "children": 2514,
+  "grandchildren": 29816,
+  "verify": 30,
+  "total": 32560
+ },
+ "grandchildren_unavailable": 0,
+ "children_reused": 4940
+}

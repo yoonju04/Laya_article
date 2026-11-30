@@ -1,0 +1,140 @@
+{
+ "texts": "results/laya_v19/E1/e1_worstcase_texts.json",
+ "results": [
+  {
+   "level": 4,
+   "ML": 1024,
+   "HM": 256,
+   "n_states": 4,
+   "pairs": 1088,
+   "summary_tokens_by_spec": {
+    "AT6b": 844,
+    "AT6c": 846
+   },
+   "max_seq": 1024,
+   "mean_seq": 1024,
+   "max_state_tok": 1198,
+   "mean_state_tok": 1196.5,
+   "truncated_pairs": 1088,
+   "truncated_states": 4,
+   "option_collapsed": 0,
+   "cap48": 0,
+   "per_state": [
+    {
+     "sid": "worst_AT6b_-1888.8",
+     "state_tok": 1195,
+     "max_seq": 1024,
+     "truncated_pairs": 272
+    },
+    {
+     "sid": "worst_AT6b_1888.8",
+     "state_tok": 1195,
+     "max_seq": 1024,
+     "truncated_pairs": 272
+    },
+    {
+     "sid": "worst_AT6c_-1888.8",
+     "state_tok": 1198,
+     "max_seq": 1024,
+     "truncated_pairs": 272
+    },
+    {
+     "sid": "worst_AT6c_1888.8",
+     "state_tok": 1198,
+     "max_seq": 1024,
+     "truncated_pairs": 272
+    }
+   ]
+  },
+  {
+   "level": 5,
+   "ML": 1024,
+   "HM": 256,
+   "n_states": 4,
+   "pairs": 1088,
+   "summary_tokens_by_spec": {
+    "AT6b": 775,
+    "AT6c": 777
+   },
+   "max_seq": 1024,
+   "mean_seq": 1024,
+   "max_state_tok": 1129,
+   "mean_state_tok": 1127.5,
+   "truncated_pairs": 1088,
+   "truncated_states": 4,
+   "option_collapsed": 0,
+   "cap48": 0,
+   "per_state": [
+    {
+     "sid": "worst_AT6b_-1888.8",
+     "state_tok": 1126,
+     "max_seq": 1024,
+     "truncated_pairs": 272
+    },
+    {
+     "sid": "worst_AT6b_1888.8",
+     "state_tok": 1126,
+     "max_seq": 1024,
+     "truncated_pairs": 272
+    },
+    {
+     "sid": "worst_AT6c_-1888.8",
+     "state_tok": 1129,
+     "max_seq": 1024,
+     "truncated_pairs": 272
+    },
+    {
+     "sid": "worst_AT6c_1888.8",
+     "state_tok": 1129,
+     "max_seq": 1024,
+     "truncated_pairs": 272
+    }
+   ]
+  },
+  {
+   "level": "5C",
+   "ML": 1024,
+   "HM": 256,
+   "n_states": 4,
+   "pairs": 1088,
+   "summary_tokens_by_spec": {
+    "AT6b": 584,
+    "AT6c": 586
+   },
+   "max_seq": 1013,
+   "mean_seq": 1006.6,
+   "max_state_tok": 938,
+   "mean_state_tok": 936.5,
+   "truncated_pairs": 0,
+   "truncated_states": 0,
+   "option_collapsed": 0,
+   "cap48": 0,
+   "per_state": [
+    {
+     "sid": "worst_AT6b_-1888.8",
+     "state_tok": 935,
+     "max_seq": 1010,
+     "truncated_pairs": 0
+    },
+    {
+     "sid": "worst_AT6b_1888.8",
+     "state_tok": 935,
+     "max_seq": 1010,
+     "truncated_pairs": 0
+    },
+    {
+     "sid": "worst_AT6c_-1888.8",
+     "state_tok": 938,
+     "max_seq": 1013,
+     "truncated_pairs": 0
+    },
+    {
+     "sid": "worst_AT6c_1888.8",
+     "state_tok": 938,
+     "max_seq": 1013,
+     "truncated_pairs": 0
+    }
+   ]
+  }
+ ]
+}
