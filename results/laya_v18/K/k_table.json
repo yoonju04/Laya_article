@@ -1,0 +1,1160 @@
+{
+ "rows": [
+  {
+   "method": "U",
+   "spec": "AT6b",
+   "source": "v17 A s21–40",
+   "label": "",
+   "n": 20,
+   "succ": 15,
+   "mean_ttff": 57.55,
+   "wall_campaign": {
+    "q1": 23.86,
+    "med": 34.44,
+    "q3": 60.085,
+    "n": 20
+   },
+   "sim_per": {
+    "q1": 0.574763298034668,
+    "med": 0.615118145942688,
+    "q3": 0.8661978840827942,
+    "n": 1146
+   },
+   "decision": {
+    "q1": 0.027657616615296643,
+    "med": 0.03089177989959424,
+    "q3": 0.03731437301635765,
+    "n": 906
+   },
+   "decision_kind": "U/U-D edit generation per step (t_wall increment − sim_s)",
+   "time_to_ce_success": {
+    "q1": 21.72,
+    "med": 26.77,
+    "q3": 40.94,
+    "n": 15
+   },
+   "time_per_ce": 57.48466666666666,
+   "total_wall_s": 862.27,
+   "sims_per_ce": 76.4,
+   "total_sims": 1146,
+   "notes": ""
+  },
+  {
+   "method": "U",
+   "spec": "AT6c",
+   "source": "v17 A s21–40",
+   "label": "",
+   "n": 20,
+   "succ": 13,
+   "mean_ttff": 58.75,
+   "wall_campaign": {
+    "q1": 26.11,
+    "med": 52.07,
+    "q3": 70.5475,
+    "n": 20
+   },
+   "sim_per": {
+    "q1": 0.6142048239707947,
+    "med": 0.8737565279006958,
+    "q3": 0.903216540813446,
+    "n": 1168
+   },
+   "decision": {
+    "q1": 0.030747494697569877,
+    "med": 0.03888451862335174,
+    "q3": 0.0424120831489585,
+    "n": 928
+   },
+   "decision_kind": "U/U-D edit generation per step (t_wall increment − sim_s)",
+   "time_to_ce_success": {
+    "q1": 19.91,
+    "med": 28.77,
+    "q3": 42.28,
+    "n": 13
+   },
+   "time_per_ce": 78.24846153846154,
+   "total_wall_s": 1017.23,
+   "sims_per_ce": 89.84615384615384,
+   "total_sims": 1168,
+   "notes": ""
+  },
+  {
+   "method": "U-D",
+   "spec": "AT6b",
+   "source": "v17 A s21–40",
+   "label": "",
+   "n": 20,
+   "succ": 12,
+   "mean_ttff": 77.35,
+   "wall_campaign": {
+    "q1": 61.0425,
+    "med": 72.505,
+    "q3": 91.0375,
+    "n": 20
+   },
+   "sim_per": {
+    "q1": 0.8598251342773438,
+    "med": 0.8802995681762695,
+    "q3": 0.909015417098999,
+    "n": 1539
+   },
+   "decision": {
+    "q1": 0.03739621162414508,
+    "med": 0.03928651809692951,
+    "q3": 0.041745475769044305,
+    "n": 1299
+   },
+   "decision_kind": "U/U-D edit generation per step (t_wall increment − sim_s)",
+   "time_to_ce_success": {
+    "q1": 48.45,
+    "med": 64.535,
+    "q3": 70.29,
+    "n": 12
+   },
+   "time_per_ce": 123.90499999999999,
+   "total_wall_s": 1486.86,
+   "sims_per_ce": 128.25,
+   "total_sims": 1539,
+   "notes": ""
+  },
+  {
+   "method": "U-D",
+   "spec": "AT6c",
+   "source": "v17 A s21–40",
+   "label": "",
+   "n": 20,
+   "succ": 15,
+   "mean_ttff": 66.3,
+   "wall_campaign": {
+    "q1": 43.8725,
+    "med": 64.16,
+    "q3": 85.0675,
+    "n": 20
+   },
+   "sim_per": {
+    "q1": 0.8417596817016602,
+    "med": 0.8684122562408447,
+    "q3": 0.8936853408813477,
+    "n": 1321
+   },
+   "decision": {
+    "q1": 0.038684532165527585,
+    "med": 0.04093199157714622,
+    "q3": 0.04339406585692984,
+    "n": 1081
+   },
+   "decision_kind": "U/U-D edit generation per step (t_wall increment − sim_s)",
+   "time_to_ce_success": {
+    "q1": 32.75,
+    "med": 54.54,
+    "q3": 74.555,
+    "n": 15
+   },
+   "time_per_ce": 84.006,
+   "total_wall_s": 1260.09,
+   "sims_per_ce": 88.06666666666666,
+   "total_sims": 1321,
+   "notes": ""
+  },
+  {
+   "method": "R3-D",
+   "spec": "AT6b",
+   "source": "v17 A s21–40",
+   "label": "",
+   "n": 20,
+   "succ": 5,
+   "mean_ttff": 86.75,
+   "wall_campaign": {
+    "q1": 691.2725,
+    "med": 1284.205,
+    "q3": 1375.145,
+    "n": 20
+   },
+   "sim_per": {
+    "q1": 0.900305986404419,
+    "med": 0.9347953796386719,
+    "q3": 0.9932091236114502,
+    "n": 339
+   },
+   "decision": {
+    "q1": 14.872499999999999,
+    "med": 16.415,
+    "q3": 17.1375,
+    "n": 290
+   },
+   "decision_kind": "R3 GPU scoring per router step (r3_score_s)",
+   "time_to_ce_success": {
+    "q1": 231.49,
+    "med": 433.14,
+    "q3": 505.88,
+    "n": 5
+   },
+   "time_per_ce": 4248.102,
+   "total_wall_s": 21240.51,
+   "sims_per_ce": 344.0,
+   "total_sims": 1720,
+   "notes": "per-step R3 score time from 4 per-eval logs on the box",
+   "time_per_ce_amortised": 10527.687224199293,
+   "time_per_ce_amortised_excl_stalls": 9476.805562688827,
+   "sims_per_ce_amortised": 972.6
+  },
+  {
+   "method": "R3-D",
+   "spec": "AT6c",
+   "source": "v17 A",
+   "n": 0,
+   "notes": "pending: 0/20 campaigns finished at snapshot"
+  },
+  {
+   "method": "R3",
+   "spec": "AT6b",
+   "source": "v17 A",
+   "n": 0,
+   "notes": "pending: 0/10 campaigns finished at snapshot"
+  },
+  {
+   "method": "R3",
+   "spec": "AT6c",
+   "source": "v17 A",
+   "n": 0,
+   "notes": "pending: 0/10 campaigns finished at snapshot"
+  },
+  {
+   "method": "U",
+   "spec": "AT6b",
+   "source": "v13 Stage 3 s11–20",
+   "label": "",
+   "n": 10,
+   "succ": 7,
+   "mean_ttff": 61.6,
+   "wall_campaign": {
+    "q1": 41.63,
+    "med": 56.129999999999995,
+    "q3": 84.1825,
+    "n": 10
+   },
+   "sim_per": {
+    "q1": 0.8748164176940918,
+    "med": 0.8906562328338623,
+    "q3": 0.914440393447876,
+    "n": 613
+   },
+   "decision": {
+    "q1": 0.03872398853301995,
+    "med": 0.04072590065002313,
+    "q3": 0.044491594314576055,
+    "n": 504
+   },
+   "decision_kind": "U edit generation per step (t_wall increment − sim_s)",
+   "time_to_ce_success": {
+    "q1": 35.025,
+    "med": 51.77,
+    "q3": 56.129999999999995,
+    "n": 7
+   },
+   "time_per_ce": 90.97285714285715,
+   "total_wall_s": 636.8100000000001,
+   "sims_per_ce": 87.57142857142857,
+   "total_sims": 613,
+   "notes": ""
+  },
+  {
+   "method": "GP-ρ",
+   "spec": "AT6b",
+   "source": "v13 Stage 3 s11–20",
+   "label": "",
+   "n": 10,
+   "succ": 7,
+   "mean_ttff": 69.7,
+   "wall_campaign": {
+    "q1": 55.0725,
+    "med": 71.405,
+    "q3": 92.1375,
+    "n": 10
+   },
+   "sim_per": {
+    "q1": 0.8728689551353455,
+    "med": 0.8894422054290771,
+    "q3": 0.9129352569580078,
+    "n": 694
+   },
+   "decision": {
+    "q1": 0.363,
+    "med": 0.5660000000000001,
+    "q3": 0.754,
+    "n": 585
+   },
+   "decision_kind": "GP acq_s+feat_s per GP step",
+   "time_to_ce_success": {
+    "q1": 45.61,
+    "med": 56.16,
+    "q3": 71.405,
+    "n": 7
+   },
+   "time_per_ce": 94.56428571428572,
+   "total_wall_s": 661.95,
+   "sims_per_ce": 99.14285714285714,
+   "total_sims": 694,
+   "notes": ""
+  },
+  {
+   "method": "R3-s5",
+   "spec": "AT6b",
+   "source": "v13 App. A.1 s11–20",
+   "label": "",
+   "n": 10,
+   "succ": 5,
+   "mean_ttff": 61.7,
+   "wall_campaign": {
+    "q1": 105.965,
+    "med": 271.685,
+    "q3": 428.22249999999997,
+    "n": 10
+   },
+   "sim_per": {
+    "q1": 0.8235785961151123,
+    "med": 0.8436175584793091,
+    "q3": 0.8692874908447266,
+    "n": 612
+   },
+   "decision": {
+    "q1": 2.98,
+    "med": 3.55,
+    "q3": 4.91,
+    "n": 503
+   },
+   "decision_kind": "R3 GPU scoring per router step (r3_score_s)",
+   "time_to_ce_success": {
+    "q1": 61.64,
+    "med": 98.37,
+    "q3": 128.75,
+    "n": 5
+   },
+   "time_per_ce": 525.418,
+   "total_wall_s": 2627.09,
+   "sims_per_ce": 122.4,
+   "total_sims": 612,
+   "notes": "",
+   "time_per_ce_amortised": 6805.003224199294,
+   "time_per_ce_amortised_excl_stalls": 5754.121562688828,
+   "sims_per_ce_amortised": 751.0
+  },
+  {
+   "method": "U",
+   "spec": "AT6c",
+   "source": "v13 Stage 3 s11–20",
+   "label": "",
+   "n": 10,
+   "succ": 9,
+   "mean_ttff": 41.5,
+   "wall_campaign": {
+    "q1": 22.7775,
+    "med": 45.365,
+    "q3": 58.9,
+    "n": 10
+   },
+   "sim_per": {
+    "q1": 0.8683914542198181,
+    "med": 0.8844456672668457,
+    "q3": 0.906238317489624,
+    "n": 414
+   },
+   "decision": {
+    "q1": 0.040488556861878244,
+    "med": 0.04297919464111288,
+    "q3": 0.04726814556122072,
+    "n": 315
+   },
+   "decision_kind": "U edit generation per step (t_wall increment − sim_s)",
+   "time_to_ce_success": {
+    "q1": 20.28,
+    "med": 40.71,
+    "q3": 54.4,
+    "n": 9
+   },
+   "time_per_ce": 46.35666666666666,
+   "total_wall_s": 417.21,
+   "sims_per_ce": 46.0,
+   "total_sims": 414,
+   "notes": ""
+  },
+  {
+   "method": "GP-ρ",
+   "spec": "AT6c",
+   "source": "v13 Stage 3 s11–20",
+   "label": "",
+   "n": 10,
+   "succ": 9,
+   "mean_ttff": 54.5,
+   "wall_campaign": {
+    "q1": 39.995000000000005,
+    "med": 45.114999999999995,
+    "q3": 67.765,
+    "n": 10
+   },
+   "sim_per": {
+    "q1": 0.8587640523910522,
+    "med": 0.8751685619354248,
+    "q3": 0.9009242057800293,
+    "n": 544
+   },
+   "decision": {
+    "q1": 0.273,
+    "med": 0.425,
+    "q3": 0.68,
+    "n": 445
+   },
+   "decision_kind": "GP acq_s+feat_s per GP step",
+   "time_to_ce_success": {
+    "q1": 39.99,
+    "med": 43.75,
+    "q3": 48.79,
+    "n": 9
+   },
+   "time_per_ce": 53.85333333333333,
+   "total_wall_s": 484.68,
+   "sims_per_ce": 60.44444444444444,
+   "total_sims": 544,
+   "notes": ""
+  },
+  {
+   "method": "R3-s5",
+   "spec": "AT6c",
+   "source": "v13 App. A.1 s11–20",
+   "label": "",
+   "n": 10,
+   "succ": 5,
+   "mean_ttff": 59.7,
+   "wall_campaign": {
+    "q1": 93.015,
+    "med": 283.82,
+    "q3": 449.02250000000004,
+    "n": 10
+   },
+   "sim_per": {
+    "q1": 0.49884939193725586,
+    "med": 0.5853314399719238,
+    "q3": 0.8488917350769043,
+    "n": 592
+   },
+   "decision": {
+    "q1": 3.58,
+    "med": 4.21,
+    "q3": 4.26,
+    "n": 493
+   },
+   "decision_kind": "R3 GPU scoring per router step (r3_score_s)",
+   "time_to_ce_success": {
+    "q1": 1.77,
+    "med": 77.46,
+    "q3": 139.68,
+    "n": 5
+   },
+   "time_per_ce": 519.716,
+   "total_wall_s": 2598.58,
+   "sims_per_ce": 118.4,
+   "total_sims": 592,
+   "notes": "",
+   "time_per_ce_amortised": 6799.301224199296,
+   "time_per_ce_amortised_excl_stalls": 5748.419562688828,
+   "sims_per_ce_amortised": 747.0
+  },
+  {
+   "method": "GP-ρ",
+   "spec": "AT51",
+   "source": "v17 B2 s11–50",
+   "label": "4절 사양",
+   "n": 40,
+   "succ": 0,
+   "mean_ttff": 101.0,
+   "wall_campaign": {
+    "q1": 98.13499999999999,
+    "med": 100.74000000000001,
+    "q3": 102.82,
+    "n": 40
+   },
+   "sim_per": {
+    "q1": 0.9232434034347534,
+    "med": 0.9630526304244995,
+    "q3": 1.0106512308120728,
+    "n": 4000
+   },
+   "decision": {
+    "q1": 0.113,
+    "med": 0.1825,
+    "q3": 0.24025000000000002,
+    "n": 3520
+   },
+   "decision_kind": "GP acq_s+feat_s per GP step",
+   "time_to_ce_success": null,
+   "time_per_ce": null,
+   "total_wall_s": 3986.88,
+   "sims_per_ce": null,
+   "total_sims": 4000,
+   "notes": ""
+  },
+  {
+   "method": "GP-ρ",
+   "spec": "AT54",
+   "source": "v17 B2 s11–30",
+   "label": "4절 사양",
+   "n": 20,
+   "succ": 3,
+   "mean_ttff": 93.65,
+   "wall_campaign": {
+    "q1": 99.94999999999999,
+    "med": 103.805,
+    "q3": 105.75,
+    "n": 20
+   },
+   "sim_per": {
+    "q1": 0.9397880434989929,
+    "med": 0.9715428352355957,
+    "q3": 1.0120850205421448,
+    "n": 1856
+   },
+   "decision": {
+    "q1": 0.275,
+    "med": 0.577,
+    "q3": 0.79,
+    "n": 1616
+   },
+   "decision_kind": "GP acq_s+feat_s per GP step",
+   "time_to_ce_success": {
+    "q1": 40.105,
+    "med": 55.05,
+    "q3": 68.59,
+    "n": 3
+   },
+   "time_per_ce": 667.15,
+   "total_wall_s": 2001.45,
+   "sims_per_ce": 618.6666666666666,
+   "total_sims": 1856,
+   "notes": ""
+  },
+  {
+   "method": "GP-J",
+   "spec": "AT51",
+   "source": "v17 B2 s11–50",
+   "label": "4절 사양",
+   "n": 40,
+   "succ": 8,
+   "mean_ttff": 95.8,
+   "wall_campaign": {
+    "q1": 93.75750000000001,
+    "med": 103.595,
+    "q3": 112.1075,
+    "n": 40
+   },
+   "sim_per": {
+    "q1": 0.9266117811203003,
+    "med": 0.961273193359375,
+    "q3": 1.0131129026412964,
+    "n": 3800
+   },
+   "decision": {
+    "q1": 0.468,
+    "med": 0.806,
+    "q3": 1.166,
+    "n": 3320
+   },
+   "decision_kind": "GP acq_s+feat_s per GP step",
+   "time_to_ce_success": {
+    "q1": 74.1525,
+    "med": 77.605,
+    "q3": 86.0925,
+    "n": 8
+   },
+   "time_per_ce": 503.60875,
+   "total_wall_s": 4028.87,
+   "sims_per_ce": 475.0,
+   "total_sims": 3800,
+   "notes": ""
+  },
+  {
+   "method": "GP-J",
+   "spec": "AT54",
+   "source": "v17 B2 s11–30",
+   "label": "4절 사양",
+   "n": 20,
+   "succ": 2,
+   "mean_ttff": 96.6,
+   "wall_campaign": {
+    "q1": 100.14,
+    "med": 104.155,
+    "q3": 107.65,
+    "n": 20
+   },
+   "sim_per": {
+    "q1": 0.9245420694351196,
+    "med": 0.9560641050338745,
+    "q3": 0.9958750009536743,
+    "n": 1914
+   },
+   "decision": {
+    "q1": 0.395,
+    "med": 0.701,
+    "q3": 0.973,
+    "n": 1674
+   },
+   "decision_kind": "GP acq_s+feat_s per GP step",
+   "time_to_ce_success": {
+    "q1": 50.7325,
+    "med": 55.265,
+    "q3": 59.7975,
+    "n": 2
+   },
+   "time_per_ce": 1027.295,
+   "total_wall_s": 2054.59,
+   "sims_per_ce": 957.0,
+   "total_sims": 1914,
+   "notes": ""
+  },
+  {
+   "method": "LLM-F",
+   "spec": "AT6b",
+   "source": "v2_b3",
+   "label": "",
+   "n": 24,
+   "succ": 24,
+   "mean_ttff": 4.458333333333333,
+   "wall_campaign": {
+    "q1": 203.625,
+    "med": 280.6,
+    "q3": 403.975,
+    "n": 24
+   },
+   "sim_per": null,
+   "decision": {
+    "q1": 45.6,
+    "med": 59.03,
+    "q3": 75.05000000000001,
+    "n": 107
+   },
+   "decision_kind": "gpt-5-mini call_s per LLM call",
+   "time_to_ce_success": {
+    "q1": 203.625,
+    "med": 280.6,
+    "q3": 403.975,
+    "n": 24
+   },
+   "time_per_ce": 324.2416666666667,
+   "total_wall_s": 7781.8,
+   "sims_per_ce": 4.458333333333333,
+   "total_sims": 107,
+   "notes": "LLM-F's own logged ρ; per-sim time not logged",
+   "total_usd": 1.2632135,
+   "usd_per_ce": 0.05263389583333333,
+   "usd_to_ce_success": {
+    "q1": 0.028436312499999998,
+    "med": 0.045672000000000004,
+    "q3": 0.0691139375,
+    "n": 24
+   },
+   "tokens_in": 135886,
+   "tokens_out": 614621
+  },
+  {
+   "method": "LLM-F",
+   "spec": "AT6c",
+   "source": "v2_b3",
+   "label": "",
+   "n": 24,
+   "succ": 24,
+   "mean_ttff": 4.625,
+   "wall_campaign": {
+    "q1": 233.375,
+    "med": 301.4,
+    "q3": 376.875,
+    "n": 24
+   },
+   "sim_per": null,
+   "decision": {
+    "q1": 42.849999999999994,
+    "med": 54.62,
+    "q3": 65.89,
+    "n": 111
+   },
+   "decision_kind": "gpt-5-mini call_s per LLM call",
+   "time_to_ce_success": {
+    "q1": 233.375,
+    "med": 301.4,
+    "q3": 376.875,
+    "n": 24
+   },
+   "time_per_ce": 305.30833333333334,
+   "total_wall_s": 7327.4,
+   "sims_per_ce": 4.625,
+   "total_sims": 111,
+   "notes": "LLM-F's own logged ρ; per-sim time not logged",
+   "total_usd": 1.22752475,
+   "usd_per_ce": 0.05114686458333333,
+   "usd_to_ce_success": {
+    "q1": 0.03800025,
+    "med": 0.051010625000000004,
+    "q3": 0.06483718749999999,
+    "n": 24
+   },
+   "tokens_in": 132691,
+   "tokens_out": 597176
+  },
+  {
+   "method": "LLM-F",
+   "spec": "CC4",
+   "source": "v2_b3",
+   "label": "",
+   "n": 3,
+   "succ": 3,
+   "mean_ttff": 74.0,
+   "wall_campaign": {
+    "q1": 5522.6,
+    "med": 6274.8,
+    "q3": 6491.950000000001,
+    "n": 3
+   },
+   "sim_per": null,
+   "decision": {
+    "q1": 62.825,
+    "med": 77.845,
+    "q3": 90.74,
+    "n": 222
+   },
+   "decision_kind": "gpt-5-mini call_s per LLM call",
+   "time_to_ce_success": {
+    "q1": 5522.6,
+    "med": 6274.8,
+    "q3": 6491.950000000001,
+    "n": 3
+   },
+   "time_per_ce": 5918.099999999999,
+   "total_wall_s": 17754.3,
+   "sims_per_ce": 74.0,
+   "total_sims": 222,
+   "notes": "LLM-F's own logged ρ; per-sim time not logged; excluded (no .done, incomplete): seeds [4]",
+   "total_usd": 3.3660550000000002,
+   "usd_per_ce": 1.1220183333333333,
+   "usd_to_ce_success": {
+    "q1": 1.03241925,
+    "med": 1.1479895,
+    "q3": 1.224603,
+    "n": 3
+   },
+   "tokens_in": 760500,
+   "tokens_out": 1587965
+  },
+  {
+   "method": "LLM-F",
+   "spec": "CC5",
+   "source": "v2_b3",
+   "label": "",
+   "n": 6,
+   "succ": 6,
+   "mean_ttff": 29.166666666666668,
+   "wall_campaign": {
+    "q1": 2033.675,
+    "med": 2276.8999999999996,
+    "q3": 3664.025,
+    "n": 6
+   },
+   "sim_per": null,
+   "decision": {
+    "q1": 78.81,
+    "med": 91.52,
+    "q3": 102.945,
+    "n": 175
+   },
+   "decision_kind": "gpt-5-mini call_s per LLM call",
+   "time_to_ce_success": {
+    "q1": 2033.675,
+    "med": 2276.8999999999996,
+    "q3": 3664.025,
+    "n": 6
+   },
+   "time_per_ce": 2827.0166666666664,
+   "total_wall_s": 16962.1,
+   "sims_per_ce": 29.166666666666668,
+   "total_sims": 175,
+   "notes": "LLM-F's own logged ρ; per-sim time not logged; excluded (no .done, incomplete): seeds [7]",
+   "total_usd": 3.445613,
+   "usd_per_ce": 0.5742688333333333,
+   "usd_to_ce_success": {
+    "q1": 0.421664375,
+    "med": 0.49290825,
+    "q3": 0.69641875,
+    "n": 6
+   },
+   "tokens_in": 745068,
+   "tokens_out": 1629673
+  },
+  {
+   "method": "LLM-F",
+   "spec": "AT6b_ren",
+   "source": "v15 A1",
+   "label": "",
+   "n": 10,
+   "succ": 10,
+   "mean_ttff": 23.1,
+   "wall_campaign": {
+    "q1": 1006.125,
+    "med": 1201.6,
+    "q3": 1730.375,
+    "n": 10
+   },
+   "sim_per": null,
+   "decision": {
+    "q1": 62.185,
+    "med": 73.24,
+    "q3": 86.015,
+    "n": 231
+   },
+   "decision_kind": "gpt-5-mini call_s per LLM call",
+   "time_to_ce_success": {
+    "q1": 1006.125,
+    "med": 1201.6,
+    "q3": 1730.375,
+    "n": 10
+   },
+   "time_per_ce": 1787.05,
+   "total_wall_s": 17870.5,
+   "sims_per_ce": 23.1,
+   "total_sims": 231,
+   "notes": "LLM-F's own logged ρ; per-sim time not logged",
+   "total_usd": 3.6870045,
+   "usd_per_ce": 0.36870045,
+   "usd_to_ce_success": {
+    "q1": 0.2011579375,
+    "med": 0.242274125,
+    "q3": 0.358689,
+    "n": 10
+   },
+   "tokens_in": 654866,
+   "tokens_out": 1761644
+  },
+  {
+   "method": "LLM-F",
+   "spec": "AT6b_thr",
+   "source": "v15 A1",
+   "label": "",
+   "n": 10,
+   "succ": 10,
+   "mean_ttff": 4.6,
+   "wall_campaign": {
+    "q1": 190.775,
+    "med": 262.04999999999995,
+    "q3": 312.97499999999997,
+    "n": 10
+   },
+   "sim_per": null,
+   "decision": {
+    "q1": 42.655,
+    "med": 54.885000000000005,
+    "q3": 63.59,
+    "n": 42
+   },
+   "decision_kind": "gpt-5-mini call_s per LLM call",
+   "time_to_ce_success": {
+    "q1": 190.775,
+    "med": 262.04999999999995,
+    "q3": 312.97499999999997,
+    "n": 10
+   },
+   "time_per_ce": 476.37,
+   "total_wall_s": 4763.7,
+   "sims_per_ce": 4.6,
+   "total_sims": 46,
+   "notes": "LLM-F's own logged ρ; per-sim time not logged",
+   "total_usd": 0.45733925,
+   "usd_per_ce": 0.045733924999999995,
+   "usd_to_ce_success": {
+    "q1": 0.0198881875,
+    "med": 0.037799625,
+    "q3": 0.051534687499999995,
+    "n": 10
+   },
+   "tokens_in": 59629,
+   "tokens_out": 221216
+  },
+  {
+   "method": "LLM-F",
+   "spec": "AT6c_ren",
+   "source": "v15 A1",
+   "label": "",
+   "n": 10,
+   "succ": 10,
+   "mean_ttff": 18.2,
+   "wall_campaign": {
+    "q1": 795.2,
+    "med": 1393.8,
+    "q3": 1859.3500000000001,
+    "n": 10
+   },
+   "sim_per": null,
+   "decision": {
+    "q1": 61.1025,
+    "med": 71.61,
+    "q3": 84.80499999999999,
+    "n": 182
+   },
+   "decision_kind": "gpt-5-mini call_s per LLM call",
+   "time_to_ce_success": {
+    "q1": 795.2,
+    "med": 1393.8,
+    "q3": 1859.3500000000001,
+    "n": 10
+   },
+   "time_per_ce": 1402.77,
+   "total_wall_s": 14027.7,
+   "sims_per_ce": 18.2,
+   "total_sims": 182,
+   "notes": "LLM-F's own logged ρ; per-sim time not logged",
+   "total_usd": 2.7927,
+   "usd_per_ce": 0.27927,
+   "usd_to_ce_success": {
+    "q1": 0.145130125,
+    "med": 0.269195375,
+    "q3": 0.38377662500000004,
+    "n": 10
+   },
+   "tokens_in": 490064,
+   "tokens_out": 1335092
+  },
+  {
+   "method": "LLM-F",
+   "spec": "AT6c_thr",
+   "source": "v15 A1",
+   "label": "",
+   "n": 10,
+   "succ": 10,
+   "mean_ttff": 4.3,
+   "wall_campaign": {
+    "q1": 268.02500000000003,
+    "med": 300.65,
+    "q3": 317.325,
+    "n": 10
+   },
+   "sim_per": null,
+   "decision": {
+    "q1": 44.41,
+    "med": 55.83,
+    "q3": 64.985,
+    "n": 43
+   },
+   "decision_kind": "gpt-5-mini call_s per LLM call",
+   "time_to_ce_success": {
+    "q1": 268.02500000000003,
+    "med": 300.65,
+    "q3": 317.325,
+    "n": 10
+   },
+   "time_per_ce": 298.40999999999997,
+   "total_wall_s": 2984.1,
+   "sims_per_ce": 4.3,
+   "total_sims": 43,
+   "notes": "LLM-F's own logged ρ; per-sim time not logged",
+   "total_usd": 0.48681250000000004,
+   "usd_per_ce": 0.04868125,
+   "usd_to_ce_success": {
+    "q1": 0.036957375,
+    "med": 0.0471275,
+    "q3": 0.05636925,
+    "n": 10
+   },
+   "tokens_in": 50434,
+   "tokens_out": 237102
+  },
+  {
+   "method": "LLM-F",
+   "spec": "AT6b_thr2",
+   "source": "v16-A",
+   "label": "",
+   "n": 10,
+   "succ": 10,
+   "mean_ttff": 5.9,
+   "wall_campaign": {
+    "q1": 256.0,
+    "med": 364.6,
+    "q3": 659.525,
+    "n": 10
+   },
+   "sim_per": null,
+   "decision": {
+    "q1": 51.985,
+    "med": 62.89,
+    "q3": 74.68,
+    "n": 59
+   },
+   "decision_kind": "gpt-5-mini call_s per LLM call",
+   "time_to_ce_success": {
+    "q1": 256.0,
+    "med": 364.6,
+    "q3": 659.525,
+    "n": 10
+   },
+   "time_per_ce": 469.21999999999997,
+   "total_wall_s": 4692.2,
+   "sims_per_ce": 5.9,
+   "total_sims": 59,
+   "notes": "LLM-F's own logged ρ; per-sim time not logged",
+   "total_usd": 0.77930675,
+   "usd_per_ce": 0.077930675,
+   "usd_to_ce_success": {
+    "q1": 0.03562875,
+    "med": 0.055552250000000004,
+    "q3": 0.11947293750000001,
+    "n": 10
+   },
+   "tokens_in": 96763,
+   "tokens_out": 377558
+  },
+  {
+   "method": "LLM-F",
+   "spec": "AT6c_thr2",
+   "source": "v16-A",
+   "label": "",
+   "n": 10,
+   "succ": 10,
+   "mean_ttff": 4.0,
+   "wall_campaign": {
+    "q1": 240.675,
+    "med": 282.15,
+    "q3": 336.375,
+    "n": 10
+   },
+   "sim_per": null,
+   "decision": {
+    "q1": 42.39,
+    "med": 61.875,
+    "q3": 75.02,
+    "n": 40
+   },
+   "decision_kind": "gpt-5-mini call_s per LLM call",
+   "time_to_ce_success": {
+    "q1": 240.675,
+    "med": 282.15,
+    "q3": 336.375,
+    "n": 10
+   },
+   "time_per_ce": 309.61,
+   "total_wall_s": 3096.1,
+   "sims_per_ce": 4.0,
+   "total_sims": 40,
+   "notes": "LLM-F's own logged ρ; per-sim time not logged",
+   "total_usd": 0.47493125,
+   "usd_per_ce": 0.047493125000000004,
+   "usd_to_ce_success": {
+    "q1": 0.0338929375,
+    "med": 0.04388475,
+    "q3": 0.0545680625,
+    "n": 10
+   },
+   "tokens_in": 43933,
+   "tokens_out": 231974
+  }
+ ],
+ "r3_training": {
+  "checkpoint": "results/laya_v13/r3_ckpt_s1_5",
+  "rows": 42362,
+  "gpu_train_s": 24039.5,
+  "gpu_train_h": 6.677638888888889,
+  "gpu": "RTX 5070 Laptop 8 GB (peak alloc 6.54 GB)",
+  "oracle_source": "v9 OR-BEST AT6b/AT6c seeds 1–5",
+  "oracle_sims": 2846,
+  "oracle_sim_s": 1655.2364270687103,
+  "budget_sims_same_campaigns": 297,
+  "budget_sim_s": 5703.189693927765,
+  "total_matlab_sims": 3143,
+  "budget_sim_s_excl_first_eval": 448.78138637542725,
+  "oracle_campaigns_wall_s": 7288.921,
+  "per_campaign": {
+   "AT6b_s1": {
+    "oracle_sims": 590,
+    "oracle_sim_s": 390.0,
+    "budget_sims": 50,
+    "budget_sim_s": 2643.6,
+    "first_eval_sim_s": 2616.1,
+    "campaign_t_wall_s": 3019.2
+   },
+   "AT6b_s2": {
+    "oracle_sims": 400,
+    "oracle_sim_s": 199.0,
+    "budget_sims": 37,
+    "budget_sim_s": 301.9,
+    "first_eval_sim_s": 0.6,
+    "campaign_t_wall_s": 492.3
+   },
+   "AT6b_s3": {
+    "oracle_sims": 48,
+    "oracle_sim_s": 28.2,
+    "budget_sims": 15,
+    "budget_sim_s": 9.5,
+    "first_eval_sim_s": 0.9,
+    "campaign_t_wall_s": 36.6
+   },
+   "AT6b_s4": {
+    "oracle_sims": 240,
+    "oracle_sim_s": 130.7,
+    "budget_sims": 27,
+    "budget_sim_s": 14.1,
+    "first_eval_sim_s": 0.5,
+    "campaign_t_wall_s": 139.0
+   },
+   "AT6b_s5": {
+    "oracle_sims": 416,
+    "oracle_sim_s": 253.2,
+    "budget_sims": 38,
+    "budget_sim_s": 22.7,
+    "first_eval_sim_s": 0.6,
+    "campaign_t_wall_s": 264.1
+   },
+   "AT6c_s1": {
+    "oracle_sims": 304,
+    "oracle_sim_s": 178.0,
+    "budget_sims": 31,
+    "budget_sim_s": 34.8,
+    "first_eval_sim_s": 16.1,
+    "campaign_t_wall_s": 205.4
+   },
+   "AT6c_s2": {
+    "oracle_sims": 336,
+    "oracle_sim_s": 189.9,
+    "budget_sims": 33,
+    "budget_sim_s": 17.1,
+    "first_eval_sim_s": 0.4,
+    "campaign_t_wall_s": 198.7
+   },
+   "AT6c_s3": {
+    "oracle_sims": 0,
+    "oracle_sim_s": 0,
+    "budget_sims": 10,
+    "budget_sim_s": 7.0,
+    "first_eval_sim_s": 0.6,
+    "campaign_t_wall_s": 7.1
+   },
+   "AT6c_s4": {
+    "oracle_sims": 272,
+    "oracle_sim_s": 176.9,
+    "budget_sims": 29,
+    "budget_sim_s": 19.5,
+    "first_eval_sim_s": 0.6,
+    "campaign_t_wall_s": 188.9
+   },
+   "AT6c_s5": {
+    "oracle_sims": 240,
+    "oracle_sim_s": 109.4,
+    "budget_sims": 27,
+    "budget_sim_s": 2633.0,
+    "first_eval_sim_s": 2618.0,
+    "campaign_t_wall_s": 2737.9
+   }
+  },
+  "note": "sim_s is MATLAB simulation time only (wall of the oracle campaigns not logged per step); training GPU time from the RESULT line of r3_train_s1_5_mb2.out"
+ },
+ "train_cost_s_charged": 31397.926120996475,
+ "price": {
+  "model": "gpt-5-mini",
+  "usd_per_1M_in": 0.25,
+  "usd_per_1M_out": 2.0,
+  "source": "https://developers.openai.com/api/docs/pricing (standard tier, read 2026-11-29)"
+ },
+ "snapshot": "/workspace/exp-laya-ft/results/laya_v18/K/inputs/v17A_campaigns_pc_snapshot_1835CST.jsonl"
+}
