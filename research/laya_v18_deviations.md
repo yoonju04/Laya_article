@@ -72,3 +72,24 @@ Also observed: the first orchestrator (pid 50556) exited on its own at about 00:
 seed 11 (pid 72984) kept running and was adopted by the new orchestrator (pid 32892) at 00:50:37 CST; nothing was killed.
 
 [K] 2026-11-30 08:42 PST / 10:42 CST (America/Los_Angeles; the box and PC clocks are now PST). After v17 part A finished, `k_analyze.py` was rerun on a complete read-only snapshot of the PC `campaigns.jsonl` (`results/laya_v18/K/inputs/v17A_campaigns_pc_snapshot_0839PST.jsonl`). AT6c R3-D (20/20, seeds 21–40) and R3 on AT6b and AT6c (10/10 each, seeds 21–30) are added to `k_table.md`. This is the planned addendum in protocol §1 (R3 was "pending until its campaigns exist; added later as a deviation-logged addendum"). No K quantity or comparison rule was changed. The 2026-11-29 18:35 CST snapshot is kept. R3-D AT6b campaign walls were already complete in that snapshot (time per CE still 1.18 h); its per-step decision time is now from all 20 per-eval logs (it was from 4).
+
+[S] 2026-11-30 11:02 PST / 13:02 CST. User decision t578u ("S는 하지마", received shortly after 10:07 PST / 12:07 CST):
+part S is cancelled and will not run. Nothing of S had been computed (no Laya start-point ranking, no simulation);
+`research/laya_v18_S_protocol.md` stays as committed, unexecuted. Its GPU slot is unused (also noted in v19 deviation [0]).
+
+[L] 2026-11-30 11:02 PST / 13:02 CST, user instruction t585u: **L temporarily drained** so that v19 E2 finishes
+earlier. Reason (user): "v19 E2를 앞당겨 GPU 학습을 일찍 시작하기 위함".
+- Mechanism (sanctioned, already in the orchestrator, read and confirmed in code before use; PC file sha256 identical to
+  the committed `l_orchestrator.py`): `results/laya_v18/L/control.json` set to `{"max_lanes": 4, "pause": true}` at
+  **10:59:57 PST (12:59:57 CST)** (backup `control.json.bak_20261130_t585u`). Gate G0 only blocks new launches; running
+  campaigns are polled and finished normally; the loop never exits while jobs remain under G0. The orchestrator
+  (pid 32892) logged `waiting: G0 PAUSE` at 13:00:19 CST. Nothing was killed.
+- Running at pause time (all continue to their normal end): LLM-F s12 (67/100 evals), LLM-F s13 (39), LLM-F-GB s12 (33),
+  LLM-F-GB s13 (7). Jobs not yet started: 34.
+- Freed MATLAB slots go to v19 E2 (its control.json max_lanes 1 → 5; its own gates keep ≤ 5 MATLAB engines and
+  available RAM − 2.4 GB ≥ 4 GB).
+- **Resume:** automatic, by the scheduled task `sil_bench_laya_v19_L_drain_watcher` (`experiments/laya_v19/pc_l_drain_watcher.py`):
+  when `results/laya_v19/E2/E2_DONE` exists, or at the latest at 2026-12-01 12:00 PST, it writes
+  `{"max_lanes": 4, "pause": false}` and the time to `results/laya_v19/E2/L_resume.json`. L's job order (`jobs()`:
+  seeds 11–30, LLM-F / LLM-F-GB alternation) is deterministic and unchanged. The resume time is appended here when it
+  happens. Seeds, arms, budget, cost cap and the verdict rule are unchanged. Deadline: L must end by 2026-12-08 CST.

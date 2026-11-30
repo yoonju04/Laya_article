@@ -24,3 +24,9 @@ summary-shortening effect from the R7 results. Added to the protocol's E4 sectio
 text is otherwise unchanged; no existing rule altered; not used for model choice, scoring method, or any verdict).
 Also from t584u: the earlier "hold v19 GPU training" note (v20 prompt) is cancelled; E3 proceeds after E2 as planned.
 MATLAB order per user: v18 L > v19 E2 > v20 R2 online > v19 E5 online.
+
+[5] 2026-11-30 11:02 PST. User t585u: v18 L drained from 10:59:57 PST so E2 can use the freed MATLAB slots
+(see `research/laya_v18_deviations.md` entry [L], same time). E2 `control.json` max_lanes 1 → 5; the E2 orchestrator
+reads it live (heartbeat showed max_lanes 5 at 11:00:23 PST) and adds a lane per freed slot through its gates.
+L resumes automatically when E2_DONE exists (watcher task `sil_bench_laya_v19_L_drain_watcher`, latest 2026-12-01
+12:00 PST). E2 labels, plan and rules unchanged.
