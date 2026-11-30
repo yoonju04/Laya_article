@@ -1,0 +1,466 @@
+{
+  "protocol": "laya_v17_B1_static_rule",
+  "model": {
+    "model": "experiments/models/Autotrans_shift.mdl",
+    "sha256": "94ad48ea7372676a1c558ded9da3c3be83ee6de58df44c5237c2ac6628740b0d",
+    "eligible": [
+      "throttle",
+      "brake",
+      "speed",
+      "RPM"
+    ],
+    "chart_io_mapping": {
+      "throttle": "throttle",
+      "brake": "brake",
+      "speed": "speed",
+      "RPM": "RPM",
+      "gear": "gear"
+    },
+    "top_level_ports": {
+      "throttle": "in",
+      "brake": "in",
+      "speed": "out",
+      "RPM": "out",
+      "gear": "out"
+    },
+    "parameters": [
+      "TWAIT"
+    ],
+    "counts": {
+      "speed": 2
+    },
+    "counts_unmapped": {
+      "down_th": 1,
+      "up_th": 1
+    },
+    "pick": "speed",
+    "tie": false,
+    "no_answer": false,
+    "n_transitions": 14,
+    "n_qualifying": 8,
+    "qualifying": [
+      {
+        "id": "15",
+        "src": "second",
+        "dst": "third",
+        "default": false,
+        "trigger": "UP",
+        "condition": "",
+        "action": "",
+        "reasons": [
+          "dest_state_assigns_X"
+        ],
+        "identifiers": [],
+        "mapped": [],
+        "unmapped": []
+      },
+      {
+        "id": "16",
+        "src": "first",
+        "dst": "second",
+        "default": false,
+        "trigger": "UP",
+        "condition": "",
+        "action": "",
+        "reasons": [
+          "dest_state_assigns_X"
+        ],
+        "identifiers": [],
+        "mapped": [],
+        "unmapped": []
+      },
+      {
+        "id": "17",
+        "src": "third",
+        "dst": "fourth",
+        "default": false,
+        "trigger": "UP",
+        "condition": "",
+        "action": "",
+        "reasons": [
+          "dest_state_assigns_X"
+        ],
+        "identifiers": [],
+        "mapped": [],
+        "unmapped": []
+      },
+      {
+        "id": "18",
+        "src": "second",
+        "dst": "first",
+        "default": false,
+        "trigger": "DOWN",
+        "condition": "",
+        "action": "",
+        "reasons": [
+          "dest_state_assigns_X"
+        ],
+        "identifiers": [],
+        "mapped": [],
+        "unmapped": []
+      },
+      {
+        "id": "19",
+        "src": "fourth",
+        "dst": "third",
+        "default": false,
+        "trigger": "DOWN",
+        "condition": "",
+        "action": "",
+        "reasons": [
+          "dest_state_assigns_X"
+        ],
+        "identifiers": [],
+        "mapped": [],
+        "unmapped": []
+      },
+      {
+        "id": "20",
+        "src": "third",
+        "dst": "second",
+        "default": false,
+        "trigger": "DOWN",
+        "condition": "",
+        "action": "",
+        "reasons": [
+          "dest_state_assigns_X"
+        ],
+        "identifiers": [],
+        "mapped": [],
+        "unmapped": []
+      },
+      {
+        "id": "25",
+        "src": "downshifting",
+        "dst": "steady_state",
+        "default": false,
+        "trigger": "after(TWAIT,tick)",
+        "condition": "speed <= down_th",
+        "action": "gear_state.DOWN",
+        "reasons": [
+          "event_broadcast_to_changing_transition:DOWN"
+        ],
+        "identifiers": [
+          "speed",
+          "down_th"
+        ],
+        "mapped": [
+          "speed"
+        ],
+        "unmapped": [
+          "down_th"
+        ]
+      },
+      {
+        "id": "26",
+        "src": "upshifting",
+        "dst": "steady_state",
+        "default": false,
+        "trigger": "after(TWAIT,tick)",
+        "condition": "speed >= up_th",
+        "action": "gear_state.UP",
+        "reasons": [
+          "event_broadcast_to_changing_transition:UP"
+        ],
+        "identifiers": [
+          "speed",
+          "up_th"
+        ],
+        "mapped": [
+          "speed"
+        ],
+        "unmapped": [
+          "up_th"
+        ]
+      }
+    ],
+    "states": {
+      "3": {
+        "name": "downshifting",
+        "x_assigns": []
+      },
+      "4": {
+        "name": "gear_state",
+        "x_assigns": []
+      },
+      "5": {
+        "name": "fourth",
+        "x_assigns": [
+          [
+            "entry",
+            "4"
+          ]
+        ]
+      },
+      "6": {
+        "name": "second",
+        "x_assigns": [
+          [
+            "entry",
+            "2"
+          ]
+        ]
+      },
+      "7": {
+        "name": "third",
+        "x_assigns": [
+          [
+            "entry",
+            "3"
+          ]
+        ]
+      },
+      "8": {
+        "name": "first",
+        "x_assigns": [
+          [
+            "entry",
+            "1"
+          ]
+        ]
+      },
+      "9": {
+        "name": "selection_state",
+        "x_assigns": []
+      },
+      "10": {
+        "name": "upshifting",
+        "x_assigns": []
+      },
+      "11": {
+        "name": "steady_state",
+        "x_assigns": []
+      }
+    }
+  },
+  "rows": [
+    {
+      "spec_id": "AT51",
+      "section4_label": "4절 사양",
+      "renormalised": false,
+      "X": "gear",
+      "static_pick": "speed",
+      "static_pick_display": "speed",
+      "counts": {
+        "speed": 2
+      },
+      "counts_unmapped": {
+        "down_th": 1,
+        "up_th": 1
+      },
+      "human_q2": "speed",
+      "laya_bprime_q2": "speed",
+      "agrees_human": true,
+      "agrees_laya_bprime": true
+    },
+    {
+      "spec_id": "AT51_ren",
+      "section4_label": "4절 사양",
+      "renormalised": true,
+      "X": "sig05",
+      "static_pick": "sig03",
+      "static_pick_display": "sig03",
+      "counts": {
+        "sig03": 2
+      },
+      "counts_unmapped": {
+        "down_th": 1,
+        "up_th": 1
+      },
+      "human_q2": "sig03",
+      "laya_bprime_q2": "sig02",
+      "agrees_human": true,
+      "agrees_laya_bprime": false
+    },
+    {
+      "spec_id": "AT54",
+      "section4_label": "4절 사양",
+      "renormalised": false,
+      "X": "gear",
+      "static_pick": "speed",
+      "static_pick_display": "speed",
+      "counts": {
+        "speed": 2
+      },
+      "counts_unmapped": {
+        "down_th": 1,
+        "up_th": 1
+      },
+      "human_q2": "speed",
+      "laya_bprime_q2": "speed",
+      "agrees_human": true,
+      "agrees_laya_bprime": true
+    },
+    {
+      "spec_id": "AT54_ren",
+      "section4_label": "4절 사양",
+      "renormalised": true,
+      "X": "sig05",
+      "static_pick": "sig03",
+      "static_pick_display": "sig03",
+      "counts": {
+        "sig03": 2
+      },
+      "counts_unmapped": {
+        "down_th": 1,
+        "up_th": 1
+      },
+      "human_q2": "sig03",
+      "laya_bprime_q2": "sig02",
+      "agrees_human": true,
+      "agrees_laya_bprime": false
+    },
+    {
+      "spec_id": "AT51_d2p0",
+      "section4_label": "4절 사양",
+      "renormalised": false,
+      "X": "gear",
+      "static_pick": "speed",
+      "static_pick_display": "speed",
+      "counts": {
+        "speed": 2
+      },
+      "counts_unmapped": {
+        "down_th": 1,
+        "up_th": 1
+      },
+      "human_q2": "speed",
+      "laya_bprime_q2": "speed",
+      "agrees_human": true,
+      "agrees_laya_bprime": true
+    },
+    {
+      "spec_id": "AT51_d2p0_ren",
+      "section4_label": "4절 사양",
+      "renormalised": true,
+      "X": "sig05",
+      "static_pick": "sig03",
+      "static_pick_display": "sig03",
+      "counts": {
+        "sig03": 2
+      },
+      "counts_unmapped": {
+        "down_th": 1,
+        "up_th": 1
+      },
+      "human_q2": "sig03",
+      "laya_bprime_q2": "sig02",
+      "agrees_human": true,
+      "agrees_laya_bprime": false
+    },
+    {
+      "spec_id": "AT51_d3p0",
+      "section4_label": "4절 사양",
+      "renormalised": false,
+      "X": "gear",
+      "static_pick": "speed",
+      "static_pick_display": "speed",
+      "counts": {
+        "speed": 2
+      },
+      "counts_unmapped": {
+        "down_th": 1,
+        "up_th": 1
+      },
+      "human_q2": "speed",
+      "laya_bprime_q2": "speed",
+      "agrees_human": true,
+      "agrees_laya_bprime": true
+    },
+    {
+      "spec_id": "AT51_d3p0_ren",
+      "section4_label": "4절 사양",
+      "renormalised": true,
+      "X": "sig05",
+      "static_pick": "sig03",
+      "static_pick_display": "sig03",
+      "counts": {
+        "sig03": 2
+      },
+      "counts_unmapped": {
+        "down_th": 1,
+        "up_th": 1
+      },
+      "human_q2": "sig03",
+      "laya_bprime_q2": "sig02",
+      "agrees_human": true,
+      "agrees_laya_bprime": false
+    },
+    {
+      "spec_id": "AT54_d2p0",
+      "section4_label": "4절 사양",
+      "renormalised": false,
+      "X": "gear",
+      "static_pick": "speed",
+      "static_pick_display": "speed",
+      "counts": {
+        "speed": 2
+      },
+      "counts_unmapped": {
+        "down_th": 1,
+        "up_th": 1
+      },
+      "human_q2": "speed",
+      "laya_bprime_q2": "speed",
+      "agrees_human": true,
+      "agrees_laya_bprime": true
+    },
+    {
+      "spec_id": "AT54_d2p0_ren",
+      "section4_label": "4절 사양",
+      "renormalised": true,
+      "X": "sig05",
+      "static_pick": "sig03",
+      "static_pick_display": "sig03",
+      "counts": {
+        "sig03": 2
+      },
+      "counts_unmapped": {
+        "down_th": 1,
+        "up_th": 1
+      },
+      "human_q2": "sig03",
+      "laya_bprime_q2": null,
+      "agrees_human": true,
+      "agrees_laya_bprime": null
+    },
+    {
+      "spec_id": "AT54_d3p0",
+      "section4_label": "4절 사양",
+      "renormalised": false,
+      "X": "gear",
+      "static_pick": "speed",
+      "static_pick_display": "speed",
+      "counts": {
+        "speed": 2
+      },
+      "counts_unmapped": {
+        "down_th": 1,
+        "up_th": 1
+      },
+      "human_q2": "speed",
+      "laya_bprime_q2": "speed",
+      "agrees_human": true,
+      "agrees_laya_bprime": true
+    },
+    {
+      "spec_id": "AT54_d3p0_ren",
+      "section4_label": "4절 사양",
+      "renormalised": true,
+      "X": "sig05",
+      "static_pick": "sig03",
+      "static_pick_display": "sig03",
+      "counts": {
+        "sig03": 2
+      },
+      "counts_unmapped": {
+        "down_th": 1,
+        "up_th": 1
+      },
+      "human_q2": "sig03",
+      "laya_bprime_q2": null,
+      "agrees_human": true,
+      "agrees_laya_bprime": null
+    }
+  ]
+}
