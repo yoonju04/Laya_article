@@ -73,3 +73,24 @@ Committed before any R2 run. R2 itself is not started (waits for v18 L; MATLAB o
 [17] 2026-11-30 11:16 PST. User t586u item 3: the latency folder `C:\Users\omen\sil_bench\tmp_v20_latency` (created for deviation [11])
 was deleted; `Test-Path` → False. The committed `results/laya_v20/R1/r1_latency_pc.json` is the retained copy.
 Nothing else on the PC was touched.
+
+## R1 결과를 본 뒤 추가한 탐색적 분석, batch 2 (user t588u; exploratory, added after seeing R1)
+Decision structure unchanged. Definitions written before computing. Outputs: new files under `results/laya_v20/R1x/`.
+
+[18] 2026-11-30 11:21 PST. R1 결과를 본 뒤 추가한 탐색적 분석 — S1 training-label distribution. Source: the S1 per-family training files
+`/workspace/laya-ft-shared/s1/F{1..5}_*/train.jsonl` (box, outside the repo; sha256 recorded in the output), aligned to
+`ft_b1_v2/train_meta.jsonl` (row-identity checked). "Correct answer" = argmax of the gold probability vector; exact ties
+split 1/n and counted. F1 options are mapped to roles via meta `throttle_name` / `brake_name`. Also the mean gold
+probability per option. F3 is reported per question type (Q3/Q4/Q5), F5 raw (lower/higher).
+
+[19] 2026-11-30 11:21 PST. R1 결과를 본 뒤 추가한 탐색적 분석 — base-Laya table. A base-Laya (no fine-tune) table with the same questions
+and the same inference script as S1 already exists and is committed: `results/laya_v6/direct_edit/tables/l0_base_table.jsonl`
+(sha256 a51f1500…, manifest: laya 0.4.17 multilingual base, same F*.jsonl questions as S1 with identical sha256, 0
+truncated rows, PC RTX 5070, 2026-11-24). It is reused; **no new GPU job is run** (no GPU contention with v19). Comparison
+with S1: per-family option distributions (AT6b, AT6c, per condition) and the brake/throttle ratio of F1. Router
+**C-baseLaya** = C with the support/prior computed from this table exactly as protocol §3 (replay stream 20400, new row index).
+
+[20] 2026-11-30 11:21 PST. R1 결과를 본 뒤 추가한 탐색적 분석 — two extra replay metrics for every R1 and R1x router: mean improvement of the
+chosen child, mean over states of max(0, ρ_parent − ρ_child) (same RNG → state → seed → spec averaging), shown with
+top-3; references: oracle-best (max over the pool) and uniform (mean over the pool). R1 rows are re-replayed with their
+original streams/indices (20100) and R1x rows with theirs (20400), so mean rank / top-k reproduce the committed numbers.
