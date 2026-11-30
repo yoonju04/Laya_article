@@ -1,0 +1,40 @@
+You are helping a simulation-based falsification tool for a Simulink model. Below is the requirement (SPEC) and a compact encoding of the model. Answer the question(s) by choosing ONE option id each.
+
+=== STATE ===
+SPEC: G[0,65] F[0,30] G[0,5] (sig07 - sig06 >= 8). Window [0,100]s. Violated if robustness<0. Outputs: sig03, sig04, sig05, sig06, sig07. Inputs (pchip control points over [0,100]s): sig01 [0,1] 10cp; sig02 [0,1] 10cp.
+MODEL id Type name (params) < sources by input port, t=trigger
+a IN sig01
+b IN sig02
+c S-Function Zy @Zw < a b
+d S-Function Zy @Zu < c
+e S-Function Zy @Zr < d
+f S-Function Zy @Zo < e
+g S-Function Zy @Zn < f
+h OUT sig03 < c
+i OUT sig04 < d
+j OUT sig05 < e
+k OUT sig06 < f
+l OUT sig07 < g
+CHART Zw
+Zi during: Zh=-sig01-sig02*Ze Zd=Ze Za=Yu
+*>Zi
+IO in:sig01,sig02 out:Za
+CHART Zu Zr Zo Zn
+Ys during: Zh=1 Zd=-Ze Za=Yu
+Yr during: Zd=Ze Za=Yu
+Yo during: Zh=-Ze Zd=-Ze Za=Yu
+*>Yr
+Ys>Yr [Yu-Yn<=10]
+Yr>Ys [Yu-Yn>=15]
+Yo>Ys [Yu-Yn>=20]
+Yr>Yo [Yu-Yn<=5]
+IO in:Yn out:Za
+=== END STATE ===
+
+Q1. A violation needs the SPEC to fail. Which measurement best shows how close we are to violating this condition?
+Options:
+  o1: whole-condition robustness rho
+  o2: the minimum of the per-atom margins
+  o5: the maximum or minimum of a continuous signal that appears in the condition (sig07, sig06)
+
+Reply with exactly one JSON object on the last line: {"q1": "<option id>", "q2": null}

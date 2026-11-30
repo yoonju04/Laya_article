@@ -1,0 +1,40 @@
+You are helping a simulation-based falsification tool for a Simulink model. Below is the requirement (SPEC) and a compact encoding of the model. Answer the question(s) by choosing ONE option id each.
+
+=== STATE ===
+SPEC: G[0,100] (Out5 - Out4 <= 40). Window [0,100]s. Violated if robustness<0. Outputs: Out1, Out2, Out3, Out4, Out5. Inputs (pchip control points over [0,100]s): In1 [0,1] 10cp; In2 [0,1] 10cp.
+MODEL id Type name (params) < sources by input port, t=trigger
+a IN In1
+b IN In2
+c S-Function SFunction @Car_1 < a b
+d S-Function SFunction @Car_2 < c
+e S-Function SFunction @Car_3 < d
+f S-Function SFunction @Car_4 < e
+g S-Function SFunction @Car_5 < f
+h OUT Out1 < c
+i OUT Out2 < d
+j OUT Out3 < e
+k OUT Out4 < f
+l OUT Out5 < g
+CHART Car_1
+Run during: v_dot=-Throttle-Brake*v y_dot=v y_out=y
+*>Run
+IO in:Throttle,Brake out:y_out
+CHART Car_2 Car_3 Car_4 Car_5
+Chasing during: v_dot=1 y_dot=-v y_out=y
+Keeping during: y_dot=v y_out=y
+Braking during: v_dot=-v y_dot=-v y_out=y
+*>Keeping
+Chasing>Keeping [y-y_in<=10]
+Keeping>Chasing [y-y_in>=15]
+Braking>Chasing [y-y_in>=20]
+Keeping>Braking [y-y_in<=5]
+IO in:y_in out:y_out
+=== END STATE ===
+
+Q1. A violation needs the SPEC to fail. Which measurement best shows how close we are to violating this condition?
+Options:
+  o1: whole-condition robustness rho
+  o2: the minimum of the per-atom margins
+  o5: the maximum or minimum of a continuous signal that appears in the condition (Out5, Out4)
+
+Reply with exactly one JSON object on the last line: {"q1": "<option id>", "q2": null}

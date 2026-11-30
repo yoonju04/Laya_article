@@ -1,0 +1,28 @@
+{
+ "spec_id": "AT54",
+ "status": "ok",
+ "executed": false,
+ "static_check": {
+  "ast_ok": true,
+  "functions": [
+   "distance"
+  ],
+  "has_distance": true,
+  "imports": [
+   "math",
+   "numpy"
+  ]
+ },
+ "model": "gpt-5-mini-2025-08-07",
+ "attempts": [
+  {
+   "attempt": 1,
+   "ok": true,
+   "wall_s": 129.53
+  }
+ ],
+ "input_tokens": 1026,
+ "output_tokens": 10230,
+ "reasoning_tokens": 8960,
+ "cost_usd": 0.020716
+}

@@ -1,0 +1,68 @@
+You are helping a simulation-based falsification tool for a Simulink model. Below is the requirement (SPEC) and a compact encoding of the model. Answer the question(s) by choosing ONE option id each.
+
+=== STATE ===
+SPEC: (G[0,30] (sig04 < 3000)) -> (G[0,8] (sig03 < 50)). Window [0,50]s. Violated if robustness<0. Outputs: sig03 (mph), sig04, sig05. Inputs (pchip control points over [0,50]s): sig01 [0,100] 7cp; sig02 [0,325] 3cp.
+MODEL id Type name (params) < sources by input port, t=trigger
+a IN sig01
+b IN sig02
+c Lookup2D Zy (tab=10x11 d1:inc d2:mix) < a d
+d Integrator Zw (ic=1000,sathi=6000,satlo=600) < f
+e Sum Zu (in=-+) < l c
+f Gain Zr (K=1/0.02199) < e
+g Demux Zo < h
+h S-Function Zn @Zi < D j i
+i Lookup2D Zh (tab=6x4 d1:inc d2:inc) < a h t:g
+j Lookup2D Ze (tab=6x4 d1:inc d2:inc) < a h t:g
+k Lookup Zd (tab=21 mix) < n
+l Fcn Za (expr=u^2) < m
+m Product Yu (in=*/) < d k
+n Product Ys (in=*/) < s d
+o Lookup Yr (tab=21 mix) < n
+p Product Yo < l o
+q Lookup Yn (tab=[2.393 1.45 1 0.677]) < h
+r Product Yi < p q
+s Product Ye < q u
+t Gain Ya (K=3.23) < r
+u Gain Xy (K=3.23) < C
+v Gain Xx (K=2*pi*1) < C
+w Fcn Xu (expr=40+0.02*u^2) < D
+x Signum Xt < D
+y Product Xs < x A
+z Sum Zu (in=+-) < t y
+A Sum Xp < w b
+B Gain Xo (K=1/12.09) < z
+C Integrator Xn (ic=0/3.23) < B
+D Gain Xm (K=60/5280) < v
+E OUT sig03 < D
+F OUT sig04 < d
+G OUT sig05 < h
+CHART Zi
+Xi entry: sig05=4
+Xe entry: sig05=2
+Xa entry: sig05=3
+Wy entry: sig05=1
+Wx during: Wu
+*>Wy
+Xe>Xa Wt
+Wy>Xe Wt
+Xa>Xi Wt
+Xe>Wy Ws
+Xi>Xa Ws
+Xa>Xe Ws
+*>Wr
+Wr>Wp [sig03>Wo]
+Wr>Wm [sig03<Wi]
+Wm>Wr [sig03>Wi]
+Wm>Wr after(2,tick) [sig03<=Wi] {Wh.Ws}
+Wp>Wr after(2,tick) [sig03>=Wo] {Wh.Wt}
+Wp>Wr [sig03<Wo]
+IO in:sig03,Wo,Wi out:sig05
+=== END STATE ===
+
+Q1. A violation needs the SPEC to fail. Which measurement best shows how close we are to violating this condition?
+Options:
+  o1: whole-condition robustness rho
+  o2: the minimum of the per-atom margins
+  o5: the maximum or minimum of a continuous signal that appears in the condition (sig04, sig03)
+
+Reply with exactly one JSON object on the last line: {"q1": "<option id>", "q2": null}
