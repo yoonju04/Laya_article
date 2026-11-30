@@ -7,7 +7,7 @@ Gates before EVERY new LLM-F (MATLAB) process; nothing is ever killed:
   G2 MATLAB  : count(MATLAB.exe) + 1 <= 5
   G3 RAM     : available physical RAM - 2400 MB >= 4096 MB
   G4 rate    : while v17 A runs, protocol §3 (median v17 A R3 step seconds after L start / baseline <= 1.10)
-  G5 cost    : spent + 2.20 USD x (running + 1) <= 60 USD (reserve raised from 1.50, deviations 2026-11-30)
+  G5 cost    : spent + 2.20 USD x (running + 1) <= 85 USD (cap raised from 60 by user 2026-11-30; reserve raised from 1.50, deviations 2026-11-30)
 Lane cap: min(control.json max_lanes (default 2), rate-rule lanes) while v17 A runs; control.json max_lanes after.
 Running children are ADOPTED on restart (by command line); finished campaigns are skipped by .done files; a campaign whose
 process ended unsuccessfully is moved to raw/aborted/ and rerun once with the same seed.
@@ -39,7 +39,7 @@ ARMS = {"LLM-F": ("AT51", OUT / "llmf"), "LLM-F-GB": ("AT51gb", OUT / "llmf_gb")
 SEEDS = range(11, 31)
 BUDGET = 100
 ENGINE_MB, RAM_FLOOR_MB, MAX_MATLAB = 2400, 4096, 5
-CAP_USD, PER_CAMPAIGN_USD = 60.0, 2.20   # [A] 2026-11-30 00:22 CST: reserve raised from 1.50 (observed ~$0.019 per call)
+CAP_USD, PER_CAMPAIGN_USD = 85.0, 2.20   # [A] 2026-11-30: cap 60 -> 85 (user t571u, 00:49 CST); reserve 1.50 -> 2.20 (00:22 CST)
 RATE_MAX, RATE_N_MIN, RATE_WINDOW, BASELINE_N = 1.10, 30, 40, 60
 ALLOWED = {"AT51", "AT51gb"}
 MUTEX = "Local\\laya_v18_L_orch"

@@ -48,3 +48,25 @@ orchestrator, its LLM-F child and the v17 watchdog all run inside Task Scheduler
 instance could take the running LLM-F campaign down with it. The $2.20 reserve takes effect at the next orchestrator
 start. Until then the cap can be overshot only once spending is within about $0.70 × running campaigns of $60
 (far off: $0.21 spent now).
+
+[A] 2026-11-30 00:49 CST, user decision (t571u): L cost cap raised from $60 to $85. Reason (user, close to verbatim):
+"호출당 실제 비용이 약 $0.019로 처음 추정($0.011)보다 높아서, $60 상한이면 LLM-F 팔이 약 14개에서 멈추고, 그 경우
+LLM-F가 0/14여도 Fisher p ≈ 0.07이라 사전등록한 주 판정이 성립하지 않음." Seeds 11–30, the arms, the budget and the
+verdict rule (protocol §2) are unchanged. The optional AT54 LLM-F run is not started. Code gate G5 is now
+spent + $2.20 × (running + 1) ≤ $85 (`CAP_USD = 85.0`), in effect from the orchestrator start at 00:50:37 CST.
+
+[A] 2026-11-30 00:50 CST, rate gate re-evaluated at the user's request (t568u/t569u: "다시 해봐"; the high-CPU
+`cmd.exe` pid 26772 noted at 00:20 CST is, per the user, probably her own earlier job, not malware; it was never killed
+and had exited by 00:48:46 CST). Measurements (seconds per scored R3 pair, baseline 42.1 ms, n=60):
+- AT6c R3 s21 (00:17–00:33 CST, while pid 26772 was running): median 69.9 ms (×1.66).
+- AT6c R3 s22 lines 1–63: ~66–69 ms; from line 64 on (t_wall 862.98 s, about 00:47:47 CST) a step change to a median of
+  about 31 ms (×0.74, 19 steps to 00:50 CST), so the slowdown ended when the user's process ended, while the L lane kept
+  running. This supports attributing the slowdown to the user's process, not to L.
+Action: the orchestrator's rate state was reset (rate_paused false, rate_lanes 2, measurement window `since` = from
+AT6c R3 s22 line 64), so the §3 rule keeps monitoring from the fast regime with 2 lanes (above 1.10 it goes back to 1 lane,
+then pause). Free RAM 9.41 GB before (7.74 GB with 2 lanes, MATLAB 3 of 5). The second lane (LLM-F-GB seed 11) started
+at 00:50:38 CST. The event line written to `results/laya_v18/L/events.jsonl` carries the stamp 00:52:00; it was
+actually written at about 00:50:30 CST.
+Also observed: the first orchestrator (pid 50556) exited on its own at about 00:48 CST (Task Scheduler last result
+0xC000013A, console Ctrl+C/close), at about the time the user's process ended; it was not stopped by us. Its child LLM-F
+seed 11 (pid 72984) kept running and was adopted by the new orchestrator (pid 32892) at 00:50:37 CST; nothing was killed.
