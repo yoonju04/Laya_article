@@ -8,3 +8,12 @@ used. B' scoring had already finished (handled outside v19).
 
 [1] 2026-11-30 10:52 PST. Correction of entry [0]: its time stamp "10:55 PST" is wrong; it was written at 10:28 PST
 (commit ddb8f8c3). Content unchanged.
+
+[2] 2026-11-30 10:41 PST. Correction of entry [1]: its time stamp "10:52 PST" is also wrong; it was written at
+10:36 PST (commit b19f626e). From now on every stamp is read from the clock before writing.
+
+[3] 2026-11-30 10:41 PST. E2 lanes: the spec says 3–4 E2 lanes in parallel with L. At launch (10:37 PST) v18 L ran 4
+campaigns (4 MATLAB engines; user rule ≤ 5) with about 7.9 GB available RAM, so only **1** E2 lane fits
+(5th engine; RAM − 2.4 GB ≥ 4 GB). L is not reduced (L has priority; parent instruction). The E2 orchestrator
+(`sil_bench_laya_v19_E2` scheduled task, `control.json` max_lanes 1) adds lanes only through the §0 gates; raising
+max_lanes is possible once L finishes. Label definitions, plan and seeds are unchanged; only wall time is affected.
