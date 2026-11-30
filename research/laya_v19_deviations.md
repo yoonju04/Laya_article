@@ -42,3 +42,10 @@ Power plan (read-only): sleep on AC = never, on battery = 180 s, hibernate never
 121 fewer simulations than planned are within-lane cache hits of identical inputs as the protocol allows
 (`results/laya_v19/E2/verification.md`). For the E3 training JSONL the R3 trainer `experiments/laya_v13/pc_stage2_train.py`
 is used unchanged (`--micro-batch 2`, as R3), so the config is identical by construction.
+
+[8] 2026-11-30 15:48 PST. E3 started: scheduled task `sil_bench_laya_v19_E3` (chain pid 38984; build → R7a → R7b,
+`experiments/laya_v19/pc_e3_chain.py`). PC-built JSONLs match the box build: R7a 77,444 rows (38,722 pairs, 379 states,
+sha256 e9cf454e…), R7b 77,376 rows (38,688 pairs, sha256 9da87a44…). R7a training (pid 33296) started 15:39:23 PST,
+steps advancing (~4.6 steps/s at 15:46–15:48 PST); GPU memory 7.8 / 8.15 GB (2.4 GB of it held by desktop apps; no
+other GPU job; R3 server not running). Correction: entries [7] here and [L3] in v18 carry "15:40 PST" but were
+written at 15:37 PST.
