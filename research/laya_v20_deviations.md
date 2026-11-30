@@ -32,3 +32,15 @@ argmax) and a logistic router on the 10 per-condition log-supports (C = 1). Auxi
 and offline P-flat are also reported; the report's permuted-option control is left for later (not in this R1).
 
 [8] 2026-11-30 11:02 PST. Latency is measured on the execution PC with .venv-bench (no installs); see protocol §4.
+
+[9] 2026-11-30 11:08 PST. Protocol §4 did not say whether SP* and the logistic router are fitted per spec or pooled. Both are fitted
+**per spec** on seeds 1–5 (the expert table is per spec), and replayed on that spec's seeds 6–10. Non-decisive metrics.
+
+[10] 2026-11-30 11:08 PST. Note (no rule change): the report's averaging order (RNG → state → seed → spec) gives equal weight to seeds
+with very few states (AT6c s7: 1 state, s9: 2, s10: 2). The AT6c column is therefore noisy; the uniform-simulation row
+(U-sim 8.548) differs from the exact uniform expectation (8.381) by this noise alone (checked with 2,000 RNGs: 8.357).
+
+[11] 2026-11-30 11:08 PST. Latency: run on the PC (DESKTOP-S045UOP) with `C:\Users\omen\sil_bench\.venv-bench` Python 3.11.9 / NumPy 2.4.6,
+thread env variables unset (as campaigns run), while L and v19 E2 MATLAB lanes were active. The bundle (routers.py,
+r1_latency.py, r1_states.json, r1_models.json) was copied to the new folder `C:\Users\omen\sil_bench\tmp_v20_latency`
+(outside the repo working tree; no install, nothing else touched). A box run is kept for reference (r1_latency_box.json).

@@ -1,0 +1,71 @@
+{
+ "python": "3.13.5 (main, Aug 10 2026, 12:06:59) [GCC 14.2.0]",
+ "numpy": "2.5.5",
+ "platform": "Linux-6.12.113+-x86_64-with-glibc2.41",
+ "machine": "grok-bot-vm-419430135",
+ "threads": {
+  "OMP_NUM_THREADS": null,
+  "MKL_NUM_THREADS": null,
+  "OPENBLAS_NUM_THREADS": null
+ },
+ "n_warmup": 100,
+ "n_timed": 10000,
+ "routers": {
+  "A": {
+   "median_ms": 0.0226975,
+   "p95_ms": 0.0296922,
+   "max_ms": 0.196551,
+   "mean_ms": 0.0237159082,
+   "pass_p95_le_100ms": true
+  },
+  "B": {
+   "median_ms": 0.031225,
+   "p95_ms": 0.03500105,
+   "max_ms": 0.075842,
+   "mean_ms": 0.031793531,
+   "pass_p95_le_100ms": true
+  },
+  "C": {
+   "median_ms": 0.019071,
+   "p95_ms": 0.021443,
+   "max_ms": 0.05844,
+   "mean_ms": 0.0192328481,
+   "pass_p95_le_100ms": true
+  },
+  "D": {
+   "median_ms": 0.019676,
+   "p95_ms": 0.02359,
+   "max_ms": 0.053634,
+   "mean_ms": 0.018530862500000002,
+   "pass_p95_le_100ms": true
+  },
+  "E": {
+   "median_ms": 0.153254,
+   "p95_ms": 0.25501450000000003,
+   "max_ms": 45.239937,
+   "mean_ms": 0.1671716678,
+   "pass_p95_le_100ms": true
+  },
+  "F": {
+   "median_ms": 0.061769500000000005,
+   "p95_ms": 0.10509305000000001,
+   "max_ms": 0.198991,
+   "mean_ms": 0.0690318883,
+   "pass_p95_le_100ms": true
+  },
+  "G": {
+   "median_ms": 0.059706,
+   "p95_ms": 0.06867659999999999,
+   "max_ms": 0.267015,
+   "mean_ms": 0.0607407952,
+   "pass_p95_le_100ms": true
+  },
+  "C-flat (P-flat)": {
+   "median_ms": 0.0193275,
+   "p95_ms": 0.022723,
+   "max_ms": 59.740417,
+   "mean_ms": 0.025697170800000002,
+   "pass_p95_le_100ms": true
+  }
+ }
+}

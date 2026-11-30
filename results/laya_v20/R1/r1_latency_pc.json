@@ -1,0 +1,71 @@
+{
+ "python": "3.11.9 (tags/v3.11.9:de54cf5, Apr  2 2024, 10:12:12) [MSC v.1938 64 bit (AMD64)]",
+ "numpy": "2.4.6",
+ "platform": "Windows-10-10.0.26200-SP0",
+ "machine": "DESKTOP-S045UOP",
+ "threads": {
+  "OMP_NUM_THREADS": null,
+  "MKL_NUM_THREADS": null,
+  "OPENBLAS_NUM_THREADS": null
+ },
+ "n_warmup": 100,
+ "n_timed": 10000,
+ "routers": {
+  "A": {
+   "median_ms": 0.0302,
+   "p95_ms": 0.0387,
+   "max_ms": 0.2866,
+   "mean_ms": 0.03195251,
+   "pass_p95_le_100ms": true
+  },
+  "B": {
+   "median_ms": 0.0562,
+   "p95_ms": 0.07320999999999986,
+   "max_ms": 0.406,
+   "mean_ms": 0.0584278,
+   "pass_p95_le_100ms": true
+  },
+  "C": {
+   "median_ms": 0.0218,
+   "p95_ms": 0.0293,
+   "max_ms": 0.3393,
+   "mean_ms": 0.023296610000000002,
+   "pass_p95_le_100ms": true
+  },
+  "D": {
+   "median_ms": 0.0215,
+   "p95_ms": 0.0267,
+   "max_ms": 0.1802,
+   "mean_ms": 0.02059115,
+   "pass_p95_le_100ms": true
+  },
+  "E": {
+   "median_ms": 0.1895,
+   "p95_ms": 0.3256,
+   "max_ms": 0.6966,
+   "mean_ms": 0.21738615,
+   "pass_p95_le_100ms": true
+  },
+  "F": {
+   "median_ms": 0.1214,
+   "p95_ms": 0.1662,
+   "max_ms": 0.4065,
+   "mean_ms": 0.12649348,
+   "pass_p95_le_100ms": true
+  },
+  "G": {
+   "median_ms": 0.1358,
+   "p95_ms": 0.1901,
+   "max_ms": 0.5718,
+   "mean_ms": 0.14032855,
+   "pass_p95_le_100ms": true
+  },
+  "C-flat (P-flat)": {
+   "median_ms": 0.0374,
+   "p95_ms": 0.0543,
+   "max_ms": 0.2951,
+   "mean_ms": 0.04048476,
+   "pass_p95_le_100ms": true
+  }
+ }
+}
