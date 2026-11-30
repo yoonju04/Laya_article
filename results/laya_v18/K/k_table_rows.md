@@ -9,8 +9,8 @@
 | U-D | AT6b | v17 A s21–40 | 20 | 12 | 77.3 | 73 (61–91) | 0.88 | 0.04 (0.04–0.04) | 65 (48–70) | 2.1 min | 128 | — |  |
 | GP-ρ | AT6b | v13 Stage 3 s11–20 | 10 | 7 | 69.7 | 71 (55–92) | 0.89 | 0.57 (0.36–0.75) | 56 (46–71) | 1.6 min | 99 | — |  |
 | R3-s5 | AT6b | v13 App. A.1 s11–20 | 10 | 5 | 61.7 | 272 (106–428) | 0.84 | 3.55 (2.98–4.91) | 98 (62–129) | 8.8 min; +training on one spec: 1.89 h | 122 | — |  |
-| R3-D | AT6b | v17 A s21–40 | 20 | 5 | 86.8 | 1,284 (691–1,375) | 0.93 | 16.41 (14.87–17.14) | 433 (231–506) | 1.18 h; +training on one spec: 2.92 h | 344 | — | per-step R3 score time from 4 per-eval logs on the box |
-| R3 | AT6b | v17 A | 0 | — | — | — | — | — | — | — | — | — | pending: 0/10 campaigns finished at snapshot |
+| R3-D | AT6b | v17 A s21–40 | 20 | 5 | 86.8 | 1,284 (691–1,375) | 0.88 | 14.50 (12.50–15.00) | 433 (231–506) | 1.18 h; +training on one spec: 2.92 h | 344 | — | per-step R3 score time from 20 per-eval logs on the box |
+| R3 | AT6b | v17 A s21–30 | 10 | 6 | 56.6 | 322 (182–604) | 0.64 | 6.49 (5.11–12.82) | 199 (152–262) | 11.3 min; +training on one spec: 1.64 h | 94 | — | per-step R3 score time from 10 per-eval logs on the box |
 | LLM-F | AT6b | v2_b3 | 24 | 24 | 4.5 | 281 (204–404) | — | 59.03 (45.60–75.05) | 281 (204–404) | 5.4 min | 4 | $0.053 | LLM-F's own logged ρ; per-sim time not logged |
 | LLM-F | AT6b_ren | v15 A1 | 10 | 10 | 23.1 | 1,202 (1,006–1,730) | — | 73.24 (62.19–86.02) | 1,202 (1,006–1,730) | 29.8 min | 23 | $0.369 | LLM-F's own logged ρ; per-sim time not logged |
 | LLM-F | AT6b_thr | v15 A1 | 10 | 10 | 4.6 | 262 (191–313) | — | 54.89 (42.66–63.59) | 262 (191–313) | 7.9 min | 5 | $0.046 | LLM-F's own logged ρ; per-sim time not logged |
@@ -20,8 +20,8 @@
 | U-D | AT6c | v17 A s21–40 | 20 | 15 | 66.3 | 64 (44–85) | 0.87 | 0.04 (0.04–0.04) | 55 (33–75) | 1.4 min | 88 | — |  |
 | GP-ρ | AT6c | v13 Stage 3 s11–20 | 10 | 9 | 54.5 | 45 (40–68) | 0.88 | 0.42 (0.27–0.68) | 44 (40–49) | 0.9 min | 60 | — |  |
 | R3-s5 | AT6c | v13 App. A.1 s11–20 | 10 | 5 | 59.7 | 284 (93–449) | 0.59 | 4.21 (3.58–4.26) | 77 (2–140) | 8.7 min; +training on one spec: 1.89 h | 118 | — |  |
-| R3-D | AT6c | v17 A | 0 | — | — | — | — | — | — | — | — | — | pending: 0/20 campaigns finished at snapshot |
-| R3 | AT6c | v17 A | 0 | — | — | — | — | — | — | — | — | — | pending: 0/10 campaigns finished at snapshot |
+| R3-D | AT6c | v17 A s21–40 | 20 | 9 | 68.3 | 1,177 (362–1,318) | 0.84 | 13.86 (13.38–14.40) | 171 (87–442) | 30.6 min; +training on one spec: 1.48 h | 151 | — | per-step R3 score time from 20 per-eval logs on the box |
+| R3 | AT6c | v17 A s21–30 | 10 | 4 | 70.7 | 859 (342–967) | 0.90 | 9.42 (8.31–10.40) | 172 (23–342) | 27.3 min; +training on one spec: 2.64 h | 175 | — | per-step R3 score time from 10 per-eval logs on the box |
 | LLM-F | AT6c | v2_b3 | 24 | 24 | 4.6 | 301 (233–377) | — | 54.62 (42.85–65.89) | 301 (233–377) | 5.1 min | 5 | $0.051 | LLM-F's own logged ρ; per-sim time not logged |
 | LLM-F | AT6c_ren | v15 A1 | 10 | 10 | 18.2 | 1,394 (795–1,859) | — | 71.61 (61.10–84.80) | 1,394 (795–1,859) | 23.4 min | 18 | $0.279 | LLM-F's own logged ρ; per-sim time not logged |
 | LLM-F | AT6c_thr | v15 A1 | 10 | 10 | 4.3 | 301 (268–317) | — | 55.83 (44.41–64.98) | 301 (268–317) | 5.0 min | 4 | $0.049 | LLM-F's own logged ρ; per-sim time not logged |

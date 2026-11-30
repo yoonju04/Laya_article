@@ -171,16 +171,16 @@
     "n": 20
    },
    "sim_per": {
-    "q1": 0.900305986404419,
-    "med": 0.9347953796386719,
-    "q3": 0.9932091236114502,
-    "n": 339
+    "q1": 0.8390904664993286,
+    "med": 0.8761600255966187,
+    "q3": 0.9191445112228394,
+    "n": 1720
    },
    "decision": {
-    "q1": 14.872499999999999,
-    "med": 16.415,
-    "q3": 17.1375,
-    "n": 290
+    "q1": 12.4975,
+    "med": 14.5,
+    "q3": 14.9975,
+    "n": 1474
    },
    "decision_kind": "R3 GPU scoring per router step (r3_score_s)",
    "time_to_ce_success": {
@@ -193,7 +193,7 @@
    "total_wall_s": 21240.51,
    "sims_per_ce": 344.0,
    "total_sims": 1720,
-   "notes": "per-step R3 score time from 4 per-eval logs on the box",
+   "notes": "per-step R3 score time from 20 per-eval logs on the box",
    "time_per_ce_amortised": 10527.687224199293,
    "time_per_ce_amortised_excl_stalls": 9476.805562688827,
    "sims_per_ce_amortised": 972.6
@@ -201,23 +201,128 @@
   {
    "method": "R3-D",
    "spec": "AT6c",
-   "source": "v17 A",
-   "n": 0,
-   "notes": "pending: 0/20 campaigns finished at snapshot"
+   "source": "v17 A s21–40",
+   "label": "",
+   "n": 20,
+   "succ": 9,
+   "mean_ttff": 68.35,
+   "wall_campaign": {
+    "q1": 361.825,
+    "med": 1176.995,
+    "q3": 1317.89,
+    "n": 20
+   },
+   "sim_per": {
+    "q1": 0.7533516883850098,
+    "med": 0.8375263214111328,
+    "q3": 0.8682783842086792,
+    "n": 1356
+   },
+   "decision": {
+    "q1": 13.38,
+    "med": 13.86,
+    "q3": 14.4,
+    "n": 1111
+   },
+   "decision_kind": "R3 GPU scoring per router step (r3_score_s)",
+   "time_to_ce_success": {
+    "q1": 86.97,
+    "med": 171.34,
+    "q3": 441.89,
+    "n": 9
+   },
+   "time_per_ce": 1834.1999999999998,
+   "total_wall_s": 16507.8,
+   "sims_per_ce": 150.66666666666666,
+   "total_sims": 1356,
+   "notes": "per-step R3 score time from 20 per-eval logs on the box",
+   "time_per_ce_amortised": 5322.8584578884975,
+   "time_per_ce_amortised_excl_stalls": 4739.035312604905,
+   "sims_per_ce_amortised": 499.8888888888889
   },
   {
    "method": "R3",
    "spec": "AT6b",
-   "source": "v17 A",
-   "n": 0,
-   "notes": "pending: 0/10 campaigns finished at snapshot"
+   "source": "v17 A s21–30",
+   "label": "",
+   "n": 10,
+   "succ": 6,
+   "mean_ttff": 56.6,
+   "wall_campaign": {
+    "q1": 181.8575,
+    "med": 322.36,
+    "q3": 603.8275,
+    "n": 10
+   },
+   "sim_per": {
+    "q1": 0.6042172312736511,
+    "med": 0.6437050104141235,
+    "q3": 0.769561231136322,
+    "n": 562
+   },
+   "decision": {
+    "q1": 5.112500000000001,
+    "med": 6.49,
+    "q3": 12.82,
+    "n": 442
+   },
+   "decision_kind": "R3 GPU scoring per router step (r3_score_s)",
+   "time_to_ce_success": {
+    "q1": 152.27749999999997,
+    "med": 199.20499999999998,
+    "q3": 262.35499999999996,
+    "n": 6
+   },
+   "time_per_ce": 679.9016666666666,
+   "total_wall_s": 4079.41,
+   "sims_per_ce": 93.66666666666667,
+   "total_sims": 562,
+   "notes": "per-step R3 score time from 10 per-eval logs on the box",
+   "time_per_ce_amortised": 5912.889353499413,
+   "time_per_ce_amortised_excl_stalls": 5037.154635574023,
+   "sims_per_ce_amortised": 617.5
   },
   {
    "method": "R3",
    "spec": "AT6c",
-   "source": "v17 A",
-   "n": 0,
-   "notes": "pending: 0/10 campaigns finished at snapshot"
+   "source": "v17 A s21–30",
+   "label": "",
+   "n": 10,
+   "succ": 4,
+   "mean_ttff": 70.7,
+   "wall_campaign": {
+    "q1": 341.5,
+    "med": 859.435,
+    "q3": 966.5500000000001,
+    "n": 10
+   },
+   "sim_per": {
+    "q1": 0.8645584583282471,
+    "med": 0.8960862159729004,
+    "q3": 0.9633169174194336,
+    "n": 701
+   },
+   "decision": {
+    "q1": 8.31,
+    "med": 9.42,
+    "q3": 10.4,
+    "n": 581
+   },
+   "decision_kind": "R3 GPU scoring per router step (r3_score_s)",
+   "time_to_ce_success": {
+    "q1": 23.1525,
+    "med": 171.56,
+    "q3": 341.5,
+    "n": 4
+   },
+   "time_per_ce": 1640.2450000000001,
+   "total_wall_s": 6560.9800000000005,
+   "sims_per_ce": 175.25,
+   "total_sims": 701,
+   "notes": "per-step R3 score time from 10 per-eval logs on the box",
+   "time_per_ce_amortised": 9489.72653024912,
+   "time_per_ce_amortised_excl_stalls": 8176.124453361034,
+   "sims_per_ce_amortised": 961.0
   },
   {
    "method": "U",
@@ -1156,5 +1261,5 @@
   "usd_per_1M_out": 2.0,
   "source": "https://developers.openai.com/api/docs/pricing (standard tier, read 2026-11-29)"
  },
- "snapshot": "/workspace/exp-laya-ft/results/laya_v18/K/inputs/v17A_campaigns_pc_snapshot_1835CST.jsonl"
+ "snapshot": "results/laya_v18/K/inputs/v17A_campaigns_pc_snapshot_0839PST.jsonl"
 }
