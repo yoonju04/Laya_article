@@ -40,7 +40,7 @@ SEEDS = range(11, 31)
 BUDGET = 100
 ENGINE_MB, RAM_FLOOR_MB, MAX_MATLAB = 2400, 4096, 5
 CAP_USD, PER_CAMPAIGN_USD = 60.0, 1.50
-RATE_MAX, RATE_N_MIN, RATE_WINDOW = 1.10, 30, 40
+RATE_MAX, RATE_N_MIN, RATE_WINDOW, BASELINE_N = 1.10, 30, 40, 60
 ALLOWED = {"AT51", "AT51gb"}
 MUTEX = "Local\\laya_v18_L_orch"
 
@@ -81,7 +81,7 @@ def control():
 
 # ---------------- v17 A rate (protocol §3) ----------------
 def a_files():
-    return sorted(A17.glob("AT6*_R3_s*.jsonl"))
+    return sorted(A17.glob("AT6*_R3_s*.jsonl"), key=lambda p: p.stat().st_mtime)
 
 
 def a_done():
@@ -89,14 +89,16 @@ def a_done():
 
 
 def steps_of(lines):
+    """Deviation [B] 2026-11-30 00:20 CST: work-normalised step time = t_wall increment / r3_n_pairs (seconds per scored
+    pair) on R3 router steps; raw step time varies 5.8-14.5 s per campaign with the number of pairs."""
     out, prev = [], None
     for ln in lines:
         try:
             r = json.loads(ln)
         except ValueError:
             continue
-        if prev is not None and r.get("eval_idx", 0) > 12 and r.get("t_wall") is not None and prev.get("t_wall") is not None:
-            out.append(r["t_wall"] - prev["t_wall"])
+        if prev is not None and r.get("r3_n_pairs") and r.get("t_wall") is not None and prev.get("t_wall") is not None:
+            out.append((r["t_wall"] - prev["t_wall"]) / r["r3_n_pairs"])
         prev = r
     return out
 
@@ -112,9 +114,9 @@ def make_baseline():
     steps, counts = [], {}
     for p in a_files():
         L = read_lines(p); counts[p.name] = len(L)
-        if p.with_suffix(".done").exists():
-            steps += steps_of(L)
-    b = dict(t=now(), median_step_s=float(np.median(steps)) if steps else None, n_steps=len(steps),
+        steps += steps_of(L)
+    steps = steps[-BASELINE_N:]     # the most recent regime before the first L launch
+    b = dict(t=now(), metric="seconds per scored R3 pair", median_step_s=float(np.median(steps)) if steps else None, n_steps=len(steps),
              files_done=[p.name for p in a_files() if p.with_suffix(".done").exists()], line_counts_at_start=counts)
     (OUT / "rate_baseline.json").write_text(json.dumps(b, indent=1), encoding="utf-8")
     return b
@@ -346,8 +348,8 @@ def main(argv=None):
         av, cm = mem_mb()
         st = []
         for p in a_files():
-            if p.with_suffix(".done").exists():
-                st += steps_of(read_lines(p))
+            st += steps_of(read_lines(p))
+        st = st[-BASELINE_N:]
         print(json.dumps(dict(matlab=matlab_count(), avail_mb=round(av), spent=round(spent(), 4), a17_done=a_done(),
                               a17_baseline_median_step_s=float(np.median(st)) if st else None, a17_n_steps=len(st),
                               key_present=bool(load_key_env().get("OPENAI_API_KEY")), script_present=(ARCHCOMP / SCRIPT).exists(),
