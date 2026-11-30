@@ -44,3 +44,32 @@ with very few states (AT6c s7: 1 state, s9: 2, s10: 2). The AT6c column is there
 thread env variables unset (as campaigns run), while L and v19 E2 MATLAB lanes were active. The bundle (routers.py,
 r1_latency.py, r1_states.json, r1_models.json) was copied to the new folder `C:\Users\omen\sil_bench\tmp_v20_latency`
 (outside the repo working tree; no install, nothing else touched). A box run is kept for reference (r1_latency_box.json).
+
+## R1 결과를 본 뒤 추가한 탐색적 분석 (user t586u; exploratory, added after seeing R1)
+R2's decision structure is unchanged (arms U, C, C-flat, E; one Holm family of 4). Nothing below enters it.
+Definitions written here before any of these numbers were computed. Outputs only under `results/laya_v20/R1x/`
+(R1 files are not modified). New replay stream: SeedSequence([20400, spec_idx, seed, row_idx, rep]), 100 reps.
+
+[12] 2026-11-30 11:14 PST. R1 결과를 본 뒤 추가한 탐색적 분석 — 1a **C-SP\***: router C unchanged except that the group prior m_g comes
+from SP* instead of the Laya table: per spec, the SP* group mass = Σ of the add-one-smoothed SP* probabilities of the
+60 cells (both conditions) in group g; then the same mid-rank percentile → m_g = .25 + .5·u_g transform as the Laya prior.
+
+[13] 2026-11-30 11:14 PST. R1 결과를 본 뒤 추가한 탐색적 분석 — 1b two logistic routers, per spec, seeds 1–5, same label (child is an
+oracle-best of its state), same objective (C = 1, intercept unpenalised), standardisation on seeds 1–5:
+(i) **LR-desc**: edit description only, 7 features [is_brake, direction, is_brake·direction, is_slope, log2 scale,
+window start/50, window end/50]; (ii) **LR-desc+Laya**: those 7 + the 10 per-condition log L_f^c of R1's logistic.
+Each reported two ways: argmax (as R1's logistic) and stochastic 0.9·softmax(score) + 0.1/K (score = linear predictor).
+
+[14] 2026-11-30 11:14 PST. R1 결과를 본 뒤 추가한 탐색적 분석 — 1c per-signal share of oracle-best edits (exact ρ ties split 1/n), seeds
+1–5 and 6–10 separately, per spec and pooled (state-weighted).
+
+[15] 2026-11-30 11:14 PST. R1 결과를 본 뒤 추가한 탐색적 분석 — 1d the full R1 table re-reported per spec (AT6b, AT6c) with state and
+seed counts; R1 rows are copied from `results/laya_v20/R1/r1_results.json`, new rows from R1x.
+
+[16] 2026-11-30 11:16 PST. R1 결과를 본 뒤 추가한 탐색적 분석 — protocol Addendum 1: exploratory R2 arm LOGIT (frozen file
+`results/laya_v20/R2/logit_frozen.json`, sha256 dc7e536e03568a8270a755e6e111ad03ec6c28d49bf6f26dcc44df6a442b19d0), outside the Holm family, queued after the decision arms.
+Committed before any R2 run. R2 itself is not started (waits for v18 L; MATLAB order L > v19 E2 > v20 R2 > v19 E5).
+
+[17] 2026-11-30 11:16 PST. User t586u item 3: the latency folder `C:\Users\omen\sil_bench\tmp_v20_latency` (created for deviation [11])
+was deleted; `Test-Path` → False. The committed `results/laya_v20/R1/r1_latency_pc.json` is the retained copy.
+Nothing else on the PC was touched.

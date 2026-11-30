@@ -105,3 +105,22 @@ per spec, one-sided paired sign tests P vs U and P vs P-flat, D = TTFF_comparato
 W+L = 0 → p = 1, one Holm family of up to 4 (2 if merged), α = .05. Verdict sentences exactly as the report's
 "판정 문구". E is exploratory. Logging as the report's "기록" row. The R2 runner and its launch plan are committed
 before its first campaign.
+
+---
+
+## Addendum 1 (user t586u, 2026-11-30 11:16 PST) — exploratory R2 arm LOGIT (R1 결과를 본 뒤 추가한 탐색적 분석)
+Appended before any R2 campaign; sections 0–5 above are unchanged. **The R2 decision structure is unchanged**: arms
+U, P = C, P-flat = C-flat, E; one Holm family of 4 (P vs U, P vs P-flat, per spec); verdict sentences as the report.
+- **Arm LOGIT** (exploratory, outside the decision family, never entered into Holm): the deviation-[13](ii)
+  "LR-desc+Laya" logistic router, trained per spec on seeds 1–5 oracle states; frozen parameters and per-template
+  scores in `results/laya_v20/R2/logit_frozen.json` (sha256 `dc7e536e03568a8270a755e6e111ad03ec6c28d49bf6f26dcc44df6a442b19d0`), produced by
+  `experiments/laya_v20/r1x_offline.py`. Choice at each step: sample from 0.9·softmax(score over the current pool of
+  effective candidates) + 0.1/K (`experiments/laya_v20/routers_x.StochScore`); no online update.
+- Same controls as the other arms (§5): seeds 10001–10080 per spec, shared Sobol-12 init and order, budget 100, top-4
+  parent rotation, the U-arm generator and δ stream, early stop if the init finds ρ < 0. Router stream for LOGIT:
+  SeedSequence([20510, spec_idx, seed, step]) (used nowhere else).
+- Scheduling: LOGIT campaigns are queued after every decision-arm campaign of R2, so they never delay the decision
+  family. MATLAB order unchanged: v18 L > v19 E2 > v20 R2 > v19 E5; ≤ 4 R2 lanes. Extra cost ≤ 2 × 80 × 100 = 16,000 sims.
+- Reporting (descriptive only): successes/80, mean TTFF (101 censored), median paired TTFF difference and W/L/T vs U and
+  vs C per spec, with unadjusted one-sided sign-test p labelled "exploratory, not in the Holm family". No verdict
+  sentence is attached to LOGIT.
