@@ -70,3 +70,6 @@ written at 15:37 PST.
   at P4 with a 50 W enforced power limit (default 80 W) and throttle reason SW Power Cap. R3 trained at 84,724 /
   24,040 s ≈ 3.5 steps/s on AC. The R7a/R7b ETAs in the t592u report (≈01:00 / ≈10:30 Dec 1 PST) assumed ~4.6
   steps/s and are wrong at the current speed (≈25 h per model on battery).
+
+[10] 2026-11-30 18:16 PST — v18 L stopped by user (t595u); see v18 deviations [L4]. The L drain watcher task is
+Disabled. No v19 component (E3 training, speed monitor) was touched.

@@ -104,3 +104,18 @@ finished (E2_DONE 15:21:30 PST): `control.json` → `{"max_lanes": 4, "pause": f
 (4 h 22 min, of which ~74 min the PC was suspended). The 4 drained campaigns had finished normally (failed: none).
 The orchestrator (pid 32892) started LLM-F s14 (17:22:28 CST), LLM-F-GB s14, LLM-F s15 and LLM-F-GB s15 (17:28:01 CST),
 the original alternation; 30 jobs left, $10.87 spent at 15:34 PST; eval counts advancing (7/7/5/3 at 15:34 PST).
+
+[L4] 2026-11-30 18:16 PST — L stopped by user instruction t595u ("돌리지마 그냥").
+- 18:13:10 PST: `results/laya_v18/L/control.json` backed up to `control.json.bak_20261130_t595u` and rewritten
+  (UTF-8, no BOM) as `{"max_lanes": 4, "pause": true}`. The orchestrator (pid 32892) logged `waiting: G0 PAUSE` at
+  18:13:10 PST (its log is stamped 20:13:10, CST). No new campaign will start. Nothing was killed: the orchestrator, the 4
+  running campaign workers and their MATLAB engines keep running and finish normally.
+- Running at the stop (started 15:22–15:28 PST after [L3]): LLM-F s14 (83/100 evals), LLM-F s15 (79), LLM-F-GB s14
+  (67), LLM-F-GB s15 (66) at 18:14 PST; no counterexample so far in any of them (min ρ 0.5). Spend so far $15.16 of
+  the $85 cap; 30 jobs not started (AT51 seeds 16–30 × 2 arms) stay unrun. Completed so far: LLM-F s11–s13,
+  LLM-F-GB s11–s13, plus the 4 above once they end, i.e. seeds 11–15 for both arms.
+- Auto-resume closed off: the drain watcher (`sil_bench_laya_v19_L_drain_watcher`, pid 46676) had already exited after
+  its one resume at 15:22:09 PST (last result 0, no next run, process gone); the task is now also Disabled so its
+  Dec 1 12:00 fallback cannot ever flip pause back. The v17 watchdog does not touch L's control.json.
+- Consequence for the L protocol: L ends with seeds 11–15 only (n = 5 per arm, not 20). Any L analysis must be
+  reported as partial.
