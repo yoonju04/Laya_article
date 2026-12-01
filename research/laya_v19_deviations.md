@@ -146,3 +146,13 @@ R3 campaigns that contributed no training state:
    lanes are split and A3 runs in parallel with R2 (within ≤ 5 engines, RAM ≥ 4 GB). L priority unchanged (seeds 16–30
    on hold, t599u). Cost: 101 parent re-runs + 1,599 candidates = 1,700 simulations (~25 min on one lane).
    Runner `experiments/laya_v19/pc_a3_worker.py` (mock smoke OK: 3 states, 17 sims each, atom summaries built).
+
+[13b] 2026-11-30 19:20 PST — user approval (19:17 PST): A3 proceeds with the 101-state list of [13a] (cap 8 per campaign
+binding), and the user confirmed the candidate reconstruction (deterministic reproduction from the log with exact
+checks, all 101 passed) as satisfying rule 3. A3 runs automatically after R2: Task Scheduler `sil_bench_laya_v19_A3`
+(`experiments/laya_v19/pc_a3_watcher.py`, started 19:18:54 PST, pid 31212; allowed on battery, no time limit) starts
+A3 lanes (`pc_a3_worker.py`) when `results/laya_v20/R2/R2_DONE` exists, up to 4 lanes, each only if MATLAB engines + 1
+≤ 5, free RAM − 2.4 GB ≥ 4 GB and ≥ 150 s since the last start. Rule 5 implemented as: if R2_DONE is absent at 06:00 PST
+Dec 1, A3 starts on 1 lane alongside R2 (raised to 4 once R2_DONE appears). Must finish before R7b ends (~18:30 PST
+Dec 1). PC copy of a3_states.json verified (sha256 115cfc65…); PC mock smoke (2 states) OK. Heartbeat
+`results/laya_v19/A3/watcher_heartbeat.json`; results `results/laya_v19/A3/states/`, `A3_DONE` at the end.
