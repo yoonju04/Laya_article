@@ -81,3 +81,40 @@ better than R3's. The v21 protocol is written only after E4. The R3 server no lo
 16–30 stay on hold (t599u).
 
 [12] 2026-11-30 18:28 PST — correction: entry [11] carries "18:32 PST" but was written at about 18:25 PST.
+
+[13] 2026-11-30 18:36 PST — E4 analysis rules revised by user t601u (v21 revision part A; replaces the earlier "additions
+6–9"). Written BEFORE any E4 result exists or is viewed (E4 has not been run; R7a still training). Supersedes the t600u
+gate wording in [11] where they differ.
+- A1. The v21 gate and the R7a/R7b selection are both judged on the **one-step label (ρ1)**. R7b is chosen only if it is
+  not worse than R7a on the one-step metric (otherwise R7a). (This replaces protocol E4's "lower mean V2 rank, tie → R7b"
+  rule for model selection.)
+- A2. Two capture metrics are reported: (i) the existing normalized improvement capture; (ii) among states with ≥ 1
+  improving candidate (ρ1 < parent ρ), the fraction where the top-1 pick improves on the parent. The number of states with
+  no improving candidate is reported separately. Also the expected value of (ii) when the candidate is sampled from A_R7
+  (the model's distribution over the candidates) instead of the argmax.
+- A3. Direct-state condition: check whether R3 campaigns NOT used for the 200 direct training states exist. If yes, sample
+  states from them (campaign-level split), simulate only ρ1 of the 16 candidates to build a validation set, and judge the
+  direct-state condition on it. If none exist, mark the condition "undetermined" and gate on A2 only.
+  Check result (read-only, 18:35 PST): **they exist** — see [14].
+- A4. If reference-view (32-call) scoring is used, report the entropy of A_R7 on the validation states vs all-pairs
+  scoring (check whether the scores collapse to near-uniform).
+- A5. If possible: in states where R7a and R7b picked different candidates — the R7b child's immediate counterexample rate,
+  its top-4 entry rate at that time, and the fraction where it is ahead in the two-step evaluation only because of its
+  grandchildren. If the top-4 ρ at that time is not stored, report "not verifiable". E4 is not delayed for A5.
+- The v21 plan (parts B–E) is saved as a draft, not the frozen protocol: `research/laya_v21_plan_draft.md`; it supersedes
+  the t600u v21 design in [11]. The v21 protocol is committed after E4 and before any v21 run.
+
+[14] 2026-11-30 18:36 PST — A3 check (read-only; box copies of the logs; plan `results/laya_v19/E2/plan.json`). The 200
+direct training states came from 14 of the 20 R3-s5 campaigns (127 states) and 30 of the 40 R3-D campaigns (73 states).
+R3 campaigns that contributed no training state:
+- R3-s5 (v13, seeds 11–20): AT6b and AT6c seeds 12, 14, 20 — 6 campaigns, 29 router steps (13, 7, 0 / 9, 0, 0).
+- R3-D (v17 A): AT6b 27, 33, 36; AT6c 22, 29, 31, 35, 36, 38, 39 — 10 campaigns, 345 router steps.
+- plain R3 (v17 A, seeds 21–30, 20 campaigns, 1,023 router steps): never a source of states. But 17 of them share
+  (spec, seed), hence the same Sobol-12 init and possibly the same early parents, with an R3-D campaign that did
+  supply training states. Strictly clean (no training state from the same spec and seed): AT6b s27 (9 steps), AT6c s22
+  (88), AT6c s29 (0).
+- Strictly clean pool: 19 campaigns, 471 router steps (29 + 345 + 97). So the A3 validation set can be built
+  (campaign-level split). It needs MATLAB: per state, a parent re-simulation (for the situation block's atom summary, as
+  in E2) plus ρ1 of up to 16 candidates, i.e. ≤ 17 simulations per state (for example 120 states ≈ 2,000 simulations,
+  roughly 0.5 h on one lane). Its sampling rule and size are fixed before it runs (not yet: needs a decision, see the
+  report), and it runs in the MATLAB order after the current R2 start.
