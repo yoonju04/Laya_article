@@ -118,3 +118,31 @@ R3 campaigns that contributed no training state:
   in E2) plus ρ1 of up to 16 candidates, i.e. ≤ 17 simulations per state (for example 120 states ≈ 2,000 simulations,
   roughly 0.5 h on one lane). Its sampling rule and size are fixed before it runs (not yet: needs a decision, see the
   report), and it runs in the MATLAB order after the current R2 start.
+
+[13a] 2026-11-30 18:43 PST — addendum to [13] (A3 validation set), user t602u, fixed BEFORE any A3 simulation.
+1. Size and extraction: from the 19 clean campaigns (471 router steps), ~120 states, stratified evenly by spec, campaign
+   and search phase (early / mid / late = child eval index 13–41 / 42–70 / 71–100), at most 8 per campaign. Fixed
+   extraction seed: SeedSequence([19400, spec_idx, source_idx, seed, phase]) (19400 unused elsewhere). Allocation: per spec
+   a target of 60 spread over campaigns by water-filling with cap 8, then within a campaign over phases by water-filling;
+   draws without replacement inside each (campaign, phase) cell. Code `experiments/laya_v19/a3_plan.py`; state list
+   `results/laya_v19/A3/a3_states.json` (sha256 115cfc65…), strata `a3_strata.json`; committed before simulation.
+   **Result: 101 states, not ~120**: the cap of 8 per campaign binds (most clean campaigns falsified early; capacity with
+   cap 8 = 47 AT6b + 54 AT6c = 101), so every clean campaign contributes min(8, its steps). Phases: early 77, mid 16,
+   late 8 (most clean campaigns ended before eval 42). Sources: R3-s5 23, R3-D 62, plain R3 16. 1,599 candidates.
+2. All 17 ambiguous plain-R3 campaigns (same spec + seed as an R3-D training source) are excluded; the 3 strictly clean
+   plain-R3 campaigns (AT6b s27, AT6c s22, AT6c s29) are among the 19.
+3. Input reconstruction: the situation block is built from the campaign log up to that step with the E2 code
+   (`e1_text.search_record`; atom summary from the parent re-simulation, `e1_text.atom_summaries`, exactly as for E2's
+   direct states). Candidates: the actual logged candidate set is used, not a new draw. Note: the logs record the
+   candidate count, the chosen child and R3's top-5 local order, but not the candidate inputs themselves; the set is
+   therefore reproduced deterministically from the log (parent input, logged δ, the inputs evaluated before that step,
+   the frozen generator) and accepted only if it matches the log exactly — δ identical, candidate count = logged
+   n_valid_cands, the logged child input is in the set, and for the top-1 R3 arms (R3-s5, plain R3) candidate
+   r3_order_local[0] is exactly the logged child. All 101 states passed every check. No random regeneration is involved.
+4. Reporting (gate rules stay A1–A2): dead-end states (E2 definition) are counted and their subset ranks reported
+   separately, not in the gate (the drawn list contains 0 dead-end states; the clean pool has 4, all in AT6c plain R3 s22);
+   campaign-level bootstrap 95% CI for the R7-vs-R3 mean-rank difference, reported only.
+5. MATLAB: after R2, before E4; must finish before R7b ends (~18:30 PST Dec 1). If R2 will not finish by Dec 1 morning,
+   lanes are split and A3 runs in parallel with R2 (within ≤ 5 engines, RAM ≥ 4 GB). L priority unchanged (seeds 16–30
+   on hold, t599u). Cost: 101 parent re-runs + 1,599 candidates = 1,700 simulations (~25 min on one lane).
+   Runner `experiments/laya_v19/pc_a3_worker.py` (mock smoke OK: 3 states, 17 sims each, atom summaries built).
