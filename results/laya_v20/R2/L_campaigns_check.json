@@ -1,0 +1,75 @@
+{
+ "t": "2026-11-30T19:34:27",
+ "LLM-F s14": {
+  "end_event": {
+   "t": "2026-11-30T20:43:28",
+   "kind": "end",
+   "arm": "LLM-F",
+   "seed": 14,
+   "n": 100,
+   "ttff": null,
+   "wall_s": 12059.6,
+   "cost": 1.5256
+  },
+  "evals_lines": 100,
+  "files": [
+   "AT51_B4_llmfals_s14.done",
+   "AT51_B4_llmfals_s14.evals.jsonl",
+   "AT51_B4_llmfals_s14.log"
+  ]
+ },
+ "LLM-F s15": {
+  "end_event": {
+   "t": "2026-11-30T20:50:29",
+   "kind": "end",
+   "arm": "LLM-F",
+   "seed": 15,
+   "n": 100,
+   "ttff": null,
+   "wall_s": 12299.7,
+   "cost": 1.5622
+  },
+  "evals_lines": 100,
+  "files": [
+   "AT51_B4_llmfals_s15.done",
+   "AT51_B4_llmfals_s15.evals.jsonl",
+   "AT51_B4_llmfals_s15.log"
+  ]
+ },
+ "LLM-F-GB s14": {
+  "end_event": {
+   "t": "2026-11-30T21:29:54",
+   "kind": "end",
+   "arm": "LLM-F-GB",
+   "seed": 14,
+   "n": 100,
+   "ttff": null,
+   "wall_s": 14755.0,
+   "cost": 1.8973
+  },
+  "evals_lines": 100,
+  "files": [
+   "AT51_B4_llmfals_s14.done",
+   "AT51_B4_llmfals_s14.evals.jsonl",
+   "AT51_B4_llmfals_s14.log"
+  ]
+ },
+ "LLM-F-GB s15": {
+  "end_event": {
+   "t": "2026-11-30T21:33:27",
+   "kind": "end",
+   "arm": "LLM-F-GB",
+   "seed": 15,
+   "n": 100,
+   "ttff": null,
+   "wall_s": 14726.1,
+   "cost": 1.9079
+  },
+  "evals_lines": 100,
+  "files": [
+   "AT51_B4_llmfals_s15.done",
+   "AT51_B4_llmfals_s15.evals.jsonl",
+   "AT51_B4_llmfals_s15.log"
+  ]
+ }
+}
