@@ -112,10 +112,10 @@ def check_t(kind, ts, x):
     if kind.startswith("const_"):
         band = {"const_low": lo, "const_mid": mi, "const_high": hi}[kind]
         return all(band[0] - 1e-6 <= x[q].mean() <= band[1] + 1e-6 for q in Q) and np.ptp(x) < 7 and max(map(abs, qs)) <= 0.5
-    if kind == "ramp_up":
-        return all(s > 0 for s in qs) and _in(x[:1], *lo) and _in(x[-1:], *hi)
+    if kind == "ramp_up":    # v2 wording: 0-33 at 0s, 67-100 at 50s (v1 said 0-30 / 70-100)
+        return all(s > 0 for s in qs) and _in(x[:1], 0, 33) and _in(x[-1:], 67, 100)
     if kind == "ramp_down":
-        return all(s < 0 for s in qs) and _in(x[:1], *hi) and _in(x[-1:], *lo)
+        return all(s < 0 for s in qs) and _in(x[:1], 67, 100) and _in(x[-1:], 0, 33)
     if kind == "high_early":
         m = _seg(ts, K[1], K[2])
         return _in(x[_seg(ts, 0, K[1])], *hi) and _in(x[_seg(ts, K[2], 50)], *lo) and bool(np.all(np.diff(x[m]) <= 1e-9))

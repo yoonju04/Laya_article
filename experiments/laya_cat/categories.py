@@ -18,12 +18,22 @@ Streams (new; none collides with any seed or stream in the repo, see research/la
   20700 pre-simulation shape check (20 per category), 20710 step-2 simulation set (30 per category).
 
   python -m experiments.laya_cat.categories table      # prints the boundary table and the 32 descriptions
+
+CHANGES v1 -> v2 (pre-simulation shape check only; results/laya_cat/check_v1.json, check_overlay_v1.png):
+  1. Brake "weak throughout" band 20-80 -> 40-100. v1 failed the pre-committed near-identical rule for 3 combined pairs
+     (const_mid|off~const_mid|weak, const_high|off~const_high|weak, ramp_down|off~ramp_down|weak: centroid RMS
+     0.100-0.108 or LOO confusion 0.15 > 0.10) and the brake factor had LOO accuracy 0.93 (weak samples near 20 were
+     closer to the off centroid). Raising the band moves "weak" away from "off" while staying at most 31% of the
+     325 range. No merge: every flagged pair differs only in this one boundary.
+  2. Ramp wording only (generator unchanged): the endpoint knot may leave its 0-30 / 70-100 draw band by the +-3 jitter
+     before sorting, so 7/20-sample checks failed "0-30 at 0s" / "70-100 at 50s". Descriptions now say 0-33 and 67-100,
+     which is what the rule guarantees.
 """
 from __future__ import annotations
 
 import numpy as np
 
-VERSION = "v1 (pre-check, 2026-11-30)"
+VERSION = "v2 (after pre-sim shape check, 2026-11-30)"
 
 T_KNOTS = np.linspace(0.0, 50.0, 7)          # arch.control_points for AT throttle
 B_KNOTS = np.linspace(0.0, 50.0, 3)          # arch.control_points for AT brake
@@ -36,7 +46,7 @@ STREAM_SIM = 20710
 T_BAND = {"low": (0.0, 30.0), "mid": (35.0, 65.0), "high": (70.0, 100.0)}   # throttle level bands
 T_JITTER = 3.0                     # per-knot uniform jitter +-3 around the drawn level, then clipped to the band
 B_ON = (120.0, 325.0)              # brake "on" level (early only / late only)
-B_WEAK = (20.0, 80.0)              # brake "weak throughout" level band
+B_WEAK = (40.0, 100.0)             # brake "weak throughout" level band (v1: 20-80; changed in v2, see CHANGES)
 B_JITTER = 5.0                     # per-knot jitter for "weak throughout", clipped to B_WEAK
 # throttle knot phases for the "high only ..." shapes (7 knots): early = knots 0-1 (0-8.3 s), middle = knots 2-4
 # (16.7-33.3 s), late = knots 5-6 (41.7-50 s). With PCHIP the high plateau then covers about quarter 1, quarters 2-3
@@ -74,7 +84,7 @@ RULES_B = {
     "off": "all 3 knots 0",
     "early": "b~U[120,325]; knots (0, 25, 50 s) = (b, 0, 0)",
     "late": "b~U[120,325]; knots (0, 25, 50 s) = (0, 0, b)",
-    "weak": "W~U[20,80]; every knot W+U[-5,5], clipped to [20,80]",
+    "weak": "W~U[40,100]; every knot W+U[-5,5], clipped to [40,100]",
 }
 
 # ---------------------------------------------------------------- one-line descriptions (edit-menu vocabulary)
@@ -85,8 +95,8 @@ DESC_T = {
     "const_low": "throttle [0,100]: mean 0-30 (low) in every quarter, max-min under 7, slope near 0/s",
     "const_mid": "throttle [0,100]: mean 35-65 (mid) in every quarter, max-min under 7, slope near 0/s",
     "const_high": "throttle [0,100]: mean 70-100 (high) in every quarter, max-min under 7, slope near 0/s",
-    "ramp_up": "throttle [0,100]: rising (slope positive) in every quarter, from low 0-30 at 0s to high 70-100 at 50s",
-    "ramp_down": "throttle [0,100]: falling (slope negative) in every quarter, from high 70-100 at 0s to low 0-30 at 50s",
+    "ramp_up": "throttle [0,100]: rising (slope positive) in every quarter, from low 0-33 at 0s to high 67-100 at 50s",
+    "ramp_down": "throttle [0,100]: falling (slope negative) in every quarter, from high 67-100 at 0s to low 0-33 at 50s",
     "high_early": "throttle [0,100]: high (70-100) from 0s to 8s, falling to low (0-30) by 17s, low to 50s",
     "high_late": "throttle [0,100]: low (0-30) from 0s to 33s, rising to high (70-100) by 42s, high to 50s",
     "high_middle": "throttle [0,100]: low (0-30) to 8s, rising to high (70-100) by 17s, high to 33s, falling to low by 42s",
@@ -95,7 +105,7 @@ DESC_B = {
     "off": "brake [0,325]: 0 in every quarter (max 0)",
     "early": "brake [0,325]: max 120-325 at 0s, falling (slope negative) to 0 by 25s, 0 from 25s to 50s",
     "late": "brake [0,325]: 0 from 0s to 25s, rising (slope positive) to max 120-325 at 50s",
-    "weak": "brake [0,325]: mean 20-80 (weak) in every quarter, max-min under 11, never 0",
+    "weak": "brake [0,325]: mean 40-100 (weak) in every quarter, max-min under 11, never 0",
 }
 
 
