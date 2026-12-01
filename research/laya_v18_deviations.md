@@ -119,3 +119,13 @@ the original alternation; 30 jobs left, $10.87 spent at 15:34 PST; eval counts a
   Dec 1 12:00 fallback cannot ever flip pause back. The v17 watchdog does not touch L's control.json.
 - Consequence for the L protocol: L ends with seeds 11–15 only (n = 5 per arm, not 20). Any L analysis must be
   reported as partial.
+
+[L4 addendum] 2026-11-30 18:32 PST — correction of the [L4] framing and the plan for seeds 16–30.
+- User t596u (18:16 PST): L is "일시 정지", not stopped; the 4 running campaigns finish naturally; resume seeds 16–30 in the
+  original alternation after v20 R2 so each arm reaches 20, done by Dec 8 CST.
+- User t599u (18:22 PST), superseding t596u's after-R2 plan: **remaining seeds 16–30 on hold by user (t599u); resume only on
+  explicit instruction.** No automatic resume is scheduled anywhere: the v19 drain watcher task is Disabled, and the v20 R2
+  watcher never writes L's control.json.
+- So the "L ends with seeds 11–15 only … partial" sentence in [L4] is withdrawn: L is paused with seeds 11–15 done per arm
+  (after the 4 running campaigns end) and 16–30 pending; the target of 20 per arm is unchanged.
+- The 4 campaigns' results are checked after they end (`results/laya_v20/R2/L_campaigns_check.json` on the PC) and committed.

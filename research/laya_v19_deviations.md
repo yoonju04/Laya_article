@@ -73,3 +73,9 @@ written at 15:37 PST.
 
 [10] 2026-11-30 18:16 PST — v18 L stopped by user (t595u); see v18 deviations [L4]. The L drain watcher task is
 Disabled. No v19 component (E3 training, speed monitor) was touched.
+
+[11] 2026-11-30 18:32 PST — E5 cancelled, replaced by v21; reason: 교수님 설계 "병렬 Laya 출력 + 라우터"에 맞추기 위함 (t600u).
+E3 and E4 continue as planned. v21 = R7 as a situational expert inside an EXP4 router together with base-Laya fixed advice
+and uniform. v21 is gated on E4: the selected R7's normalized improvement capture > R3's AND its direct-state mean rank
+better than R3's. The v21 protocol is written only after E4. The R3 server no longer needs restarting for E5. v18 L seeds
+16–30 stay on hold (t599u).

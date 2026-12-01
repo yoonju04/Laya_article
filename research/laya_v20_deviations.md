@@ -116,3 +116,44 @@ after the decision-arm campaigns together with LOGIT. Committed before any R2 ru
 
 [23] 2026-11-30 12:45 PST. R1 결과를 본 뒤 추가한 탐색적 분석 — documentation `results/laya_v20/findings_f1_label_skew.md` (offline,
 exploratory finding for the paper's methods lessons); linked from `results/laya_v20/README.md` (new).
+
+## R2 runner and launch plan (committed before the first R2 campaign; users t596u, t599u)
+
+[24] 2026-11-30 18:32 PST. Scheduling: protocol §5 says R2 "starts only after v18 L ends". User t596u: start R2 as soon as the 4
+L campaigns running at the t595u pause have ended; t599u: L seeds 16–30 are on hold until her explicit instruction.
+So R2 starts while L is paused, not finished (see v18 deviations [L4]). R2 lanes ≤ 4, ≤ 5 MATLAB engines in total,
+free RAM ≥ 4 GB after a new engine (2.4 GB per engine assumed), 150 s between lane starts.
+
+[25] 2026-11-30 18:32 PST. Router RNG streams not fixed by §5 (only LOGIT 20510 and C-BASE 20520 were). Fixed now, per step
+(the choice at a step depends only on (spec, seed, step) and the router's own history): U = `DE._rng(13300, spec_idx,
+seed, step)`, i.e. exactly the v13/v17 U-arm draw (mock check: identical inputs to `run_stage3_campaign(arm="U")` on all
+4 smoke campaigns); C and C-flat share SeedSequence([20500, spec_idx, seed, step]) (common random numbers; report "P-flat
+shares reward, groups, exploration, generator with P"); E = SeedSequence([20530, spec_idx, seed, step]). 20500/20530
+were unused anywhere in the repo. Router update() (incl. AOS's random argmax) uses the same step RNG after the draw.
+
+[26] 2026-11-30 18:32 PST. Operational choices in the runner (`experiments/laya_v20/r2_run.py`):
+(i) parent selection and ties exactly as the v13 Stage-3 U loop (`np.argsort` on valid ρ, top-4 rotation), so no separate
+parent-tie RNG is needed (the report's "parent ties RNG" is the deterministic v13 rule); (ii) when the step has no effective
+candidate, the v13 fallback Sobol point (stream 13400) is evaluated and no router is called; (iii) an invalid child
+(simulator error) gives no router update; (iv) E's online parent inputs: m0, m1 = the parent's recorded margins; t0, t1 = the
+first argmin times of the p0/p1 margins on the parent's own 0.01 s grid from its evaluation in this campaign
+(`laya_v14.crit_features.parent_crisis` on the same `at_margins` output the v14 re-simulation used; no extra simulation;
+duplicates reuse the cached result); progress = (index of the evaluation being chosen)/100; (v) logged per step: pool
+(templates), choice, choice probability (U 1/K; C/C-flat/C-BASE P(group)/n_group; E and LOGIT from their mixture),
+parent ρ/margins/times, δ, child input hash, route latency; per campaign: outcome, end reason (falsified_init / falsified /
+budget), TTFF (101 censored), invalid/fallback/duplicate counts, router latency median/p95.
+(vi) Inputs bundle `results/laya_v20/R2/r2_inputs.json` (sha256 2e9d35f7…) built from the committed frozen files with their
+sha256 checked (S1 spec tables from r1_states.json, E gate from r1_models.json, logit_frozen.json, cbase_frozen.json).
+(vii) Job plan `results/laya_v20/R2/r2_plan.json` (sha256 d398f5b2…, 960 campaigns): decision family first (seed-major
+10001→10080, then AT6b, AT6c, then U, C, C-flat, E), then LOGIT and C-BASE in the same order.
+
+[27] 2026-11-30 18:32 PST. Smoke test (no counted seed): mock simulator (deterministic fake AT trace, no MATLAB) on seeds
+99001–99002 × both specs × all 6 arms, box and PC (`.venv-bench`): all 24 campaigns ran the full budget, choice
+probabilities valid, parent times found at every router step, U arm identical to the v13 U loop, router p95 ≤ 0.53 ms.
+Outputs `results/laya_v20/R2_smoke/` (box) and PC `results\laya_v20\R2\pc_smoke.out`. No MATLAB smoke was run (one more
+engine would have broken the RAM ≥ 4 GB rule while L's 4 campaigns run); the first real campaign is the first MATLAB run.
+
+[28] 2026-11-30 18:32 PST. Launch: Task Scheduler `sil_bench_laya_v20_R2_watcher` (`pc_r2_watcher.py`) waits until the 4 L
+campaigns' worker pids are gone and L lists no running campaign, writes `results/laya_v20/R2/L_campaigns_check.json`, then
+runs task `sil_bench_laya_v20_R2` (`pc_r2_orchestrator.py` → `pc_r2_worker.py` lanes). It never touches v18 L (t599u);
+the t596u "resume L after R2" step was removed before launch.
