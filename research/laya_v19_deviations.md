@@ -164,3 +164,27 @@ three arms only: U, FULL (Laya category start, then M−R7 search) and M−R7 (M
 Laya + uniform + uniform). Primary: FULL vs U (two-sided paired TTFF sign test); secondary Holm family of 2: FULL vs
 M−R7, M−R7 vs U. If R7 passes, the full v21 design applies (`research/laya_v21_plan_draft.md`, still a draft; frozen after
 E4 and the T-25 results, before any v21 run).
+
+[13d] 2026-11-30 22:42 PST — R7b dropped; E4 and the gate on R7a alone (user t610u, 22:38 PST). Written BEFORE any E4
+result exists or is viewed (E4 not run; R7a still training; no result was viewed for this decision).
+- E3: R7a keeps training unchanged. **R7b is not trained.** Its GPU time goes to v21 ① (training-free "family Laya with
+  state", offline) and ② (conditional family-Laya training plan); see `research/laya_v21_plan_draft.md`.
+- Mechanism (PC, 22:39:52 PST): the skip marker `results/laya_v19/E3/train_r7b.DONE` and the note `R7B_SKIPPED.txt` were
+  written, using the chain's built-in rule (`pc_e3_chain.py` skips a step whose `.DONE` exists). No process was killed
+  and no code was edited. R7a was at micro-step ~43,400 / 154,888 when the decision was made.
+- Consequences: `ckpt_r7b` will not exist; `E3_DONE` will mean "R7a finished" only. E4 starts from `train_r7a.DONE` plus
+  `results/laya_v19/E3/ckpt_r7a/r3_train_run.json` (not from any R7b artefact).
+- E4 and the gate (A1–A3 of [13]) are judged on **R7a alone**. Rules that referred to R7b are read as follows (this entry
+  is the only change; the frozen protocol text is not edited):
+  - protocol E4 "Models: … R7a, R7b" → R3 and R7a (plus the t584u R3-5C addendum, unchanged);
+  - protocol E4 "Online model (fixed): lower mean V2-rank, tie → R7b" and [13] A1 "R7b is chosen only if it is not worse
+    than R7a on the one-step metric" → no selection; the E4 model is R7a. The scoring-speed rule is applied to R7a;
+  - [13] A4 applies to R7a; [13] A5 (R7a-vs-R7b disagreement diagnostics) → not run;
+  - protocol E3 "Order: R7a, then R7b" and [13a] rule 5 "A3 must finish before R7b ends" → the A3 deadline is "before
+    E4 starts" (E4 needs A3 for the direct-state condition);
+  - protocol §0 purpose (2) "R3 was trained on one-step-ahead labels only": **one-step vs two-step training
+    comparison: not evaluated.** V2 metrics in E4 are still reported for R7a as descriptive output.
+- Reason (user): the original question is whether a router combines the answers well when several Laya models answer
+  different questions; M (a single R7 plus uniform advisers) does not fit that question.
+- [13c] (gate-failure branch) was written for the M design and must be revised for the new v21 arms before the v21
+  freeze; see the v21 draft §G.

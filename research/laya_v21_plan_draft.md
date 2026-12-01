@@ -1,140 +1,194 @@
 # Laya v21 — plan DRAFT (NOT the frozen protocol)
 
-Status: **draft only, NOT frozen** (user t601u, 2026-11-30 18:34 PST; revised per user t606u, 2026-11-30 20:00 PST,
-and t608u, 2026-11-30 21:18 PST). The frozen v21 protocol is committed only after **both** v19 E4 and the category
-experiment (T-25, `research/laya_category_init.md`) have results, and before any v21 run. T-25 is exploratory
-description only: its results never change FULL's rule (t608u; see §B). This draft supersedes the t600u v21 design (v19 deviations [11]). Part A (E4 analysis rules: gate and
-R7a/R7b selection on ρ1, two capture metrics, A3 direct-state validation, A4 entropy, A5 R7a-vs-R7b diagnostics) is
-recorded in `research/laya_v19_deviations.md` [13]–[14] before any E4 result.
+Status: **draft only, NOT frozen.** Direction changed by user t610u (2026-11-30 22:38 PST): v21 now tests whether a
+router combines the answers of several **family Laya** questions well (P), not a single R7 mixed with uniform advisers
+(M; superseded, §S). The frozen v21 protocol is committed only after v19 E4 (R7a alone, v19 deviations [13d]), step ①
+below, and the category experiment (T-25, exploratory description only), and before any v21 run. The final judgment set
+(§C) is fixed after ① and before running. Open items: §H.
 
-## Gate (from part A)
-The full v21 design (all arms) runs only if the E4-selected R7 passes the gate judged on the one-step label ρ1 (A1–A3):
-capture better than R3, and the direct-state condition (on the A3 validation set; "undetermined" → gate on A2 only).
-**Gate failure (t608u; replaces the earlier "v21 is skipped if the gate fails" rule; recorded before E4 as
-`research/laya_v19_deviations.md` [13c]):** if R7 fails the E4 gate, v21 still runs, with **only three arms**: U, FULL
-(start stage as below, search after it = M−R7) and M−R7. Analysis in that case: §C2.
+## A. Prerequisites
+- **E4 / gate:** judged on R7a alone (A1–A3 of v19 deviations [13]; [13d]). R7b is not trained; "one-step vs two-step
+  training comparison: not evaluated". The gate now decides only whether the **R7a arm** runs (proposal, §G).
+- **Fixed tables (t608u, kept):** the per-spec base-Laya **category ranking** (FULL's start, T-25 step 3) is computed
+  before the run and committed with its sha256; no live scoring for it. The BASE table rule of t608u applied to M's fixed
+  advice; P's family answers depend on the parent and the search state and are therefore **live** base-Laya inference
+  (see H9).
+- **Independence:** §F.
 
-## B. Arms
+## B. Step ① — training-free "family Laya with state" (offline, right after E4; no new simulation)
+- Model: the base checkpoint (`convaiinnovations/laya`, subfolder `multilingual`, no fine-tune) for every family.
+- Input per state: same parent, same ≤ 16 candidates (the state's valid candidate set), model summary at the R7 level
+  (5C, v19 E1.4, identical shortening to R7), PARENT line as R7; the v19 E1.2 **SEARCH STATE block toggled on / off**
+  (the only difference between the two conditions).
+- Families f (the v5/v6/v20 F1–F5 question families, re-asked with the state input): **signal** (F1, throttle/brake),
+  **interval size** (F2, scale), **interval position** (F3, location given scale), **statistic** (F4), **direction**
+  (F5, increase/decrease for a given cell). Question granularity (one marginal question per family = 5 calls, or the
+  conditional v20 structure = 17 calls per state, or per STL atom = 34) is open item H1.
+- Candidate score: `score(i) = Σ_f w_f · log A_f(i)`, `A_f(i) = p_f(v_f(i)) / Σ_j p_f(v_f(j))` over the state's
+  candidates j (p_f = the family's answer probability for candidate i's value v_f(i)); in ①, w_f = 1. Families whose
+  value is the same for every candidate contribute a constant (no effect).
+- Metrics, on the true child ρ (ρ1 labels of E2 / A3): one-step mean rank of the top-1, normalized improvement capture,
+  top-1 improvement rate (states with ≥ 1 improving candidate; no-improvement states counted separately), and the
+  expected improvement rate under softmax sampling (π as in §D, temperature per H4, 5% floor).
+- Auxiliary: per-family shift of the answer distribution, block on vs off (mean total-variation distance per family);
+  share of states where the position family's top interval contains (or is nearest to) the parent's closest-to-violation
+  time t* of the binding atom (from the block).
+- Comparators: the same families with the block off (same formula), and R7a (E4 scores, reused).
+- Evaluation states: E2 validation (v9 OR-BEST seeds 6–10, 120 states) + A3 (101 direct-search states). **Development
+  data**: ① chooses the design; performance claims only from new v21 campaigns.
+- Reported: Laya calls per step and wall time per step (block on and off), 0-truncation token audit (1024) before scoring.
+- Cost: 221 states × 2 conditions × {5, 17, 34} calls ≈ 2.2k / 7.5k / 15k calls ≈ 4 / 13 / 25 min at ~0.1 s per
+  call (one GPU job; after E4).
+
+## B2. Step ② — conditional family-Laya training plan (proposal only, if needed)
+Trigger: in ①, block-on families are **not** better than block-off on the true-ρ metrics (the comparison rule itself is
+open item H2). Then propose (not run without approval):
+- Labels per family from E2 candidate results (training states only: 179 oracle + 200 direct; no new simulation). For
+  state s and family f, value v: `best_f(v) = min ρ1` over the state's candidates with v_f = v. Label = the value with the
+  lowest best_f (hard) or softmax(−best_f / T_lab) (soft); values whose best differs by < 1e-3 are tied → state dropped
+  for that family (as E2.3). Direction labels per cell.
+- Input = the ① block-on prompt; one multi-task checkpoint for all families (one model on the 8 GB GPU) rather than one
+  per family as S1 (H3).
+- Size: 379 states × {5, 17} questions ≈ 1.9k–6.4k rows (R3/R7a: 42k–77k rows).
+- GPU time: scaled from R3 (42,362 rows, 4 epochs, 24,040 s on AC ≈ 0.57 s per row): ≈ 0.3–1.0 h on AC, ≈ 0.6–3 h on
+  battery (50 W cap). Validation on E2 val + A3 (development, as ①).
+- Same independence rules (§F); seeds 6–10 / A3 are not training data.
+
+## C. Arms and judgments (draft; final set fixed after ①, before running)
 - **U** — uniform over the step's effective candidates (v13/v17 U loop).
-- **M−R7** — M with the R7 slot replaced by uniform, keeping 3 slots: EXP4 over base-Laya fixed advice + uniform +
-  uniform (confirmed by the user, t608u; the t601u wording "experts are R7 and uniform" is withdrawn).
-- **M-fixed** — the three advice rows R7, base-Laya fixed advice, uniform mixed with fixed weights 1/3 each (no update).
-- **M** — EXP4 over R7, base-Laya fixed advice and uniform (weights updated online). Its first 12 evaluations are the
-  campaign's initial Sobol 12 (as in U).
-- **FULL** (primary arm; t606u, revised t608u) — M whose initial Sobol 12 are replaced by the **Laya category start**.
-  Included unconditionally; there is no inclusion test and no fallback start rule (t608u: choosing a start rule from
-  counterexample rates measured on the same specs would be picking the strategy after seeing the answer). The T-25
-  category experiment is exploratory description only and may change FULL only if a generator bug is found.
-  - Start rule (fixed): per spec, the base-Laya category ranking (fixed table, §B2). Take the **top 4 categories, one
-    point from each** (≤ 4 evaluations), drawn with the T-25 category generator; simulate them one at a time in Laya
-    rank order (rank 1 → 4); stop the campaign at the first counterexample (TTFF = 1–4).
-  - If none of the 4 is a counterexample, these 4 points are the initial parent pool and **no Sobol point is used**;
-    evaluations 5–100 are exactly M's loop (same router, η, τ, step RNG scheme), or M−R7's loop if R7 fails the gate.
-  - Generator seeds (approved, t608u): the point for rank r ∈ {1,2,3,4} is drawn with
-    `SeedSequence([21200, spec_idx, seed, r])`, one draw per category. Stream **21210** was reserved for the
-    now-removed uniform-category fallback and is **unused** in v21 (stays reserved; not reassigned). 21200/21210
-    appear elsewhere only as a reservation note in `research/laya_category_init_protocol.md`; the T-25 generation
-    streams (20700–20740) are never reused. Unused status re-checked at freeze.
-- Optional: **R7-sample** — sample from 0.9·A_R7 + 0.1/16.
-- Excluded: C-BASE, R7-argmax.
+- **P** — family router: `π(i) = 0.95 · softmax_i(score(i) / T) + 0.05 / K` (K = number of candidates), initial w_f = 1,
+  weights updated after each evaluated child (§D).
+- **P-fixed** — identical formula, initial weights, temperature and floor; weights never updated.
+- **R7a** — R7a's scores turned into π with the same temperature rule and the same 5% floor, sampled (not argmax).
+- **FULL** — category start (kept from dd8e3637), then P:
+  - per spec, the top 4 categories of the fixed base-Laya category ranking, one point each (≤ 4 evaluations), simulated
+    in Laya rank order (1 → 4), stop at the first counterexample (TTFF 1–4);
+  - if none is a counterexample, these 4 points are the initial parent pool and no Sobol point is used; evaluations 5–100
+    are P's loop;
+  - point for rank r ∈ {1,2,3,4}: `SeedSequence([21200, spec_idx, seed, r])`; stream 21210 (removed fallback) unused.
+- Removed: uniform adviser, M, M−R7, M-fixed (and R7-sample, which belonged to the M design).
+- The **5% random floor is a starting setting; there is no evidence yet that it is sufficient** (exploration vs
+  exploitation not tested).
+- **Primary candidates:** P vs U; P vs R7a. **Secondary:** P vs P-fixed (router-learning effect); FULL vs P (start-stage
+  effect). TTFF (first ρ < 0, censored at 101), paired by (spec, seed), two-sided paired sign tests; how many primaries
+  and the Holm families are fixed after ①, before running.
+- U, P, P-fixed, R7a start from the campaign's initial Sobol 12 (as v13/v17/v20); only FULL replaces them.
 
-## B2. Fixed tables (t608u)
-The base-Laya **BASE table** (M's fixed-advice row) and the **per-spec base-Laya category ranking** (T-25 step 3:
-spec, model summary and category descriptions only) are computed before the run and committed with sha256 hashes; the
-runner checks the hashes and does **no live Laya scoring**. Hence U and M−R7 (and FULL when R7 fails the gate) need no
-GPU at run time; only arms with R7 (M, M-fixed, R7-sample, FULL with M search) use the R7 scoring server.
+## D. P update rule (t610u)
+After the chosen candidate i is evaluated: r = +1 if ρ_child < ρ_parent (improvement), else −1 (invalid child: no update,
+as v20). For every family f:
+`w_f ← max(0, w_f + η · r · (log A_f(i) − Σ_j π(j) · log A_f(j)))`.
+Only families that backed i more than their own π-average get credit or blame; if all families supported i equally
+relative to their averages, relative weights are unchanged. Families constant over the candidates get a zero increment.
+η: open item H5 (scale issues, §H).
 
-## C. Primary analysis (t606u; replaces the t601u Holm family on 2026-11-30, see changelog)
-TTFF (first ρ < 0, censored at 101), paired by (spec, seed); two-sided paired sign tests (per the frozen protocol's
-spec handling).
-- **Primary (single test, no correction):** FULL vs U.
-- **Secondary, one Holm family of 4:**
-  - FULL vs M — start-stage effect;
-  - M vs M−R7 — R7 effect;
-  - M−R7 vs U — base Laya + router hypothesis;
-  - M vs M-fixed — router adaptation effect.
-- Superseded (t601u, not used): one Holm family of 4 = M vs U, M-R7 vs U, M vs M-R7, M vs M-fixed.
+## D2. Reference comparison: LLM-F vs FULL (descriptive only, t606u; kept)
+Side-by-side per spec (AT6b, AT6c): `results/raw/v2_b3` LLM-F (24 seeds per spec; v18 K: mean TTFF 4.5 / 4.6, campaign
+wall median 281 / 301 s) next to FULL (and P): n, successes, TTFF median (IQR) and mean, FR@4/12/25/50/100, wall-clock
+median (IQR), time per CE. No test (seeds, hardware, period and conditions differ).
 
-## C2. Analysis if R7 fails the E4 gate (t608u)
-Arms U, FULL (M−R7 search), M−R7 only. **Primary:** FULL vs U (single two-sided paired sign test). **Secondary, Holm
-family of 2:** FULL vs M−R7 (start-stage effect under M−R7), M−R7 vs U (base Laya + router hypothesis).
+## E. Campaigns, priority, cost
+- 20 new seeds per spec, AT6b and AT6c, budget 100; checked unused before running. RNG streams for P/P-fixed sampling
+  (common random numbers) and R7a sampling: proposed 21220 and 21230 (unused at 22:45 PST), fixed at freeze.
+- **Priority:** v18 L > U·P·R7a > P-fixed > FULL; run everything if time allows (L seeds 16–30 on hold per t599u).
+- GPU one job at a time: P / P-fixed / FULL use a base-Laya family server, R7a the R7a scoring server — run in blocks of
+  arms, never two servers at once; nothing alongside R7a training or E4.
 
-## D. Secondary / diagnostics
-- Wall-clock time to the first counterexample.
-- Per-step R7 batch-inference time.
-- EXP4 weight trajectory.
-- TV_t = ½ Σ |π_M,t − π_fixed,t|, computed on M's own visited parents, candidates and R7 outputs (π_fixed = the 1/3
-  mixture on the same state). Preregistered: late-campaign mean TV < 0.05 ⇒ "no change in selection behavior".
-- τ (R7 softmax temperature) = median of the per-state std of R7 scores on the E4 validation states, with the chosen
-  scoring mode; written into the protocol as a number.
-- η for M and for M−R7 chosen separately by offline replay on seeds 6–10 from {0.02, 0.05, 0.1, 0.2}. FULL uses M's η
-  (or M−R7's η when R7 fails the gate).
-- Seeds 6–10 and all E4 selections are development data only; performance claims only on new seeds.
-- FULL start stage: counterexamples found within evaluations 1–4, per spec (and by Laya rank).
+### E1. Per-step cost and total time (estimate, 2026-11-30 22:45 PST)
+Known timings: sim 0.6–0.9 s; U decision 0.04 s/step; R3 pairwise 37–64 ms per scored pair (v17/v18 logs), R3 arm
+6.5–9.4 s/step with all pairs; v6 base-table inference ≈ 0.11 s per family question (F5: 840 questions in 91 s, batched).
+Assumed ≈ 0.05–0.1 s per family call at the 5C length (≤ 1024 tokens). Campaign model: ~60 evaluations and ~48 router
+steps expected (U-like TTFF), worst case 100 evaluations / 88 router steps (FULL 96).
 
-## D2. Reference comparison: LLM-F vs FULL (descriptive only, t606u)
-Side-by-side table per spec (AT6b, AT6c): existing LLM-F results = `results/raw/v2_b3` (B3_llmfals, gpt-5-mini, 24 seeds
-per spec; v18 K: AT6b mean TTFF 4.5, campaign wall median 281 s; AT6c 4.6, 301 s) next to FULL (20 new seeds per spec).
-Columns: n, successes, TTFF median (IQR) and mean, FR@4/12/25/50/100, campaign wall-clock median (IQR), time per CE
-(Σwall/successes). **No test**: seeds, hardware, period and run conditions differ (LLM-F wall time is API latency;
-FULL's includes MATLAB and R7 inference). The v15/v16-A LLM-F variants (AT6b_thr/thr2/ren) are not used here.
-
-## E. Campaigns and schedule
-- 20 new seeds per spec, AT6b and AT6c; check they are unused before running. Budget 100.
-- **Run priority when time is short (t606u):** U·FULL → M → M−R7 → M-fixed → R7-sample (gate failure: U, FULL,
-  M−R7 only). v18 L takes priority over all
-  v21 arms (L seeds 16–30 stay on hold per t599u until the user says to resume).
-- GPU: one R7 scoring server at a time; never alongside R7b training or E4; the first-shot 12-pool analysis is pushed
-  back if it would overlap v21.
-- Before running: compute the expected time per arm (with R2's measured per-campaign times) and report it together with
-  the v18 L deadline (Dec 8 CST). If time is short, cut from the end of the priority list (R7-sample first); otherwise
-  report and wait.
-
-### E1. Timing estimate (draft, 2026-11-30 21:20 PST; 4-point start)
-R2's per-campaign times live on the PC (not read for this draft). Until they are available the estimate uses measured
-AT6b/AT6c numbers from v18 K (`results/laya_v18/K/k_table.md`): sim ≈ 0.6–0.9 s; U campaign wall median 34–52 s
-(v17 A); R3 router arm (closest analogue of an R7 arm) per-step score 6.5 s (AT6b) / 9.4 s (AT6c), campaign wall median
-322 s / 859 s. R7 per-step cost is unknown until E4, so two scenarios: d ≈ 1 s/step (fast) and d = R3-like 6.5–9.4
-s/step. BASE table and category ranking are fixed lookups (§B2), so U and M−R7 use no GPU.
-Effect of the 4-point start: FULL has up to 96 router steps (M: 88) and ≤ 4 start sims (≤ ~4 s); per campaign this
-adds at most 8 router steps (≤ ~1–1.3 min R3-like), offset by any counterexample found in evals 1–4.
-
-| Arm | Campaigns | GPU (R7) | Expected, fast (d≈1 s) | Expected, R3-like | Worst case (no CE, R3-like) |
+| Arm | Decision cost per step | GPU | Expected per campaign | 40 campaigns, expected | 40 campaigns, worst |
 |---|---|---|---|---|---|
-| U | 40 | no | ~0.6 h on 1 lane (~10–15 min on 4 lanes) | same | ~1.1 h on 1 lane |
-| FULL (M search) | 40 | yes | ~1.3 h | ~7 h | ~11 h |
-| M | 40 | yes | ~1.2 h | ~6.5 h | ~10 h |
-| M−R7 | 40 | no | ~0.6 h on 1 lane | same | ~1.1 h |
-| M-fixed | 40 | yes | ~1.2 h | ~6.5 h | ~10 h |
-| R7-sample | 40 | yes | ~1.2 h | ~6.5 h | ~10 h |
-| **All 6 arms** | 240 | 160 on GPU | **~5–6 h** | **~27–28 h** | **~43 h** |
-| U·FULL only | 80 | 40 on GPU | ~1.4 h | ~7 h | ~11 h |
-| Gate failure (U, FULL/M−R7, M−R7) | 120 | none | ~2 h on 1 lane, ~0.5 h on 4 lanes | same | ~3.5 h on 1 lane, ~1 h on 4 |
+| U | 0.04 s | no | ~0.9 min | ~0.6 h on 1 lane | ~1.1 h |
+| P, 5 calls | ~0.3–0.6 s | yes | ~1.2 min | ~0.8 h | ~1.4 h |
+| P, 17 calls | ~1–2 s | yes | ~2 min | ~1.3 h | ~2.3 h |
+| P, 34 calls | ~2–4 s | yes | ~3.2 min | ~2.1 h | ~3.8 h |
+| P-fixed | = P | yes | = P | = P | = P |
+| R7a, base-option (32 calls) | ~1.2–2 s | yes | ~2 min | ~1.4 h | ~2.4 h |
+| R7a, all pairs (240 calls) | ~6.5–9.4 s | yes | ~10 min | ~6.6 h | ~10 h |
+| FULL (≤ 4 start sims + P) | = P | yes | ≈ P (−start CEs, +≤ 8 steps) | ≈ P | ≈ P + 0.2 h |
 
-R7 arms are bounded by the single scoring server (treated as serial); U and M−R7 overlap with them on MATLAB lanes.
-Battery (50 W GPU cap) can multiply GPU times by about 2–3. Recompute with R2's measured times and R7's measured
-per-step time before the freeze.
+Totals (GPU arms serial, U overlapping on MATLAB lanes):
+- P at 17 calls, R7a base-option: ≈ 1.3 × 3 + 1.4 ≈ **5.3 h** expected, ≈ **9.3 h** worst.
+- P at 34 calls, R7a all pairs: ≈ 2.1 × 3 + 6.6 ≈ **13 h** expected, ≈ **21 h** worst.
+- P at 5 calls, R7a base-option: ≈ **3.8 h** expected, ≈ **6.6 h** worst.
+- Plus ① ≈ 5–25 min; ② (if triggered) ≈ 0.3–1 h training on AC. Battery multiplies GPU times by about 2–3.
+Recompute with R2's measured campaign times, the R7a scoring mode from E4, and ①'s measured calls/time before freeze.
 
-## H. Open items (status after t608u)
-Resolved by the user t608u (21:18 PST): H1 and H4 removed (FULL unconditional, no inclusion test); H2 moot (one point
-per category, Laya rank order); H3 approved (21200; 21210 now unused); H5 resolved (the 4 start points are the initial
-parent pool, no Sobol); H6 resolved (gate failure → U, FULL with M−R7 search, M−R7; primary FULL vs U; Holm 2; v19
-deviations [13c]); H7 confirmed (M−R7 = base Laya + uniform + uniform); H8 resolved (fixed hashed tables, no live
-scoring).
-Still to fix at the freeze (numbers, not design choices): τ and η from E4/offline replay; the 20 new seeds per spec
-(unused check); the hashes of the BASE table and the category ranking; the timing recomputed with R2 and R7 measurements.
+## F. Independence check (t610u request)
+The E1.2 SEARCH STATE block contains: the parent's overall ρ, per-atom minimum margins and their times, the best ρ so
+far, steps since the last improvement, the number of edits tried on the parent, and the edit types that gave no gain on
+it. Candidate (child) and grandchild outcomes are never in any input. All of these are inside the documented v19
+exception (v19 protocol §0) — but that exception is scoped to **R7 only**. Feeding the block to base-Laya family
+questions (① block-on, P, P-fixed, FULL) extends the exception's **scope**, not its content; the per-atom margins and
+the no-gain list go beyond "parent ρ and best ρ" and are covered only because the v19 exception lists them. This
+extension must be written into the v21 protocol (and approved) before ①; R7a in v21 uses the block exactly as in v19.
+The category ranking (FULL start) uses no result at all. Block-off families see no result.
+
+## G. Gate-failure branch — needs revision (v19 deviations [13c] was written for M)
+[13c]'s arms (U, FULL with M−R7 search, M−R7) no longer exist. Proposal: since P does not use R7a, a failed E4 gate
+only removes the **R7a arm**. Run U, P, P-fixed, FULL; primary P vs U; secondary Holm family of 2: P vs P-fixed, FULL vs
+P. If the user agrees, record it as a new v19 deviation entry ([13e]) before E4 results are viewed.
+
+## H. Open items and design problems (decide before freeze)
+- **H1. Family question granularity:** 5 marginal calls per step (t610u's count) vs the conditional v20 structure (F3
+  location given scale and signal, F5 direction per cell: 17 calls) vs per atom (34). Marginal questions make F5 the same
+  for all cells and F3 ill-defined across scales.
+- **H2. "Block-on beats block-off" in ①:** which metric(s), what margin/CI, AT6b and AT6c pooled or per spec.
+- **H3. ② training form:** hard vs soft labels, one multi-task checkpoint vs one per family.
+- **H4. Temperature without peeking:** choose T from model outputs only (no ρ), e.g. T = 1 (π ∝ Π_f A_f^{w_f}, the
+  natural product of experts), or T such that the median normalized entropy of π on the dev states hits a preset target.
+  "Same temperature" for R7a is not well defined (R7a scores are pairwise preference probabilities, not log
+  probabilities): propose the same entropy-target rule per model, or R7a's τ rule from the M design (median per-state
+  std of scores).
+- **H5. η and update scale:** log A_f is unbounded (an A_f near 0 gives |log A_f| ≫ 1), so one step can zero a weight;
+  propose flooring A_f (e.g. 1e-3, or the v20 sqrt/floor 1e-6 transform) and/or dividing the increment by its
+  per-step std. Because Σ w_f also acts as an inverse temperature, the update changes trust *and* sharpness together, so
+  P vs P-fixed confounds the two; propose renormalizing Σ w_f = 5 after each update (keeps the "equal support →
+  unchanged relative weights" property). r = −1 dominates (most steps do not improve), so weights tend to shrink unless
+  renormalized. η choice: from a fixed grid by replay on development states (E2 oracle validation trajectories have ρ1 for
+  all candidates, so r is known for every choice), or fixed a priori; never tuned on v21 seeds.
+- **H6. Family redundancy in the 16-template menu:** the menu has 4 cells per signal — (scale 2, loc 1, mean),
+  (4, 1, mean), (4, 2, mean), (1, 1, slope). Statistic "slope" ⇔ scale 1 ⇔ whole window, so size, position and
+  statistic are partly the same distinction and the product counts it up to three times; position varies only between
+  the two scale-4 cells. The position auxiliary metric therefore has only a few distinct intervals to choose from.
+- **H7. Primary set:** one primary (P vs U) or two (P vs U, P vs R7a, Holm 2); secondaries' Holm family.
+- **H8. Which P variant runs:** block-on families (default), block-off, or the ② trained family Laya — decided from ①/②,
+  before freeze.
+- **H9. Fixed-table rule:** P/P-fixed/FULL need live base-Laya inference per step (GPU); the t608u "no live scoring"
+  rule now covers only the category ranking (and a parent-free block-off variant, if chosen). Confirm.
+- **H10. Gate-failure branch:** approve §G (new deviation [13e]).
+- Numbers still to fix at freeze: T, η, the 20 new seeds per spec, RNG streams 21220/21230, the category-ranking hash,
+  timing recomputed with measurements.
+
+## S. Superseded designs (kept for the record; not used)
+- **t600u (2026-11-30 ~18:25 PST):** R7 as a situational expert inside an EXP4 router with base-Laya fixed advice and
+  uniform (v19 deviations [11]); E5 cancelled.
+- **t601u (18:34 PST):** arms U, M-R7 (worded "R7 + uniform"), M-fixed (R7, base-Laya fixed advice, uniform at 1/3),
+  M (EXP4 over the three, online), optional R7-sample (0.9·A_R7 + 0.1/16); excluded C-BASE, R7-argmax. One Holm family
+  of 4: M vs U, M-R7 vs U, M vs M-R7, M vs M-fixed. TV_t = ½ Σ |π_M,t − π_fixed,t| (late mean < 0.05 ⇒ "no change in
+  selection behavior"); τ = median per-state std of R7 scores on E4 validation states; η for M and M-R7 by offline
+  replay on seeds 6–10 from {0.02, 0.05, 0.1, 0.2}.
+- **t606u (20:00 PST):** FULL = M with a Laya category start (top 3 × 4 = 12, inclusion test, uniform-3-category
+  fallback); primary FULL vs U; Holm 4: FULL vs M, M vs M−R7, M−R7 vs U, M vs M-fixed; priority U·FULL → M → M−R7 →
+  M-fixed → R7-sample; timing for 6 arms (≈ 5–6 h fast, ≈ 27 h R3-like).
+- **t608u (21:18 PST, commit dd8e3637):** FULL unconditional; start 4 points (top 4 categories × 1, seed 21200);
+  M−R7 = base Laya + uniform + uniform; gate failure → U, FULL (M−R7 search), M−R7, primary FULL vs U, Holm 2 (v19 [13c]);
+  BASE table and category ranking as fixed hashed tables.
+- **Superseded by t610u (22:38 PST):** all M-family arms removed; the FULL start, seed 21200, the fixed category-ranking
+  rule and the LLM-F reference table are carried over.
 
 ## Changelog
 - 2026-11-30 18:34 PST — draft created from user t601u (supersedes t600u v21 design).
-- 2026-11-30 20:00 PST — user t606u: arm FULL added (Laya category start, inclusion rule, uniform-category fallback,
-  M−R7 search if R7 fails the gate); primary changed to FULL vs U (single two-sided sign test) and the secondary Holm
-  family of 4 replaced (FULL vs M, M vs M−R7, M−R7 vs U, M vs M-fixed; the t601u family M vs U, M-R7 vs U, M vs M-R7,
-  M vs M-fixed is superseded); run priority U·FULL → M → M−R7 → M-fixed → R7-sample, L first; LLM-F reference table
-  (descriptive); timing estimate E1; M−R7 definition aligned to t606u (to confirm, H7); open items H1–H8. Still not
-  frozen: freeze after E4 and T-25 results.
-- 2026-11-30 21:20 PST — user t608u: FULL included unconditionally as the primary arm (inclusion test, "beats"
-  definition and uniform-3-category fallback removed; T-25 is exploratory description only, changeable only for a
-  generator bug); FULL start = top-4 categories × 1 point (≤ 4 evals, rank order, stop at CE; if none, the 4 are the
-  initial parents, no Sobol); seed 21200 per rank, 21210 unused; M−R7 = base Laya + uniform + uniform (confirmed);
-  gate failure → U, FULL (M−R7 search), M−R7 with primary FULL vs U and Holm 2 (v19 deviations [13c]); BASE table and
-  category ranking fixed and hashed, no live scoring (U, M−R7 need no GPU); timing recomputed; H1–H8 closed.
+- 2026-11-30 20:00 PST — user t606u: FULL arm, primary FULL vs U, new Holm 4, priority, LLM-F reference, timing.
+- 2026-11-30 21:20 PST — user t608u: FULL unconditional, 4-point start, M−R7 confirmed, gate-failure branch ([13c]),
+  fixed hashed tables, H1–H8 closed.
+- 2026-11-30 22:45 PST — user t610u: direction changed to family Laya + router P. New step ① (training-free family Laya
+  with state, block on/off, development states, after E4), step ② (conditional training plan), arms U / P / P-fixed /
+  R7a / FULL (category start + P), P update rule, 5% floor marked as unvalidated, primary candidates P vs U and P vs R7a,
+  secondary P vs P-fixed and FULL vs P (fixed after ①), priority L > U·P·R7a > P-fixed > FULL, per-step cost table,
+  independence check (§F), gate-failure branch flagged for revision (§G), M designs moved to §S. R7b dropped and E4 on
+  R7a alone: v19 deviations [13d].
