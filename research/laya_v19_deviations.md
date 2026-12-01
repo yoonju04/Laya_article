@@ -196,3 +196,38 @@ R7a alone, [13d]), only the **R7a arm** is dropped; v21 runs U, P, P-fixed and F
 U (two-sided paired TTFF sign test); secondary Holm family of 2: P vs P-fixed, FULL vs P. If R7a passes, the v21 design
 in `research/laya_v21_plan_draft.md` applies (primary Holm family of 2: P vs U, P vs R7a; secondary P vs P-fixed, FULL
 vs P). Also confirmed by the user (t611u): the A3 deadline in [13d] is "before E4 starts".
+
+[15] 2026-12-01 10:50 PST — E4 implementation choices where the frozen text leaves a detail open. Written BEFORE any E4
+scoring or E4 result exists or is viewed (E4 not launched; the Defender full and offline scans come first and E4 starts
+only after the user says so). The protocol text is not edited; this entry only fixes readings, in advance.
+- Start key: `E3/train_r7a.DONE` plus `E3/ckpt_r7a/r3_train_run.json` (and `A3/A3_DONE`), as [13d] says; `E3_DONE` and any R7b
+  artefact are not used. R7a facts (information, not a deviation): train_r7a ended 2026-12-01 10:46:20 PST (chain.log
+  `END train_r7a rc=0`, `CHAIN DONE`); r3_train_run.json: 77,444 rows, wall 68,794.3 s, peak allocated 6.55 GB, epoch loss
+  1.879 / 1.529 / 1.030 / 0.747.
+- Code: `experiments/laya_v19/e4_common.py` (prompts), `pc_e4_score.py` (GPU scorer; guard file `E4/E4_GO` created by hand
+  after the user's go), `e4_analyze.py` (CPU analysis), `e4_launch.cmd`, `tests/test_laya_v19_e4.py` (fabricated scores
+  only). Tested without the GPU: prompts, a CPU smoke with the BASE Laya (1 state, 5 candidates; not R7a, nothing kept) and
+  the analysis on fabricated scores.
+- R7a prompt = 5C summary + labels.json `parent_line` (identical to the training format). R7a is also scored on the 101 A3
+  states (E1 block rebuilt from the logged search record and the A3 parent re-simulation, rule A full no-gain list; text
+  verified identical to `experiments/laya_v21/dev_states.py`). All ordered pairs, order-symmetrised, chunk 1, via
+  `r3_score_server.score_request` unchanged; tie tag `v19_r7a`. A zero-truncation audit over every planned pair (incl. the
+  base-option pairs) runs before scoring; any hit stops the run (E1.4).
+- Base-option scoring (scoring-speed rule): per candidate two calls (candidate as A and as B vs `no edit (keep the parent as
+  is)`); p_i = mean order-symmetrised probability of preferring the candidate, s_i = p_i / (p_i + q_i) with q_i the same for
+  the base option (the normalisation `rank_step` applies to pairs); raw p_i, q_i are stored. Rank by s_i, tie-break
+  SHA-256 `v19_base|{state}`. Run on the 120 val states only; rule: use base-option scoring iff mean V2-rank(base top-1) −
+  mean V2-rank(all-pairs top-1) < 0.3.
+- A_R7 (A2 (ii) expected value, A4 entropy): A_R7(i) = score_i / Σ_j score_j over the state's candidates (the model's
+  win-probability distribution; for base-option scoring s_i / Σ s_j). A4 reports the mean entropy / log K, base-option vs
+  all-pairs, on the val states.
+- Gate (R7a alone, [13d]), literal reading of [11] + [13] + [13d]: G_capture = R7a normalised improvement capture (i) >
+  R3's on the 120 val states (R3 from `r3_scores_s6_10.json`); G_direct = R7a mean top-1 ρ1 rank < R3's on the 101 A3
+  states (R3 top-1 = candidate `r3_order_local[0]` of the logged R3 order); the gate passes iff both hold. A2 (ii), expected
+  (ii), the per-set and per-spec numbers, and the A3 campaign-level bootstrap 95% CI of the R7a−R3 mean-rank difference
+  (campaign = source + spec + seed; 10,000 resamples; RNG SeedSequence([19500, 0]), 19500 unused elsewhere) are reported
+  alongside; sign tests on campaign means are descriptive only. An A3 candidate without a valid ρ1 counts as +inf (worst).
+- R3-5C (t584u addendum): R3 checkpoint `results/laya_v13/r3_ckpt_s1_5`, 5C summary + R3's own PARENT line with its PARENT
+  RESULT line (taken from `r3_eval_s6_10.jsonl`), no SEARCH STATE block; option texts asserted identical to R7a's.
+- Output files: `results/laya_v19/E4/{r7a_val,r7a_a3,r7a_base_val,r3_5c_val}.jsonl`, `e4_audit.json`, `e4_results.{json,md}`,
+  `r7a_scores_for_v21.json` (R7a scores per dev state, the input `dev_eval --r7a` expects).
