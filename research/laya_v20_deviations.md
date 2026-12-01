@@ -157,3 +157,7 @@ engine would have broken the RAM ≥ 4 GB rule while L's 4 campaigns run); the f
 campaigns' worker pids are gone and L lists no running campaign, writes `results/laya_v20/R2/L_campaigns_check.json`, then
 runs task `sil_bench_laya_v20_R2` (`pc_r2_orchestrator.py` → `pc_r2_worker.py` lanes). It never touches v18 L (t599u);
 the t596u "resume L after R2" step was removed before launch.
+
+[29] 2026-11-30 18:28 PST. Correction: entries [24]–[28] carry "18:32 PST" but were written at about 18:25 PST (clock read
+afterwards). Watcher task `sil_bench_laya_v20_R2_watcher` started 18:27:12 PST (pid 9584); task `sil_bench_laya_v20_R2`
+registered, not yet run (both allowed on battery, no time limit).

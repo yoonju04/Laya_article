@@ -129,3 +129,5 @@ the original alternation; 30 jobs left, $10.87 spent at 15:34 PST; eval counts a
 - So the "L ends with seeds 11–15 only … partial" sentence in [L4] is withdrawn: L is paused with seeds 11–15 done per arm
   (after the 4 running campaigns end) and 16–30 pending; the target of 20 per arm is unchanged.
 - The 4 campaigns' results are checked after they end (`results/laya_v20/R2/L_campaigns_check.json` on the PC) and committed.
+
+[L4 correction] 2026-11-30 18:28 PST — the "[L4 addendum]" entry carries "18:32 PST" but was written at about 18:25 PST.

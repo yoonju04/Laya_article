@@ -79,3 +79,5 @@ E3 and E4 continue as planned. v21 = R7 as a situational expert inside an EXP4 r
 and uniform. v21 is gated on E4: the selected R7's normalized improvement capture > R3's AND its direct-state mean rank
 better than R3's. The v21 protocol is written only after E4. The R3 server no longer needs restarting for E5. v18 L seeds
 16–30 stay on hold (t599u).
+
+[12] 2026-11-30 18:28 PST — correction: entry [11] carries "18:32 PST" but was written at about 18:25 PST.
