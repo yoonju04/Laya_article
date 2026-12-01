@@ -156,3 +156,11 @@ A3 lanes (`pc_a3_worker.py`) when `results/laya_v20/R2/R2_DONE` exists, up to 4 
 Dec 1, A3 starts on 1 lane alongside R2 (raised to 4 once R2_DONE appears). Must finish before R7b ends (~18:30 PST
 Dec 1). PC copy of a3_states.json verified (sha256 115cfc65…); PC mock smoke (2 states) OK. Heartbeat
 `results/laya_v19/A3/watcher_heartbeat.json`; results `results/laya_v19/A3/states/`, `A3_DONE` at the end.
+
+[13c] 2026-11-30 21:20 PST — v21 gate-failure rule changed by user t608u (21:18 PST), written BEFORE any E4 result
+exists or is viewed (E4 not run; R7a still training). Replaces the "v21 runs only if the E4-selected R7 passes the gate"
+consequence in [11]/[13] (the gate criteria A1–A3 themselves are unchanged). If R7 fails the E4 gate, v21 still runs with
+three arms only: U, FULL (Laya category start, then M−R7 search) and M−R7 (M with the R7 slot replaced by uniform: base
+Laya + uniform + uniform). Primary: FULL vs U (two-sided paired TTFF sign test); secondary Holm family of 2: FULL vs
+M−R7, M−R7 vs U. If R7 passes, the full v21 design applies (`research/laya_v21_plan_draft.md`, still a draft; frozen after
+E4 and the T-25 results, before any v21 run).
