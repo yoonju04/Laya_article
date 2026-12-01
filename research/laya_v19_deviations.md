@@ -49,3 +49,24 @@ sha256 e9cf454e…), R7b 77,376 rows (38,688 pairs, sha256 9da87a44…). R7a tra
 steps advancing (~4.6 steps/s at 15:46–15:48 PST); GPU memory 7.8 / 8.15 GB (2.4 GB of it held by desktop apps; no
 other GPU job; R3 server not running). Correction: entries [7] here and [L3] in v18 carry "15:40 PST" but were
 written at 15:37 PST.
+
+[9] 2026-11-30 17:35 PST — E3 speed monitor; checkpoint request; speed correction (user t592u).
+- Speed monitor (read-only, own pid only): `experiments/laya_v19/pc_e3_speed_monitor.py`, launched by
+  `experiments/laya_v19/e3_speed_launch.cmd` as Task Scheduler job `sil_bench_laya_v19_E3_speed` (allowed on battery,
+  no time limit; started 17:30:56 PST, pid 58636). Every 60 s it converts the last `epoch e/E step s` line of the
+  active `train_r7a.out` / `train_r7b.out` to a global micro-step ((e-1)·ceil(items/micro_batch)+s; the trainer resets
+  `step` each epoch) and alerts when both the trailing-10-min and trailing-5-min speeds are < 2.5 steps/s
+  (`speed_monitor_config.json`, re-read each minute). Alert file `results/laya_v19/E3/speed_alert.json` (PST time,
+  speeds, nvidia-smi query + process table, per-process dedicated GPU memory from Windows counters, AC state),
+  history `speed_alerts.log`, heartbeat `speed_monitor_heartbeat.json`. Exits on `E3_DONE`, chain stop, or chain gone.
+  Changes no training input or computation.
+- Periodic checkpoints for R7b: NOT applied. Neither `experiments/laya_v13/pc_stage2_train.py` (args: train_jsonl,
+  out_ckpt, --micro-batch) nor `laya.train.TrainConfig` has a save_steps/save-interval option; `finetune` only writes
+  `checkpoint_latest` at each epoch end (already on for R3/R7a/R7b). Adding interval saving would need a code edit, so
+  per the user's rule nothing was changed; R7b runs exactly like R7a.
+- Speed correction to [8]: the trainer's `step` counts micro-batches (micro_batch 2), 38,722 per epoch for R7a
+  (154,888 over 4 epochs). Measured average 15:39–17:26 PST = 10,850 steps / ~6,400 s ≈ 1.7 steps/s, ~1.67 steps/s
+  at 17:25–17:26 PST. The PC went from AC to battery at 16:19:34 PST (Kernel-Power event 105); since then the GPU runs
+  at P4 with a 50 W enforced power limit (default 80 W) and throttle reason SW Power Cap. R3 trained at 84,724 /
+  24,040 s ≈ 3.5 steps/s on AC. The R7a/R7b ETAs in the t592u report (≈01:00 / ≈10:30 Dec 1 PST) assumed ~4.6
+  steps/s and are wrong at the current speed (≈25 h per model on battery).
