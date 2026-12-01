@@ -5,6 +5,8 @@ router combines the answers of several **family Laya** questions well (P), not a
 (M; superseded, §S). Revised per user t611u (22:48 PST). The frozen v21 protocol is committed only after v19 E4 (R7a
 alone, v19 deviations [13d]), the step-①/② selection, and the category experiment (T-25, exploratory description
 only), and before any v21 run. §F (independence extension) is protocol text, approved and committed before ①.
+User t614u (2026-12-01 08:58 PST, pre-freeze, before any ①/② data): η rule (§B6) and floor confirmed (§B2); decision log
+`research/laya_v21_decision_log.md` [D1].
 
 ## A. Prerequisites
 - **E4 / gate:** judged on R7a alone (A1–A3 of v19 deviations [13]; [13d]; A3 must finish before E4 starts, confirmed
@@ -34,7 +36,8 @@ only), and before any v21 run. §F (independence extension) is protocol text, ap
 ### B2. Combination rule (P and P-fixed; t610u/t611u)
 - `A_f(i) = L_f(v_f(i)) / Σ_j L_f(v_f(j))` over the state's K candidates, `L = M·p` (M = the question's option count;
   scale-1 candidates have no position question, L_F3 = 1).
-- **Floor on A_f (fixed in advance, proposed value): `A_f ← 0.9·A_f + 0.1/K`** (mixture with uniform). It keeps
+- **Floor on A_f (fixed in advance; confirmed by the user t614u, 2026-12-01 08:58 PST): `A_f ← 0.9·A_f + 0.1/K`**
+  (mixture with uniform). It keeps
   Σ_i A_f(i) = 1, guarantees A_f ≥ 0.1/K (one family can push a candidate at most 10× below uniform), and bounds
   |log A_f(i) − log A_f(j)| ≤ log(9K + 1) ≈ 4.97 for K = 16 — so one update increment is at most ≈ 5η per family.
   Chosen without any data (pure bound argument); applies identically in ①, ② evaluation, P, P-fixed and FULL.
@@ -44,6 +47,9 @@ only), and before any v21 run. §F (independence extension) is protocol text, ap
   `w_f ← max(0, w_f + η·r·(log A_f(i) − Σ_j π(j) log A_f(j)))`, then **renormalize Σ_f w_f = 5** (all zero → reset to
   1 each). Renormalization keeps the temperature fixed, so P vs P-fixed isolates the change in relative trust.
 - The **5% random floor** is a starting setting; there is no evidence yet that it is sufficient.
+- **Both floors apply (t614u):** the A_f floor (0.1/K, inside each family's distribution) and the separate 5% random
+  exploration floor on π are distinct and both kept, in ①, ② evaluation, the η replay (§B6), P, P-fixed and FULL
+  (R7a: the 5% floor only, as before).
 
 ### B3. Selection among three versions (t611u)
 - Versions, each evaluated P-fixed style (w_f = 1, rules above) on the development states: **off** (base Laya, block
@@ -88,9 +94,26 @@ Frozen into the protocol as a number before any v21 run.
   row over 4 epochs), ≈ 1.6–2.5 h on battery. Runs after E4 (GPU one job at a time).
 - Evaluated on E2 validation + A3 only (B3).
 
+### B6. η for P (user t614u, 2026-12-01 08:58 PST; fixed before any ①/② data)
+- **Order:** first B3 selects P's version (rule unchanged). Only then, with **that selected version's** scores, an offline
+  replay over η ∈ {0.02, 0.05, 0.1, 0.2} on the development states: E2 validation (+ A3, once A3 has finished).
+- **Replay:** trajectories = E2 validation per (spec, seed), A3 per (source, spec, seed), states in evaluation order;
+  each starts from w_f = 1 (Σ = 5). At each state π comes from the current w (B2: floor 0.1/K and 5% random floor);
+  the expected improvement Σ_i π(i)·1[ρ1_i < ρ_parent] is recorded on states with ≥ 1 improving candidate; then
+  i ~ π (inverse CDF of one uniform, common random numbers across η: `SeedSequence([21240, traj_idx, rep])`,
+  200 replicates; stream 21240 is dev-replay only and unused before), r = +1 if ρ1_i < ρ_parent else −1, invalid child
+  → no update, B2 update + renormalization. The logged parents are kept (off-policy replay; P's own path is not
+  simulated) — a limitation, development only.
+- **Choice:** the η with the highest pooled expected improvement rate under sampling. **If max − min over the four values
+  is < 1 percentage point, η = 0.1.** η = 0 (= P-fixed) is reported as a reference row only, not selectable.
+- **Development only:** replay results are marked dev-only (`dev_only: true`, `results/laya_v21/dev/eta_replay.json`);
+  the chosen η is frozen into the protocol as a number; never tuned on v21 seeds. Code: `dev_eval.eta_replay`
+  (runs right after selection in `dev_eval.py`; mock-tested on synthetic data only; η = 0 row reproduces P-fixed's
+  B3 value).
+
 ## C. Arms and judgments
 - **U** — uniform over the step's effective candidates (v13/v17 U loop).
-- **P** — the B3-selected family version, combination and update as B2 (η: §H).
+- **P** — the B3-selected family version, combination and update as B2 (η: §B6).
 - **P-fixed** — identical to P (formula, w_f = 1 with Σ = 5, T = 1, floor 0.1/K, 5% floor), weights never updated.
 - **R7a** — R7a's scores → π with the B4 temperature and the same 5% floor, sampled (not argmax).
 - **FULL** — category start, then P:
@@ -162,11 +185,8 @@ Recorded as v19 deviations [13e] (2026-11-30 22:56 PST, before E4); [13c] is mar
 Resolved by t611u: 17 calls per state (H1); ① is a selection rule (H2); ② form = one model, soft labels (H3); T = 1 for
 P/P-fixed and R7a's τ by entropy matching (H4); floor + Σw = 5 renormalization (H5, floor value proposed in B2); primary
 set (H7); P variant chosen by B3 (H8); live scoring OK (H9); gate failure [13e] (H10).
-- **Still open — η for P:** fixed grid with a pre-set rule (e.g. offline replay along the E2 validation oracle trajectories,
-  where r is known for every candidate, choosing from {0.02, 0.05, 0.1, 0.2} by expected improvement), or one value fixed
-  a priori. With the floor, one increment is at most ≈ 5η per family before renormalization. Proposal needed from the
-  user; never tuned on v21 seeds.
-- **Floor value** (0.1/K mixture): proposed in B2; confirm.
+- **Resolved t614u (2026-12-01 08:58 PST):** η for P by the §B6 replay rule (after B3; < 1 pp spread → 0.1); floor
+  0.1/K confirmed (B2), kept together with the 5% random floor. Decision log [D1].
 - Numbers to fix at freeze: τ (B4), η, the 20 new seeds per spec, RNG streams 21220/21230, the category-ranking hash,
   the ② training-file and checkpoint hashes, timing recomputed with measurements.
 - **L1 (limitation, recorded per t611u): family overlap in the 16-template menu.** The menu has 4 cells per signal —
@@ -211,3 +231,7 @@ set (H7); P variant chosen by B3 (H8); live scoring OK (H9); gate failure [13e] 
   Σ w_f = 5 (P and P-fixed), T = 1; R7a τ by entropy matching; family overlap as limitation L1; live scoring OK;
   independence extension written as protocol text (§F); primary Holm 2 (P vs U, P vs R7a), secondary P vs P-fixed,
   FULL vs P; gate failure → v19 [13e] (supersedes [13c]); code for ①/② prepared (not run).
+- 2026-12-01 09:00 PST — user t614u (pre-freeze, before any ①/② data): η rule §B6 (B3 first, then replay of the selected
+  version over {0.02, 0.05, 0.1, 0.2} on E2 validation + A3, expected improvement under sampling, spread < 1 pp → 0.1,
+  dev only; stream 21240, 200 replicates); A_f floor 0.1/K confirmed, both floors kept (B2); `dev_eval.eta_replay`
+  added; decision log [D1].

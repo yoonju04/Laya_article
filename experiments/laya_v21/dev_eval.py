@@ -15,6 +15,16 @@ validation + A3); if a simpler version is within < 1 percentage point of the bes
 off -> on -> fam. Development data only; the final judgment comes only from new v21 campaigns.
 R7a temperature (t611u): tau such that R7a's mean selection entropy on the dev states equals the selected P-fixed's
 (bisection on log tau; uses model outputs only, no rho). Frozen into the protocol afterwards.
+eta for P (user t614u, 2026-12-01 08:58 PST; pre-freeze decision): AFTER the selection above, replay P with the
+selected version's scores along the dev-state trajectories (E2 validation: one trajectory per (spec, seed), states in
+eval order; A3: one per (source, spec, seed), in eval order; each trajectory starts from w_f = 1, sum 5) for each
+eta in ETA_GRID = {0.02, 0.05, 0.1, 0.2}. At every state: pi from the current w (families.policy, floor 0.1/K and 5%
+random floor both applied); record sum_i pi(i) 1[rho1_i < rho_p] on eligible states; draw i ~ pi by inverse CDF of one
+uniform u (common random numbers across eta: u from SeedSequence([21240, traj_idx, rep]), R_REP = 200 replicates);
+r = +1 if rho1_i < rho_p else -1; invalid child (rho1 missing) -> no update; families.update. Off-policy: the parents
+are the logged ones, not P's own. Choice: eta with the highest pooled expected improvement rate; if max - min over the
+grid < 1 percentage point, eta = 0.1. eta = 0 (= P-fixed) is reported as a reference row, not selectable. Results are
+DEVELOPMENT ONLY (dev_only = true in the output); the number is frozen into the protocol, never tuned on v21 seeds.
 Auxiliary (reference only): per-family shift block on vs off (mean total variation of each question's answer);
 share of states whose position-family top window (Q4, per signal) contains the binding atom's closest-to-violation time.
 """
@@ -33,6 +43,10 @@ from . import families as F
 ROOT = Path(__file__).resolve().parents[2]
 ORDER = ("off", "on", "fam")
 MARGIN_PP = 0.01
+ETA_GRID = (0.02, 0.05, 0.1, 0.2)
+ETA_DEFAULT = 0.1          # used when the grid spread is < 1 pp (t614u)
+ETA_STREAM = 21240         # dev replay only (unused before 2026-12-01 09:10 PST); not a campaign stream
+R_REP = 200
 
 
 def avg_rank(rho: np.ndarray, i: int) -> float:
@@ -158,12 +172,65 @@ def evaluate(versions: dict, truth: dict, r7a: dict | None) -> dict:
     return res
 
 
+def trajectories(sids) -> list[list[str]]:
+    """Group dev states into trajectories (sid without the trailing _e<idx>), each ordered by eval index."""
+    g = {}
+    for sid in sids:
+        m = re.fullmatch(r"(.+)_e(\d+)", sid)
+        assert m, sid
+        g.setdefault(m.group(1), []).append((int(m.group(2)), sid))
+    return [[sid for _, sid in sorted(v)] for _, v in sorted(g.items())]
+
+
+def eta_replay(sc: dict, truth: dict, grid=ETA_GRID, reps: int = R_REP, stream: int = ETA_STREAM) -> dict:
+    """Replay P (selected version's scores) with each eta; returns per-eta expected improvement rate and the choice."""
+    trajs = trajectories(truth.keys())
+    pre = {}
+    for sid, t in truth.items():
+        r = sc[sid]
+        assert r["cand_ids"] == t["cands"], sid
+        rho = np.array([np.nan if x is None else float(x) for x in t["rho"]])
+        pre[sid] = (F.family_A(r["probs"], r["cand_ids"]), rho, float(t["rho_p"]), r.get("set", "?"))
+    us = {(k, rep): np.random.default_rng(np.random.SeedSequence([stream, k, rep])).random(len(tr))
+          for k, tr in enumerate(trajs) for rep in range(reps)}
+    out = {}
+    for eta in (0.0,) + tuple(grid):
+        vals, per_set, wf = [], {}, []
+        for rep in range(reps):
+            for k, tr in enumerate(trajs):
+                w = F.w0()
+                for j, sid in enumerate(tr):
+                    A, rho, rho_p, st = pre[sid]
+                    pi = F.policy(A, w)
+                    imp = np.nan_to_num(rho, nan=np.inf) < rho_p
+                    if imp.any():
+                        e = float((pi * imp).sum()); vals.append(e); per_set.setdefault(st, []).append(e)
+                    i = min(int(np.searchsorted(np.cumsum(pi), us[(k, rep)][j], side="right")), len(pi) - 1)
+                    if eta > 0 and np.isfinite(rho[i]):
+                        w = F.update(w, A, pi, i, 1 if rho[i] < rho_p else -1, eta)
+                wf.append(w)
+        out[str(eta)] = dict(exp_imp=float(np.mean(vals)), n_eligible_state_visits=len(vals),
+                             per_set={k: float(np.mean(v)) for k, v in per_set.items()},
+                             mean_final_w=np.mean(wf, axis=0).round(4).tolist())
+    g = {e: out[str(e)]["exp_imp"] for e in grid}
+    spread = max(g.values()) - min(g.values())
+    if spread < MARGIN_PP:
+        eta, why = ETA_DEFAULT, f"spread {spread:.4f} < 1 pp -> fixed {ETA_DEFAULT}"
+    else:
+        best = max(g.values())
+        eta = min((e for e in grid if g[e] == best), key=lambda e: (abs(e - ETA_DEFAULT), e))
+        why = f"spread {spread:.4f} >= 1 pp -> highest expected improvement rate"
+    return dict(dev_only=True, note="DEVELOPMENT ONLY (t614u); off-policy replay along logged dev trajectories",
+                grid=list(grid), stream=stream, reps=reps, n_trajectories=len(trajs), n_states=len(truth),
+                by_eta=out, reference_eta0_is_P_fixed=True, spread_pp=100 * spread, eta=eta, rule=why)
+
+
 def mock():
     rng = np.random.default_rng(0)
     qs = F.questions(); truth, vers = {}, {v: {} for v in ORDER}
     for k in range(40):
         K = int(rng.integers(10, 17)); c = sorted(rng.choice(16, K, replace=False).tolist())
-        sid = f"mock{k}"; truth[sid] = dict(rho=rng.normal(5, 3, K).tolist(), rho_p=5.0,
+        sid = f"mock_s{k // 8}_e{13 + k % 8}"; truth[sid] = dict(rho=rng.normal(5, 3, K).tolist(), rho_p=5.0,
                                             line="Check 1 closest at 12.0s, margin +3.0.", cands=c)
         for v in ORDER:
             vers[v][sid] = dict(set="mock", cand_ids=c, t_s=0.1,
@@ -171,10 +238,13 @@ def mock():
                                        for q, d in qs.items()})
     r7 = {s: rng.normal(0, 1, len(t["cands"])) for s, t in truth.items()}
     out = evaluate(vers, truth, r7)
-    w = F.w0(); A = F.family_A(vers["off"]["mock0"]["probs"], truth["mock0"]["cands"]); pi = F.policy(A, w)
+    w = F.w0(); A = F.family_A(vers["off"]["mock_s0_e13"]["probs"], truth["mock_s0_e13"]["cands"]); pi = F.policy(A, w)
     w2 = F.update(w, A, pi, int(np.argmax(pi)), -1, 0.1)
     assert abs(w2.sum() - F.W_SUM) < 1e-9 and A.min() >= F.FLOOR_REL / A.shape[1] - 1e-12
     out["mock_update_check"] = dict(w_after=w2.round(4).tolist())
+    er = eta_replay(vers[out["selected"]], truth, reps=20)
+    assert abs(er["by_eta"]["0.0"]["exp_imp"] - out["versions"][out["selected"]]["exp_imp"]) < 1e-9
+    out["mock_eta_replay"] = er
     print(json.dumps(out, indent=1, default=float)[:3000])
 
 
@@ -195,6 +265,9 @@ def main(argv=None):
         t["line"] = lines.get(sid, t["line"])
     r7a = json.loads(Path(a.r7a).read_text(encoding="utf-8")) if a.r7a else None
     res = evaluate(vers, truth, r7a)
+    # eta for P (t614u): only after the version is selected, replay with that version's scores (dev only)
+    res["eta_replay"] = eta_replay(vers[res["selected"]], truth)
+    Path(a.out).with_name("eta_replay.json").write_text(json.dumps(res["eta_replay"], indent=1), encoding="utf-8")
     Path(a.out).write_text(json.dumps(res, indent=1), encoding="utf-8")
     print(json.dumps(res, indent=1))
 
