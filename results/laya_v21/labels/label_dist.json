@@ -1,0 +1,223 @@
+{
+ "rule": {
+  "tau_lab": 0.1,
+  "tie": 0.001,
+  "dominant": 0.8,
+  "states": "E2 split=train only"
+ },
+ "n_states": 379,
+ "n_states_by_source": {
+  "v9_oracle": 179,
+  "R3-s5": 127,
+  "R3-D": 73
+ },
+ "labels_per_state_mean": 13.66754617414248,
+ "by_type": {
+  "F1 signal (Q1)": {
+   "n_labels": 375,
+   "argmax_share": {
+    "throttle": 0.6533333333333333,
+    "brake": 0.3466666666666667
+   },
+   "mean_soft_mass": {
+    "throttle": 0.5503249146666669,
+    "brake": 0.44967508533333284
+   },
+   "dominant": false,
+   "dominant_value": null
+  },
+  "F2 size (Q2)": {
+   "n_labels": 757,
+   "argmax_share": {
+    "2": 0.3712021136063408,
+    "4": 0.3289299867899604,
+    "1": 0.2998678996036988
+   },
+   "mean_soft_mass": {
+    "1": 0.32949389431968207,
+    "2": 0.27825967899603815,
+    "4": 0.3922462853368567,
+    "8": 0.0
+   },
+   "dominant": false,
+   "dominant_value": null
+  },
+  "F3 position, quarters (Q4)": {
+   "n_labels": 758,
+   "argmax_share": {
+    "2": 0.6200527704485488,
+    "1": 0.37994722955145116
+   },
+   "mean_soft_mass": {
+    "1": 0.3815144274406335,
+    "2": 0.6184855725593661,
+    "3": 0.0,
+    "4": 0.0
+   },
+   "dominant": false,
+   "dominant_value": null
+  },
+  "F4 statistic (Q6)": {
+   "n_labels": 757,
+   "argmax_share": {
+    "mean": 0.7001321003963011,
+    "slope": 0.2998678996036988
+   },
+   "mean_soft_mass": {
+    "max": 0.0,
+    "min": 0.0,
+    "mean": 0.6470139075297197,
+    "slope": 0.3529860924702772
+   },
+   "dominant": false,
+   "dominant_value": null
+  },
+  "F5 direction (Q7)": {
+   "n_labels": 2533,
+   "argmax_share": {
+    "higher": 0.6320568495854718,
+    "lower": 0.36794315041452824
+   },
+   "mean_soft_mass": {
+    "lower": 0.3826464638768269,
+    "higher": 0.6173535361231725
+   },
+   "dominant": false,
+   "dominant_value": null
+  }
+ },
+ "by_type_signal": {
+  "F2 size (Q2) | brake": {
+   "n": 378,
+   "share": {
+    "2": 0.5873015873015873,
+    "1": 0.2724867724867725,
+    "4": 0.1402116402116402
+   }
+  },
+  "F2 size (Q2) | throttle": {
+   "n": 379,
+   "share": {
+    "4": 0.5171503957783641,
+    "1": 0.32717678100263853,
+    "2": 0.15567282321899736
+   }
+  },
+  "F3 position, quarters (Q4) | brake": {
+   "n": 379,
+   "share": {
+    "1": 0.5145118733509235,
+    "2": 0.48548812664907653
+   }
+  },
+  "F3 position, quarters (Q4) | throttle": {
+   "n": 379,
+   "share": {
+    "2": 0.7546174142480211,
+    "1": 0.24538258575197888
+   }
+  },
+  "F4 statistic (Q6) | brake": {
+   "n": 378,
+   "share": {
+    "mean": 0.7275132275132276,
+    "slope": 0.2724867724867725
+   }
+  },
+  "F4 statistic (Q6) | throttle": {
+   "n": 379,
+   "share": {
+    "mean": 0.6728232189973615,
+    "slope": 0.32717678100263853
+   }
+  },
+  "F5 direction (Q7) | brake": {
+   "n": 1106,
+   "share": {
+    "higher": 0.5280289330922242,
+    "lower": 0.4719710669077758
+   }
+  },
+  "F5 direction (Q7) | throttle": {
+   "n": 1427,
+   "share": {
+    "higher": 0.7126839523475823,
+    "lower": 0.28731604765241764
+   }
+  }
+ },
+ "by_type_spec": {
+  "F1 signal (Q1) | AT6b": {
+   "n": 212,
+   "share": {
+    "throttle": 0.6367924528301887,
+    "brake": 0.3632075471698113
+   }
+  },
+  "F1 signal (Q1) | AT6c": {
+   "n": 163,
+   "share": {
+    "throttle": 0.6748466257668712,
+    "brake": 0.32515337423312884
+   }
+  },
+  "F2 size (Q2) | AT6b": {
+   "n": 431,
+   "share": {
+    "2": 0.39211136890951276,
+    "4": 0.37354988399071926,
+    "1": 0.23433874709976799
+   }
+  },
+  "F2 size (Q2) | AT6c": {
+   "n": 326,
+   "share": {
+    "1": 0.38650306748466257,
+    "2": 0.34355828220858897,
+    "4": 0.26993865030674846
+   }
+  },
+  "F3 position, quarters (Q4) | AT6b": {
+   "n": 432,
+   "share": {
+    "2": 0.6643518518518519,
+    "1": 0.33564814814814814
+   }
+  },
+  "F3 position, quarters (Q4) | AT6c": {
+   "n": 326,
+   "share": {
+    "2": 0.5613496932515337,
+    "1": 0.4386503067484663
+   }
+  },
+  "F4 statistic (Q6) | AT6b": {
+   "n": 431,
+   "share": {
+    "mean": 0.765661252900232,
+    "slope": 0.23433874709976799
+   }
+  },
+  "F4 statistic (Q6) | AT6c": {
+   "n": 326,
+   "share": {
+    "mean": 0.6134969325153374,
+    "slope": 0.38650306748466257
+   }
+  },
+  "F5 direction (Q7) | AT6b": {
+   "n": 1440,
+   "share": {
+    "higher": 0.6472222222222223,
+    "lower": 0.3527777777777778
+   }
+  },
+  "F5 direction (Q7) | AT6c": {
+   "n": 1093,
+   "share": {
+    "higher": 0.6120768526989936,
+    "lower": 0.3879231473010064
+   }
+  }
+ }
+}

@@ -164,6 +164,7 @@ three arms only: U, FULL (Laya category start, then M−R7 search) and M−R7 (M
 Laya + uniform + uniform). Primary: FULL vs U (two-sided paired TTFF sign test); secondary Holm family of 2: FULL vs
 M−R7, M−R7 vs U. If R7 passes, the full v21 design applies (`research/laya_v21_plan_draft.md`, still a draft; frozen after
 E4 and the T-25 results, before any v21 run).
+**Superseded by [13e] (2026-11-30 22:56 PST): the M-design arms above no longer exist.**
 
 [13d] 2026-11-30 22:42 PST — R7b dropped; E4 and the gate on R7a alone (user t610u, 22:38 PST). Written BEFORE any E4
 result exists or is viewed (E4 not run; R7a still training; no result was viewed for this decision).
@@ -188,3 +189,10 @@ result exists or is viewed (E4 not run; R7a still training; no result was viewed
   different questions; M (a single R7 plus uniform advisers) does not fit that question.
 - [13c] (gate-failure branch) was written for the M design and must be revised for the new v21 arms before the v21
   freeze; see the v21 draft §G.
+
+[13e] 2026-11-30 22:56 PST — v21 gate-failure rule for the new arms (user t611u, 22:48 PST); supersedes [13c]. Written
+BEFORE any E4 result exists or is viewed (E4 not run; R7a still training). If R7a fails the E4 gate (A1–A3 judged on
+R7a alone, [13d]), only the **R7a arm** is dropped; v21 runs U, P, P-fixed and FULL (category start + P). Primary: P vs
+U (two-sided paired TTFF sign test); secondary Holm family of 2: P vs P-fixed, FULL vs P. If R7a passes, the v21 design
+in `research/laya_v21_plan_draft.md` applies (primary Holm family of 2: P vs U, P vs R7a; secondary P vs P-fixed, FULL
+vs P). Also confirmed by the user (t611u): the A3 deadline in [13d] is "before E4 starts".
