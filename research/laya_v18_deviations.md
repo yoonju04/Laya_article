@@ -131,3 +131,12 @@ the original alternation; 30 jobs left, $10.87 spent at 15:34 PST; eval counts a
 - The 4 campaigns' results are checked after they end (`results/laya_v20/R2/L_campaigns_check.json` on the PC) and committed.
 
 [L4 correction] 2026-11-30 18:28 PST — the "[L4 addendum]" entry carries "18:32 PST" but was written at about 18:25 PST.
+
+[L4 finish] 2026-11-30 19:40 PST — the 4 campaigns running at the t595u pause finished naturally (L events log, CST stamps
+converted to PST): LLM-F s14 18:43:28, LLM-F s15 18:50:29, LLM-F-GB s14 19:29:54, LLM-F-GB s15 19:33:27 PST; all n = 100,
+no counterexample (TTFF censored 101); costs $1.5256, $1.5622, $1.8973, $1.9079; L total spend $17.36 of the $85 cap.
+Their result files (`.done`, `.evals.jsonl`, `.log`), the 4 end events (`events_end_s14_s15.jsonl`) and the read-only check
+`L_campaigns_check.json` (written by the v20 R2 watcher at 19:34:27 PST: end event + 100 evals lines + 3 files each)
+are committed under `results/laya_v18/L/` (sha256 verified against the PC; no `encrypted_content` fields present).
+L control.json stays {"max_lanes": 4, "pause": true}: **30 jobs (seeds 16–30 × 2 arms) remain on hold by user (t599u);
+resume only on explicit instruction.**
