@@ -1,0 +1,22 @@
+2026-12-01T09:08:36 lane1 waiting: MATLAB=0 free=5.9 GB
+2026-12-01T09:10:36 lane1 waiting: MATLAB=0 free=6.4 GB
+2026-12-01T09:12:37 lane1 started pid=60208 (MATLAB before=0, free=6.7 GB)
+2026-12-01T09:13:37 lane2 waiting: MATLAB=1 free=3.8 GB
+2026-12-01T09:15:37 lane2 waiting: MATLAB=1 free=3.6 GB
+2026-12-01T09:17:38 lane2 waiting: MATLAB=1 free=3.3 GB
+2026-12-01T09:19:38 lane2 waiting: MATLAB=1 free=4.8 GB
+2026-12-01T09:21:38 lane2 waiting: MATLAB=1 free=5.3 GB
+2026-12-01T09:23:39 lane2 waiting: MATLAB=1 free=4.7 GB
+2026-12-01T09:25:39 lane2 waiting: MATLAB=1 free=5.7 GB
+2026-12-01T09:27:39 lane2 waiting: MATLAB=1 free=6.0 GB
+2026-12-01T09:29:40 lane2 started pid=52632 (MATLAB before=0, free=7.5 GB)
+2026-12-01T09:30:40 lane3 started pid=13000 (MATLAB before=0, free=7.1 GB)
+2026-12-01T09:31:40 lane4 waiting: MATLAB=0 free=6.3 GB
+2026-12-01T09:33:40 lane4 waiting: MATLAB=0 free=6.2 GB
+2026-12-01T09:35:41 lane4 started pid=29496 (MATLAB before=0, free=7.4 GB)
+2026-12-01T09:36:41 SIM_DONE; harness check
+2026-12-01T09:38:16 harness exit 0
+2026-12-01T09:38:57 offline_score score: {"n_scored": 1260, "n_invalid": 0, "n_missing": 0} C:\Users\omen\sil_bench\surrogate_falsif\experiments\sf\stl_arch.py:37: RuntimeWarning: All-NaN slice encountered
+  r = op(W, axis=1)
+2026-12-01T09:38:57 offline_score agree: {"n_sims": 24, "n_pairs": 120, "max_abs_diff": 0.0, "n_disagree": 0, "agree": true} 
+2026-12-01T09:38:57 STEP2_DONE (if agree=false: run pc_cat_worker --harness-all per protocol §2.4)
